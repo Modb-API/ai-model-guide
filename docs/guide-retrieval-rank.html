@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>怎样用三条查询判断重排是否有用？ | ModbAPI 模型指南</title><meta name="description" content="把答案生成暂时拿掉，只看第一条有用资料排在第几位。用倒数排名比较两种检索方案。">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/guide-retrieval-rank.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/guide-retrieval-rank.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="怎样用三条查询判断重排是否有用？"><meta name="twitter:description" content="把答案生成暂时拿掉，只看第一条有用资料排在第几位。用倒数排名比较两种检索方案。">
+<meta property="og:locale" content="zh_CN"><meta property="og:title" content="怎样用三条查询判断重排是否有用？"><meta property="og:description" content="把答案生成暂时拿掉，只看第一条有用资料排在第几位。用倒数排名比较两种检索方案。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "怎样用三条查询判断重排是否有用？", "description": "把答案生成暂时拿掉，只看第一条有用资料排在第几位。用倒数排名比较两种检索方案。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/guide-retrieval-rank.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=guide-retrieval-rank.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="index.html">全部模型</a></nav><h1>怎样用三条查询判断重排是否有用？</h1><p>把答案生成暂时拿掉，只看第一条有用资料排在第几位。用倒数排名比较两种检索方案。</p><h2>练习材料</h2><pre><code>三问正确文档依次为 A、B、C。
+原排序：XA、YB、ZX。重排：AX、BY、ZX。</code></pre><h2>准备样本</h2><p>限定只看展示的候选，命中记第一处位置的倒数，缺失记零。让模型先逐问标位置，再由表格算平均。</p><h2>执行对照</h2><p>原排序得 1/2、1/2、0；重排得 1、1、0。检查第三问的候选集中是否有 C，再决定改哪一层。</p><h2>判读结果</h2><p>均值从 1/3 升至 2/3，覆盖仍为 2/3。第三问需先召回 C；若有人给缺失项记 1/3，重新检查评分条件。</p><p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=retrieval-rank&amp;utm_term=tutorial-web">在 ModbAPI 核对可用性与价格 ↗</a></p><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;控制推理篇幅&quot;, &quot;选型说明&quot;: &quot;GLM 5.3 的目录说明提到思考长度控制。可用约束较多、答案明确的问题比较不同设置。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="glm-5.3" data-cat="chat" data-series="GLM">
+<small>GLM　/　对话与推理</small>
+<h3><a href="glm-5.3.html">glm-5.3</a></h3><b>控制推理篇幅</b>
+<p>GLM 5.3 的目录说明提到思考长度控制。可用约束较多、答案明确的问题比较不同设置。</p><div class="line"><a href="glm-5.3.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="glm-5.3" aria-pressed="false" aria-label="对比 glm-5.3">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;日常工作助理&quot;, &quot;选型说明&quot;: &quot;GPT 6 Sol 可处理对话、代码与文档，适合在一次交互中把会议记录转成工作安排。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="gpt-6-sol" data-cat="chat" data-series="GPT">
+<small>GPT　/　对话与推理</small>
+<h3><a href="gpt-6-sol.html">gpt-6-sol</a></h3><b>日常工作助理</b>
+<p>GPT 6 Sol 可处理对话、代码与文档，适合在一次交互中把会议记录转成工作安排。</p><div class="line"><a href="gpt-6-sol.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-6-sol" aria-pressed="false" aria-label="对比 gpt-6-sol">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://modb-api.github.io/ai-embedding-calculator/">向量存储与费用计算器</a> · 估算重叠分块、向量原始空间、批次数以及首次和增量嵌入成本。</p><p><a href="https://modb-api.github.io/ai-context-calculator/">上下文余量计算器</a> · 规划多轮对话的 Token 预算，扣除系统提示、历史消息、工具结果和预留输出，计算剩余空间或需要删减的数量。</p><p><a href="https://modb-api.github.io/llm-blind-test/">AI 模型回答盲测台 · Blind Pair Review</a> · 导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

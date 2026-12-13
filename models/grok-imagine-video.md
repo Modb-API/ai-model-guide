@@ -55,7 +55,7 @@ curl -fsS https://api.modbapi.com/v1/videos \
 
 **验收建议**：先用短片验证主体与运动轨迹，再决定是否延长。比较时保持时长、分辨率和素材一致，并区分原生输出与放大输出。
 
-[视频任务提交后怎样避免重复计费？](../tutorials/video-tasks.md)
+[视频任务提交后怎样避免重复计费？](../tutorials/video-tasks.md) · [固定机位拍移动物体，怎样识别镜头偷移？](../tutorials/video-motion.md)
 
 **相关条目**：[grok-imagine-video-1.5](grok-imagine-video-1.5.md) · [grok-imagine-video-1.5-lite](grok-imagine-video-1.5-lite.md) · [seedance2.0](seedance2.0.md)
 

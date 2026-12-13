@@ -49,7 +49,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。
 
-[Gemini Carbon Low、Medium、High 怎么选？](../tutorials/carbon-levels.md)
+[Gemini Carbon Low、Medium、High 怎么选？](../tutorials/carbon-levels.md) · [同一问题连续运行三次，怎样统计稳定性？](../tutorials/eval-repeat.md)
 
 **相关条目**：[gemini-4-carbon](gemini-4-carbon.md) · [gemini-4-hydrogen-high](gemini-4-hydrogen-high.md) · [gemini-4-hydrogen-tiered-high](gemini-4-hydrogen-tiered-high.md)
 

@@ -50,7 +50,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：补全、审查与跨文件重构需要不同的验证方式。用同一份代码和测试集，比较通过的用例、意外改动和需要人工返工的地方。
 
-
+[滑动窗口最后一组数据为什么丢了？](../tutorials/code-window.md) · [百分比分摊后总和为 99，怎样补齐最后一格？](../tutorials/code-round.md) · [搜索框旧结果覆盖新结果，怎样稳定复现？](../tutorials/code-async.md)
 
 **相关条目**：[claude-opus-4-8](claude-opus-4-8.md) · [claude-sonnet-4-5-20250929](claude-sonnet-4-5-20250929.md) · [claude-sonnet-4-6](claude-sonnet-4-6.md)
 

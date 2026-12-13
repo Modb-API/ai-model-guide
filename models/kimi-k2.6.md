@@ -49,7 +49,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。
 
-
+[把客服对话整理成可复现的缺陷报告](../tutorials/issue-form.md)
 
 **相关条目**：[kimi-k3](kimi-k3.md) · [kimi-k3.1-pro-highspeed](kimi-k3.1-pro-highspeed.md) · [claude-opus-4-6](claude-opus-4-6.md)
 

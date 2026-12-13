@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>搜索框旧结果覆盖新结果，怎样稳定复现？ | ModbAPI 模型指南</title><meta name="description" content="使用可手动完成的两个异步任务代替随机延迟，让每次测试都按指定顺序结束。">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/guide-code-async.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/guide-code-async.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="搜索框旧结果覆盖新结果，怎样稳定复现？"><meta name="twitter:description" content="使用可手动完成的两个异步任务代替随机延迟，让每次测试都按指定顺序结束。">
+<meta property="og:locale" content="zh_CN"><meta property="og:title" content="搜索框旧结果覆盖新结果，怎样稳定复现？"><meta property="og:description" content="使用可手动完成的两个异步任务代替随机延迟，让每次测试都按指定顺序结束。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "搜索框旧结果覆盖新结果，怎样稳定复现？", "description": "使用可手动完成的两个异步任务代替随机延迟，让每次测试都按指定顺序结束。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/guide-code-async.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=guide-code-async.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="index.html">全部模型</a></nav><h1>搜索框旧结果覆盖新结果，怎样稳定复现？</h1><p>使用可手动完成的两个异步任务代替随机延迟，让每次测试都按指定顺序结束。</p><h2>练习材料</h2><pre><code>输入“茶”发出 A；输入“茶杯”发出 B。
+先完成 B 返回杯子，再完成 A 返回茶叶。</code></pre><h2>准备样本</h2><p>给数据读取函数传入两份可控制的结果，保存触发完成的回调。先断言第二次输入后界面显示加载中。</p><h2>执行对照</h2><p>让模型用递增请求号保护结果写入和加载状态。按 B、A 的顺序触发回调，再把 A 换成失败。</p><h2>判读结果</h2><p>最后只显示杯子，迟到的失败也不应弹错。若旧请求先结束导致动画提前关闭，检查清理分支是否也验证请求号。</p><p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=code-async&amp;utm_term=tutorial-web">在 ModbAPI 核对可用性与价格 ↗</a></p><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;输入&quot;: &quot;文本、图片、音频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;代码与视觉验收&quot;, &quot;选型说明&quot;: &quot;GPT 6.3 Astra 面向复杂编程和视觉设计，可结合界面截图与代码逐步检查实施结果。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions / /v1/responses&quot;}" data-id="gpt-6.3-astra" data-cat="code" data-series="GPT">
+<small>GPT　/　编程与代码审查</small>
+<h3><a href="gpt-6.3-astra.html">gpt-6.3-astra</a></h3><b>代码与视觉验收</b>
+<p>GPT 6.3 Astra 面向复杂编程和视觉设计，可结合界面截图与代码逐步检查实施结果。</p><div class="line"><a href="gpt-6.3-astra.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-6.3-astra" aria-pressed="false" aria-label="对比 gpt-6.3-astra">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;小步代码修改&quot;, &quot;选型说明&quot;: &quot;目录列出对话和 Responses 两种协议。可用一条带边界条件的修复请求检查输出是否便于直接评审。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions / /v1/responses&quot;}" data-id="grok-4.7-build-fast" data-cat="code" data-series="Grok">
+<small>Grok　/　编程与代码审查</small>
+<h3><a href="grok-4.7-build-fast.html">grok-4.7-build-fast</a></h3><b>小步代码修改</b>
+<p>目录列出对话和 Responses 两种协议。可用一条带边界条件的修复请求检查输出是否便于直接评审。</p><div class="line"><a href="grok-4.7-build-fast.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="grok-4.7-build-fast" aria-pressed="false" aria-label="对比 grok-4.7-build-fast">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://modb-api.github.io/ai-coding-api-guide/">AI 编程助手 · 配置指南</a> · 为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。</p><p><a href="https://modb-api.github.io/llm-blind-test/">AI 模型回答盲测台 · Blind Pair Review</a> · 导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。</p><p><a href="https://modb-api.github.io/prompt-matrix/">提示词批量生成器 · Prompt Matrix</a> · 把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

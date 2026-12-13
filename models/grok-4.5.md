@@ -51,7 +51,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。
 
-
+[门店名单去重：怎样避免把同名分店合并？](../tutorials/entity-dedup.md)
 
 **相关条目**：[grok-4.6](grok-4.6.md) · [grok-4.7](grok-4.7.md) · [claude-haiku-4-5](claude-haiku-4-5.md)
 

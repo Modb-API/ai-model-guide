@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>逐条比较两版活动规则，找出真正的改动 | ModbAPI 模型指南</title><meta name="description" content="条款换序会让逐行差异充满噪声。按业务条件对齐，再用临界值验证解释。">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/guide-policy-diff.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/guide-policy-diff.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="逐条比较两版活动规则，找出真正的改动"><meta name="twitter:description" content="条款换序会让逐行差异充满噪声。按业务条件对齐，再用临界值验证解释。">
+<meta property="og:locale" content="zh_CN"><meta property="og:title" content="逐条比较两版活动规则，找出真正的改动"><meta property="og:description" content="条款换序会让逐行差异充满噪声。按业务条件对齐，再用临界值验证解释。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "逐条比较两版活动规则，找出真正的改动", "description": "条款换序会让逐行差异充满噪声。按业务条件对齐，再用临界值验证解释。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/guide-policy-diff.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=guide-policy-diff.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="index.html">全部模型</a></nav><h1>逐条比较两版活动规则，找出真正的改动</h1><p>条款换序会让逐行差异充满噪声。按业务条件对齐，再用临界值验证解释。</p><h2>练习材料</h2><pre><code>旧：满 100 免运；限华东。
+新：仅华东；超过 100 免运；预售除外。</code></pre><h2>准备样本</h2><p>先提取地区、金额关系符、门槛和例外。要求模型给每个字段附上新旧原句，把同义改写标为未变。</p><h2>执行对照</h2><p>列三张华东测试单：普通 100、普通 101、预售 101。让模型分别按两版判断是否免运，再对照字段表。</p><h2>判读结果</h2><p>三单结果依次为是转否、是转是、是转否。若第一单没变，检查“满”和“超过”是否都被转成了大于等于。</p><p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=policy-diff&amp;utm_term=tutorial-web">在 ModbAPI 核对可用性与价格 ↗</a></p><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;架构决策记录&quot;, &quot;选型说明&quot;: &quot;Claude Opus 4.7 侧重复杂推理，可把设计讨论整理成有依据的技术决策记录。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-opus-4-7" data-cat="chat" data-series="Claude">
+<small>Claude　/　对话与推理</small>
+<h3><a href="claude-opus-4-7.html">claude-opus-4-7</a></h3><b>架构决策记录</b>
+<p>Claude Opus 4.7 侧重复杂推理，可把设计讨论整理成有依据的技术决策记录。</p><div class="line"><a href="claude-opus-4-7.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-opus-4-7" aria-pressed="false" aria-label="对比 claude-opus-4-7">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;日常工作助理&quot;, &quot;选型说明&quot;: &quot;GPT 6 Sol 可处理对话、代码与文档，适合在一次交互中把会议记录转成工作安排。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="gpt-6-sol" data-cat="chat" data-series="GPT">
+<small>GPT　/　对话与推理</small>
+<h3><a href="gpt-6-sol.html">gpt-6-sol</a></h3><b>日常工作助理</b>
+<p>GPT 6 Sol 可处理对话、代码与文档，适合在一次交互中把会议记录转成工作安排。</p><div class="line"><a href="gpt-6-sol.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-6-sol" aria-pressed="false" aria-label="对比 gpt-6-sol">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://modb-api.github.io/llm-json-checker/">模型 JSON 输出检查器 · JSON Output Checker</a> · 用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。</p><p><a href="https://modb-api.github.io/ai-prompt-library/">行业提示词样例库</a> · 按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。</p><p><a href="https://modb-api.github.io/prompt-matrix/">提示词批量生成器 · Prompt Matrix</a> · 把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

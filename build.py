@@ -1,7 +1,7 @@
 """Generate the GitHub handbook and a self-contained Pages site. Python 3.9+."""
 import argparse
 from practice import CASE_TOOLS, COUNT, browse, publish_exercises
-from recipes import TUTORIALS, LIVE, recipe, referral, export_tables, DATE
+from recipes import TUTORIALS, TOPIC, SAMPLES, LIVE, recipe, referral, export_tables, DATE
 from resources import TOOLS, tool_md, tool_html, selection, export_resources
 import json
 import re
@@ -92,9 +92,16 @@ def markdown(base):
     if base:
         intro = intro.replace('[JSON 数据]', f'[在线筛选与对比]({base}) · [JSON 数据]')
     intro += f"已编写条目中，公开目录列出 {LISTED} 项，另有 {len(MODELS)-LISTED} 条历史记录。\n\n[能力与协议表](docs/capabilities.csv) · [价格记录](docs/prices.csv) · [如何记录延迟、质量与费用](BENCHMARK.md)\n\n## 实战教程与选型对比\n\n"
+    intro += f'共 {len(TUTORIALS)} 篇。练习所用数据和预期结果仅供复现，模型链接用于选择试验对象。\n'
+    current_topic = None
     for key, title, ids, lead, steps in TUTORIALS:
+        if TOPIC[key] != current_topic:
+            current_topic = TOPIC[key]
+            intro += f'\n### {current_topic}\n\n'
         intro += f'- [{title}](tutorials/{key}.md)\n'
         guide = f'[返回模型指南](../README.md)\n\n# {title}\n\n{lead}\n\n'
+        if key in SAMPLES:
+            guide += f'## 练习材料\n\n```text\n{SAMPLES[key]}\n```\n\n'
         guide += '\n\n'.join(f'## {heading}\n\n{step}' for heading,step in zip(['准备样本','执行对照','判读结果'], steps))
         guide += '\n\n'+' · '.join(f'[{mid}](../models/{mid}.md)' for mid in ids)
         put(ROOT/'tutorials'/(key+'.md'), guide+tool_md(selection(BY_SLUG[ids[0]], ids, key))+f'\n\n[在 ModbAPI 核对可用性与价格]({referral(key,"tutorial")})')
@@ -111,7 +118,7 @@ def markdown(base):
             links = ' · '.join(f'[{x["id"]}]({slug(x)}.md)' for x in related(m))
             ref = f' · [快照附带的参考资料]({m["reference"]})' if m.get('reference') else ''
             status, rate, cmd, inspect = recipe(m)
-            guides = ' · '.join(f'[{title}](../tutorials/{gid}.md)' for gid,title,ids,_,_ in TUTORIALS if name in ids)
+            guides = ' · '.join(f'[{title}](../tutorials/{gid}.md)' for gid,title,ids,_,_ in TUTORIALS if slug(m) in ids)
             detail = f'[查看当前模型详情]({referral(name,"markdown",True)})' if name in LIVE else '历史记录'
             put(ROOT/'models'/f'{slug(m)}.md',f'''[模型指南](../README.md) / [{label}](../README.md#{key})
 
@@ -181,7 +188,11 @@ def cards(items):
 def website(base):
     pages=[]
     export_tables(MODELS, OUT)
-    guides = ''.join(f'<li><a href="guide-{k}.html">{esc(title)}</a></li>' for k,title,*_ in TUTORIALS)
+    groups = {}
+    for k, title, *_ in TUTORIALS:
+        groups.setdefault(TOPIC[k], []).append(f'<li><a href="guide-{k}.html">{esc(title)}</a></li>')
+    guides = ''.join(f'<details><summary>{esc(topic)} · {len(rows)} 篇</summary><ul>{"".join(rows)}</ul></details>'
+                     for topic, rows in groups.items())
     def page(file,title,desc,body,kind='CollectionPage'):
         url=base+file if base else (file or 'index.html')
         pages.append(url)
@@ -229,7 +240,7 @@ def website(base):
 <section class="hero"><small>AI MODEL GUIDE　 /　 {DATE}</small><h1>{heading}</h1><p>{tip}</p></section>
 <nav aria-label="按任务查看"><a {current} href="index.html">全部</a>{nav}</nav>
 {browse(key)}
-<details><summary>实战教程与选型对比 · {len(TUTORIALS)} 篇</summary><ul>{guides}</ul></details>
+<section id="tutorials"><h2>实战教程与选型对比 · {len(TUTORIALS)} 篇</h2><p>按专题展开。示例和预期结果用于练习，不代表实测成绩。</p>{guides}</section>
 <p><a href="capabilities.csv">能力与协议表</a> · <a href="prices.csv">参考价历史</a> · <a href="https://github.com/Modb-API/ai-model-guide/blob/main/BENCHMARK.md">如何记录延迟、质量与费用</a></p>
 <div id="filters" hidden><input type="search" placeholder="搜索模型 ID、系列或任务" aria-label="搜索模型"><select aria-label="按系列筛选"><option value="">全部系列</option>{series}</select><button id="clear">重置</button></div>
 <section id="compare" hidden><div class="line"><h2>模型对比</h2><button id="cancel">清空对比</button></div><div class="scroll"></div></section>
@@ -240,6 +251,8 @@ def website(base):
         file='guide-'+gid+'.html'
         index.append(f'- [{title}]({base}{file}): {lead}')
         body=f'<nav><a href="index.html">全部模型</a></nav><h1>{esc(title)}</h1><p>{esc(lead)}</p>'
+        if gid in SAMPLES:
+            body+=f'<h2>练习材料</h2><pre><code>{esc(SAMPLES[gid])}</code></pre>'
         for heading,step in zip(['准备样本','执行对照','判读结果'], steps):
             body+=f'<h2>{heading}</h2><p>{esc(step)}</p>'
         body+=f'<p><a href="{esc(referral(gid,"tutorial-web"))}">在 ModbAPI 核对可用性与价格 ↗</a></p>'

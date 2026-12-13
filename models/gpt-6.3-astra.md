@@ -52,7 +52,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：补全、审查与跨文件重构需要不同的验证方式。用同一份代码和测试集，比较通过的用例、意外改动和需要人工返工的地方。
 
-[GPT 兼容接口：Chat Completions 与 Responses 怎么迁移？](../tutorials/gpt-protocols.md)
+[GPT 兼容接口：Chat Completions 与 Responses 怎么迁移？](../tutorials/gpt-protocols.md) · [接入两种响应格式：怎样提取多段正文？](../tutorials/response-shapes.md) · [Python 浅拷贝为什么会污染下一次请求？](../tutorials/code-copy.md) · [搜索框旧结果覆盖新结果，怎样稳定复现？](../tutorials/code-async.md)
 
 **相关条目**：[gpt-6-astra](gpt-6-astra.md) · [gpt-6.2-astra](gpt-6.2-astra.md) · [gpt-6.1-terra](gpt-6.1-terra.md)
 

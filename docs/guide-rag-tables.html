@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知识库索引表格时怎样保留列头和单位？ | ModbAPI 模型指南</title><meta name="description" content="表格行单独进入索引后，只剩数字。给每一行补上最少的上下文，检查跨页时是否仍能解释。">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/guide-rag-tables.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/guide-rag-tables.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="知识库索引表格时怎样保留列头和单位？"><meta name="twitter:description" content="表格行单独进入索引后，只剩数字。给每一行补上最少的上下文，检查跨页时是否仍能解释。">
+<meta property="og:locale" content="zh_CN"><meta property="og:title" content="知识库索引表格时怎样保留列头和单位？"><meta property="og:description" content="表格行单独进入索引后，只剩数字。给每一行补上最少的上下文，检查跨页时是否仍能解释。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "知识库索引表格时怎样保留列头和单位？", "description": "表格行单独进入索引后，只剩数字。给每一行补上最少的上下文，检查跨页时是否仍能解释。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/guide-rag-tables.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=guide-rag-tables.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="index.html">全部模型</a></nav><h1>知识库索引表格时怎样保留列头和单位？</h1><p>表格行单独进入索引后，只剩数字。给每一行补上最少的上下文，检查跨页时是否仍能解释。</p><h2>练习材料</h2><pre><code>表：寄存柜，单位元
+型号  每小时  每日封顶
+小柜  2  9
+大柜  3  14</code></pre><h2>准备样本</h2><p>先单独拿出“大柜 3 14”，提问一天最多多少钱，记录读者无法确定的列义。</p><h2>执行对照</h2><p>将行改写为“寄存柜／大柜／每小时 3 元／每日封顶 14 元”，保留页码和表名，再问上限与小时价。</p><h2>判读结果</h2><p>答案应分别为 14 元和 3 元。调换两列及对应数值再试，若结果颠倒，检查转换时是否按固定位置套表头。</p><p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=rag-tables&amp;utm_term=tutorial-web">在 ModbAPI 核对可用性与价格 ↗</a></p><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;搜索与文档识别&quot;, &quot;试用方向&quot;: &quot;版面文字识别&quot;, &quot;选型说明&quot;: &quot;DeepSeek OCR 可从文档或图片中提取文字与布局信息，适合扫描资料入库前的内容还原。&quot;, &quot;接口&quot;: &quot;/v1/tools/ocr&quot;}" data-id="deepseek-ocr" data-cat="tools" data-series="DeepSeek">
+<small>DeepSeek　/　搜索与文档识别</small>
+<h3><a href="deepseek-ocr.html">deepseek-ocr</a></h3><b>版面文字识别</b>
+<p>DeepSeek OCR 可从文档或图片中提取文字与布局信息，适合扫描资料入库前的内容还原。</p><div class="line"><a href="deepseek-ocr.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="deepseek-ocr" aria-pressed="false" aria-label="对比 deepseek-ocr">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;课程视频摘要&quot;, &quot;选型说明&quot;: &quot;Gemini 3.5 Flash 可用于多模态内容理解，适合把长课件拆成便于回看的小节。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3.5-flash:generateContent&quot;}" data-id="gemini-3.5-flash" data-cat="vision" data-series="Gemini">
+<small>Gemini　/　图文与视频理解</small>
+<h3><a href="gemini-3.5-flash.html">gemini-3.5-flash</a></h3><b>课程视频摘要</b>
+<p>Gemini 3.5 Flash 可用于多模态内容理解，适合把长课件拆成便于回看的小节。</p><div class="line"><a href="gemini-3.5-flash.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3.5-flash" aria-pressed="false" aria-label="对比 gemini-3.5-flash">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://modb-api.github.io/ai-embedding-calculator/">向量存储与费用计算器</a> · 估算重叠分块、向量原始空间、批次数以及首次和增量嵌入成本。</p><p><a href="https://modb-api.github.io/ai-context-calculator/">上下文余量计算器</a> · 规划多轮对话的 Token 预算，扣除系统提示、历史消息、工具结果和预留输出，计算剩余空间或需要删减的数量。</p><p><a href="https://modb-api.github.io/llm-blind-test/">AI 模型回答盲测台 · Blind Pair Review</a> · 导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

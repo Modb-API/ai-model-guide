@@ -51,7 +51,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：补全、审查与跨文件重构需要不同的验证方式。用同一份代码和测试集，比较通过的用例、意外改动和需要人工返工的地方。
 
-[Kimi Code 与 Highspeed：速度差异怎么量？](../tutorials/kimi-speed.md)
+[Kimi Code 与 Highspeed：速度差异怎么量？](../tutorials/kimi-speed.md) · [分页读取为什么漏掉不足一页的结果？](../tutorials/code-page.md)
 
 **相关条目**：[kimi-k2.7-code](kimi-k2.7-code.md) · [grok-4.7-build-fast](grok-4.7-build-fast.md) · [claude-opus-4-8](claude-opus-4-8.md)
 

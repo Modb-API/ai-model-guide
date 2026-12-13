@@ -29,7 +29,7 @@
       &quot;content&quot;: &quot;为下面的任务列出三条可核验的验收标准，不要假设已获得附件：根据需求写一个 CSV 导入器，再用含引号与换行的数据验证，检查失败时是否留下部分数据。&quot;
     }
   ]
-}&#x27;</code></pre><p>此例只发送文本。检查 choices[0].message.content 是否包含三项可核验标准，再另行提供试用题需要的素材。</p><h2>如何估算费用和验收？</h2><p>参考价：输入 $10、输出 $50 / 百万 Token。按每次 2000 输入、500 输出计算，一万次约 $450。</p><p>补全、审查与跨文件重构需要不同的验证方式。用同一份代码和测试集，比较通过的用例、意外改动和需要人工返工的地方。</p>
+}&#x27;</code></pre><p>此例只发送文本。检查 choices[0].message.content 是否包含三项可核验标准，再另行提供试用题需要的素材。</p><h2>如何估算费用和验收？</h2><p>参考价：输入 $10、输出 $50 / 百万 Token。按每次 2000 输入、500 输出计算，一万次约 $450。</p><p>补全、审查与跨文件重构需要不同的验证方式。用同一份代码和测试集，比较通过的用例、意外改动和需要人工返工的地方。</p><p><a href="guide-code-group.html">分组汇总漏掉最后一组，怎样写最小回归测试？</a></p>
 <h2>相关条目</h2><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;端到端功能修改&quot;, &quot;选型说明&quot;: &quot;GPT 6.2 Astra 适合结合设计稿和现有代码完成多阶段修改，可先要求列出可检查的验收点。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions / /v1/responses&quot;}" data-id="gpt-6.2-astra" data-cat="code" data-series="GPT">
 <small>GPT　/　编程与代码审查</small>
 <h3><a href="gpt-6.2-astra.html">gpt-6.2-astra</a></h3><b>端到端功能修改</b>

@@ -51,7 +51,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。
 
-
+[十次请求如何手算 P50 和 P95？](../tutorials/latency-percentile.md)
 
 **相关条目**：[gemini-4-hydrogen-low](gemini-4-hydrogen-low.md) · [gemini-4-neon](gemini-4-neon.md) · [gemini-4-neon-medium](gemini-4-neon-medium.md)
 

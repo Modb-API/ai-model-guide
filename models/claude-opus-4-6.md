@@ -49,7 +49,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。
 
-[Claude Sonnet 和 Opus：发布说明怎么验收？](../tutorials/claude-reviews.md)
+[Claude Sonnet 和 Opus：发布说明怎么验收？](../tutorials/claude-reviews.md) · [多文档问答：怎样把班次和站台准确关联？](../tutorials/rag-merge.md) · [模型升级前怎样定位被平均分掩盖的退步？](../tutorials/eval-drift.md)
 
 **相关条目**：[claude-opus-4-5-20251101](claude-opus-4-5-20251101.md) · [claude-opus-4-7](claude-opus-4-7.md) · [claude-opus-4-5](claude-opus-4-5.md)
 

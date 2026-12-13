@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>盲评怎样发现评审偏爱第一个答案？ | ModbAPI 模型指南</title><meta name="description" content="同一对候选交换位置后重评，把“更喜欢左边”和“更喜欢某个版本”分开计数。">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/guide-blind-position.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/guide-blind-position.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="盲评怎样发现评审偏爱第一个答案？"><meta name="twitter:description" content="同一对候选交换位置后重评，把“更喜欢左边”和“更喜欢某个版本”分开计数。">
+<meta property="og:locale" content="zh_CN"><meta property="og:title" content="盲评怎样发现评审偏爱第一个答案？"><meta property="og:description" content="同一对候选交换位置后重评，把“更喜欢左边”和“更喜欢某个版本”分开计数。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "盲评怎样发现评审偏爱第一个答案？", "description": "同一对候选交换位置后重评，把“更喜欢左边”和“更喜欢某个版本”分开计数。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/guide-blind-position.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=guide-blind-position.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="index.html">全部模型</a></nav><h1>盲评怎样发现评审偏爱第一个答案？</h1><p>同一对候选交换位置后重评，把“更喜欢左边”和“更喜欢某个版本”分开计数。</p><h2>练习材料</h2><pre><code>任务：把“明天上午十点开始”缩短。
+甲：明早十点开始。乙：明天十点。</code></pre><h2>准备样本</h2><p>先规定必须保留上午和开始动作。把两份文案匿名编号，第一轮甲在左，第二轮乙在左，分开评阅。</p><h2>执行对照</h2><p>将左右票还原成原始编号。对连续选左的记录标记为顺序敏感，要求评审给出缺失信息后再裁决。</p><h2>判读结果</h2><p>按约束应选甲。两次都选左意味着胜者改变，不能给甲记两胜；增加更多题对后再判断是否存在系统偏好。</p><p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=blind-position&amp;utm_term=tutorial-web">在 ModbAPI 核对可用性与价格 ↗</a></p><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;跨团队项目规划&quot;, &quot;选型说明&quot;: &quot;Claude Opus 5 面向长任务，可交叉分析设计、实现与交付过程中的依赖。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-opus-5" data-cat="chat" data-series="Claude">
+<small>Claude　/　对话与推理</small>
+<h3><a href="claude-opus-5.html">claude-opus-5</a></h3><b>跨团队项目规划</b>
+<p>Claude Opus 5 面向长任务，可交叉分析设计、实现与交付过程中的依赖。</p><div class="line"><a href="claude-opus-5.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-opus-5" aria-pressed="false" aria-label="对比 claude-opus-5">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;中文工单分流&quot;, &quot;选型说明&quot;: &quot;目录提供兼容对话路由。中文工单可先检查多意图与否定表达，再决定是否接入自动分派。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="glm-5.4" data-cat="chat" data-series="GLM">
+<small>GLM　/　对话与推理</small>
+<h3><a href="glm-5.4.html">glm-5.4</a></h3><b>中文工单分流</b>
+<p>目录提供兼容对话路由。中文工单可先检查多意图与否定表达，再决定是否接入自动分派。</p><div class="line"><a href="glm-5.4.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="glm-5.4" aria-pressed="false" aria-label="对比 glm-5.4">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://modb-api.github.io/llm-blind-test/">AI 模型回答盲测台 · Blind Pair Review</a> · 导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。</p><p><a href="https://modb-api.github.io/ai-api-cost-calculator/">AI API · 成本计算器</a> · 对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。</p><p><a href="https://modb-api.github.io/ai-model-compare/">AI 模型能力对照表</a> · 按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

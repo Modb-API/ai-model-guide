@@ -51,7 +51,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。
 
-
+[长资料超过输入预算，如何保留关键证据？](../tutorials/context-trim.md)
 
 **相关条目**：[gemini-4-hydrogen-tiered-high](gemini-4-hydrogen-tiered-high.md) · [gemini-4-hydrogen](gemini-4-hydrogen.md) · [gemini-4-hydrogen-low](gemini-4-hydrogen-low.md)
 

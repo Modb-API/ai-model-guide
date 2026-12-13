@@ -49,7 +49,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。
 
-
+[一条评论里有褒有贬，怎样按方面打标签？](../tutorials/review-aspects.md) · [给知识库设计一道必须说“不知道”的问题](../tutorials/rag-no-answer.md) · [输出被截断时怎样保留草稿并恢复列表？](../tutorials/api-stop.md) · [模型返回代码围栏时，怎样安全提取 JSON 正文？](../tutorials/json-envelope.md) · [盲评怎样发现评审偏爱第一个答案？](../tutorials/blind-position.md) · [同一问题连续运行三次，怎样统计稳定性？](../tutorials/eval-repeat.md)
 
 **相关条目**：[glm-5.3](glm-5.3.md) · [claude-haiku-4-5](claude-haiku-4-5.md) · [claude-haiku-4-5-20251001](claude-haiku-4-5-20251001.md)
 

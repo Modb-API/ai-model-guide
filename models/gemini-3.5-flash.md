@@ -51,7 +51,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：输入图片或视频，目标是得到文字答案。用一份人工标注的材料，检查细节、时间点与引用位置；需要输出新图片时请查看图像生成。
 
-[DeepSeek OCR 和视觉问答：表格抽取怎么验收？](../tutorials/ocr-table.md)
+[DeepSeek OCR 和视觉问答：表格抽取怎么验收？](../tutorials/ocr-table.md) · [知识库索引表格时怎样保留列头和单位？](../tutorials/rag-tables.md) · [复选框识别：勾选、未选和看不清怎样分开？](../tutorials/ocr-checkbox.md) · [密集物体计数：跨网格的目标怎样只算一次？](../tutorials/vision-count.md) · [从月历截图读取日期，如何排除相邻月份？](../tutorials/vision-calendar.md)
 
 **相关条目**：[gemini-3-flash-preview](gemini-3-flash-preview.md) · [gemini-3.7-flash](gemini-3.7-flash.md) · [gemini-3-pro-preview](gemini-3-pro-preview.md)
 

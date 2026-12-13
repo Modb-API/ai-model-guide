@@ -49,7 +49,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：输入图片或视频，目标是得到文字答案。用一份人工标注的材料，检查细节、时间点与引用位置；需要输出新图片时请查看图像生成。
 
-
+[复选框识别：勾选、未选和看不清怎样分开？](../tutorials/ocr-checkbox.md) · [标签 OCR 怎样保住前导零和字母 O？](../tutorials/ocr-zeros.md)
 
 **相关条目**：[gemini-3.5-flash](gemini-3.5-flash.md) · [gemini-3-flash-preview](gemini-3-flash-preview.md) · [gemini-3.7-flash](gemini-3.7-flash.md)
 

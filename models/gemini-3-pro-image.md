@@ -47,7 +47,7 @@ curl -fsS https://api.modbapi.com/v1/images/generations \
 
 **验收建议**：文生图看构图和文字，参考图编辑还要检查没被要求修改的区域。先确定画幅和参考图数量，再用同一张原图比较。
 
-
+[给海报留出真正能排字的空白区](../tutorials/image-negative.md) · [商品九宫格怎样统一视角与视觉尺寸？](../tutorials/image-grid.md)
 
 **相关条目**：[nano-banana-pro](nano-banana-pro.md) · [gemini-3-pro-image-preview](gemini-3-pro-image-preview.md) · [gemini-3.1-flash-image](gemini-3.1-flash-image.md)
 

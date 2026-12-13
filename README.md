@@ -58,6 +58,10 @@
 
 ## 实战教程与选型对比
 
+共 100 篇。练习所用数据和预期结果仅供复现，模型链接用于选择试验对象。
+
+### 模型选型与版本对比
+
 - [Nano Banana 2 和 Pro：商品图怎样比光线？](tutorials/banana-light.md)
 - [Nano Banana 2 与 Gemini Flash Image：别名怎么迁移？](tutorials/banana-alias.md)
 - [GPT Image 2.6 Flare 与 Sunburst：海报小字测试](tutorials/image-typography.md)
@@ -78,6 +82,110 @@
 - [MiniMax M3 和 M4：一万次请求的参考预算](tutorials/minimax-budget.md)
 - [GLM 5.2 和 5.3：结构化输出如何评分？](tutorials/glm-json.md)
 - [Gemini Flash 与 Kimi：图表问答如何识别误读？](tutorials/vision-chart.md)
+
+### 结构化提取与业务写作
+
+- [会议纪要怎样提取负责人和截止时间？](tutorials/meeting-actions.md)
+- [订单变更抽取：空值、清除和零怎样区分？](tutorials/order-patch.md)
+- [一条评论里有褒有贬，怎样按方面打标签？](tutorials/review-aspects.md)
+- [把带逗号和引号的地址导出为 CSV](tutorials/csv-address.md)
+- [产品文案本地化：保住占位符和术语](tutorials/terms-localization.md)
+- [把客服对话整理成可复现的缺陷报告](tutorials/issue-form.md)
+- [库存汇总前怎样统一箱、包和件？](tutorials/stock-units.md)
+- [逐条比较两版活动规则，找出真正的改动](tutorials/policy-diff.md)
+- [把一份周报改成两种长度，保留统计口径](tutorials/brief-limits.md)
+- [门店名单去重：怎样避免把同名分店合并？](tutorials/entity-dedup.md)
+
+### 知识库检索与引用核验
+
+- [RAG 分块把条件切断了，怎样找回例外条款？](tutorials/rag-boundary.md)
+- [知识库新旧手册冲突，按哪天的规则回答？](tutorials/rag-version.md)
+- [怎样把段尾引用拆到每个事实后面？](tutorials/claim-citations.md)
+- [用户说“小票”，知识库写“购物凭证”，怎么召回？](tutorials/query-alias.md)
+- [给知识库设计一道必须说“不知道”的问题](tutorials/rag-no-answer.md)
+- [多文档问答：怎样把班次和站台准确关联？](tutorials/rag-merge.md)
+- [三篇报道其实同源，如何计算独立证据数？](tutorials/source-lineage.md)
+- [知识库索引表格时怎样保留列头和单位？](tutorials/rag-tables.md)
+- [长资料超过输入预算，如何保留关键证据？](tutorials/context-trim.md)
+- [怎样用三条查询判断重排是否有用？](tutorials/retrieval-rank.md)
+
+### 接口接入与流式响应
+
+- [SSE 流式输出怎样跨网络分块还原一句话？](tutorials/sse-chunks.md)
+- [SSE 的多行 data 和心跳应该怎样显示？](tutorials/sse-multiline.md)
+- [流结束后才有用量，怎样避免空白气泡？](tutorials/usage-tail.md)
+- [用户切换会话后，怎样隔离迟到的文本片段？](tutorials/stream-cancel.md)
+- [输出被截断时怎样保留草稿并恢复列表？](tutorials/api-stop.md)
+- [接入两种响应格式：怎样提取多段正文？](tutorials/response-shapes.md)
+- [接口繁忙时如何让重试服从总时限？](tutorials/retry-budget.md)
+- [并发批处理乱序返回，怎样对齐原始行？](tutorials/batch-order.md)
+- [模型返回代码围栏时，怎样安全提取 JSON 正文？](tutorials/json-envelope.md)
+- [首字慢还是生成慢？用四个时间点拆开测](tutorials/latency-clock.md)
+
+### 代码重构与回归测试
+
+- [重构默认参数：保留用户显式填写的零](tutorials/code-zero.md)
+- [Python 浅拷贝为什么会污染下一次请求？](tutorials/code-copy.md)
+- [滑动窗口最后一组数据为什么丢了？](tutorials/code-window.md)
+- [排行榜同分时怎样保证翻页顺序稳定？](tutorials/code-sort.md)
+- [排班冲突检测：首尾相接算不算重叠？](tutorials/code-interval.md)
+- [分组汇总漏掉最后一组，怎样写最小回归测试？](tutorials/code-group.md)
+- [分页读取为什么漏掉不足一页的结果？](tutorials/code-page.md)
+- [百分比分摊后总和为 99，怎样补齐最后一格？](tutorials/code-round.md)
+- [搜索框旧结果覆盖新结果，怎样稳定复现？](tutorials/code-async.md)
+- [一对多关联把订单数放大，怎样修正聚合？](tutorials/code-join.md)
+
+### 图像理解与文档识别
+
+- [双栏扫描件如何恢复正确阅读顺序？](tutorials/ocr-columns.md)
+- [复选框识别：勾选、未选和看不清怎样分开？](tutorials/ocr-checkbox.md)
+- [柱状图纵轴从 90 开始，怎样避免夸大差距？](tutorials/vision-axis.md)
+- [示意图方向题：旋转页面后怎样辨认东门？](tutorials/vision-map.md)
+- [密集物体计数：跨网格的目标怎样只算一次？](tutorials/vision-count.md)
+- [标签 OCR 怎样保住前导零和字母 O？](tutorials/ocr-zeros.md)
+- [规格表脚注怎样绑定到正确的型号？](tutorials/ocr-footnote.md)
+- [从月历截图读取日期，如何排除相邻月份？](tutorials/vision-calendar.md)
+- [两版界面找差异，如何过滤整页位移？](tutorials/vision-overlay.md)
+- [折线图颜色相近时怎样核对图例归属？](tutorials/vision-legend.md)
+
+### 商品图与平面设计
+
+- [一张横幅兼容方形封面，主体应该放在哪？](tutorials/image-crop.md)
+- [给海报留出真正能排字的空白区](tutorials/image-negative.md)
+- [合成商品图如何检查接触阴影和悬浮感？](tutorials/image-shadow.md)
+- [同系列三张插画如何控制配色漂移？](tutorials/image-palette.md)
+- [局部换色后如何检查未编辑区域？](tutorials/image-mask.md)
+- [同一商品做三张场景图，怎样保住外观特征？](tutorials/image-series.md)
+- [无缝纹样怎样用四宫格检查接缝？](tutorials/image-tiles.md)
+- [小尺寸图标怎样检查缩小后的辨识度？](tutorials/image-icon.md)
+- [白底抠图后怎样找出白边和假透明？](tutorials/image-transparency.md)
+- [商品九宫格怎样统一视角与视觉尺寸？](tutorials/image-grid.md)
+
+### 语音、字幕与视频制作
+
+- [语音转写怎样手算词错误率？](tutorials/audio-wer.md)
+- [双人访谈转写怎样检查说话人归属？](tutorials/audio-speakers.md)
+- [中文旁白怎样用停顿区分标题和正文？](tutorials/audio-pauses.md)
+- [多音字旁白怎样建立发音验收表？](tutorials/audio-name.md)
+- [字幕开头同步、结尾慢了两秒，怎样校正？](tutorials/subtitle-drift.md)
+- [一条长字幕怎样拆成两句且不抢拍？](tutorials/subtitle-split.md)
+- [循环短片怎样找出首尾接缝的跳动？](tutorials/video-loop.md)
+- [固定机位拍移动物体，怎样识别镜头偷移？](tutorials/video-motion.md)
+- [两个镜头怎样用动作接点保持连续？](tutorials/video-cut.md)
+- [视频里两个相似物体交错，怎样检查身份互换？](tutorials/video-subject.md)
+
+### 模型评测与成本核算
+
+- [盲评怎样发现评审偏爱第一个答案？](tutorials/blind-position.md)
+- [评分表怎样设置不可被文风抵消的硬条件？](tutorials/eval-gate.md)
+- [一次合格输出到底花了多少？](tutorials/cost-success.md)
+- [缓存命中折扣怎样避免重复计算输入量？](tutorials/cost-cache.md)
+- [十次请求如何手算 P50 和 P95？](tutorials/latency-percentile.md)
+- [工单分类准确率很高，为什么仍漏掉大半急件？](tutorials/eval-confusion.md)
+- [小样本任务和大样本任务怎样合并评分？](tutorials/eval-weight.md)
+- [模型升级前怎样定位被平均分掩盖的退步？](tutorials/eval-drift.md)
+- [调用量有高峰时，怎样估算月度用量？](tutorials/budget-volume.md)
+- [同一问题连续运行三次，怎样统计稳定性？](tutorials/eval-repeat.md)
 
 ## 按任务查找模型
 

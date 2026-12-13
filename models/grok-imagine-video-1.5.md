@@ -54,7 +54,7 @@ curl -fsS https://api.modbapi.com/v1/videos \
 
 **验收建议**：先用短片验证主体与运动轨迹，再决定是否延长。比较时保持时长、分辨率和素材一致，并区分原生输出与放大输出。
 
-[Grok Imagine Video 1.5 与 Lite：1080p 怎么看？](../tutorials/grok-hd.md)
+[Grok Imagine Video 1.5 与 Lite：1080p 怎么看？](../tutorials/grok-hd.md) · [视频里两个相似物体交错，怎样检查身份互换？](../tutorials/video-subject.md)
 
 **相关条目**：[grok-imagine-video-1.5-lite](grok-imagine-video-1.5-lite.md) · [grok-imagine-video](grok-imagine-video.md) · [seedance2.5](seedance2.5.md)
 

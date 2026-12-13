@@ -19,7 +19,7 @@
 <h2>如何接入 deepseek-ocr？</h2><p>2026-12-13 公开目录列出：openai、openai-response、openai-response-compact、anthropic、gemini、openai-alpha-search、deepseek-ocr</p>
 <p>在本机设置 MODB_API_KEY。执行生成请求可能计费。示例使用兼容接口，不要直接替换为上游路径。</p>
 <pre><code>curl -fsS https://api.modbapi.com/v1/models \
-  -H &quot;Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}&quot;</code></pre><p>只检查当前令牌能看到的模型列表。查找完整 ID：deepseek-ocr。列表查询不能验证具体任务，确认专用接口后再提交。</p><h2>如何估算费用和验收？</h2><p>没有可核算的双向 Token 参考价。先核对分组和计量单位，再估算预算；缺失值不表示免费。</p><p>只有关键词时用 Search 找候选网页，有确切网址时用 Fetch 读取正文，扫描件或图片则用 OCR。保留原始链接或页码，方便回查。</p><p><a href="guide-ocr-table.html">DeepSeek OCR 和视觉问答：表格抽取怎么验收？</a></p>
+  -H &quot;Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}&quot;</code></pre><p>只检查当前令牌能看到的模型列表。查找完整 ID：deepseek-ocr。列表查询不能验证具体任务，确认专用接口后再提交。</p><h2>如何估算费用和验收？</h2><p>没有可核算的双向 Token 参考价。先核对分组和计量单位，再估算预算；缺失值不表示免费。</p><p>只有关键词时用 Search 找候选网页，有确切网址时用 Fetch 读取正文，扫描件或图片则用 OCR。保留原始链接或页码，方便回查。</p><p><a href="guide-ocr-table.html">DeepSeek OCR 和视觉问答：表格抽取怎么验收？</a></p><p><a href="guide-rag-tables.html">知识库索引表格时怎样保留列头和单位？</a></p><p><a href="guide-ocr-columns.html">双栏扫描件如何恢复正确阅读顺序？</a></p><p><a href="guide-ocr-zeros.html">标签 OCR 怎样保住前导零和字母 O？</a></p><p><a href="guide-ocr-footnote.html">规格表脚注怎样绑定到正确的型号？</a></p>
 <h2>相关条目</h2><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;搜索与文档识别&quot;, &quot;试用方向&quot;: &quot;网页正文提取&quot;, &quot;选型说明&quot;: &quot;DeepSeek Fetch 接受已知网页地址，返回标题和 Markdown 正文。它适合获取指定页面，并不负责发现链接。&quot;, &quot;接口&quot;: &quot;/v1/tools/fetch&quot;}" data-id="deepseek-fetch" data-cat="tools" data-series="DeepSeek">
 <small>DeepSeek　/　搜索与文档识别</small>
 <h3><a href="deepseek-fetch.html">deepseek-fetch</a></h3><b>网页正文提取</b>

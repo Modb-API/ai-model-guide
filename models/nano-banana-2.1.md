@@ -47,7 +47,7 @@ curl -fsS https://api.modbapi.com/v1/images/generations \
 
 **验收建议**：文生图看构图和文字，参考图编辑还要检查没被要求修改的区域。先确定画幅和参考图数量，再用同一张原图比较。
 
-
+[一张横幅兼容方形封面，主体应该放在哪？](../tutorials/image-crop.md) · [商品九宫格怎样统一视角与视觉尺寸？](../tutorials/image-grid.md)
 
 **相关条目**：[gemini-nano-banana-2.1](gemini-nano-banana-2.1.md) · [nano-banana-2](nano-banana-2.md) · [nano-banana-pro](nano-banana-pro.md)
 

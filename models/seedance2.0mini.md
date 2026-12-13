@@ -53,7 +53,7 @@ curl -fsS https://api.modbapi.com/v1/videos \
 
 **验收建议**：先用短片验证主体与运动轨迹，再决定是否延长。比较时保持时长、分辨率和素材一致，并区分原生输出与放大输出。
 
-[Seedance Fast 和 Mini：如何打样？](../tutorials/seedance-draft.md)
+[Seedance Fast 和 Mini：如何打样？](../tutorials/seedance-draft.md) · [视频里两个相似物体交错，怎样检查身份互换？](../tutorials/video-subject.md)
 
 **相关条目**：[seedance2.0](seedance2.0.md) · [seedance2.0fast](seedance2.0fast.md) · [seedance2.5](seedance2.5.md)
 

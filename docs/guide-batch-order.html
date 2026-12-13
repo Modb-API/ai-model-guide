@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>并发批处理乱序返回，怎样对齐原始行？ | ModbAPI 模型指南</title><meta name="description" content="重复文本和失败行会破坏按内容匹配的办法。用稳定的行标识组装能直接回填的表格。">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/guide-batch-order.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/guide-batch-order.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="并发批处理乱序返回，怎样对齐原始行？"><meta name="twitter:description" content="重复文本和失败行会破坏按内容匹配的办法。用稳定的行标识组装能直接回填的表格。">
+<meta property="og:locale" content="zh_CN"><meta property="og:title" content="并发批处理乱序返回，怎样对齐原始行？"><meta property="og:description" content="重复文本和失败行会破坏按内容匹配的办法。用稳定的行标识组装能直接回填的表格。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "并发批处理乱序返回，怎样对齐原始行？", "description": "重复文本和失败行会破坏按内容匹配的办法。用稳定的行标识组装能直接回填的表格。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/guide-batch-order.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=guide-batch-order.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="index.html">全部模型</a></nav><h1>并发批处理乱序返回，怎样对齐原始行？</h1><p>重复文本和失败行会破坏按内容匹配的办法。用稳定的行标识组装能直接回填的表格。</p><h2>练习材料</h2><pre><code>输入：r1 梨、r2 桃、r3 梨。
+返回顺序：r3 成功、r1 成功、r2 超时。</code></pre><h2>准备样本</h2><p>发出前保存行号与原始顺序，给两行梨分配不同标识。模拟回调只更新标识对应的状态。</p><h2>执行对照</h2><p>故意再投递一次 r3 成功事件，按原始行序输出表格，然后只为 r2 补录成功结果。</p><h2>判读结果</h2><p>首轮三行状态为成功、超时、成功，补录后仍是三行。若第一行被覆盖，检查映射表是否错用水果名作为键。</p><p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=batch-order&amp;utm_term=tutorial-web">在 ModbAPI 核对可用性与价格 ↗</a></p><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;控制推理篇幅&quot;, &quot;选型说明&quot;: &quot;GLM 5.3 的目录说明提到思考长度控制。可用约束较多、答案明确的问题比较不同设置。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="glm-5.3" data-cat="chat" data-series="GLM">
+<small>GLM　/　对话与推理</small>
+<h3><a href="glm-5.3.html">glm-5.3</a></h3><b>控制推理篇幅</b>
+<p>GLM 5.3 的目录说明提到思考长度控制。可用约束较多、答案明确的问题比较不同设置。</p><div class="line"><a href="glm-5.3.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="glm-5.3" aria-pressed="false" aria-label="对比 glm-5.3">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;高速长文档问答&quot;, &quot;选型说明&quot;: &quot;Kimi K3.1 Pro Highspeed 可用于需要多次追问的长材料分析，可与同系列 Pro 做同题对照。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="kimi-k3.1-pro-highspeed" data-cat="chat" data-series="Kimi">
+<small>Kimi　/　对话与推理</small>
+<h3><a href="kimi-k3.1-pro-highspeed.html">kimi-k3.1-pro-highspeed</a></h3><b>高速长文档问答</b>
+<p>Kimi K3.1 Pro Highspeed 可用于需要多次追问的长材料分析，可与同系列 Pro 做同题对照。</p><div class="line"><a href="kimi-k3.1-pro-highspeed.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="kimi-k3.1-pro-highspeed" aria-pressed="false" aria-label="对比 kimi-k3.1-pro-highspeed">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://modb-api.github.io/ai-api-playground/">API 请求组装台</a> · 将多轮对话转为 Chat Completions 或 Responses 请求，检查角色、顺序和流式设置。</p><p><a href="https://modb-api.github.io/llm-sse-viewer/">SSE 流式响应解析器 · LLM Stream Viewer</a> · 从已保存的 SSE 文本还原增量回答，按候选序号拆分输出，标注结束事件和异常数据。</p><p><a href="https://modb-api.github.io/ai-api-error-guide/">AI API 错误排查手册</a> · 根据 HTTP 状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

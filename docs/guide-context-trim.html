@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>长资料超过输入预算，如何保留关键证据？ | ModbAPI 模型指南</title><meta name="description" content="在固定预算内选择能覆盖问题的段落，避免只按原文位置截取。用模拟计数展示取舍。">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/guide-context-trim.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/guide-context-trim.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="长资料超过输入预算，如何保留关键证据？"><meta name="twitter:description" content="在固定预算内选择能覆盖问题的段落，避免只按原文位置截取。用模拟计数展示取舍。">
+<meta property="og:locale" content="zh_CN"><meta property="og:title" content="长资料超过输入预算，如何保留关键证据？"><meta property="og:description" content="在固定预算内选择能覆盖问题的段落，避免只按原文位置截取。用模拟计数展示取舍。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "长资料超过输入预算，如何保留关键证据？", "description": "在固定预算内选择能覆盖问题的段落，避免只按原文位置截取。用模拟计数展示取舍。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/guide-context-trim.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=guide-context-trim.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="index.html">全部模型</a></nav><h1>长资料超过输入预算，如何保留关键证据？</h1><p>在固定预算内选择能覆盖问题的段落，避免只按原文位置截取。用模拟计数展示取舍。</p><h2>练习材料</h2><pre><code>总量 1000，指令 150，预留回答 250。
+段 A 背景 400，B 开放日 260，C 闭馆例外 310。</code></pre><h2>准备样本</h2><p>用同一计数单位相减，资料最多占 600。问题是“节假日碰到开放日能去吗”，给三个段落标出用途。</p><h2>执行对照</h2><p>先按顺序装入完整段落，再按问题要求优先装入 B、C。让模型列出还缺哪类证据，比较覆盖情况。</p><h2>判读结果</h2><p>B＋C 占 570，余 30。正式拼接还要计入分隔符与来源标记；若超量，先压缩背景或冗余措辞，保留例外原文。</p><p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=context-trim&amp;utm_term=tutorial-web">在 ModbAPI 核对可用性与价格 ↗</a></p><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;复杂依赖判断&quot;, &quot;选型说明&quot;: &quot;Gemini 4 Hydrogen High 适合需要多步推理的工程决策，可用于梳理复杂依赖图。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-4-hydrogen-high:generateContent&quot;}" data-id="gemini-4-hydrogen-high" data-cat="chat" data-series="Gemini">
+<small>Gemini　/　对话与推理</small>
+<h3><a href="gemini-4-hydrogen-high.html">gemini-4-hydrogen-high</a></h3><b>复杂依赖判断</b>
+<p>Gemini 4 Hydrogen High 适合需要多步推理的工程决策，可用于梳理复杂依赖图。</p><div class="line"><a href="gemini-4-hydrogen-high.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-4-hydrogen-high" aria-pressed="false" aria-label="对比 gemini-4-hydrogen-high">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;跨文档研究&quot;, &quot;选型说明&quot;: &quot;Kimi K3 适合将多份长材料合并成一份带来源的研究提纲。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="kimi-k3" data-cat="chat" data-series="Kimi">
+<small>Kimi　/　对话与推理</small>
+<h3><a href="kimi-k3.html">kimi-k3</a></h3><b>跨文档研究</b>
+<p>Kimi K3 适合将多份长材料合并成一份带来源的研究提纲。</p><div class="line"><a href="kimi-k3.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="kimi-k3" aria-pressed="false" aria-label="对比 kimi-k3">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://modb-api.github.io/ai-embedding-calculator/">向量存储与费用计算器</a> · 估算重叠分块、向量原始空间、批次数以及首次和增量嵌入成本。</p><p><a href="https://modb-api.github.io/ai-context-calculator/">上下文余量计算器</a> · 规划多轮对话的 Token 预算，扣除系统提示、历史消息、工具结果和预留输出，计算剩余空间或需要删减的数量。</p><p><a href="https://modb-api.github.io/llm-blind-test/">AI 模型回答盲测台 · Blind Pair Review</a> · 导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

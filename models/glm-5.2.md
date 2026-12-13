@@ -49,7 +49,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：补全、审查与跨文件重构需要不同的验证方式。用同一份代码和测试集，比较通过的用例、意外改动和需要人工返工的地方。
 
-[GLM 5.2 和 5.3：结构化输出如何评分？](../tutorials/glm-json.md)
+[GLM 5.2 和 5.3：结构化输出如何评分？](../tutorials/glm-json.md) · [Python 浅拷贝为什么会污染下一次请求？](../tutorials/code-copy.md) · [百分比分摊后总和为 99，怎样补齐最后一格？](../tutorials/code-round.md)
 
 **相关条目**：[claude-opus-5-5](claude-opus-5-5.md) · [claude-sonnet-4-5-20250929](claude-sonnet-4-5-20250929.md) · [claude-sonnet-5](claude-sonnet-5.md)
 

@@ -39,7 +39,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 
 **验收建议**：只有关键词时用 Search 找候选网页，有确切网址时用 Fetch 读取正文，扫描件或图片则用 OCR。保留原始链接或页码，方便回查。
 
-[DeepSeek Search 与 Fetch：从搜索结果到原文核验](../tutorials/deepseek-search.md)
+[DeepSeek Search 与 Fetch：从搜索结果到原文核验](../tutorials/deepseek-search.md) · [三篇报道其实同源，如何计算独立证据数？](../tutorials/source-lineage.md)
 
 **相关条目**：[deepseek-fetch](deepseek-fetch.md) · [deepseek-ocr](deepseek-ocr.md) · [deepseek-asr](deepseek-asr.md)
 

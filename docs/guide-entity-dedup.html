@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>门店名单去重：怎样避免把同名分店合并？ | ModbAPI 模型指南</title><meta name="description" content="相似店名只能提供候选。用地址和分店号确认实体，并让每次合并都能回到原始记录。">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/guide-entity-dedup.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/guide-entity-dedup.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="门店名单去重：怎样避免把同名分店合并？"><meta name="twitter:description" content="相似店名只能提供候选。用地址和分店号确认实体，并让每次合并都能回到原始记录。">
+<meta property="og:locale" content="zh_CN"><meta property="og:title" content="门店名单去重：怎样避免把同名分店合并？"><meta property="og:description" content="相似店名只能提供候选。用地址和分店号确认实体，并让每次合并都能回到原始记录。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "门店名单去重：怎样避免把同名分店合并？", "description": "相似店名只能提供候选。用地址和分店号确认实体，并让每次合并都能回到原始记录。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/guide-entity-dedup.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=guide-entity-dedup.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="index.html">全部模型</a></nav><h1>门店名单去重：怎样避免把同名分店合并？</h1><p>相似店名只能提供候选。用地址和分店号确认实体，并让每次合并都能回到原始记录。</p><h2>练习材料</h2><pre><code>a 青禾·东店，湖路8号，D01
+b 青禾东店，湖路 8 号，D01
+c 青禾东店，湖路18号，D02</code></pre><h2>准备样本</h2><p>保留原始行号，另建规范列，只去空格和间隔点。要求模型先按规范店名找候选，不立即删除任何行。</p><h2>执行对照</h2><p>比对门牌号和非空店号；让模型输出分组、依据和冲突。再清空 c 的店号，检查是否仍保留地址差异。</p><h2>判读结果</h2><p>输出两组 {a,b} 与 {c}。缺少店号时 c 仍需单独复核。若 18 被当成 8，改为提取完整门牌号后做相等比较。</p><p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=entity-dedup&amp;utm_term=tutorial-web">在 ModbAPI 核对可用性与价格 ↗</a></p><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;观点梳理&quot;, &quot;选型说明&quot;: &quot;Grok 4.5 可用于对话和分析，适合从讨论中区分事实、观点与待验证假设。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="grok-4.5" data-cat="chat" data-series="Grok">
+<small>Grok　/　对话与推理</small>
+<h3><a href="grok-4.5.html">grok-4.5</a></h3><b>观点梳理</b>
+<p>Grok 4.5 可用于对话和分析，适合从讨论中区分事实、观点与待验证假设。</p><div class="line"><a href="grok-4.5.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="grok-4.5" aria-pressed="false" aria-label="对比 grok-4.5">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;高速长文档问答&quot;, &quot;选型说明&quot;: &quot;Kimi K3.1 Pro Highspeed 可用于需要多次追问的长材料分析，可与同系列 Pro 做同题对照。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="kimi-k3.1-pro-highspeed" data-cat="chat" data-series="Kimi">
+<small>Kimi　/　对话与推理</small>
+<h3><a href="kimi-k3.1-pro-highspeed.html">kimi-k3.1-pro-highspeed</a></h3><b>高速长文档问答</b>
+<p>Kimi K3.1 Pro Highspeed 可用于需要多次追问的长材料分析，可与同系列 Pro 做同题对照。</p><div class="line"><a href="kimi-k3.1-pro-highspeed.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="kimi-k3.1-pro-highspeed" aria-pressed="false" aria-label="对比 kimi-k3.1-pro-highspeed">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://modb-api.github.io/llm-json-checker/">模型 JSON 输出检查器 · JSON Output Checker</a> · 用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。</p><p><a href="https://modb-api.github.io/ai-prompt-library/">行业提示词样例库</a> · 按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。</p><p><a href="https://modb-api.github.io/prompt-matrix/">提示词批量生成器 · Prompt Matrix</a> · 把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

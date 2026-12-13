@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>库存汇总前怎样统一箱、包和件？ | ModbAPI 模型指南</title><meta name="description" content="同名商品换了包装，直接把箱数相加会错。先将换算依据绑定到批次，再交给程序求和。">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/guide-stock-units.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/guide-stock-units.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="库存汇总前怎样统一箱、包和件？"><meta name="twitter:description" content="同名商品换了包装，直接把箱数相加会错。先将换算依据绑定到批次，再交给程序求和。">
+<meta property="og:locale" content="zh_CN"><meta property="og:title" content="库存汇总前怎样统一箱、包和件？"><meta property="og:description" content="同名商品换了包装，直接把箱数相加会错。先将换算依据绑定到批次，再交给程序求和。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "库存汇总前怎样统一箱、包和件？", "description": "同名商品换了包装，直接把箱数相加会错。先将换算依据绑定到批次，再交给程序求和。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/guide-stock-units.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=guide-stock-units.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="index.html">全部模型</a></nav><h1>库存汇总前怎样统一箱、包和件？</h1><p>同名商品换了包装，直接把箱数相加会错。先将换算依据绑定到批次，再交给程序求和。</p><h2>练习材料</h2><pre><code>A 批：2 箱，每箱 6 包，每包 4 件。
+B 批：3 包，每包 5 件。另有 2 散件。</code></pre><h2>准备样本</h2><p>设计批次、箱数、每箱包数、包数、每包件数、散件六列。让模型为每批写出带单位的算式。</p><h2>执行对照</h2><p>把两条算式分别录入表格，用件作为合计单位。删除 B 批每包规格再运行，检查是否借用了 A 批规格。</p><h2>判读结果</h2><p>完整样本是 48＋15＋2＝65 件。缺规格时只确认 50 件和 3 包待换算，不要将待换算部分视作零。</p><p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=stock-units&amp;utm_term=tutorial-web">在 ModbAPI 核对可用性与价格 ↗</a></p><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;系列别名对照&quot;, &quot;选型说明&quot;: &quot;DeepSeek V4.1 Flash 是系列标识，目录还列出 deepseek-flash 和带 1017 后缀的版本。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions / /v1/responses / /v1/messages&quot;}" data-id="deepseek-v4.1-flash" data-cat="chat" data-series="DeepSeek">
+<small>DeepSeek　/　对话与推理</small>
+<h3><a href="deepseek-v4.1-flash.html">deepseek-v4.1-flash</a></h3><b>系列别名对照</b>
+<p>DeepSeek V4.1 Flash 是系列标识，目录还列出 deepseek-flash 和带 1017 后缀的版本。</p><div class="line"><a href="deepseek-v4.1-flash.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="deepseek-v4.1-flash" aria-pressed="false" aria-label="对比 deepseek-v4.1-flash">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;控制推理篇幅&quot;, &quot;选型说明&quot;: &quot;GLM 5.3 的目录说明提到思考长度控制。可用约束较多、答案明确的问题比较不同设置。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="glm-5.3" data-cat="chat" data-series="GLM">
+<small>GLM　/　对话与推理</small>
+<h3><a href="glm-5.3.html">glm-5.3</a></h3><b>控制推理篇幅</b>
+<p>GLM 5.3 的目录说明提到思考长度控制。可用约束较多、答案明确的问题比较不同设置。</p><div class="line"><a href="glm-5.3.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="glm-5.3" aria-pressed="false" aria-label="对比 glm-5.3">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://modb-api.github.io/llm-json-checker/">模型 JSON 输出检查器 · JSON Output Checker</a> · 用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。</p><p><a href="https://modb-api.github.io/ai-prompt-library/">行业提示词样例库</a> · 按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。</p><p><a href="https://modb-api.github.io/prompt-matrix/">提示词批量生成器 · Prompt Matrix</a> · 把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

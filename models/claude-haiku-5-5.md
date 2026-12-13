@@ -51,7 +51,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。
 
-
+[给知识库设计一道必须说“不知道”的问题](../tutorials/rag-no-answer.md) · [首字慢还是生成慢？用四个时间点拆开测](../tutorials/latency-clock.md)
 
 **相关条目**：[claude-haiku-4-5](claude-haiku-4-5.md) · [claude-haiku-4-5-20251001](claude-haiku-4-5-20251001.md) · [claude-fable-5](claude-fable-5.md)
 

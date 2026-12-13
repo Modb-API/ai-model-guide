@@ -51,7 +51,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。
 
-
+[产品文案本地化：保住占位符和术语](../tutorials/terms-localization.md) · [评分表怎样设置不可被文风抵消的硬条件？](../tutorials/eval-gate.md)
 
 **相关条目**：[claude-fable-5](claude-fable-5.md) · [claude-fable-5-2](claude-fable-5-2.md) · [claude-haiku-4-5](claude-haiku-4-5.md)
 

@@ -51,7 +51,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：输入图片或视频，目标是得到文字答案。用一份人工标注的材料，检查细节、时间点与引用位置；需要输出新图片时请查看图像生成。
 
-[Gemini Flash 与 Kimi：图表问答如何识别误读？](../tutorials/vision-chart.md)
+[Gemini Flash 与 Kimi：图表问答如何识别误读？](../tutorials/vision-chart.md) · [双栏扫描件如何恢复正确阅读顺序？](../tutorials/ocr-columns.md) · [示意图方向题：旋转页面后怎样辨认东门？](../tutorials/vision-map.md) · [折线图颜色相近时怎样核对图例归属？](../tutorials/vision-legend.md)
 
 **相关条目**：[gemini-3-flash-preview](gemini-3-flash-preview.md) · [gemini-3.5-flash](gemini-3.5-flash.md) · [gemini-3-pro-preview](gemini-3-pro-preview.md)
 

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>输出被截断时怎样保留草稿并恢复列表？ | ModbAPI 模型指南</title><meta name="description" content="半截列表不能直接入库。用行号和结束状态找到可复用部分，避免重试产生重复条目。">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/guide-api-stop.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/guide-api-stop.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="输出被截断时怎样保留草稿并恢复列表？"><meta name="twitter:description" content="半截列表不能直接入库。用行号和结束状态找到可复用部分，避免重试产生重复条目。">
+<meta property="og:locale" content="zh_CN"><meta property="og:title" content="输出被截断时怎样保留草稿并恢复列表？"><meta property="og:description" content="半截列表不能直接入库。用行号和结束状态找到可复用部分，避免重试产生重复条目。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "输出被截断时怎样保留草稿并恢复列表？", "description": "半截列表不能直接入库。用行号和结束状态找到可复用部分，避免重试产生重复条目。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/guide-api-stop.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=guide-api-stop.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="index.html">全部模型</a></nav><h1>输出被截断时怎样保留草稿并恢复列表？</h1><p>半截列表不能直接入库。用行号和结束状态找到可复用部分，避免重试产生重复条目。</p><h2>练习材料</h2><pre><code>期望 4 行：编号、颜色。
+已收：1 蓝；2 绿；3 …
+应用状态：达到输出上限</code></pre><h2>准备样本</h2><p>先解析完整行到临时表，把第 3 行标为不完整。保留原问题和已确认的编号集合，不把残句当成事实。</p><h2>执行对照</h2><p>要求补写 3、4 两行，用“3 黄；4 紫”模拟返回；再故意让补写带上“2 红”，测试冲突分支。</p><h2>判读结果</h2><p>正常合并为四行。第二轮编号 2 与原值矛盾时应提示复核，不覆盖绿色；若输出必须整体一致，改为整份重生成。</p><p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=api-stop&amp;utm_term=tutorial-web">在 ModbAPI 核对可用性与价格 ↗</a></p><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;对话分类别名&quot;, &quot;选型说明&quot;: &quot;Claude Haiku 4.5 的短横线写法可用作日常对话标识，需与带日期的版本区分记录。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-haiku-4-5" data-cat="chat" data-series="Claude">
+<small>Claude　/　对话与推理</small>
+<h3><a href="claude-haiku-4-5.html">claude-haiku-4-5</a></h3><b>对话分类别名</b>
+<p>Claude Haiku 4.5 的短横线写法可用作日常对话标识，需与带日期的版本区分记录。</p><div class="line"><a href="claude-haiku-4-5.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-haiku-4-5" aria-pressed="false" aria-label="对比 claude-haiku-4-5">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;中文工单分流&quot;, &quot;选型说明&quot;: &quot;目录提供兼容对话路由。中文工单可先检查多意图与否定表达，再决定是否接入自动分派。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="glm-5.4" data-cat="chat" data-series="GLM">
+<small>GLM　/　对话与推理</small>
+<h3><a href="glm-5.4.html">glm-5.4</a></h3><b>中文工单分流</b>
+<p>目录提供兼容对话路由。中文工单可先检查多意图与否定表达，再决定是否接入自动分派。</p><div class="line"><a href="glm-5.4.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="glm-5.4" aria-pressed="false" aria-label="对比 glm-5.4">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://modb-api.github.io/ai-api-playground/">API 请求组装台</a> · 将多轮对话转为 Chat Completions 或 Responses 请求，检查角色、顺序和流式设置。</p><p><a href="https://modb-api.github.io/llm-sse-viewer/">SSE 流式响应解析器 · LLM Stream Viewer</a> · 从已保存的 SSE 文本还原增量回答，按候选序号拆分输出，标注结束事件和异常数据。</p><p><a href="https://modb-api.github.io/ai-api-error-guide/">AI API 错误排查手册</a> · 根据 HTTP 状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

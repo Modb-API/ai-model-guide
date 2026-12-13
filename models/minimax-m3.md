@@ -52,7 +52,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：补全、审查与跨文件重构需要不同的验证方式。用同一份代码和测试集，比较通过的用例、意外改动和需要人工返工的地方。
 
-[MiniMax M3 和 M4：一万次请求的参考预算](../tutorials/minimax-budget.md)
+[MiniMax M3 和 M4：一万次请求的参考预算](../tutorials/minimax-budget.md) · [分组汇总漏掉最后一组，怎样写最小回归测试？](../tutorials/code-group.md) · [一次合格输出到底花了多少？](../tutorials/cost-success.md)
 
 **相关条目**：[minimax-m4](minimax-m4.md) · [claude-opus-4-8](claude-opus-4-8.md) · [claude-opus-5-5](claude-opus-5-5.md)
 

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAG 分块把条件切断了，怎样找回例外条款？ | ModbAPI 模型指南</title><meta name="description" content="答案只引用了前半句时，先检查检索片段是否完整。用一段短规则复现断句造成的误答。">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/guide-rag-boundary.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/guide-rag-boundary.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="RAG 分块把条件切断了，怎样找回例外条款？"><meta name="twitter:description" content="答案只引用了前半句时，先检查检索片段是否完整。用一段短规则复现断句造成的误答。">
+<meta property="og:locale" content="zh_CN"><meta property="og:title" content="RAG 分块把条件切断了，怎样找回例外条款？"><meta property="og:description" content="答案只引用了前半句时，先检查检索片段是否完整。用一段短规则复现断句造成的误答。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "RAG 分块把条件切断了，怎样找回例外条款？", "description": "答案只引用了前半句时，先检查检索片段是否完整。用一段短规则复现断句造成的误答。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/guide-rag-boundary.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=guide-rag-boundary.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="index.html">全部模型</a></nav><h1>RAG 分块把条件切断了，怎样找回例外条款？</h1><p>答案只引用了前半句时，先检查检索片段是否完整。用一段短规则复现断句造成的误答。</p><h2>练习材料</h2><pre><code>P1 大部分普通展品可以拍照。
+P2 但标有红点的作品除外。
+问：带红点的普通展品可以拍吗？</code></pre><h2>准备样本</h2><p>把两句存成独立段落。第一轮只给模型 P1，约定必须在材料能覆盖全部条件时才下结论。</p><h2>执行对照</h2><p>第二轮取命中段的相邻段，连同编号一起送入。比较两轮输入中是否出现“红点”，再检查回答。</p><h2>判读结果</h2><p>首轮应提示依据不足，补齐后应答不可拍并引 P1、P2。若两段都在仍答错，改为先列例外再匹配对象。</p><p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=rag-boundary&amp;utm_term=tutorial-web">在 ModbAPI 核对可用性与价格 ↗</a></p><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;多条件规划&quot;, &quot;选型说明&quot;: &quot;DeepSeek V4 Pro 偏向复杂推理和长文档分析，可将分散的限制整理成可验证的方案。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="deepseek-v4-pro" data-cat="chat" data-series="DeepSeek">
+<small>DeepSeek　/　对话与推理</small>
+<h3><a href="deepseek-v4-pro.html">deepseek-v4-pro</a></h3><b>多条件规划</b>
+<p>DeepSeek V4 Pro 偏向复杂推理和长文档分析，可将分散的限制整理成可验证的方案。</p><div class="line"><a href="deepseek-v4-pro.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="deepseek-v4-pro" aria-pressed="false" aria-label="对比 deepseek-v4-pro">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;跨文档研究&quot;, &quot;选型说明&quot;: &quot;Kimi K3 适合将多份长材料合并成一份带来源的研究提纲。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="kimi-k3" data-cat="chat" data-series="Kimi">
+<small>Kimi　/　对话与推理</small>
+<h3><a href="kimi-k3.html">kimi-k3</a></h3><b>跨文档研究</b>
+<p>Kimi K3 适合将多份长材料合并成一份带来源的研究提纲。</p><div class="line"><a href="kimi-k3.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="kimi-k3" aria-pressed="false" aria-label="对比 kimi-k3">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://modb-api.github.io/ai-embedding-calculator/">向量存储与费用计算器</a> · 估算重叠分块、向量原始空间、批次数以及首次和增量嵌入成本。</p><p><a href="https://modb-api.github.io/ai-context-calculator/">上下文余量计算器</a> · 规划多轮对话的 Token 预算，扣除系统提示、历史消息、工具结果和预留输出，计算剩余空间或需要删减的数量。</p><p><a href="https://modb-api.github.io/llm-blind-test/">AI 模型回答盲测台 · Blind Pair Review</a> · 导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

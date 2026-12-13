@@ -41,7 +41,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 
 **验收建议**：需要把文稿读出来选 TTS，需要把录音变成文字选 ASR。用含数字、专有名词和自然停顿的样本，分别检查读音或转写错误。
 
-[DeepSeek ASR 与 TTS：怎样验证数字读音？](../tutorials/asr-tts.md)
+[DeepSeek ASR 与 TTS：怎样验证数字读音？](../tutorials/asr-tts.md) · [中文旁白怎样用停顿区分标题和正文？](../tutorials/audio-pauses.md) · [多音字旁白怎样建立发音验收表？](../tutorials/audio-name.md)
 
 **相关条目**：[deepseek-asr](deepseek-asr.md) · [deepseek-fetch](deepseek-fetch.md) · [deepseek-flash](deepseek-flash.md)
 

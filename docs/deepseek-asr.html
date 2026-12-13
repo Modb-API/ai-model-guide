@@ -19,7 +19,7 @@
 <h2>如何接入 deepseek-asr？</h2><p>2026-12-13 公开目录列出：openai、openai-response、openai-response-compact、anthropic、gemini、openai-alpha-search、deepseek-asr</p>
 <p>在本机设置 MODB_API_KEY。执行生成请求可能计费。示例使用兼容接口，不要直接替换为上游路径。</p>
 <pre><code>curl -fsS https://api.modbapi.com/v1/models \
-  -H &quot;Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}&quot;</code></pre><p>只检查当前令牌能看到的模型列表。查找完整 ID：deepseek-asr。列表查询不能验证具体任务，确认专用接口后再提交。</p><h2>如何估算费用和验收？</h2><p>没有可核算的双向 Token 参考价。先核对分组和计量单位，再估算预算；缺失值不表示免费。</p><p>需要把文稿读出来选 TTS，需要把录音变成文字选 ASR。用含数字、专有名词和自然停顿的样本，分别检查读音或转写错误。</p><p><a href="guide-asr-tts.html">DeepSeek ASR 与 TTS：怎样验证数字读音？</a></p>
+  -H &quot;Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}&quot;</code></pre><p>只检查当前令牌能看到的模型列表。查找完整 ID：deepseek-asr。列表查询不能验证具体任务，确认专用接口后再提交。</p><h2>如何估算费用和验收？</h2><p>没有可核算的双向 Token 参考价。先核对分组和计量单位，再估算预算；缺失值不表示免费。</p><p>需要把文稿读出来选 TTS，需要把录音变成文字选 ASR。用含数字、专有名词和自然停顿的样本，分别检查读音或转写错误。</p><p><a href="guide-asr-tts.html">DeepSeek ASR 与 TTS：怎样验证数字读音？</a></p><p><a href="guide-audio-wer.html">语音转写怎样手算词错误率？</a></p><p><a href="guide-audio-speakers.html">双人访谈转写怎样检查说话人归属？</a></p><p><a href="guide-subtitle-drift.html">字幕开头同步、结尾慢了两秒，怎样校正？</a></p><p><a href="guide-subtitle-split.html">一条长字幕怎样拆成两句且不抢拍？</a></p>
 <h2>相关条目</h2><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;语音合成与转写&quot;, &quot;输入&quot;: &quot;文本&quot;, &quot;输出&quot;: &quot;音频&quot;, &quot;试用方向&quot;: &quot;多语种语音合成&quot;, &quot;选型说明&quot;: &quot;DeepSeek TTS 把文字转换为音频，适合普通话、粤语与英语播报。与 ASR 的输入输出方向相反。&quot;, &quot;接口&quot;: &quot;/v1/tools/tts&quot;}" data-id="deepseek-tts" data-cat="audio" data-series="DeepSeek">
 <small>DeepSeek　/　语音合成与转写</small>
 <h3><a href="deepseek-tts.html">deepseek-tts</a></h3><b>多语种语音合成</b>

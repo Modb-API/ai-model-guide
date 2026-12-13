@@ -47,7 +47,7 @@ curl -fsS https://api.modbapi.com/v1/images/generations \
 
 **验收建议**：文生图看构图和文字，参考图编辑还要检查没被要求修改的区域。先确定画幅和参考图数量，再用同一张原图比较。
 
-[Nano Banana 2 与 Gemini Flash Image：别名怎么迁移？](../tutorials/banana-alias.md)
+[Nano Banana 2 与 Gemini Flash Image：别名怎么迁移？](../tutorials/banana-alias.md) · [同系列三张插画如何控制配色漂移？](../tutorials/image-palette.md) · [白底抠图后怎样找出白边和假透明？](../tutorials/image-transparency.md)
 
 **相关条目**：[nano-banana-2](nano-banana-2.md) · [gemini-3.1-flash-image-preview](gemini-3.1-flash-image-preview.md) · [gemini-3-pro-image](gemini-3-pro-image.md)
 

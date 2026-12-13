@@ -51,7 +51,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。
 
-
+[门店名单去重：怎样避免把同名分店合并？](../tutorials/entity-dedup.md) · [并发批处理乱序返回，怎样对齐原始行？](../tutorials/batch-order.md) · [十次请求如何手算 P50 和 P95？](../tutorials/latency-percentile.md)
 
 **相关条目**：[kimi-k3](kimi-k3.md) · [kimi-k2.6](kimi-k2.6.md) · [doubao-seed-2-1-pro-260628](doubao-seed-2-1-pro-260628.md)
 

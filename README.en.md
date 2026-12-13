@@ -4,7 +4,7 @@
 
 Explore 153 editorial entries including historical aliases. 100 were in the public catalog at the last recorded change (2026-12-13). Start with a task, compare protocols and try the same sample on two models. The examples are proposed tests, not measured scores. Running API requests may incur charges.
 
-[Practice questions and worked answers (Chinese)](tutorials/practice.md)
+[Hands-on tutorials in Chinese (100)](README.md#实战教程与选型对比) · [Practice questions and worked answers (Chinese)](tutorials/practice.md)
 
 ## Browser tools
 

@@ -51,7 +51,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。
 
-
+[一条评论里有褒有贬，怎样按方面打标签？](../tutorials/review-aspects.md) · [SSE 的多行 data 和心跳应该怎样显示？](../tutorials/sse-multiline.md)
 
 **相关条目**：[gemini-3.8-flash](gemini-3.8-flash.md) · [gemini-3.8-flash-tiered](gemini-3.8-flash-tiered.md) · [gemini-4-argon](gemini-4-argon.md)
 

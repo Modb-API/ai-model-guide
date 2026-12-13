@@ -54,7 +54,7 @@ curl -fsS https://api.modbapi.com/v1/videos \
 
 **验收建议**：先用短片验证主体与运动轨迹，再决定是否延长。比较时保持时长、分辨率和素材一致，并区分原生输出与放大输出。
 
-[Seedance 2.0 与 2.5：20 秒短片怎么拆？](../tutorials/seedance-length.md)
+[Seedance 2.0 与 2.5：20 秒短片怎么拆？](../tutorials/seedance-length.md) · [两个镜头怎样用动作接点保持连续？](../tutorials/video-cut.md)
 
 **相关条目**：[seedance2.0fast](seedance2.0fast.md) · [seedance2.0mini](seedance2.0mini.md) · [seedance2.5](seedance2.5.md)
 

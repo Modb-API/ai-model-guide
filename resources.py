@@ -2,7 +2,7 @@
 import csv
 import json
 from html import escape
-from recipes import ROOT, TUTORIALS, LIVE, HISTORY, DATE, cost, referral
+from recipes import ROOT, TUTORIALS, TOPIC, TOPIC_TOOLS, SAMPLES, LIVE, HISTORY, DATE, cost, referral
 
 TOOLS = json.loads((ROOT/'data/tools.json').read_text())
 BY_ID = {t['id']: t for t in TOOLS}
@@ -18,6 +18,8 @@ TASKS = {
 
 
 def selection(category, ids=(), tutorial=None):
+    if tutorial in SAMPLES:
+        return [BY_ID[key] for key in TOPIC_TOOLS[TOPIC[tutorial]]]
     matched = [t['id'] for t in TOOLS if tutorial == t['tutorial'] or set(ids).intersection(t['models'])]
     if tutorial:
         matched.sort(key=lambda key: BY_ID[key]['tutorial'] != tutorial)
@@ -59,7 +61,7 @@ def export_resources(models, out, base):
         writer.writerow(['id','series','category','summary','url'])
         for m in models:
             writer.writerow([m['id'],m['series'],m['category'],m['summary'],base+m['id'].lower()+'.html'])
-    tutorials = [dict(id=k, title=t, models=ids, intro=intro, steps=steps, url=base+'guide-'+k+'.html')
+    tutorials = [dict(id=k, title=t, models=ids, topic=TOPIC[k], sample=SAMPLES.get(k), intro=intro, steps=steps, url=base+'guide-'+k+'.html')
                  for k,t,ids,intro,steps in TUTORIALS]
     comparisons = [dict(models=t['models'], question=t['title'], criteria=t['steps'][-1], url=t['url']) for t in tutorials if len(t['models'])>=2]
     changes = []
@@ -87,7 +89,7 @@ models.json / models.csv：编辑整理的 ID、系列、主要任务及简介�
 capabilities：listed 表示当期目录列出；protocols 为目录协议，分辨率和时长（秒）为编辑资料，空值为未知。
 pricing：仅列出双向有效的文本参考价（USD / 百万 Token），缺失不代表免费。example_usd_10k 按每次 2000 输入、500 输出计算一万次，非实际账单。prices.csv 记录历史。
 changes：与上一份变动快照对比的新增、移除和参考价变化，价格数组为输入、输出、示例总价，null 表示不可计算。首期无变化记录。
-comparisons / tutorials：对照问题、步骤和判读标准，不代表已跑分。tools：工具网址、关联教程与模型。
+comparisons / tutorials：对照问题、步骤和判读标准，不代表已跑分。tutorials 的 topic 为专题，sample 为练习材料，无独立样例时为 null。tools：工具网址、关联教程与模型。
 ''')
     (ROOT/'README.en.md').write_text(f'''# ModbAPI model and API guide
 
@@ -95,7 +97,7 @@ comparisons / tutorials：对照问题、步骤和判读标准，不代表已跑
 
 Explore {len(models)} editorial entries including historical aliases. {len(ids & LIVE.keys())} were in the public catalog at the last recorded change ({DATE}). Start with a task, compare protocols and try the same sample on two models. The examples are proposed tests, not measured scores. Running API requests may incur charges.
 
-[Practice questions and worked answers (Chinese)](tutorials/practice.md)
+[Hands-on tutorials in Chinese ({len(TUTORIALS)})](README.md#实战教程与选型对比) · [Practice questions and worked answers (Chinese)](tutorials/practice.md)
 
 ## Browser tools
 

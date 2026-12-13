@@ -49,7 +49,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。
 
-
+[会议纪要怎样提取负责人和截止时间？](../tutorials/meeting-actions.md) · [RAG 分块把条件切断了，怎样找回例外条款？](../tutorials/rag-boundary.md) · [多文档问答：怎样把班次和站台准确关联？](../tutorials/rag-merge.md) · [长资料超过输入预算，如何保留关键证据？](../tutorials/context-trim.md) · [用户切换会话后，怎样隔离迟到的文本片段？](../tutorials/stream-cancel.md) · [双人访谈转写怎样检查说话人归属？](../tutorials/audio-speakers.md)
 
 **相关条目**：[kimi-k3.1-pro-highspeed](kimi-k3.1-pro-highspeed.md) · [kimi-k2.6](kimi-k2.6.md) · [claude-fable-5](claude-fable-5.md)
 

@@ -49,7 +49,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。
 
-
+[订单变更抽取：空值、清除和零怎样区分？](../tutorials/order-patch.md) · [RAG 分块把条件切断了，怎样找回例外条款？](../tutorials/rag-boundary.md) · [SSE 流式输出怎样跨网络分块还原一句话？](../tutorials/sse-chunks.md) · [接口繁忙时如何让重试服从总时限？](../tutorials/retry-budget.md)
 
 **相关条目**：[deepseek-v4.1-flash](deepseek-v4.1-flash.md) · [doubao-seed-2-1-pro-260628](doubao-seed-2-1-pro-260628.md) · [kimi-k3.1-pro-highspeed](kimi-k3.1-pro-highspeed.md)
 

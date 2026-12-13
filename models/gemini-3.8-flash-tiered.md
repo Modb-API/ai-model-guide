@@ -51,7 +51,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。
 
-
+[首字慢还是生成慢？用四个时间点拆开测](../tutorials/latency-clock.md)
 
 **相关条目**：[gemini-3.8-flash](gemini-3.8-flash.md) · [gemini-3.6-flash](gemini-3.6-flash.md) · [gemini-4-hydrogen-tiered-high](gemini-4-hydrogen-tiered-high.md)
 

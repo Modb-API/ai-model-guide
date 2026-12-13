@@ -49,7 +49,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：补全、审查与跨文件重构需要不同的验证方式。用同一份代码和测试集，比较通过的用例、意外改动和需要人工返工的地方。
 
-[Claude Sonnet 和 Opus：发布说明怎么验收？](../tutorials/claude-reviews.md)
+[Claude Sonnet 和 Opus：发布说明怎么验收？](../tutorials/claude-reviews.md) · [把客服对话整理成可复现的缺陷报告](../tutorials/issue-form.md) · [排班冲突检测：首尾相接算不算重叠？](../tutorials/code-interval.md)
 
 **相关条目**：[claude-sonnet-4-5-20250929](claude-sonnet-4-5-20250929.md) · [claude-opus-4-8](claude-opus-4-8.md) · [claude-sonnet-5](claude-sonnet-5.md)
 

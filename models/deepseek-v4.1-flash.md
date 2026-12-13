@@ -53,7 +53,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。
 
-
+[库存汇总前怎样统一箱、包和件？](../tutorials/stock-units.md) · [用户说“小票”，知识库写“购物凭证”，怎么召回？](../tutorials/query-alias.md) · [工单分类准确率很高，为什么仍漏掉大半急件？](../tutorials/eval-confusion.md)
 
 **相关条目**：[deepseek-v4-pro](deepseek-v4-pro.md) · [claude-fable-5-1](claude-fable-5-1.md) · [doubao-seed-2-1-pro-260628](doubao-seed-2-1-pro-260628.md)
 

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>怎样把段尾引用拆到每个事实后面？ | ModbAPI 模型指南</title><meta name="description" content="一段话末尾挂两个来源，读者很难发现哪句话没有证据。把结论拆成可逐项查证的短句。">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/guide-claim-citations.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/guide-claim-citations.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="怎样把段尾引用拆到每个事实后面？"><meta name="twitter:description" content="一段话末尾挂两个来源，读者很难发现哪句话没有证据。把结论拆成可逐项查证的短句。">
+<meta property="og:locale" content="zh_CN"><meta property="og:title" content="怎样把段尾引用拆到每个事实后面？"><meta property="og:description" content="一段话末尾挂两个来源，读者很难发现哪句话没有证据。把结论拆成可逐项查证的短句。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "怎样把段尾引用拆到每个事实后面？", "description": "一段话末尾挂两个来源，读者很难发现哪句话没有证据。把结论拆成可逐项查证的短句。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/guide-claim-citations.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=guide-claim-citations.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="index.html">全部模型</a></nav><h1>怎样把段尾引用拆到每个事实后面？</h1><p>一段话末尾挂两个来源，读者很难发现哪句话没有证据。把结论拆成可逐项查证的短句。</p><h2>练习材料</h2><pre><code>S1：展厅周二开门。S2：预约免费。
+草稿：周二开门，入场免费，并提供讲解。</code></pre><h2>准备样本</h2><p>先做事实清单，分别列出开放日、入场费、讲解。要求模型给每项找一句原文，没有支持就写未知。</p><h2>执行对照</h2><p>遮住草稿，只看原文反向回答三个问题。比较“预约”和“入场”的收费对象，删去无法推出的表述。</p><h2>判读结果</h2><p>可发布“周二开门〔S1〕，预约免费〔S2〕”。入场费和讲解待核；若仍写免票，让模型标注每个价格对应的服务。</p><p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=claim-citations&amp;utm_term=tutorial-web">在 ModbAPI 核对可用性与价格 ↗</a></p><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;报告改写&quot;, &quot;选型说明&quot;: &quot;Claude Fable 5 可将长材料重组为面向不同读者的叙述，适合从同一份材料衍生多个版本。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-fable-5" data-cat="chat" data-series="Claude">
+<small>Claude　/　对话与推理</small>
+<h3><a href="claude-fable-5.html">claude-fable-5</a></h3><b>报告改写</b>
+<p>Claude Fable 5 可将长材料重组为面向不同读者的叙述，适合从同一份材料衍生多个版本。</p><div class="line"><a href="claude-fable-5.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-fable-5" aria-pressed="false" aria-label="对比 claude-fable-5">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;工具任务编排&quot;, &quot;选型说明&quot;: &quot;GPT 6.1 Sol 可用来拆分文档处理、编程和智能代理任务，适合给每一步定义输入输出。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="gpt-6.1-sol" data-cat="chat" data-series="GPT">
+<small>GPT　/　对话与推理</small>
+<h3><a href="gpt-6.1-sol.html">gpt-6.1-sol</a></h3><b>工具任务编排</b>
+<p>GPT 6.1 Sol 可用来拆分文档处理、编程和智能代理任务，适合给每一步定义输入输出。</p><div class="line"><a href="gpt-6.1-sol.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-6.1-sol" aria-pressed="false" aria-label="对比 gpt-6.1-sol">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://modb-api.github.io/ai-embedding-calculator/">向量存储与费用计算器</a> · 估算重叠分块、向量原始空间、批次数以及首次和增量嵌入成本。</p><p><a href="https://modb-api.github.io/ai-context-calculator/">上下文余量计算器</a> · 规划多轮对话的 Token 预算，扣除系统提示、历史消息、工具结果和预留输出，计算剩余空间或需要删减的数量。</p><p><a href="https://modb-api.github.io/llm-blind-test/">AI 模型回答盲测台 · Blind Pair Review</a> · 导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

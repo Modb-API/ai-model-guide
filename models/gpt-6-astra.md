@@ -51,7 +51,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：补全、审查与跨文件重构需要不同的验证方式。用同一份代码和测试集，比较通过的用例、意外改动和需要人工返工的地方。
 
-
+[分组汇总漏掉最后一组，怎样写最小回归测试？](../tutorials/code-group.md)
 
 **相关条目**：[gpt-6.2-astra](gpt-6.2-astra.md) · [gpt-6.3-astra](gpt-6.3-astra.md) · [gpt-6.1-terra](gpt-6.1-terra.md)
 

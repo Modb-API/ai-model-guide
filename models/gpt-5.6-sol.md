@@ -49,7 +49,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。
 
-
+[把带逗号和引号的地址导出为 CSV](../tutorials/csv-address.md) · [模型返回代码围栏时，怎样安全提取 JSON 正文？](../tutorials/json-envelope.md)
 
 **相关条目**：[gpt-6-sol](gpt-6-sol.md) · [gpt-6.1-sol](gpt-6.1-sol.md) · [gpt-5.6-terra](gpt-5.6-terra.md)
 

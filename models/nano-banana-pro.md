@@ -47,7 +47,7 @@ curl -fsS https://api.modbapi.com/v1/images/generations \
 
 **验收建议**：文生图看构图和文字，参考图编辑还要检查没被要求修改的区域。先确定画幅和参考图数量，再用同一张原图比较。
 
-[Nano Banana 2 和 Pro：商品图怎样比光线？](../tutorials/banana-light.md)
+[Nano Banana 2 和 Pro：商品图怎样比光线？](../tutorials/banana-light.md) · [给海报留出真正能排字的空白区](../tutorials/image-negative.md) · [同一商品做三张场景图，怎样保住外观特征？](../tutorials/image-series.md)
 
 **相关条目**：[gemini-3-pro-image](gemini-3-pro-image.md) · [nano-banana-2](nano-banana-2.md) · [nano-banana-2.1](nano-banana-2.1.md)
 

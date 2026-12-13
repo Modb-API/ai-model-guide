@@ -49,7 +49,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。
 
-
+[知识库新旧手册冲突，按哪天的规则回答？](../tutorials/rag-version.md) · [盲评怎样发现评审偏爱第一个答案？](../tutorials/blind-position.md)
 
 **相关条目**：[claude-opus-4-5-20251101](claude-opus-4-5-20251101.md) · [claude-opus-4-5](claude-opus-4-5.md) · [claude-fable-5](claude-fable-5.md)
 

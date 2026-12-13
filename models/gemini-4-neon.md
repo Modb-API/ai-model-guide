@@ -51,7 +51,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。
 
-
+[接口繁忙时如何让重试服从总时限？](../tutorials/retry-budget.md)
 
 **相关条目**：[gemini-4-neon-low](gemini-4-neon-low.md) · [gemini-4-neon-medium](gemini-4-neon-medium.md) · [gemini-4-neon-xhigh](gemini-4-neon-xhigh.md)
 

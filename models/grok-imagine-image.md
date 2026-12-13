@@ -50,7 +50,7 @@ curl -fsS https://api.modbapi.com/v1/images/generations \
 
 **验收建议**：文生图看构图和文字，参考图编辑还要检查没被要求修改的区域。先确定画幅和参考图数量，再用同一张原图比较。
 
-[Grok Imagine 两种图片路由如何测试主体一致性？](../tutorials/grok-still.md)
+[Grok Imagine 两种图片路由如何测试主体一致性？](../tutorials/grok-still.md) · [小尺寸图标怎样检查缩小后的辨识度？](../tutorials/image-icon.md)
 
 **相关条目**：[grok-imagine-image-2.0](grok-imagine-image-2.0.md) · [grok-imagine-image-quality](grok-imagine-image-quality.md) · [gemini-3-pro-image](gemini-3-pro-image.md)
 

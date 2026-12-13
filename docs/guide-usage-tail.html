@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>流结束后才有用量，怎样避免空白气泡？ | ModbAPI 模型指南</title><meta name="description" content="用简化事件回放测试显示与统计分工。末尾没有正文的统计事件仍需处理。">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/guide-usage-tail.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/guide-usage-tail.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="流结束后才有用量，怎样避免空白气泡？"><meta name="twitter:description" content="用简化事件回放测试显示与统计分工。末尾没有正文的统计事件仍需处理。">
+<meta property="og:locale" content="zh_CN"><meta property="og:title" content="流结束后才有用量，怎样避免空白气泡？"><meta property="og:description" content="用简化事件回放测试显示与统计分工。末尾没有正文的统计事件仍需处理。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "流结束后才有用量，怎样避免空白气泡？", "description": "用简化事件回放测试显示与统计分工。末尾没有正文的统计事件仍需处理。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/guide-usage-tail.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=guide-usage-tail.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="index.html">全部模型</a></nav><h1>流结束后才有用量，怎样避免空白气泡？</h1><p>用简化事件回放测试显示与统计分工。末尾没有正文的统计事件仍需处理。</p><h2>练习材料</h2><pre><code>{&quot;delta&quot;:&quot;好&quot;}
+{&quot;finish&quot;:&quot;stop&quot;}
+{&quot;usage&quot;:{&quot;in&quot;:12,&quot;out&quot;:3}}</code></pre><h2>准备样本</h2><p>把三行当作应用内部事件，不假设上游固定采用此格式。给消息内容、生成状态和用量各留一个位置。</p><h2>执行对照</h2><p>逐行回放，收到 finish 时停止打字动画，继续消费统计事件。再删去最后一行运行一次。</p><h2>判读结果</h2><p>完整记录只显示一个“好”，用量合计 15。缺统计时显示未知，若显示零，检查初始值是否掩盖了缺失状态。</p><p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=usage-tail&amp;utm_term=tutorial-web">在 ModbAPI 核对可用性与价格 ↗</a></p><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;工具任务编排&quot;, &quot;选型说明&quot;: &quot;GPT 6.1 Sol 可用来拆分文档处理、编程和智能代理任务，适合给每一步定义输入输出。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="gpt-6.1-sol" data-cat="chat" data-series="GPT">
+<small>GPT　/　对话与推理</small>
+<h3><a href="gpt-6.1-sol.html">gpt-6.1-sol</a></h3><b>工具任务编排</b>
+<p>GPT 6.1 Sol 可用来拆分文档处理、编程和智能代理任务，适合给每一步定义输入输出。</p><div class="line"><a href="gpt-6.1-sol.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-6.1-sol" aria-pressed="false" aria-label="对比 gpt-6.1-sol">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;代理任务拆解&quot;, &quot;选型说明&quot;: &quot;Grok 4.7 可用于将复杂目标拆成有依赖关系的工具调用计划。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="grok-4.7" data-cat="chat" data-series="Grok">
+<small>Grok　/　对话与推理</small>
+<h3><a href="grok-4.7.html">grok-4.7</a></h3><b>代理任务拆解</b>
+<p>Grok 4.7 可用于将复杂目标拆成有依赖关系的工具调用计划。</p><div class="line"><a href="grok-4.7.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="grok-4.7" aria-pressed="false" aria-label="对比 grok-4.7">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://modb-api.github.io/ai-api-playground/">API 请求组装台</a> · 将多轮对话转为 Chat Completions 或 Responses 请求，检查角色、顺序和流式设置。</p><p><a href="https://modb-api.github.io/llm-sse-viewer/">SSE 流式响应解析器 · LLM Stream Viewer</a> · 从已保存的 SSE 文本还原增量回答，按候选序号拆分输出，标注结束事件和异常数据。</p><p><a href="https://modb-api.github.io/ai-api-error-guide/">AI API 错误排查手册</a> · 根据 HTTP 状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

@@ -51,7 +51,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：输入图片或视频，目标是得到文字答案。用一份人工标注的材料，检查细节、时间点与引用位置；需要输出新图片时请查看图像生成。
 
-[Gemini Flash 与 Kimi：图表问答如何识别误读？](../tutorials/vision-chart.md)
+[Gemini Flash 与 Kimi：图表问答如何识别误读？](../tutorials/vision-chart.md) · [柱状图纵轴从 90 开始，怎样避免夸大差距？](../tutorials/vision-axis.md) · [规格表脚注怎样绑定到正确的型号？](../tutorials/ocr-footnote.md) · [折线图颜色相近时怎样核对图例归属？](../tutorials/vision-legend.md)
 
 **相关条目**：[gemini-3.1-pro-preview](gemini-3.1-pro-preview.md) · [deepseek-v4.1-flash-1017](deepseek-v4.1-flash-1017.md) · [gemini-3-pro-preview](gemini-3-pro-preview.md)
 

@@ -45,7 +45,7 @@ curl -fsS https://api.modbapi.com/v1/images/generations \
 
 **验收建议**：文生图看构图和文字，参考图编辑还要检查没被要求修改的区域。先确定画幅和参考图数量，再用同一张原图比较。
 
-[GPT Image 2.6 Flare 与 Sunburst：海报小字测试](../tutorials/image-typography.md)
+[GPT Image 2.6 Flare 与 Sunburst：海报小字测试](../tutorials/image-typography.md) · [同系列三张插画如何控制配色漂移？](../tutorials/image-palette.md)
 
 **相关条目**：[gpt-image-2.6-flare](gpt-image-2.6-flare.md) · [gpt-image-2.6](gpt-image-2.6.md) · [grok-imagine-image-2.0](grok-imagine-image-2.0.md)
 

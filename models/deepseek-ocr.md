@@ -39,7 +39,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 
 **验收建议**：只有关键词时用 Search 找候选网页，有确切网址时用 Fetch 读取正文，扫描件或图片则用 OCR。保留原始链接或页码，方便回查。
 
-[DeepSeek OCR 和视觉问答：表格抽取怎么验收？](../tutorials/ocr-table.md)
+[DeepSeek OCR 和视觉问答：表格抽取怎么验收？](../tutorials/ocr-table.md) · [知识库索引表格时怎样保留列头和单位？](../tutorials/rag-tables.md) · [双栏扫描件如何恢复正确阅读顺序？](../tutorials/ocr-columns.md) · [标签 OCR 怎样保住前导零和字母 O？](../tutorials/ocr-zeros.md) · [规格表脚注怎样绑定到正确的型号？](../tutorials/ocr-footnote.md)
 
 **相关条目**：[deepseek-fetch](deepseek-fetch.md) · [deepseek-search](deepseek-search.md) · [deepseek-asr](deepseek-asr.md)
 

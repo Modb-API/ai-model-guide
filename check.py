@@ -1,6 +1,6 @@
 """Check the two public reading paths and publication URLs before deployment."""
 import json
-from recipes import TUTORIALS, LIVE, referral
+from recipes import TUTORIALS, TOPIC, SAMPLES, LIVE, referral
 import re
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -70,6 +70,25 @@ for stem in pages:
     for target in parser.targets:
         if not target.startswith('https://'):
             assert (OUT/target).is_file(), (file,target)
+published = json.loads((OUT/'tutorials.json').read_text())['items']
+assert len(published) == len(TUTORIALS) == len({t['title'] for t in published})
+assert len(set(SAMPLES.values())) == len(SAMPLES)
+for item in published:
+    key = item['id']
+    stem = 'guide-' + key
+    md = (ROOT/'tutorials'/(key+'.md')).read_text()
+    html = (OUT/(stem+'.html')).read_text()
+    assert item['topic'] == TOPIC[key] and item['url'] == base+stem+'.html', key
+    assert stem+'.html' in links['index'] and f'(tutorials/{key}.md)' in readme, key
+    assert referral(key, 'tutorial-web') in links[stem] and referral(key, 'tutorial') in md, key
+    for mid in item['models']:
+        assert stem+'.html' in links[mid] and mid+'.html' in links[stem], key
+        assert f'../tutorials/{key}.md' in (ROOT/'models'/(mid+'.md')).read_text(), key
+    for passage in [item['intro'], *item['steps'], *([SAMPLES[key]] if key in SAMPLES else [])]:
+        assert passage.strip() and passage in md and escape(passage) in html, key
+    assert item['sample'] == SAMPLES.get(key), key
+print(f'OK: {len(published)} tutorials with model backlinks, Markdown, web referrals and {len(SAMPLES)} distinct samples')
+
 for m in MODELS:
     stem=slug(m)
     assert any(f'models/{stem}.md)' in row and CTA in row and m['summary'] in row for row in readme.splitlines()), stem

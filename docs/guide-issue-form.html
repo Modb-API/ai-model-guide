@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>把客服对话整理成可复现的缺陷报告 | ModbAPI 模型指南</title><meta name="description" content="客服记录里常混着猜测。把环境、动作、现象和推测分栏，开发者才能按同一条路径复查。">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/guide-issue-form.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/guide-issue-form.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="把客服对话整理成可复现的缺陷报告"><meta name="twitter:description" content="客服记录里常混着猜测。把环境、动作、现象和推测分栏，开发者才能按同一条路径复查。">
+<meta property="og:locale" content="zh_CN"><meta property="og:title" content="把客服对话整理成可复现的缺陷报告"><meta property="og:description" content="客服记录里常混着猜测。把环境、动作、现象和推测分栏，开发者才能按同一条路径复查。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "把客服对话整理成可复现的缺陷报告", "description": "客服记录里常混着猜测。把环境、动作、现象和推测分栏，开发者才能按同一条路径复查。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/guide-issue-form.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=guide-issue-form.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="index.html">全部模型</a></nav><h1>把客服对话整理成可复现的缺陷报告</h1><p>客服记录里常混着猜测。把环境、动作、现象和推测分栏，开发者才能按同一条路径复查。</p><h2>练习材料</h2><pre><code>客户：平板横屏，筛选蓝色，再点第二页就全是红色。是不是缓存坏了？</code></pre><h2>准备样本</h2><p>准备一份至少两页的模拟色卡目录，先确认蓝色商品足够翻页。将来访原话放在报告末尾供核对。</p><h2>执行对照</h2><p>请模型输出编号步骤、实际表现、期望表现和待补信息。按步骤复现一次，再改为竖屏，记录差异而不预设结果。</p><h2>判读结果</h2><p>报告应包含“横屏→筛蓝→翻页”及期望保留蓝色筛选。系统版本未知，缓存仅是猜测；若写成根因，把它移到待验证假设。</p><p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=issue-form&amp;utm_term=tutorial-web">在 ModbAPI 核对可用性与价格 ↗</a></p><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;前端组件改造&quot;, &quot;选型说明&quot;: &quot;Claude Sonnet 4.6 适合日常编程和技术写作，可同时处理组件改动与使用说明。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-sonnet-4-6" data-cat="code" data-series="Claude">
+<small>Claude　/　编程与代码审查</small>
+<h3><a href="claude-sonnet-4-6.html">claude-sonnet-4-6</a></h3><b>前端组件改造</b>
+<p>Claude Sonnet 4.6 适合日常编程和技术写作，可同时处理组件改动与使用说明。</p><div class="line"><a href="claude-sonnet-4-6.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-sonnet-4-6" aria-pressed="false" aria-label="对比 claude-sonnet-4-6">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;需求拆解&quot;, &quot;选型说明&quot;: &quot;Kimi K2.6 可用于编程和长任务规划，适合将混合了背景与需求的文档拆成验收清单。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="kimi-k2.6" data-cat="chat" data-series="Kimi">
+<small>Kimi　/　对话与推理</small>
+<h3><a href="kimi-k2.6.html">kimi-k2.6</a></h3><b>需求拆解</b>
+<p>Kimi K2.6 可用于编程和长任务规划，适合将混合了背景与需求的文档拆成验收清单。</p><div class="line"><a href="kimi-k2.6.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="kimi-k2.6" aria-pressed="false" aria-label="对比 kimi-k2.6">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://modb-api.github.io/llm-json-checker/">模型 JSON 输出检查器 · JSON Output Checker</a> · 用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。</p><p><a href="https://modb-api.github.io/ai-prompt-library/">行业提示词样例库</a> · 按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。</p><p><a href="https://modb-api.github.io/prompt-matrix/">提示词批量生成器 · Prompt Matrix</a> · 把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>语音转写怎样手算词错误率？ | ModbAPI 模型指南</title><meta name="description" content="先约定切词和标点规则，再算替换、删除与插入。用一个能手工对齐的例子核对统计脚本。">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/guide-audio-wer.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/guide-audio-wer.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="语音转写怎样手算词错误率？"><meta name="twitter:description" content="先约定切词和标点规则，再算替换、删除与插入。用一个能手工对齐的例子核对统计脚本。">
+<meta property="og:locale" content="zh_CN"><meta property="og:title" content="语音转写怎样手算词错误率？"><meta property="og:description" content="先约定切词和标点规则，再算替换、删除与插入。用一个能手工对齐的例子核对统计脚本。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "语音转写怎样手算词错误率？", "description": "先约定切词和标点规则，再算替换、删除与插入。用一个能手工对齐的例子核对统计脚本。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/guide-audio-wer.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=guide-audio-wer.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="index.html">全部模型</a></nav><h1>语音转写怎样手算词错误率？</h1><p>先约定切词和标点规则，再算替换、删除与插入。用一个能手工对齐的例子核对统计脚本。</p><h2>练习材料</h2><pre><code>参考：今天 下午 三点 开会
+转写：今天 下午 四点 准时 开会</code></pre><h2>准备样本</h2><p>把空格当作切词边界，参考文本共有四个词。先对齐不变的开头与结尾，再比较中间部分。</p><h2>执行对照</h2><p>把“三点”对“四点”记一次替换，“准时”记一次插入。再去掉插入词重算，保持分母不变。</p><h2>判读结果</h2><p>首轮为 2÷4＝50%，次轮为 1÷4＝25%。如果算成 40%，检查是否错把转写词数当作参考词数。</p><p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=audio-wer&amp;utm_term=tutorial-web">在 ModbAPI 核对可用性与价格 ↗</a></p><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;语音合成与转写&quot;, &quot;试用方向&quot;: &quot;录音转文字&quot;, &quot;选型说明&quot;: &quot;DeepSeek ASR 用于将录音转成文字。目录提及 PCM WAV 与 Ogg Opus，接入时应核对音频编码。&quot;, &quot;接口&quot;: &quot;/v1/tools/asr&quot;}" data-id="deepseek-asr" data-cat="audio" data-series="DeepSeek">
+<small>DeepSeek　/　语音合成与转写</small>
+<h3><a href="deepseek-asr.html">deepseek-asr</a></h3><b>录音转文字</b>
+<p>DeepSeek ASR 用于将录音转成文字。目录提及 PCM WAV 与 Ogg Opus，接入时应核对音频编码。</p><div class="line"><a href="deepseek-asr.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="deepseek-asr" aria-pressed="false" aria-label="对比 deepseek-asr">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://modb-api.github.io/srt-timing-editor/">SRT 字幕校时器 · Subtitle Timing Editor</a> · 批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。</p><p><a href="https://modb-api.github.io/prompt-matrix/">提示词批量生成器 · Prompt Matrix</a> · 把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。</p><p><a href="https://modb-api.github.io/ai-video-prompt-generator/">视频分镜提示词生成器</a> · 按镜头权重分配时长，生成含景别、运镜、动作和连续性约束的镜头表。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

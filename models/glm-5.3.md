@@ -49,7 +49,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。
 
-[GLM 5.2 和 5.3：结构化输出如何评分？](../tutorials/glm-json.md)
+[GLM 5.2 和 5.3：结构化输出如何评分？](../tutorials/glm-json.md) · [订单变更抽取：空值、清除和零怎样区分？](../tutorials/order-patch.md) · [库存汇总前怎样统一箱、包和件？](../tutorials/stock-units.md) · [怎样用三条查询判断重排是否有用？](../tutorials/retrieval-rank.md) · [SSE 的多行 data 和心跳应该怎样显示？](../tutorials/sse-multiline.md) · [并发批处理乱序返回，怎样对齐原始行？](../tutorials/batch-order.md) · [工单分类准确率很高，为什么仍漏掉大半急件？](../tutorials/eval-confusion.md)
 
 **相关条目**：[glm-5.4](glm-5.4.md) · [claude-fable-5](claude-fable-5.md) · [claude-fable-5-1](claude-fable-5-1.md)
 

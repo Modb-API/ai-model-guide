@@ -51,7 +51,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。
 
-
+[把带逗号和引号的地址导出为 CSV](../tutorials/csv-address.md) · [输出被截断时怎样保留草稿并恢复列表？](../tutorials/api-stop.md) · [调用量有高峰时，怎样估算月度用量？](../tutorials/budget-volume.md)
 
 **相关条目**：[claude-haiku-4-5-20251001](claude-haiku-4-5-20251001.md) · [claude-haiku-5-5](claude-haiku-5-5.md) · [claude-opus-4-5-20251101](claude-opus-4-5-20251101.md)
 

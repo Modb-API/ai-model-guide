@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>订单变更抽取：空值、清除和零怎样区分？ | ModbAPI 模型指南</title><meta name="description" content="局部更新最怕把没提到的字段一起擦掉。给模型一张旧单和一句口头修改，检查真正落到表里的差异。">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/guide-order-patch.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/guide-order-patch.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="订单变更抽取：空值、清除和零怎样区分？"><meta name="twitter:description" content="局部更新最怕把没提到的字段一起擦掉。给模型一张旧单和一句口头修改，检查真正落到表里的差异。">
+<meta property="og:locale" content="zh_CN"><meta property="og:title" content="订单变更抽取：空值、清除和零怎样区分？"><meta property="og:description" content="局部更新最怕把没提到的字段一起擦掉。给模型一张旧单和一句口头修改，检查真正落到表里的差异。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "订单变更抽取：空值、清除和零怎样区分？", "description": "局部更新最怕把没提到的字段一起擦掉。给模型一张旧单和一句口头修改，检查真正落到表里的差异。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/guide-order-patch.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=guide-order-patch.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="index.html">全部模型</a></nav><h1>订单变更抽取：空值、清除和零怎样区分？</h1><p>局部更新最怕把没提到的字段一起擦掉。给模型一张旧单和一句口头修改，检查真正落到表里的差异。</p><h2>练习材料</h2><pre><code>旧单：{&quot;gift&quot;:2,&quot;note&quot;:&quot;敲门&quot;,&quot;floor&quot;:6}
+新指令：赠品改为零，去掉备注。</code></pre><h2>准备样本</h2><p>约定只输出变化字段，清除写 null，数量必须是整数。用旧单副本做演练，先不连接真实业务。</p><h2>执行对照</h2><p>让模型生成补丁，再逐键应用：null 删除，其余原样写入。第二次只说“去掉备注”，比较两次补丁的键集合。</p><h2>判读结果</h2><p>首轮应为 {&quot;gift&quot;:0,&quot;note&quot;:null}，应用后楼层仍为 6。若赠品仍是 2，检查合并代码是否按真假值跳过了 0。</p><p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=order-patch&amp;utm_term=tutorial-web">在 ModbAPI 核对可用性与价格 ↗</a></p><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;多条件规划&quot;, &quot;选型说明&quot;: &quot;DeepSeek V4 Pro 偏向复杂推理和长文档分析，可将分散的限制整理成可验证的方案。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="deepseek-v4-pro" data-cat="chat" data-series="DeepSeek">
+<small>DeepSeek　/　对话与推理</small>
+<h3><a href="deepseek-v4-pro.html">deepseek-v4-pro</a></h3><b>多条件规划</b>
+<p>DeepSeek V4 Pro 偏向复杂推理和长文档分析，可将分散的限制整理成可验证的方案。</p><div class="line"><a href="deepseek-v4-pro.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="deepseek-v4-pro" aria-pressed="false" aria-label="对比 deepseek-v4-pro">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;控制推理篇幅&quot;, &quot;选型说明&quot;: &quot;GLM 5.3 的目录说明提到思考长度控制。可用约束较多、答案明确的问题比较不同设置。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="glm-5.3" data-cat="chat" data-series="GLM">
+<small>GLM　/　对话与推理</small>
+<h3><a href="glm-5.3.html">glm-5.3</a></h3><b>控制推理篇幅</b>
+<p>GLM 5.3 的目录说明提到思考长度控制。可用约束较多、答案明确的问题比较不同设置。</p><div class="line"><a href="glm-5.3.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="glm-5.3" aria-pressed="false" aria-label="对比 glm-5.3">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://modb-api.github.io/llm-json-checker/">模型 JSON 输出检查器 · JSON Output Checker</a> · 用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。</p><p><a href="https://modb-api.github.io/ai-prompt-library/">行业提示词样例库</a> · 按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。</p><p><a href="https://modb-api.github.io/prompt-matrix/">提示词批量生成器 · Prompt Matrix</a> · 把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

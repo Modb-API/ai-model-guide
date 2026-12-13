@@ -50,7 +50,7 @@ curl -fsS https://api.modbapi.com/v1/images/generations \
 
 **验收建议**：文生图看构图和文字，参考图编辑还要检查没被要求修改的区域。先确定画幅和参考图数量，再用同一张原图比较。
 
-
+[合成商品图如何检查接触阴影和悬浮感？](../tutorials/image-shadow.md)
 
 **相关条目**：[grok-imagine-image](grok-imagine-image.md) · [grok-imagine-image-2.0](grok-imagine-image-2.0.md) · [gemini-3-pro-image](gemini-3-pro-image.md)
 

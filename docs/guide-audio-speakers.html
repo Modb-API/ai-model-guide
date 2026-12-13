@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双人访谈转写怎样检查说话人归属？ | ModbAPI 模型指南</title><meta name="description" content="文字正确仍可能把提问写成回答。用自录对话分别检查文本和角色标签。">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/guide-audio-speakers.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/guide-audio-speakers.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="双人访谈转写怎样检查说话人归属？"><meta name="twitter:description" content="文字正确仍可能把提问写成回答。用自录对话分别检查文本和角色标签。">
+<meta property="og:locale" content="zh_CN"><meta property="og:title" content="双人访谈转写怎样检查说话人归属？"><meta property="og:description" content="文字正确仍可能把提问写成回答。用自录对话分别检查文本和角色标签。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "双人访谈转写怎样检查说话人归属？", "description": "文字正确仍可能把提问写成回答。用自录对话分别检查文本和角色标签。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/guide-audio-speakers.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=guide-audio-speakers.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="index.html">全部模型</a></nav><h1>双人访谈转写怎样检查说话人归属？</h1><p>文字正确仍可能把提问写成回答。用自录对话分别检查文本和角色标签。</p><h2>练习材料</h2><pre><code>主持：哪天交稿？
+作者：周五。
+主持：我周六审阅。</code></pre><h2>准备样本</h2><p>分别录制三句并标好起止点，拼成一段。保留独立音轨作为依据；没有说话人输出时用人工切段补标签。</p><h2>执行对照</h2><p>把转写结果按时间对齐，允许把编号 1、2 整体映射为主持、作者。再人为交换最后一句的标签复核。</p><h2>判读结果</h2><p>换错后只有两句归属正确，但三句文字可全部正确。若只统计文本相似度会漏掉审阅责任人的错误。</p><p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=audio-speakers&amp;utm_term=tutorial-web">在 ModbAPI 核对可用性与价格 ↗</a></p><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;语音合成与转写&quot;, &quot;试用方向&quot;: &quot;录音转文字&quot;, &quot;选型说明&quot;: &quot;DeepSeek ASR 用于将录音转成文字。目录提及 PCM WAV 与 Ogg Opus，接入时应核对音频编码。&quot;, &quot;接口&quot;: &quot;/v1/tools/asr&quot;}" data-id="deepseek-asr" data-cat="audio" data-series="DeepSeek">
+<small>DeepSeek　/　语音合成与转写</small>
+<h3><a href="deepseek-asr.html">deepseek-asr</a></h3><b>录音转文字</b>
+<p>DeepSeek ASR 用于将录音转成文字。目录提及 PCM WAV 与 Ogg Opus，接入时应核对音频编码。</p><div class="line"><a href="deepseek-asr.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="deepseek-asr" aria-pressed="false" aria-label="对比 deepseek-asr">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;跨文档研究&quot;, &quot;选型说明&quot;: &quot;Kimi K3 适合将多份长材料合并成一份带来源的研究提纲。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="kimi-k3" data-cat="chat" data-series="Kimi">
+<small>Kimi　/　对话与推理</small>
+<h3><a href="kimi-k3.html">kimi-k3</a></h3><b>跨文档研究</b>
+<p>Kimi K3 适合将多份长材料合并成一份带来源的研究提纲。</p><div class="line"><a href="kimi-k3.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="kimi-k3" aria-pressed="false" aria-label="对比 kimi-k3">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://modb-api.github.io/srt-timing-editor/">SRT 字幕校时器 · Subtitle Timing Editor</a> · 批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。</p><p><a href="https://modb-api.github.io/prompt-matrix/">提示词批量生成器 · Prompt Matrix</a> · 把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。</p><p><a href="https://modb-api.github.io/ai-video-prompt-generator/">视频分镜提示词生成器</a> · 按镜头权重分配时长，生成含景别、运镜、动作和连续性约束的镜头表。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

@@ -39,3 +39,9 @@ python3 check.py
 首次与公开目录对照时补入 12 个额外 ID，得到 153 个模型与服务记录，其中 100 个在本次公开目录，53 个只保留历史信息。公开列表来自 https://modbapi.com/edge-api/pricing ，不含任何用户或分组私有数据。
 
 下一次更新时，将公开数据数组按日期保存到 `data/history/YYYY-MM-DD.json`，只保留 `model_name`、`model_type`、`quota_type`、`supported_endpoint_types`、`official_input_price_usd`、`official_output_price_usd`。不要覆盖旧日期。为新增项写独立试用题，更新 `data/models.json`，修改 `data/tutorials.txt`（每行：标识、标题、模型标识列表、导语、准备、执行、判读，以竖线分隔），运行构建和检查。价格变化只对比相邻快照都有有效报价的同一 ID。详情见 [评估方法](BENCHMARK.md)。
+
+## 实战教程
+
+在 `data/workshops.txt` 按专题维护，专题行写 `@名称|工具ID列表`，内容行写 `短名|标题|模型ID列表|导语|练习材料|准备样本|执行对照|判读结果`。列表用空格分隔，模型链接使用小写文件名，练习材料内用 `\n` 表示换行。保留 `data/tutorials.txt` 中已有对比教程的短名和网址。
+
+每篇需提供可复现输入、可观察的判断条件和异常排查方法。模拟数据不代表线上实测。执行 `python3 -B build.py` 和 `python3 -B check.py`，连同生成的索引、Markdown 和静态页一起提交。

@@ -11,9 +11,23 @@ HISTORY = sorted((ROOT / 'data/history').glob('????-??-??.json'))
 DATE = HISTORY[-1].stem
 LIVE = {m['model_name']: m for m in json.loads(HISTORY[-1].read_text())}
 TUTORIALS = []
+TOPIC = {}
+SAMPLES = {}
+TOPIC_TOOLS = {}
 for row in (ROOT / 'data/tutorials.txt').read_text().splitlines():
     key, title, ids, intro, *steps = row.split('|')
+    TOPIC[key] = '模型选型与版本对比'
     TUTORIALS.append((key, title, ids.split(), intro, steps))
+
+for row in (ROOT / 'data/workshops.txt').read_text(encoding='utf-8').splitlines():
+    if row.startswith('@'):
+        topic, tools = row[1:].split('|')
+        TOPIC_TOOLS[topic] = tools.split()
+        continue
+    key, title, ids, intro, sample, prepare, run, check = row.split('|')
+    TOPIC[key] = topic
+    SAMPLES[key] = sample.replace(r'\n', '\n')
+    TUTORIALS.append((key, title, ids.split(), intro, [prepare, run, check]))
 
 
 def referral(mid, source, detail=False):

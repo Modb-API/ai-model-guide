@@ -52,7 +52,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：输入图片或视频，目标是得到文字答案。用一份人工标注的材料，检查细节、时间点与引用位置；需要输出新图片时请查看图像生成。
 
-[GPT 兼容接口：Chat Completions 与 Responses 怎么迁移？](../tutorials/gpt-protocols.md)
+[GPT 兼容接口：Chat Completions 与 Responses 怎么迁移？](../tutorials/gpt-protocols.md) · [SSE 流式输出怎样跨网络分块还原一句话？](../tutorials/sse-chunks.md) · [密集物体计数：跨网格的目标怎样只算一次？](../tutorials/vision-count.md) · [从月历截图读取日期，如何排除相邻月份？](../tutorials/vision-calendar.md)
 
 **相关条目**：[deepseek-flash](deepseek-flash.md) · [deepseek-v4.1-flash-1017](deepseek-v4.1-flash-1017.md) · [gemini-3-flash-preview](gemini-3-flash-preview.md)
 

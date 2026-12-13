@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>把带逗号和引号的地址导出为 CSV | ModbAPI 模型指南</title><meta name="description" content="表格看起来对齐，导入后却多一列。用两行特殊字符定位是模型漏转义还是读取方法错了。">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/guide-csv-address.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/guide-csv-address.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="把带逗号和引号的地址导出为 CSV"><meta name="twitter:description" content="表格看起来对齐，导入后却多一列。用两行特殊字符定位是模型漏转义还是读取方法错了。">
+<meta property="og:locale" content="zh_CN"><meta property="og:title" content="把带逗号和引号的地址导出为 CSV"><meta property="og:description" content="表格看起来对齐，导入后却多一列。用两行特殊字符定位是模型漏转义还是读取方法错了。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "把带逗号和引号的地址导出为 CSV", "description": "表格看起来对齐，导入后却多一列。用两行特殊字符定位是模型漏转义还是读取方法错了。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/guide-csv-address.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=guide-csv-address.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="index.html">全部模型</a></nav><h1>把带逗号和引号的地址导出为 CSV</h1><p>表格看起来对齐，导入后却多一列。用两行特殊字符定位是模型漏转义还是读取方法错了。</p><h2>练习材料</h2><pre><code>列：id,address
+001 的地址是 East, Block A
+002 的地址是 Room &quot;B&quot;</code></pre><h2>准备样本</h2><p>要求输出纯 CSV，保留编号前导零，不加说明。先写下预期两行数据、每行两列，再保存为 UTF-8 文本。</p><h2>执行对照</h2><p>用 Python 的 csv.reader 读取文件，将结果转成列表检查列数；再用 csv.writer 写回并重新读取，按字段比较。</p><h2>判读结果</h2><p>首条地址整体加双引号，第二条写成 &quot;Room &quot;&quot;B&quot;&quot;&quot;。若原始文件正确而表格显示 1，导入时把编号列设为文本。</p><p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=csv-address&amp;utm_term=tutorial-web">在 ModbAPI 核对可用性与价格 ↗</a></p><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;对话分类别名&quot;, &quot;选型说明&quot;: &quot;Claude Haiku 4.5 的短横线写法可用作日常对话标识，需与带日期的版本区分记录。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-haiku-4-5" data-cat="chat" data-series="Claude">
+<small>Claude　/　对话与推理</small>
+<h3><a href="claude-haiku-4-5.html">claude-haiku-4-5</a></h3><b>对话分类别名</b>
+<p>Claude Haiku 4.5 的短横线写法可用作日常对话标识，需与带日期的版本区分记录。</p><div class="line"><a href="claude-haiku-4-5.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-haiku-4-5" aria-pressed="false" aria-label="对比 claude-haiku-4-5">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;推理与校验&quot;, &quot;选型说明&quot;: &quot;GPT 5.6 Sol 可用于需要交叉验证的专业分析，尤其适合比较多个候选解的约束条件。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="gpt-5.6-sol" data-cat="chat" data-series="GPT">
+<small>GPT　/　对话与推理</small>
+<h3><a href="gpt-5.6-sol.html">gpt-5.6-sol</a></h3><b>推理与校验</b>
+<p>GPT 5.6 Sol 可用于需要交叉验证的专业分析，尤其适合比较多个候选解的约束条件。</p><div class="line"><a href="gpt-5.6-sol.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-5.6-sol" aria-pressed="false" aria-label="对比 gpt-5.6-sol">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://modb-api.github.io/llm-json-checker/">模型 JSON 输出检查器 · JSON Output Checker</a> · 用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。</p><p><a href="https://modb-api.github.io/ai-prompt-library/">行业提示词样例库</a> · 按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。</p><p><a href="https://modb-api.github.io/prompt-matrix/">提示词批量生成器 · Prompt Matrix</a> · 把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

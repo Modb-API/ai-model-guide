@@ -53,7 +53,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：输入图片或视频，目标是得到文字答案。用一份人工标注的材料，检查细节、时间点与引用位置；需要输出新图片时请查看图像生成。
 
-
+[示意图方向题：旋转页面后怎样辨认东门？](../tutorials/vision-map.md)
 
 **相关条目**：[deepseek-v4.1-flash-1017](deepseek-v4.1-flash-1017.md) · [gemini-3-flash-preview](gemini-3-flash-preview.md) · [gemini-3.5-flash](gemini-3.5-flash.md)
 

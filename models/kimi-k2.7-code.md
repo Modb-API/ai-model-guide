@@ -49,7 +49,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：补全、审查与跨文件重构需要不同的验证方式。用同一份代码和测试集，比较通过的用例、意外改动和需要人工返工的地方。
 
-[Codex Auto Review 和 Kimi Code：如何验收审查意见？](../tutorials/code-review.md) · [Kimi Code 与 Highspeed：速度差异怎么量？](../tutorials/kimi-speed.md)
+[Codex Auto Review 和 Kimi Code：如何验收审查意见？](../tutorials/code-review.md) · [Kimi Code 与 Highspeed：速度差异怎么量？](../tutorials/kimi-speed.md) · [重构默认参数：保留用户显式填写的零](../tutorials/code-zero.md) · [滑动窗口最后一组数据为什么丢了？](../tutorials/code-window.md) · [一对多关联把订单数放大，怎样修正聚合？](../tutorials/code-join.md)
 
 **相关条目**：[kimi-k2.7-code-highspeed](kimi-k2.7-code-highspeed.md) · [grok-4.7-build-fast](grok-4.7-build-fast.md) · [claude-opus-4-8](claude-opus-4-8.md)
 

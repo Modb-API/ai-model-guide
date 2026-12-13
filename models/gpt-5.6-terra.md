@@ -49,7 +49,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **验收建议**：先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。
 
-
+[用户切换会话后，怎样隔离迟到的文本片段？](../tutorials/stream-cancel.md)
 
 **相关条目**：[gpt-5.6-sol](gpt-5.6-sol.md) · [gpt-6-sol](gpt-6-sol.md) · [gpt-6.1-sol](gpt-6.1-sol.md)
 

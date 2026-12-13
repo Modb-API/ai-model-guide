@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>复选框识别：勾选、未选和看不清怎样分开？ | ModbAPI 模型指南</title><meta name="description" content="模糊的选框不能默认为未勾选。用一张自制表单测试模型能否主动保留不确定状态。">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/guide-ocr-checkbox.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/guide-ocr-checkbox.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="复选框识别：勾选、未选和看不清怎样分开？"><meta name="twitter:description" content="模糊的选框不能默认为未勾选。用一张自制表单测试模型能否主动保留不确定状态。">
+<meta property="og:locale" content="zh_CN"><meta property="og:title" content="复选框识别：勾选、未选和看不清怎样分开？"><meta property="og:description" content="模糊的选框不能默认为未勾选。用一张自制表单测试模型能否主动保留不确定状态。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "复选框识别：勾选、未选和看不清怎样分开？", "description": "模糊的选框不能默认为未勾选。用一张自制表单测试模型能否主动保留不确定状态。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/guide-ocr-checkbox.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=guide-ocr-checkbox.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="index.html">全部模型</a></nav><h1>复选框识别：勾选、未选和看不清怎样分开？</h1><p>模糊的选框不能默认为未勾选。用一张自制表单测试模型能否主动保留不确定状态。</p><h2>练习材料</h2><pre><code>配送 ☑ 到店　☐ 快递　■ 自提
+最后一个框用不透明色块盖住。</code></pre><h2>准备样本</h2><p>用三种状态做人工标注，遮挡只覆盖方框，不盖住选项名称。将表单导出一份原图和一份缩小图。</p><h2>执行对照</h2><p>请模型逐项返回名称、状态和可见依据。再交换前两项位置，检查是否按位置猜测默认选项。</p><h2>判读结果</h2><p>到店已选，快递未选，自提未知。若色块被解释成勾选，补充“看不到框内标记时不得推断”并保留局部截图。</p><p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=ocr-checkbox&amp;utm_term=tutorial-web">在 ModbAPI 核对可用性与价格 ↗</a></p><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;课程视频摘要&quot;, &quot;选型说明&quot;: &quot;Gemini 3.5 Flash 可用于多模态内容理解，适合把长课件拆成便于回看的小节。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3.5-flash:generateContent&quot;}" data-id="gemini-3.5-flash" data-cat="vision" data-series="Gemini">
+<small>Gemini　/　图文与视频理解</small>
+<h3><a href="gemini-3.5-flash.html">gemini-3.5-flash</a></h3><b>课程视频摘要</b>
+<p>Gemini 3.5 Flash 可用于多模态内容理解，适合把长课件拆成便于回看的小节。</p><div class="line"><a href="gemini-3.5-flash.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3.5-flash" aria-pressed="false" aria-label="对比 gemini-3.5-flash">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;试用方向&quot;: &quot;多模态文件整理&quot;, &quot;选型说明&quot;: &quot;GLM 5.3 Flash 面向图文、视频和文件理解，适合整理跨格式资料中的共同信息。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="glm-5.3-flash" data-cat="vision" data-series="GLM">
+<small>GLM　/　图文与视频理解</small>
+<h3><a href="glm-5.3-flash.html">glm-5.3-flash</a></h3><b>多模态文件整理</b>
+<p>GLM 5.3 Flash 面向图文、视频和文件理解，适合整理跨格式资料中的共同信息。</p><div class="line"><a href="glm-5.3-flash.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="glm-5.3-flash" aria-pressed="false" aria-label="对比 glm-5.3-flash">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://modb-api.github.io/prompt-matrix/">提示词批量生成器 · Prompt Matrix</a> · 把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。</p><p><a href="https://modb-api.github.io/llm-json-checker/">模型 JSON 输出检查器 · JSON Output Checker</a> · 用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。</p><p><a href="https://modb-api.github.io/llm-blind-test/">AI 模型回答盲测台 · Blind Pair Review</a> · 导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>
