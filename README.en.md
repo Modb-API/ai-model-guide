@@ -18,6 +18,19 @@ Explore 153 editorial entries including historical aliases. 100 were in the publ
 - [Blind pair review](https://modb-api.github.io/llm-blind-test/)
 - [Context window calculator](https://modb-api.github.io/ai-context-calculator/)
 - [Image size and aspect ratio calculator](https://modb-api.github.io/ai-image-size-calculator/)
+- [Offline token counter](https://modb-api.github.io/ai-token-counter/)
+- [API request playground](https://modb-api.github.io/ai-api-playground/)
+- [OpenAI-compatible examples](https://modb-api.github.io/openai-compatible-examples/)
+- [Claude Messages examples](https://modb-api.github.io/claude-api-examples/)
+- [Gemini multimodal examples](https://modb-api.github.io/gemini-api-examples/)
+- [DeepSeek task fixtures](https://modb-api.github.io/deepseek-api-examples/)
+- [AI model comparison](https://modb-api.github.io/ai-model-compare/)
+- [Model price tracker](https://modb-api.github.io/ai-model-price-tracker/)
+- [API error field guide](https://modb-api.github.io/ai-api-error-guide/)
+- [Video shot planner](https://modb-api.github.io/ai-video-prompt-generator/)
+- [Embedding capacity calculator](https://modb-api.github.io/ai-embedding-calculator/)
+- [Prompt library](https://modb-api.github.io/ai-prompt-library/)
+- [API code generator](https://modb-api.github.io/ai-api-code-generator/)
 
 ## Data and tutorials
 

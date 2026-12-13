@@ -19,7 +19,9 @@ TASKS = {
 
 def selection(category, ids=(), tutorial=None):
     matched = [t['id'] for t in TOOLS if tutorial == t['tutorial'] or set(ids).intersection(t['models'])]
-    return [BY_ID[key] for key in dict.fromkeys(matched + list(TASKS[category]))][:3]
+    if tutorial:
+        matched.sort(key=lambda key: BY_ID[key]['tutorial'] != tutorial)
+    return [BY_ID[key] for key in dict.fromkeys(matched + list(TASKS[category]))][:max(3,len(matched))]
 
 
 def tool_md(items):

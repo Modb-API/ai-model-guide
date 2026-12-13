@@ -190,5 +190,213 @@
       "nano-banana-api",
       "prompt-matrix"
     ]
+  },
+  {
+    "id": "ai-token-counter",
+    "title": "Token 分词与费用计算器",
+    "en": "Offline token counter",
+    "url": "https://modb-api.github.io/ai-token-counter/",
+    "description": "切换两种 BPE 编码，查看文本的 Token ID、字节数与预估输入费用。",
+    "tutorial": "gpt-protocols",
+    "models": [
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "related": [
+      "ai-context-calculator",
+      "ai-api-cost-calculator"
+    ]
+  },
+  {
+    "id": "ai-api-playground",
+    "title": "API 请求组装台",
+    "en": "API request playground",
+    "url": "https://modb-api.github.io/ai-api-playground/",
+    "description": "将多轮对话转为 Chat Completions 或 Responses 请求，检查角色、顺序和流式设置。",
+    "tutorial": "gpt-protocols",
+    "models": [
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "related": [
+      "ai-api-code-generator",
+      "llm-sse-viewer"
+    ]
+  },
+  {
+    "id": "openai-compatible-examples",
+    "title": "OpenAI 兼容接口示例",
+    "en": "OpenAI-compatible examples",
+    "url": "https://modb-api.github.io/openai-compatible-examples/",
+    "description": "对照 cURL、Python、Node.js 的请求与响应，识别普通文本、流式片段和结束事件。",
+    "tutorial": "gpt-protocols",
+    "models": [
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "related": [
+      "ai-api-playground",
+      "llm-sse-viewer"
+    ]
+  },
+  {
+    "id": "claude-api-examples",
+    "title": "Claude 工具调用示例",
+    "en": "Claude Messages examples",
+    "url": "https://modb-api.github.io/claude-api-examples/",
+    "description": "逐步查看 Messages 请求、工具选择和结果回传，检查工具调用 ID 如何对应。",
+    "tutorial": "claude-reviews",
+    "models": [
+      "claude-sonnet-4-6",
+      "claude-opus-4-6"
+    ],
+    "related": [
+      "llm-json-checker",
+      "ai-api-playground"
+    ]
+  },
+  {
+    "id": "gemini-api-examples",
+    "title": "Gemini 多模态示例",
+    "en": "Gemini multimodal examples",
+    "url": "https://modb-api.github.io/gemini-api-examples/",
+    "description": "在本地组合文字与图片，生成 generateContent 请求并查看响应文本路径。",
+    "tutorial": "ocr-table",
+    "models": [
+      "deepseek-ocr",
+      "gemini-3.5-flash"
+    ],
+    "related": [
+      "ai-image-size-calculator",
+      "ai-api-playground"
+    ]
+  },
+  {
+    "id": "deepseek-api-examples",
+    "title": "DeepSeek 任务验收台",
+    "en": "DeepSeek task fixtures",
+    "url": "https://modb-api.github.io/deepseek-api-examples/",
+    "description": "用订单、分类和抽取样本构建请求，对照预期 JSON 逐字段验收回答。",
+    "tutorial": "deepseek-search",
+    "models": [
+      "deepseek-search",
+      "deepseek-fetch"
+    ],
+    "related": [
+      "llm-json-checker",
+      "llm-blind-test"
+    ]
+  },
+  {
+    "id": "ai-model-compare",
+    "title": "AI 模型能力对照表",
+    "en": "AI model comparison",
+    "url": "https://modb-api.github.io/ai-model-compare/",
+    "description": "按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。",
+    "tutorial": "vision-chart",
+    "models": [
+      "gemini-3.7-flash",
+      "kimi-k3.1-pro"
+    ],
+    "related": [
+      "ai-model-price-tracker",
+      "llm-blind-test"
+    ]
+  },
+  {
+    "id": "ai-model-price-tracker",
+    "title": "模型参考价历史",
+    "en": "Model price tracker",
+    "url": "https://modb-api.github.io/ai-model-price-tracker/",
+    "description": "按模型查询双向 Token 参考价、历史变化与指定工作量的估算费用。",
+    "tutorial": "minimax-budget",
+    "models": [
+      "minimax-m3",
+      "minimax-m4"
+    ],
+    "related": [
+      "ai-model-compare",
+      "ai-api-cost-calculator"
+    ]
+  },
+  {
+    "id": "ai-api-error-guide",
+    "title": "AI API 错误排查手册",
+    "en": "API error field guide",
+    "url": "https://modb-api.github.io/ai-api-error-guide/",
+    "description": "根据 HTTP 状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。",
+    "tutorial": "video-tasks",
+    "models": [
+      "seedance2.5",
+      "grok-imagine-video"
+    ],
+    "related": [
+      "ai-api-playground",
+      "llm-sse-viewer"
+    ]
+  },
+  {
+    "id": "ai-video-prompt-generator",
+    "title": "视频分镜提示词生成器",
+    "en": "Video shot planner",
+    "url": "https://modb-api.github.io/ai-video-prompt-generator/",
+    "description": "按镜头权重分配时长，生成含景别、运镜、动作和连续性约束的镜头表。",
+    "tutorial": "seedance-length",
+    "models": [
+      "seedance2.0",
+      "seedance2.5"
+    ],
+    "related": [
+      "seedance-api",
+      "srt-timing-editor"
+    ]
+  },
+  {
+    "id": "ai-embedding-calculator",
+    "title": "向量存储与费用计算器",
+    "en": "Embedding capacity calculator",
+    "url": "https://modb-api.github.io/ai-embedding-calculator/",
+    "description": "估算重叠分块、向量原始空间、批次数以及首次和增量嵌入成本。",
+    "tutorial": "deepseek-search",
+    "models": [
+      "deepseek-search",
+      "deepseek-fetch"
+    ],
+    "related": [
+      "ai-token-counter",
+      "ai-api-cost-calculator"
+    ]
+  },
+  {
+    "id": "ai-prompt-library",
+    "title": "行业提示词样例库",
+    "en": "Prompt library",
+    "url": "https://modb-api.github.io/ai-prompt-library/",
+    "description": "按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。",
+    "tutorial": "claude-reviews",
+    "models": [
+      "claude-sonnet-4-6",
+      "claude-opus-4-6"
+    ],
+    "related": [
+      "prompt-matrix",
+      "llm-blind-test"
+    ]
+  },
+  {
+    "id": "ai-api-code-generator",
+    "title": "多语言 API 代码生成器",
+    "en": "API code generator",
+    "url": "https://modb-api.github.io/ai-api-code-generator/",
+    "description": "生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。",
+    "tutorial": "code-review",
+    "models": [
+      "codex-auto-review",
+      "kimi-k2.7-code"
+    ],
+    "related": [
+      "ai-api-playground",
+      "ai-api-error-guide"
+    ]
   }
 ]
