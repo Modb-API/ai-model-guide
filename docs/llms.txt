@@ -201,3 +201,31 @@
 - [deepseek-fetch](https://modb-api.github.io/ai-model-guide/deepseek-fetch.html): DeepSeek Fetch 接受已知网页地址，返回标题和 Markdown 正文。它适合获取指定页面，并不负责发现链接。
 - [deepseek-ocr](https://modb-api.github.io/ai-model-guide/deepseek-ocr.html): DeepSeek OCR 可从文档或图片中提取文字与布局信息，适合扫描资料入库前的内容还原。
 - [deepseek-search](https://modb-api.github.io/ai-model-guide/deepseek-search.html): DeepSeek Search 根据检索词返回候选网页及摘要，适合先找出处，再按链接提取原文。
+
+
+## 配套工具
+
+- [Nano Banana API · 构图实验室](https://modb-api.github.io/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
+- [Grok Imagine · 图片与视频 API](https://modb-api.github.io/grok-imagine-api/)：比较 Grok Imagine 图片、视频及 Lite 的输出规格，生成请求并用任务 ID 查询进度和下载结果。
+- [Seedance API · 分镜工作台](https://modb-api.github.io/seedance-api/)：编排 Seedance 短片镜头，逐段检查时长与分辨率，导出任务清单和提交命令。
+- [AI 编程助手 · 配置指南](https://modb-api.github.io/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [AI API · 成本计算器](https://modb-api.github.io/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
+- [提示词批量生成器 · Prompt Matrix](https://modb-api.github.io/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+- [SSE 流式响应解析器 · LLM Stream Viewer](https://modb-api.github.io/llm-sse-viewer/)：从已保存的 SSE 文本还原增量回答，按候选序号拆分输出，标注结束事件和异常数据。
+- [SRT 字幕校时器 · Subtitle Timing Editor](https://modb-api.github.io/srt-timing-editor/)：批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。
+- [AI 模型回答盲测台 · Blind Pair Review](https://modb-api.github.io/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
+
+## Data
+
+- [pricing](https://modb-api.github.io/ai-model-guide/pricing.json)
+- [capabilities](https://modb-api.github.io/ai-model-guide/capabilities.json)
+- [comparisons](https://modb-api.github.io/ai-model-guide/comparisons.json)
+- [tutorials](https://modb-api.github.io/ai-model-guide/tutorials.json)
+- [tools](https://modb-api.github.io/ai-model-guide/tools.json)
+- [changes](https://modb-api.github.io/ai-model-guide/changes.json)
+- [models.csv](https://modb-api.github.io/ai-model-guide/models.csv)
+- [prices.csv](https://modb-api.github.io/ai-model-guide/prices.csv)
+- [capabilities.csv](https://modb-api.github.io/ai-model-guide/capabilities.csv)
+- [llms-full.txt](https://modb-api.github.io/ai-model-guide/llms-full.txt)
+- [data-dictionary.txt](https://modb-api.github.io/ai-model-guide/data-dictionary.txt)

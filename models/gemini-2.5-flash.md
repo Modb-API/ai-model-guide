@@ -45,6 +45,12 @@ curl -fsS https://api.modbapi.com/v1/models \
 
 **相关条目**：[gemini-3.5-flash](gemini-3.5-flash.md) · [gemini-3-flash-preview](gemini-3-flash-preview.md) · [gemini-3.7-flash](gemini-3.7-flash.md)
 
+
+## 配套工具
+
+- [提示词批量生成器 · Prompt Matrix](https://modb-api.github.io/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+
 [目录数据](../data/models.json) · 2026-12-13
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。

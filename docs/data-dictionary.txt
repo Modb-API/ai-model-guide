@@ -1,0 +1,7 @@
+目录最后变化日期：2026-12-13。快照：https://github.com/Modb-API/ai-model-guide/blob/main/data/history/2026-12-13.json
+数据源：https://api.modbapi.com/api/pricing 或 https://modbapi.com/edge-api/pricing 。只保留公开模型、协议、计量方式及参考单价。
+models.json / models.csv：编辑整理的 ID、系列、主要任务及简介，含历史 ID；原始编辑日期独立保留。
+capabilities：listed 表示当期目录列出；protocols 为目录协议，分辨率和时长（秒）为编辑资料，空值为未知。
+pricing：仅列出双向有效的文本参考价（USD / 百万 Token），缺失不代表免费。example_usd_10k 按每次 2000 输入、500 输出计算一万次，非实际账单。prices.csv 记录历史。
+changes：与上一份变动快照对比的新增、移除和参考价变化，价格数组为输入、输出、示例总价，null 表示不可计算。首期无变化记录。
+comparisons / tutorials：对照问题、步骤和判读标准，不代表已跑分。tools：工具网址、关联教程与模型。

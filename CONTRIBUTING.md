@@ -10,7 +10,9 @@
 
 双击 `docs/index.html` 即可离线浏览、筛选和对比。所有网页、样式、脚本与公开数据都在 `docs/`，可将这个目录直接交给静态托管服务。正文和链接无需执行 JavaScript 即可读取。
 
-使用 GitHub Pages 时，在仓库 **Settings → Pages** 选择 **Deploy from a branch**，指定 **main /docs** 并保存。项目不需要自定义工作流。将正式网址填到仓库 About 的 Website 栏。
+在 Settings → Pages 选择 GitHub Actions。`.github/workflows/catalog.yml` 在 main 推送时重新构建和发布；每天上海时间 09:23 计划核对公开目录，也可手工执行。仅变动时新增每日快照；同一天保留首份，定时执行无变化不提交也不重复发布。数据源与字段见 [说明](docs/data-dictionary.txt)。
+
+超过 10% 的 ID 消失、超过 25% 的有效价格丢失、规模增长超过 50% 或格式异常时保留上次发布并报告失败。检查数据源后再人工处理。`data/pending.json` 由构建生成，按待审 ID 在 `data/models.json` 编写试用题、核实路径并重新构建。历史价格缺失不补零。`data/tools.json` 是配套工具清单。
 
 确定正式网址后，把下面示例地址替换为实际站点根地址（包含项目路径），在仓库根目录运行：
 

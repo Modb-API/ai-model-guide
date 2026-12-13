@@ -1,0 +1,67 @@
+{
+  "snapshot": "2026-12-13",
+  "source": "https://github.com/Modb-API/ai-model-guide/blob/main/data/history/2026-12-13.json",
+  "editorial": "https://github.com/Modb-API/ai-model-guide/tree/main/data",
+  "items": [
+    {
+      "id": "claude-fable-5-1",
+      "input_usd_per_million": 10,
+      "output_usd_per_million": 50,
+      "example_usd_10k": 450
+    },
+    {
+      "id": "claude-opus-5-5",
+      "input_usd_per_million": 4,
+      "output_usd_per_million": 20,
+      "example_usd_10k": 180
+    },
+    {
+      "id": "glm-5.2",
+      "input_usd_per_million": 8,
+      "output_usd_per_million": 28,
+      "example_usd_10k": 300
+    },
+    {
+      "id": "glm-5.3",
+      "input_usd_per_million": 8,
+      "output_usd_per_million": 28,
+      "example_usd_10k": 300
+    },
+    {
+      "id": "gpt-6-astra",
+      "input_usd_per_million": 10,
+      "output_usd_per_million": 50,
+      "example_usd_10k": 450
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "input_usd_per_million": 8,
+      "output_usd_per_million": 40,
+      "example_usd_10k": 360
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "input_usd_per_million": 2,
+      "output_usd_per_million": 10,
+      "example_usd_10k": 90
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "input_usd_per_million": 8,
+      "output_usd_per_million": 40,
+      "example_usd_10k": 360
+    },
+    {
+      "id": "minimax-m3",
+      "input_usd_per_million": 0.3,
+      "output_usd_per_million": 1.2,
+      "example_usd_10k": 12.0
+    },
+    {
+      "id": "minimax-m4",
+      "input_usd_per_million": 0.8,
+      "output_usd_per_million": 3.1,
+      "example_usd_10k": 31.5
+    }
+  ]
+}

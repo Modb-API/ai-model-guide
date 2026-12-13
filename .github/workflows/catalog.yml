@@ -1,0 +1,57 @@
+name: Catalog and Pages
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 1 * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: guide-pages
+  cancel-in-progress: false
+jobs:
+  catalog:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      publish: ${{ steps.build.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 -B -m unittest test_sync
+      - if: github.event_name != 'push'
+        run: python3 -B sync.py
+      - id: build
+        run: |
+          python3 -B build.py
+          python3 -B check.py
+          git add -- data/history data/pending.json README.md README.en.md docs models tutorials
+          if ! git diff --cached --quiet; then
+            git -c user.name=modbapi.com -c user.email=modbapi.com commit -m 'Refresh validated public model catalog and static pages'
+            git push origin HEAD:main
+            echo 'publish=true' >> "$GITHUB_OUTPUT"
+          elif [ "$GITHUB_EVENT_NAME" != schedule ]; then
+            echo 'publish=true' >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.build.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+  deploy:
+    needs: catalog
+    if: needs.catalog.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v4

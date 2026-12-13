@@ -1,0 +1,154 @@
+id,series,category,summary,url
+claude-fable-5,Claude,chat,Claude Fable 5 可将长材料重组为面向不同读者的叙述，适合从同一份材料衍生多个版本。,https://modb-api.github.io/ai-model-guide/claude-fable-5.html
+claude-fable-5-1,Claude,chat,Claude Fable 5.1 面向跨文档任务，可将表格和研究结论组织成演示大纲。,https://modb-api.github.io/ai-model-guide/claude-fable-5-1.html
+claude-haiku-4-5,Claude,chat,Claude Haiku 4.5 的短横线写法可用作日常对话标识，需与带日期的版本区分记录。,https://modb-api.github.io/ai-model-guide/claude-haiku-4-5.html
+claude-haiku-4-5-20251001,Claude,chat,Claude Haiku 4.5 的日期标识可用于复测客服短回复，把模型版本和提示词改动分开记录。,https://modb-api.github.io/ai-model-guide/claude-haiku-4-5-20251001.html
+claude-haiku-4.5,Claude,chat,Claude Haiku 4.5 的小数点写法是单独的接入标识，调用时应按可用列表原样填写。,https://modb-api.github.io/ai-model-guide/claude-haiku-4.5.html
+claude-haiku-5-5,Claude,chat,Claude Haiku 5.5 在目录中用于对话与文本处理，可先测试多轮上下文中的偏好保留。,https://modb-api.github.io/ai-model-guide/claude-haiku-5-5.html
+claude-opus-4-5-20251101,Claude,chat,Claude Opus 4.5 的日期版本适合给复杂方案评审建立可复查的对照样本。,https://modb-api.github.io/ai-model-guide/claude-opus-4-5-20251101.html
+claude-opus-4-6,Claude,chat,Claude Opus 4.6 可用于对照跨章节的定义、例外条款和执行细则。,https://modb-api.github.io/ai-model-guide/claude-opus-4-6.html
+claude-opus-4-7,Claude,chat,Claude Opus 4.7 侧重复杂推理，可把设计讨论整理成有依据的技术决策记录。,https://modb-api.github.io/ai-model-guide/claude-opus-4-7.html
+claude-opus-4-8,Claude,code,Claude Opus 4.8 适合将复杂代码变更拆成可独立验收的小步骤。,https://modb-api.github.io/ai-model-guide/claude-opus-4-8.html
+claude-opus-5,Claude,chat,Claude Opus 5 面向长任务，可交叉分析设计、实现与交付过程中的依赖。,https://modb-api.github.io/ai-model-guide/claude-opus-5.html
+claude-opus-5-5,Claude,code,Claude Opus 5.5 可用于长流程编程和系统级修改，适合分析跨包依赖与迁移风险。,https://modb-api.github.io/ai-model-guide/claude-opus-5-5.html
+claude-sonnet-4-5-20250929,Claude,code,Claude Sonnet 4.5 的日期标识适合对照代码修改更新文档示例。,https://modb-api.github.io/ai-model-guide/claude-sonnet-4-5-20250929.html
+claude-sonnet-4-6,Claude,code,Claude Sonnet 4.6 适合日常编程和技术写作，可同时处理组件改动与使用说明。,https://modb-api.github.io/ai-model-guide/claude-sonnet-4-6.html
+claude-sonnet-5,Claude,code,Claude Sonnet 5 可用于把产品流程转成接口设计与可执行测试。,https://modb-api.github.io/ai-model-guide/claude-sonnet-5.html
+codex-auto-review,Codex,code,Codex Auto Review 是代码审查用途的标识。适合围绕已有变更检查行为回归，输出可复现的问题。,https://modb-api.github.io/ai-model-guide/codex-auto-review.html
+deepseek-asr,DeepSeek,audio,DeepSeek ASR 用于将录音转成文字。目录提及 PCM WAV 与 Ogg Opus，接入时应核对音频编码。,https://modb-api.github.io/ai-model-guide/deepseek-asr.html
+deepseek-fetch,DeepSeek,tools,DeepSeek Fetch 接受已知网页地址，返回标题和 Markdown 正文。它适合获取指定页面，并不负责发现链接。,https://modb-api.github.io/ai-model-guide/deepseek-fetch.html
+deepseek-flash,DeepSeek,vision,DeepSeek Flash 在本次快照中指向 V4.1 Flash 1017。可用简短标识接入，在回归测试时另记实际版本。,https://modb-api.github.io/ai-model-guide/deepseek-flash.html
+deepseek-ocr,DeepSeek,tools,DeepSeek OCR 可从文档或图片中提取文字与布局信息，适合扫描资料入库前的内容还原。,https://modb-api.github.io/ai-model-guide/deepseek-ocr.html
+deepseek-search,DeepSeek,tools,DeepSeek Search 根据检索词返回候选网页及摘要，适合先找出处，再按链接提取原文。,https://modb-api.github.io/ai-model-guide/deepseek-search.html
+deepseek-tts,DeepSeek,audio,DeepSeek TTS 把文字转换为音频，适合普通话、粤语与英语播报。与 ASR 的输入输出方向相反。,https://modb-api.github.io/ai-model-guide/deepseek-tts.html
+deepseek-v3.2,DeepSeek,chat,DeepSeek V3.2 适合将代码逻辑转成多语言说明，也可用来交叉检查示例与文档。,https://modb-api.github.io/ai-model-guide/deepseek-v3.2.html
+deepseek-v4-flash,DeepSeek,chat,DeepSeek V4 Flash 面向大量短请求。对于固定标签的工单分类，先验证边界样本，再考虑批量使用。,https://modb-api.github.io/ai-model-guide/deepseek-v4-flash.html
+deepseek-v4-flash-0731,DeepSeek,chat,DeepSeek V4 Flash 0731 可用于批量处理检索片段。保留版本后缀便于追踪线上摘要差异。,https://modb-api.github.io/ai-model-guide/deepseek-v4-flash-0731.html
+deepseek-v4-pro,DeepSeek,chat,DeepSeek V4 Pro 偏向复杂推理和长文档分析，可将分散的限制整理成可验证的方案。,https://modb-api.github.io/ai-model-guide/deepseek-v4-pro.html
+deepseek-v4-pro-0813,DeepSeek,chat,DeepSeek V4 Pro 0813 是带版本后缀的推理标识，适合与不带后缀的路由对照测试结构化输出。,https://modb-api.github.io/ai-model-guide/deepseek-v4-pro-0813.html
+deepseek-v4.1-flash,DeepSeek,chat,DeepSeek V4.1 Flash 是系列标识，目录还列出 deepseek-flash 和带 1017 后缀的版本。,https://modb-api.github.io/ai-model-guide/deepseek-v4.1-flash.html
+deepseek-v4.1-flash-1017,DeepSeek,vision,DeepSeek V4.1 Flash 1017 是目录记录的具体版本，可作为图文抽取与工具选择的回归基准。,https://modb-api.github.io/ai-model-guide/deepseek-v4.1-flash-1017.html
+doubao-seed-2-1-pro-260628,Doubao,chat,豆包 Seed 2.1 Pro 的短横线标识包含版本后缀 260628，适合在配置中明确记录所用名称。,https://modb-api.github.io/ai-model-guide/doubao-seed-2-1-pro-260628.html
+doubao-seed-2.0-code,Doubao,code,豆包 Seed 2.0 Code 偏向软件开发，可辅助定位老项目中需要同步修改的调用方。,https://modb-api.github.io/ai-model-guide/doubao-seed-2.0-code.html
+Doubao-Seed-2.0-lite,Doubao,chat,豆包 Seed 2.0 Lite 面向反复出现的办公任务，可用于会议记录和待办提取。,https://modb-api.github.io/ai-model-guide/doubao-seed-2.0-lite.html
+doubao-seed-2.0-mini,Doubao,chat,豆包 Seed 2.0 Mini 适合先做短句分类，再将不确定的请求交给人工或更复杂的流程。,https://modb-api.github.io/ai-model-guide/doubao-seed-2.0-mini.html
+Doubao-Seed-2.0-pro,Doubao,chat,豆包 Seed 2.0 Pro 可用于把客户反馈整合成有优先级的产品建议。,https://modb-api.github.io/ai-model-guide/doubao-seed-2.0-pro.html
+doubao_seed_2_1_pro_260628,Doubao,chat,豆包 Seed 2.1 Pro 另有全下划线写法。不要在配置导入时自动把它转成短横线。,https://modb-api.github.io/ai-model-guide/doubao_seed_2_1_pro_260628.html
+gemini-2.5-flash,Gemini,vision,Gemini 2.5 Flash 可用于将图片中的主要信息转换成简洁文本。,https://modb-api.github.io/ai-model-guide/gemini-2.5-flash.html
+gemini-2.5-flash-image,Gemini,image,Gemini 2.5 Flash Image 适合围绕一张参考图做局部编辑，如调整材质或颜色。,https://modb-api.github.io/ai-model-guide/gemini-2.5-flash-image.html
+gemini-2.5-flash-image-preview,Gemini,image,Gemini 2.5 Flash Image Preview 可用来与同系列无后缀标识比较局部修改效果。,https://modb-api.github.io/ai-model-guide/gemini-2.5-flash-image-preview.html
+gemini-2.5-pro,Gemini,vision,Gemini 2.5 Pro 适合联合分析复杂图示与文字约束，并给出可核查的解释。,https://modb-api.github.io/ai-model-guide/gemini-2.5-pro.html
+gemini-3-flash,Gemini,vision,Gemini 3 Flash 是无预览后缀的接入标识，可用于围绕图片进行多轮追问。,https://modb-api.github.io/ai-model-guide/gemini-3-flash.html
+gemini-3-flash-preview,Gemini,vision,Gemini 3 Flash Preview 可用于尝试图像、音频和视频理解任务，适合提前检查输入兼容性。,https://modb-api.github.io/ai-model-guide/gemini-3-flash-preview.html
+gemini-3-pro-image,Gemini,image,Gemini 3 Pro Image 是图像生成与编辑标识，也是本目录 Nano Banana Pro 的目标路径。,https://modb-api.github.io/ai-model-guide/gemini-3-pro-image.html
+gemini-3-pro-image-preview,Gemini,image,Gemini 3 Pro Image Preview 可用于测试包含文字、产品和背景的复杂排版。,https://modb-api.github.io/ai-model-guide/gemini-3-pro-image-preview.html
+gemini-3-pro-preview,Gemini,vision,Gemini 3 Pro Preview 适合试验跨材料推理，需与名称中包含 Image 的图像生成路由区分。,https://modb-api.github.io/ai-model-guide/gemini-3-pro-preview.html
+gemini-3.1-flash-image,Gemini,image,Gemini 3.1 Flash Image 支持图像生成与编辑，适合同一主题的多轮迭代。目录中的 Nano Banana 2 也指向这一路径。,https://modb-api.github.io/ai-model-guide/gemini-3.1-flash-image.html
+gemini-3.1-flash-image-preview,Gemini,image,Gemini 3.1 Flash Image Preview 是预览标识。连续编辑时可重点测试第二次修改是否覆盖第一次的结果。,https://modb-api.github.io/ai-model-guide/gemini-3.1-flash-image-preview.html
+gemini-3.1-flash-lite,Gemini,chat,Gemini 3.1 Flash Lite 适合先从大量简短输入中筛出值得进一步分析的材料。,https://modb-api.github.io/ai-model-guide/gemini-3.1-flash-lite.html
+gemini-3.1-flash-tts-preview,Gemini,audio,Gemini 3.1 Flash TTS Preview 是语音生成预览标识。它与普通 Flash 的文本输出用途不同。,https://modb-api.github.io/ai-model-guide/gemini-3.1-flash-tts-preview.html
+gemini-3.1-pro-preview,Gemini,vision,Gemini 3.1 Pro Preview 适合试验复杂材料中的图文互证。预览标识应单独记录验证时间。,https://modb-api.github.io/ai-model-guide/gemini-3.1-pro-preview.html
+gemini-3.5-flash,Gemini,vision,Gemini 3.5 Flash 可用于多模态内容理解，适合把长课件拆成便于回看的小节。,https://modb-api.github.io/ai-model-guide/gemini-3.5-flash.html
+gemini-3.5-flash-lite,Gemini,chat,Gemini 3.5 Flash Lite 偏向轻量任务，可作为高频 FAQ 路由的候选。,https://modb-api.github.io/ai-model-guide/gemini-3.5-flash-lite.html
+gemini-3.6-flash,Gemini,chat,Gemini 3.6 Flash 适合将不同长度的材料归为统一格式，便于后续检索。,https://modb-api.github.io/ai-model-guide/gemini-3.6-flash.html
+gemini-3.7-flash,Gemini,vision,Gemini 3.7 Flash 可将演示内容整理成操作指南，适合测试画面与文字的对应关系。,https://modb-api.github.io/ai-model-guide/gemini-3.7-flash.html
+gemini-3.8-flash,Gemini,chat,Gemini 3.8 Flash 是同系列多个推理档位的对照入口，适合先测日常任务再比较不同后缀。,https://modb-api.github.io/ai-model-guide/gemini-3.8-flash.html
+gemini-3.8-flash-high,Gemini,chat,Gemini 3.8 Flash High 面向多约束推理，可和 Medium 档比较额外耗时换来的准确率变化。,https://modb-api.github.io/ai-model-guide/gemini-3.8-flash-high.html
+gemini-3.8-flash-low,Gemini,chat,Gemini 3.8 Flash Low 适合先测短输入的响应速度，尤其是标签范围明确的请求。,https://modb-api.github.io/ai-model-guide/gemini-3.8-flash-low.html
+gemini-3.8-flash-medium,Gemini,chat,Gemini 3.8 Flash Medium 可用于需要少量推导的日常分析，作为 Low 和 High 的中间对照。,https://modb-api.github.io/ai-model-guide/gemini-3.8-flash-medium.html
+gemini-3.8-flash-tiered,Gemini,chat,Gemini 3.8 Flash Tiered 是分级推理标识，适合在简单问答和复杂问题混合的队列中测试。,https://modb-api.github.io/ai-model-guide/gemini-3.8-flash-tiered.html
+gemini-4-argon,Gemini,chat,Gemini 4 Argon 可用于跨文档问答与编程辅助，适合从变更记录追溯功能演进。,https://modb-api.github.io/ai-model-guide/gemini-4-argon.html
+gemini-4-carbon,Gemini,chat,Gemini 4 Carbon 适用于文档处理和内容创作，可用来统一多位作者的写作风格。,https://modb-api.github.io/ai-model-guide/gemini-4-carbon.html
+gemini-4-hydrogen,Gemini,chat,Gemini 4 Hydrogen 是系列基础标识，可用来建立对话、编程和任务规划的对照结果。,https://modb-api.github.io/ai-model-guide/gemini-4-hydrogen.html
+gemini-4-hydrogen-high,Gemini,chat,Gemini 4 Hydrogen High 适合需要多步推理的工程决策，可用于梳理复杂依赖图。,https://modb-api.github.io/ai-model-guide/gemini-4-hydrogen-high.html
+gemini-4-hydrogen-low,Gemini,chat,Gemini 4 Hydrogen Low 适合短文本的快速处理，例如在固定模板内改写日程提醒。,https://modb-api.github.io/ai-model-guide/gemini-4-hydrogen-low.html
+gemini-4-hydrogen-medium,Gemini,chat,Gemini 4 Hydrogen Medium 可用于在多个候选方案间按明确权重打分。,https://modb-api.github.io/ai-model-guide/gemini-4-hydrogen-medium.html
+gemini-4-hydrogen-sonar,Gemini,chat,Gemini 4 Hydrogen Sonar 是目录标注的联网检索版本，适合需要从公开网页核查来源的任务。,https://modb-api.github.io/ai-model-guide/gemini-4-hydrogen-sonar.html
+gemini-4-hydrogen-tiered-high,Gemini,chat,Gemini 4 Hydrogen Tiered High 可用于难度随阶段变化的代理任务，适合观察工作量如何分布。,https://modb-api.github.io/ai-model-guide/gemini-4-hydrogen-tiered-high.html
+gemini-4-hydrogen-tiered-xhigh,Gemini,chat,Gemini 4 Hydrogen Tiered XHigh 面向高难度推理，可用于测试简单子题与复杂证明混合的题组。,https://modb-api.github.io/ai-model-guide/gemini-4-hydrogen-tiered-xhigh.html
+gemini-4-hydrogen-xhigh,Gemini,chat,Gemini 4 Hydrogen XHigh 是高推理强度标识，适合需要完整论证或寻找反例的任务。,https://modb-api.github.io/ai-model-guide/gemini-4-hydrogen-xhigh.html
+gemini-4-neon,Gemini,chat,Gemini 4 Neon 可以作为同系列基准，用一份材料同时测试事实提取与文字表达。,https://modb-api.github.io/ai-model-guide/gemini-4-neon.html
+gemini-4-neon-high,Gemini,code,Gemini 4 Neon High 面向推理密集的编程问题，可用于分析异步任务中的执行顺序。,https://modb-api.github.io/ai-model-guide/gemini-4-neon-high.html
+gemini-4-neon-low,Gemini,chat,Gemini 4 Neon Low 偏向响应速度，可用于把短文本整理成便于检索的统一格式。,https://modb-api.github.io/ai-model-guide/gemini-4-neon-low.html
+gemini-4-neon-medium,Gemini,chat,Gemini 4 Neon Medium 可用来解释需要简单计算的业务指标，适合把计算过程与结论分别验收。,https://modb-api.github.io/ai-model-guide/gemini-4-neon-medium.html
+gemini-4-neon-xhigh,Gemini,chat,Gemini 4 Neon XHigh 可用于高复杂度系统设计中的极端情况分析。,https://modb-api.github.io/ai-model-guide/gemini-4-neon-xhigh.html
+gemini-flash-lite-latest,Gemini,chat,Gemini Flash Lite Latest 是可变别名。对输出格式敏感的业务应保留一组固定样本，便于发现映射变化。,https://modb-api.github.io/ai-model-guide/gemini-flash-lite-latest.html
+gemini-nano-banana-2.1,Gemini,image,Gemini Nano Banana 2.1 是图像编辑路由，目录中的 nano-banana-2.1 指向同一接口路径。,https://modb-api.github.io/ai-model-guide/gemini-nano-banana-2.1.html
+GLM-5.0,GLM,code,GLM 5.0 侧重多步骤工程任务，可以先梳理模块依赖，再根据依赖安排修改顺序。,https://modb-api.github.io/ai-model-guide/glm-5.0.html
+glm-5.2,GLM,code,GLM 5.2 面向长上下文开发，适合对照多份接口规范拆解迁移任务。,https://modb-api.github.io/ai-model-guide/glm-5.2.html
+glm-5.3,GLM,chat,GLM 5.3 的目录说明提到思考长度控制。可用约束较多、答案明确的问题比较不同设置。,https://modb-api.github.io/ai-model-guide/glm-5.3.html
+glm-5.3-flash,GLM,vision,GLM 5.3 Flash 面向图文、视频和文件理解，适合整理跨格式资料中的共同信息。,https://modb-api.github.io/ai-model-guide/glm-5.3-flash.html
+glm-5v-turbo,GLM,vision,GLM 5V Turbo 面向图文理解，可把界面截图中的异常整理成可沟通的缺陷描述。,https://modb-api.github.io/ai-model-guide/glm-5v-turbo.html
+GLM4.6V,GLM,vision,GLM4.6V 面向视觉理解，可把截图中的布局和数据放在同一次问答里分析。,https://modb-api.github.io/ai-model-guide/glm4.6v.html
+gpt-5.3-codex-spark,GPT,code,GPT 5.3 Codex Spark 面向频繁的小步编程交互，适合补全短函数或局部修改。,https://modb-api.github.io/ai-model-guide/gpt-5.3-codex-spark.html
+gpt-5.4,GPT,chat,GPT 5.4 可将自然语言规则转换成分析代码，适合同时需要解释和实现的任务。,https://modb-api.github.io/ai-model-guide/gpt-5.4.html
+gpt-5.4-mini,GPT,chat,GPT 5.4 Mini 面向日常高频任务，可将非结构化消息转换成紧凑的字段集合。,https://modb-api.github.io/ai-model-guide/gpt-5.4-mini.html
+gpt-5.4-openai-compact,GPT,chat,GPT 5.4 OpenAI Compact 是适合做短输入批处理的目录标识，适用于将同义标签映射到统一词表。,https://modb-api.github.io/ai-model-guide/gpt-5.4-openai-compact.html
+gpt-5.5,GPT,chat,GPT 5.5 适合把产品约束、代码影响和测试建议放在一次评审中分析。,https://modb-api.github.io/ai-model-guide/gpt-5.5.html
+gpt-5.5-openai-compact,GPT,chat,GPT 5.5 OpenAI Compact 面向重复调用，可用于在限定字数内压缩通知并保留关键信息。,https://modb-api.github.io/ai-model-guide/gpt-5.5-openai-compact.html
+gpt-5.6-sol,GPT,chat,GPT 5.6 Sol 可用于需要交叉验证的专业分析，尤其适合比较多个候选解的约束条件。,https://modb-api.github.io/ai-model-guide/gpt-5.6-sol.html
+gpt-6-astra,GPT,code,GPT 6 Astra 可围绕同一需求展开设计、实现和验证，适合需要持续维护上下文的工程任务。,https://modb-api.github.io/ai-model-guide/gpt-6-astra.html
+gpt-6-sol,GPT,chat,GPT 6 Sol 可处理对话、代码与文档，适合在一次交互中把会议记录转成工作安排。,https://modb-api.github.io/ai-model-guide/gpt-6-sol.html
+gpt-6.1-sol,GPT,chat,GPT 6.1 Sol 可用来拆分文档处理、编程和智能代理任务，适合给每一步定义输入输出。,https://modb-api.github.io/ai-model-guide/gpt-6.1-sol.html
+gpt-6.2-astra,GPT,code,GPT 6.2 Astra 适合结合设计稿和现有代码完成多阶段修改，可先要求列出可检查的验收点。,https://modb-api.github.io/ai-model-guide/gpt-6.2-astra.html
+gpt-6.2-sol,GPT,vision,GPT 6.2 Sol 可处理文本和图片，目录同时列出 Chat Completions 与 Responses 两种接口。,https://modb-api.github.io/ai-model-guide/gpt-6.2-sol.html
+gpt-6.3-astra,GPT,code,GPT 6.3 Astra 面向复杂编程和视觉设计，可结合界面截图与代码逐步检查实施结果。,https://modb-api.github.io/ai-model-guide/gpt-6.3-astra.html
+gpt-image-2,GPT,image,GPT Image 2 可从文案起稿，也可沿用参考图编辑。目录列出五种构图比例，适合为同一件商品准备横竖两套画面。,https://modb-api.github.io/ai-model-guide/gpt-image-2.html
+gpt-image-2.5,GPT,image,GPT Image 2.5 的配置列出单张参考图及五种画幅，适合从一张主图延伸多个尺寸。,https://modb-api.github.io/ai-model-guide/gpt-image-2.5.html
+gpt-image-2.5-flare,GPT,image,GPT Image 2.5 Flare 是图像生成与编辑标识，可围绕同一产品快速试验多个视觉方向。,https://modb-api.github.io/ai-model-guide/gpt-image-2.5-flare.html
+gpt-image-2.5-sunburst,GPT,image,GPT Image 2.5 Sunburst 可用于强调细节的视觉创作，适合先在小范围试验不同表面材质。,https://modb-api.github.io/ai-model-guide/gpt-image-2.5-sunburst.html
+gpt-image-2.6,GPT,image,GPT Image 2.6 是渠道别名，适合文生图和参考图修改。需要复现实验时还应记录实际映射版本。,https://modb-api.github.io/ai-model-guide/gpt-image-2.6.html
+grok-4.3,Grok,chat,Grok 4.3 是通用语言模型标识，可用于语义保留要求明确的短文改写。,https://modb-api.github.io/ai-model-guide/grok-4.3.html
+grok-4.5,Grok,chat,Grok 4.5 可用于对话和分析，适合从讨论中区分事实、观点与待验证假设。,https://modb-api.github.io/ai-model-guide/grok-4.5.html
+grok-4.6,Grok,chat,Grok 4.6 可用于多条件推理和编程，适合检查业务规则是否覆盖所有情况。,https://modb-api.github.io/ai-model-guide/grok-4.6.html
+grok-4.7,Grok,chat,Grok 4.7 可用于将复杂目标拆成有依赖关系的工具调用计划。,https://modb-api.github.io/ai-model-guide/grok-4.7.html
+grok-build,Grok,code,Grok Build 是无版本后缀的编程标识，可用于解释既有项目的目录和运行步骤。,https://modb-api.github.io/ai-model-guide/grok-build.html
+grok-build-0.1,Grok,code,Grok Build 0.1 是带版本的开发辅助标识，可从构建日志中找出最早出现的有效错误。,https://modb-api.github.io/ai-model-guide/grok-build-0.1.html
+grok-imagine-image,Grok,image,Grok Imagine Image 可用文字生成图片，也可在已有图片上编辑，配置列出多种长宽比。,https://modb-api.github.io/ai-model-guide/grok-imagine-image.html
+grok-imagine-image-2.0,Grok,image,Grok Imagine Image 2.0 面向文生图与多参考图编辑，可将主体和场景分别作为参考。,https://modb-api.github.io/ai-model-guide/grok-imagine-image-2.0.html
+grok-imagine-image-quality,Grok,image,Grok Imagine Image Quality 是历史兼容标识。迁移前可先与常规图像入口对照实际映射与参数支持。,https://modb-api.github.io/ai-model-guide/grok-imagine-image-quality.html
+grok-imagine-video,Grok,video,Grok Imagine Video 的目录配置上限为 720p，并列出参考图、编辑与视频续写用途。,https://modb-api.github.io/ai-model-guide/grok-imagine-video.html
+grok-imagine-video-1.5,Grok,video,Grok Imagine Video 1.5 的目录说明标注原生 1080p，可结合参考素材测试运动细节。,https://modb-api.github.io/ai-model-guide/grok-imagine-video-1.5.html
+grok-imagine-video-1.5-lite,Grok,video,Grok Imagine Video 1.5 Lite 支持单图起稿。目录说明其 1080p 来自 720p 放大，适合与原生输出对照。,https://modb-api.github.io/ai-model-guide/grok-imagine-video-1.5-lite.html
+Kimi-K2-Thinking,Kimi,chat,Kimi K2 Thinking 侧重多步推理，可用于寻找方案中的隐含假设和反例。,https://modb-api.github.io/ai-model-guide/kimi-k2-thinking.html
+kimi-k2.6,Kimi,chat,Kimi K2.6 可用于编程和长任务规划，适合将混合了背景与需求的文档拆成验收清单。,https://modb-api.github.io/ai-model-guide/kimi-k2.6.html
+kimi-k2.7-code,Kimi,code,Kimi K2.7 Code 面向项目级代码理解和修改，可先定位入口，再沿调用链解释业务规则。,https://modb-api.github.io/ai-model-guide/kimi-k2.7-code.html
+kimi-k2.7-code-highspeed,Kimi,code,Kimi K2.7 Code Highspeed 是高速版本标识，适合与普通版对照评估开发交互延迟。接入前先核对供应状态。,https://modb-api.github.io/ai-model-guide/kimi-k2.7-code-highspeed.html
+kimi-k3,Kimi,chat,Kimi K3 适合将多份长材料合并成一份带来源的研究提纲。,https://modb-api.github.io/ai-model-guide/kimi-k3.html
+kimi-k3.1-pro,Kimi,vision,Kimi K3.1 Pro 可联合分析长文档与图片或视频，适合从研究材料提炼可验证的实现步骤。,https://modb-api.github.io/ai-model-guide/kimi-k3.1-pro.html
+kimi-k3.1-pro-highspeed,Kimi,chat,Kimi K3.1 Pro Highspeed 可用于需要多次追问的长材料分析，可与同系列 Pro 做同题对照。,https://modb-api.github.io/ai-model-guide/kimi-k3.1-pro-highspeed.html
+mimo-v2.6-pro,MiMo,chat,小米 MiMo V2.6 Pro 面向长流程推理，可用于从研究假设推导实验设计与验证步骤。,https://modb-api.github.io/ai-model-guide/mimo-v2.6-pro.html
+minimax-m3,MiniMax,code,MiniMax M3 面向软件开发与多步骤工具任务，可结合图片和视频定位项目中的交互逻辑。,https://modb-api.github.io/ai-model-guide/minimax-m3.html
+minimax-m4,MiniMax,code,MiniMax M4 适合将视觉材料、开发步骤和验证结果串成完整工程任务，可用于交互页面实现。,https://modb-api.github.io/ai-model-guide/minimax-m4.html
+nano-banana-2,Nano Banana,image,Nano Banana 2 在快照中映射到 Gemini 3.1 Flash Image。使用原生路径时，模型名已经写在 URL 中。,https://modb-api.github.io/ai-model-guide/nano-banana-2.html
+nano-banana-2.1,Nano Banana,image,Nano Banana 2.1 对应 Gemini Nano Banana 2.1 图像路径，适合围绕参考素材连续修改角色细节。,https://modb-api.github.io/ai-model-guide/nano-banana-2.1.html
+nano-banana-pro,Nano Banana,image,Nano Banana Pro 在此目录指向 Gemini 3 Pro Image，可用来设计具有明确版式限制的营销图。,https://modb-api.github.io/ai-model-guide/nano-banana-pro.html
+qwen3-tts-flash,Qwen,audio,Qwen3 TTS Flash 用于文本转语音。短通知中的地名、数字和中英文切换适合作为试听样本。,https://modb-api.github.io/ai-model-guide/qwen3-tts-flash.html
+Qwen3.5,Qwen,chat,Qwen3.5 是简写标识。目录说明提及 122B-A10B，复现实验时还需确认实际路由版本。,https://modb-api.github.io/ai-model-guide/qwen3.5.html
+qwen3.5-plus,Qwen,vision,Qwen 3.5 Plus 是视觉语言方向的条目，可将表单图像中的标签与填写内容配对。,https://modb-api.github.io/ai-model-guide/qwen3.5-plus.html
+qwen3.7-max,Qwen,chat,Qwen 3.7 Max 可用于需要联合多条规则才能回答的知识库问题。,https://modb-api.github.io/ai-model-guide/qwen3.7-max.html
+qwen3.8-flash,Qwen,chat,通义千问 Qwen 3.8 Flash 的资料列出思考与非思考模式，可按任务复杂度分别评估。,https://modb-api.github.io/ai-model-guide/qwen3.8-flash.html
+qwen3.8-max,Qwen,chat,Qwen 3.8 Max 面向编程与办公任务，适合把表格处理规则转成可复用脚本。,https://modb-api.github.io/ai-model-guide/qwen3.8-max.html
+qwen3.8_flash,Qwen,chat,Qwen 3.8 Flash 的下划线标识适合验证原有配置迁移。能否使用不同思考模式取决于映射。,https://modb-api.github.io/ai-model-guide/qwen3.8_flash.html
+qwen3.8_max,Qwen,chat,Qwen 3.8 Max 的下划线标识与短横线标识分别收录，适合检查客户端是否保留完整名称。,https://modb-api.github.io/ai-model-guide/qwen3.8_max.html
+doubao-seedance-2-5-260628,Seedance,video,豆包 Seedance 2.5 的日期标识列出最长 30 秒的时长选项。它与短名称的接口记录不同，接入前要确认路由。,https://modb-api.github.io/ai-model-guide/doubao-seedance-2-5-260628.html
+seedance2.0,Seedance,video,Seedance 2.0 可结合多种参考素材进行短片创作。目录给出的可选时长为 4 至 15 秒。,https://modb-api.github.io/ai-model-guide/seedance2.0.html
+seedance2.0fast,Seedance,video,Seedance 2.0 Fast 适合快速试拍，目录列出 480p 和 720p，可先用短镜头确认运动路线。,https://modb-api.github.io/ai-model-guide/seedance2.0fast.html
+seedance2.0mini,Seedance,video,Seedance 2.0 Mini 面向轻量视频创作，适合用一组短片筛选最终分镜。,https://modb-api.github.io/ai-model-guide/seedance2.0mini.html
+seedance2.5,Seedance,video,Seedance 2.5 的目录时长上限为 30 秒，适合尝试较长的连续运动或多段动作。,https://modb-api.github.io/ai-model-guide/seedance2.5.html
+doubao-seedream-4.0,Seedream,image,豆包 Seedream 4.0 面向图像创作，可用来探索构图、色调与空间层次。,https://modb-api.github.io/ai-model-guide/doubao-seedream-4.0.html
+doubao-seedream-4.5,Seedream,image,豆包 Seedream 4.5 可用于围绕参考形象进行多场景图像创作。,https://modb-api.github.io/ai-model-guide/doubao-seedream-4.5.html
+doubao-seedream-5-0-pro,Seedream,image,豆包 Seedream 5.0 Pro 面向图像创作，适合需要精细控制材质和光线的产品效果图。,https://modb-api.github.io/ai-model-guide/doubao-seedream-5-0-pro.html
+doubao-seedream-5.0-lite,Seedream,image,豆包 Seedream 5.0 Lite 适合在选定正式构图前测试多套商品图方向。,https://modb-api.github.io/ai-model-guide/doubao-seedream-5.0-lite.html
+claude-fable-5-2,Claude,chat,可用 Messages 或 Chat Completions 接入。迁移 Fable 路由时，可先用同一份带修订记录的文本对照两版结果。,https://modb-api.github.io/ai-model-guide/claude-fable-5-2.html
+claude-opus-4-5,Claude,chat,目录同时列出短 ID 和带日期的 Opus 4.5 标识。需要复现历史结果时，分别记录请求名和响应返回的模型名。,https://modb-api.github.io/ai-model-guide/claude-opus-4-5.html
+claude-sonnet-5-5,Claude,code,在接入 Sonnet 的项目中，可以用同一份变更清单测试不同版本对兼容性影响的归纳，避免把文本流畅度当作正确性。,https://modb-api.github.io/ai-model-guide/claude-sonnet-5-5.html
+gemini-4-carbon-high,Gemini,chat,目录将 High 列为独立调用名。适合与 Medium 对照多步约束的遗漏率，档位名本身不能证明推理质量。,https://modb-api.github.io/ai-model-guide/gemini-4-carbon-high.html
+gemini-4-carbon-low,Gemini,chat,用 Carbon Low 做字段提取的基线时，先固定输出格式，再检查短请求的实际耗时，避免与长回复混测。,https://modb-api.github.io/ai-model-guide/gemini-4-carbon-low.html
+gemini-4-carbon-medium,Gemini,chat,Carbon Medium 在目录中使用独立标识。可在批量对账任务中与 Low、High 共享同一份输入和评分表。,https://modb-api.github.io/ai-model-guide/gemini-4-carbon-medium.html
+glm-5.4,GLM,chat,目录提供兼容对话路由。中文工单可先检查多意图与否定表达，再决定是否接入自动分派。,https://modb-api.github.io/ai-model-guide/glm-5.4.html
+gpt-5.6-terra,GPT,chat,目录列出 Terra 对话标识。用保序去重和空值处理验证迁移脚本，比只观察回答长短更容易定位差异。,https://modb-api.github.io/ai-model-guide/gpt-5.6-terra.html
+gpt-6.1-terra,GPT,code,该目录项列出 Chat Completions。在从其他客户端迁移时应先验证对话路径，不直接沿用 Responses 请求体。,https://modb-api.github.io/ai-model-guide/gpt-6.1-terra.html
+gpt-image-2.6-flare,GPT Image,image,Flare 是独立图片路由。对照 Sunburst 生成海报时，应固定文字内容与留白比例，分别记录拼写和布局偏差。,https://modb-api.github.io/ai-model-guide/gpt-image-2.6-flare.html
+gpt-image-2.6-sunburst,GPT Image,image,Sunburst 可通过图片生成协议试用。把相同需求交给不同路线，检查高光过曝、材质混淆和主体数量。,https://modb-api.github.io/ai-model-guide/gpt-image-2.6-sunburst.html
+grok-4.7-build-fast,Grok,code,目录列出对话和 Responses 两种协议。可用一条带边界条件的修复请求检查输出是否便于直接评审。,https://modb-api.github.io/ai-model-guide/grok-4.7-build-fast.html

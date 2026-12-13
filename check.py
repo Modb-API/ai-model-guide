@@ -29,7 +29,7 @@ base = SITE_URL.read_text().strip() if SITE_URL.exists() else ''
 assert (OUT/'.nojekyll').is_file()
 expected = {slug(m) for m in MODELS}
 assert {p.stem for p in (ROOT/'models').glob('*.md')} == expected
-assert set(LIVE) <= {m['id'] for m in MODELS}
+assert sorted(set(LIVE)-{m['id'] for m in MODELS}) == json.loads((ROOT/'data/pending.json').read_text())
 assert len(TUTORIALS)==len({k for k,*_ in TUTORIALS})
 for k,title,ids,_,steps in TUTORIALS:
     assert set(ids)<=expected and len(steps)==3 and title in readme and 'guide-'+k+'.html' in manifest
@@ -80,3 +80,18 @@ for m in MODELS:
     assert stem+'.html' in links['index'] and stem+'.html' in links['task-'+m['category']], stem
     assert base+stem+'.html)' in manifest, stem
 print(f'OK: {len(MODELS)} model links and referrals, {len(pages)} static pages, Markdown, structured data and internal links')
+
+from resources import TOOLS
+from recipes import cost
+
+for tool in TOOLS:
+    assert tool['url'] in readme and tool['url'] in links['index']
+    assert set(tool['models']) <= expected
+    assert 'guide-'+tool['tutorial'] in pages
+for stem in pages:
+    assert any(tool['url'] in links[stem] for tool in TOOLS), stem
+for dataset in ['tools','tutorials','changes','pricing','capabilities','comparisons']:
+    data = json.loads((OUT/(dataset+'.json')).read_text())
+    assert data['snapshot'] and data['source'] and isinstance(data['items'], list)
+prices = json.loads((OUT/'pricing.json').read_text())['items']
+assert {m['id']:m['example_usd_10k'] for m in prices} == {m['id']:cost(LIVE[m['id']])[2] for m in MODELS if cost(LIVE.get(m['id'],{}))}

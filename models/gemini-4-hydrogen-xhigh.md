@@ -55,6 +55,13 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 **相关条目**：[gemini-4-hydrogen-tiered-xhigh](gemini-4-hydrogen-tiered-xhigh.md) · [gemini-4-hydrogen](gemini-4-hydrogen.md) · [gemini-4-hydrogen-high](gemini-4-hydrogen-high.md)
 
+
+## 配套工具
+
+- [AI 模型回答盲测台 · Blind Pair Review](https://modb-api.github.io/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
+- [SSE 流式响应解析器 · LLM Stream Viewer](https://modb-api.github.io/llm-sse-viewer/)：从已保存的 SSE 文本还原增量回答，按候选序号拆分输出，标注结束事件和异常数据。
+- [AI API · 成本计算器](https://modb-api.github.io/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
+
 [目录数据](../data/models.json) · 2026-12-13
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。

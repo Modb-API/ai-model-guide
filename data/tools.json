@@ -1,0 +1,162 @@
+[
+  {
+    "id": "nano-banana-api",
+    "title": "Nano Banana API · 构图实验室",
+    "en": "Product photo prompt builder",
+    "url": "https://modb-api.github.io/nano-banana-api/",
+    "description": "为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。",
+    "tutorial": "banana-light",
+    "models": [
+      "nano-banana-2",
+      "nano-banana-pro"
+    ],
+    "related": [
+      "grok-imagine-api",
+      "prompt-matrix"
+    ]
+  },
+  {
+    "id": "grok-imagine-api",
+    "title": "Grok Imagine · 图片与视频 API",
+    "en": "Grok Imagine request builder",
+    "url": "https://modb-api.github.io/grok-imagine-api/",
+    "description": "比较 Grok Imagine 图片、视频及 Lite 的输出规格，生成请求并用任务 ID 查询进度和下载结果。",
+    "tutorial": "grok-hd",
+    "models": [
+      "grok-imagine-video-1.5",
+      "grok-imagine-video-1.5-lite"
+    ],
+    "related": [
+      "seedance-api",
+      "nano-banana-api"
+    ]
+  },
+  {
+    "id": "seedance-api",
+    "title": "Seedance API · 分镜工作台",
+    "en": "Seedance video request planner",
+    "url": "https://modb-api.github.io/seedance-api/",
+    "description": "编排 Seedance 短片镜头，逐段检查时长与分辨率，导出任务清单和提交命令。",
+    "tutorial": "seedance-length",
+    "models": [
+      "seedance2.0",
+      "seedance2.5"
+    ],
+    "related": [
+      "grok-imagine-api",
+      "srt-timing-editor"
+    ]
+  },
+  {
+    "id": "ai-coding-api-guide",
+    "title": "AI 编程助手 · 配置指南",
+    "en": "Coding API setup guide",
+    "url": "https://modb-api.github.io/ai-coding-api-guide/",
+    "description": "为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。",
+    "tutorial": "code-review",
+    "models": [
+      "codex-auto-review",
+      "kimi-k2.7-code"
+    ],
+    "related": [
+      "llm-json-checker",
+      "llm-sse-viewer"
+    ]
+  },
+  {
+    "id": "ai-api-cost-calculator",
+    "title": "AI API · 成本计算器",
+    "en": "API cost comparison",
+    "url": "https://modb-api.github.io/ai-api-cost-calculator/",
+    "description": "对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。",
+    "tutorial": "minimax-budget",
+    "models": [
+      "minimax-m3",
+      "minimax-m4"
+    ],
+    "related": [
+      "llm-blind-test",
+      "prompt-matrix"
+    ]
+  },
+  {
+    "id": "prompt-matrix",
+    "title": "提示词批量生成器 · Prompt Matrix",
+    "en": "Prompt variation matrix",
+    "url": "https://modb-api.github.io/prompt-matrix/",
+    "description": "把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。",
+    "tutorial": "image-typography",
+    "models": [
+      "gpt-image-2.6-flare",
+      "gpt-image-2.6-sunburst"
+    ],
+    "related": [
+      "nano-banana-api",
+      "llm-blind-test"
+    ]
+  },
+  {
+    "id": "llm-json-checker",
+    "title": "模型 JSON 输出检查器 · JSON Output Checker",
+    "en": "LLM JSON output checker",
+    "url": "https://modb-api.github.io/llm-json-checker/",
+    "description": "用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。",
+    "tutorial": "glm-json",
+    "models": [
+      "glm-5.2",
+      "glm-5.3"
+    ],
+    "related": [
+      "llm-sse-viewer",
+      "ai-coding-api-guide"
+    ]
+  },
+  {
+    "id": "llm-sse-viewer",
+    "title": "SSE 流式响应解析器 · LLM Stream Viewer",
+    "en": "SSE stream inspector",
+    "url": "https://modb-api.github.io/llm-sse-viewer/",
+    "description": "从已保存的 SSE 文本还原增量回答，按候选序号拆分输出，标注结束事件和异常数据。",
+    "tutorial": "gpt-protocols",
+    "models": [
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "related": [
+      "llm-json-checker",
+      "ai-coding-api-guide"
+    ]
+  },
+  {
+    "id": "srt-timing-editor",
+    "title": "SRT 字幕校时器 · Subtitle Timing Editor",
+    "en": "SRT subtitle timing editor",
+    "url": "https://modb-api.github.io/srt-timing-editor/",
+    "description": "批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。",
+    "tutorial": "asr-tts",
+    "models": [
+      "deepseek-asr",
+      "deepseek-tts"
+    ],
+    "related": [
+      "seedance-api",
+      "grok-imagine-api"
+    ]
+  },
+  {
+    "id": "llm-blind-test",
+    "title": "AI 模型回答盲测台 · Blind Pair Review",
+    "en": "Blind pair review",
+    "url": "https://modb-api.github.io/llm-blind-test/",
+    "description": "导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。",
+    "tutorial": "claude-reviews",
+    "models": [
+      "claude-sonnet-4-6",
+      "claude-opus-4-6"
+    ],
+    "related": [
+      "ai-api-cost-calculator",
+      "prompt-matrix"
+    ]
+  }
+]

@@ -1,6 +1,7 @@
 """Generate the GitHub handbook and a self-contained Pages site. Python 3.9+."""
 import argparse
-from recipes import TUTORIALS, LIVE, recipe, referral, export_tables
+from recipes import TUTORIALS, LIVE, recipe, referral, export_tables, DATE
+from resources import TOOLS, tool_md, tool_html, selection, export_resources
 import json
 import re
 import shutil
@@ -13,7 +14,9 @@ OUT = ROOT / 'docs'
 SITE_URL = ROOT / 'site-url.txt'
 CTA = 'https://modbapi.com/zh/?utm_source=github'
 DATA = json.loads((ROOT / 'data/models.json').read_text(encoding='utf-8'))
-DATE, MODELS = DATA['snapshot'], DATA['models']
+MODELS = DATA['models']
+LISTED = len(set(LIVE) & {m['id'] for m in MODELS})
+BY_SLUG = {m['id'].lower():m['category'] for m in MODELS}
 KIND = {
     'chat': ('对话与推理', '先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。'),
     'code': ('编程与代码审查', '补全、审查与跨文件重构需要不同的验证方式。用同一份代码和测试集，比较通过的用例、意外改动和需要人工返工的地方。'),
@@ -82,15 +85,16 @@ def markdown(base):
 {NOTICE}
 
 '''
+    intro += '\n[English](README.en.md) · [数据说明](docs/data-dictionary.txt) · [目录变化](docs/changes.json) · [全文](docs/llms-full.txt)\n' + tool_md(TOOLS) + '\n\n'
     if base:
         intro = intro.replace('[JSON 数据]', f'[在线筛选与对比]({base}) · [JSON 数据]')
-    intro += f"公开目录列出 {len(LIVE)} 项，另有 {len(MODELS)-len(LIVE)} 条历史记录。\n\n[能力与协议表](docs/capabilities.csv) · [价格记录](docs/prices.csv) · [如何记录延迟、质量与费用](BENCHMARK.md)\n\n## 实战教程与选型对比\n\n"
+    intro += f"已编写条目中，公开目录列出 {LISTED} 项，另有 {len(MODELS)-LISTED} 条历史记录。\n\n[能力与协议表](docs/capabilities.csv) · [价格记录](docs/prices.csv) · [如何记录延迟、质量与费用](BENCHMARK.md)\n\n## 实战教程与选型对比\n\n"
     for key, title, ids, lead, steps in TUTORIALS:
         intro += f'- [{title}](tutorials/{key}.md)\n'
         guide = f'[返回模型指南](../README.md)\n\n# {title}\n\n{lead}\n\n'
         guide += '\n\n'.join(f'## {heading}\n\n{step}' for heading,step in zip(['准备样本','执行对照','判读结果'], steps))
         guide += '\n\n'+' · '.join(f'[{mid}](../models/{mid}.md)' for mid in ids)
-        put(ROOT/'tutorials'/(key+'.md'), guide+f'\n\n[在 ModbAPI 核对可用性与价格]({referral(key,"tutorial")})')
+        put(ROOT/'tutorials'/(key+'.md'), guide+tool_md(selection(BY_SLUG[ids[0]], ids, key))+f'\n\n[在 ModbAPI 核对可用性与价格]({referral(key,"tutorial")})')
     intro += '\n## 按任务查找模型\n\n'
     intro += ' · '.join(f'[{t}](#{k})' for k,(t,_) in KIND.items())+'\n'
     for key,(label,tip) in KIND.items():
@@ -149,6 +153,7 @@ def markdown(base):
 {guides}
 
 **相关条目**：{links}
+{tool_md(selection(key, [slug(m)]))}
 
 [目录数据](../data/models.json) · {DATE}{ref}
 
@@ -177,6 +182,16 @@ def website(base):
     def page(file,title,desc,body,kind='CollectionPage'):
         url=base+file if base else (file or 'index.html')
         pages.append(url)
+        stem = file.removesuffix('.html')
+        items_for_page = TOOLS
+        if stem in BY_SLUG:
+            items_for_page = selection(BY_SLUG[stem], [stem])
+        elif stem.startswith('task-'):
+            items_for_page = selection(stem[5:])
+        elif stem.startswith('guide-'):
+            ids = next(ids for gid,_,ids,*_ in TUTORIALS if gid==stem[6:])
+            items_for_page = selection(BY_SLUG[ids[0]], ids, stem[6:])
+        body += tool_html(items_for_page)
         schema={'@context':'https://schema.org','@type':kind,'name':title,'description':desc,
                 'inLanguage':'zh-CN'}
         address = ''
@@ -188,13 +203,14 @@ def website(base):
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} | ModbAPI 模型指南</title><meta name="description" content="{esc(desc)}">
 {address}
-<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}">
+<meta property="og:locale" content="zh_CN"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="{'article' if kind=='TechArticle' else 'website'}">
 <link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
 <script type="application/ld+json">{structured}</script></head>
 <body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
 <a class="action" href="{esc(referral(next((m['id'] for m in MODELS if slug(m)+'.html'==file),file or 'index'),'header'))}">访问 ModbAPI ↗</a></header>
-<main>{body}</main><footer>ModbAPI　/　目录快照 {DATE}　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>{NOTICE}</p></footer></body></html>''')
+<main>{body}</main><footer>ModbAPI　/　目录快照 {DATE}　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>{NOTICE}</p></footer></body></html>''')
 
     tabs = ''.join(f'<a href="task-{k}.html">{t}</a>' for k,(t,_) in KIND.items())
     for key in ['',*KIND]:
@@ -259,6 +275,7 @@ def website(base):
     shutil.copyfile(ROOT/'data/models.json', OUT/'models.json')
     for asset in ['guide.css','guide.js']:
         shutil.copyfile(ROOT/'assets'/asset,OUT/asset)
+    export_resources(MODELS, OUT, base)
     print(f'{len(MODELS)} entries, {len(pages)} static HTML pages', base)
 
 
