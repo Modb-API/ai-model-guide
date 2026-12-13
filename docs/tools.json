@@ -162,6 +162,38 @@
         "ai-api-cost-calculator",
         "prompt-matrix"
       ]
+    },
+    {
+      "id": "ai-context-calculator",
+      "title": "上下文余量计算器",
+      "en": "Context window calculator",
+      "url": "https://modb-api.github.io/ai-context-calculator/",
+      "description": "规划多轮对话的 Token 预算，扣除系统提示、历史消息、工具结果和预留输出，计算剩余空间或需要删减的数量。",
+      "tutorial": "gpt-protocols",
+      "models": [
+        "gpt-6.2-sol",
+        "gpt-6.3-astra"
+      ],
+      "related": [
+        "ai-api-cost-calculator",
+        "llm-sse-viewer"
+      ]
+    },
+    {
+      "id": "ai-image-size-calculator",
+      "title": "图片尺寸与比例计算器",
+      "en": "Image size and aspect ratio calculator",
+      "url": "https://modb-api.github.io/ai-image-size-calculator/",
+      "description": "按目标宽高比计算居中裁切范围、损失面积和对齐后的输出尺寸，提前检查是否需要放大。",
+      "tutorial": "banana-light",
+      "models": [
+        "nano-banana-2",
+        "nano-banana-pro"
+      ],
+      "related": [
+        "nano-banana-api",
+        "prompt-matrix"
+      ]
     }
   ]
 }

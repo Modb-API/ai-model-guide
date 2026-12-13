@@ -7,10 +7,10 @@ from recipes import ROOT, TUTORIALS, LIVE, HISTORY, DATE, cost, referral
 TOOLS = json.loads((ROOT/'data/tools.json').read_text())
 BY_ID = {t['id']: t for t in TOOLS}
 TASKS = {
-    'chat': ('llm-blind-test', 'llm-sse-viewer', 'ai-api-cost-calculator'),
+    'chat': ('ai-context-calculator', 'llm-blind-test', 'ai-api-cost-calculator'),
     'vision': ('prompt-matrix', 'llm-json-checker'),
     'code': ('ai-coding-api-guide', 'llm-json-checker'),
-    'image': ('prompt-matrix', 'nano-banana-api', 'grok-imagine-api'),
+    'image': ('ai-image-size-calculator', 'prompt-matrix', 'nano-banana-api'),
     'video': ('seedance-api', 'grok-imagine-api', 'srt-timing-editor'),
     'audio': ('srt-timing-editor', 'ai-api-cost-calculator'),
     'tools': ('llm-json-checker', 'llm-blind-test'),

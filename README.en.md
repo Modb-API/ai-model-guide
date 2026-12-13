@@ -16,6 +16,8 @@ Explore 153 editorial entries including historical aliases. 100 were in the publ
 - [SSE stream inspector](https://modb-api.github.io/llm-sse-viewer/)
 - [SRT subtitle timing editor](https://modb-api.github.io/srt-timing-editor/)
 - [Blind pair review](https://modb-api.github.io/llm-blind-test/)
+- [Context window calculator](https://modb-api.github.io/ai-context-calculator/)
+- [Image size and aspect ratio calculator](https://modb-api.github.io/ai-image-size-calculator/)
 
 ## Data and tutorials
 
