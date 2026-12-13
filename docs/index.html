@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 模型选型指南 · API 与试用示例 | ModbAPI 模型指南</title><meta name="description" content="按任务查找 141 个模型和服务，比较接口、输入输出与试用方法。">
+
+<meta property="og:title" content="AI 模型选型指南 · API 与试用示例"><meta property="og:description" content="按任务查找 141 个模型和服务，比较接口、输入输出与试用方法。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "AI 模型选型指南 · API 与试用示例", "description": "按任务查找 141 个模型和服务，比较接口、输入输出与试用方法。", "inLanguage": "zh-CN"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github">访问 ModbAPI ↗</a></header>
+<main>
+<section class="hero"><small>AI MODEL GUIDE　 /　 2026-12-13</small><h1>AI 模型选型指南</h1><p>按任务查找 141 个模型和服务，比较接口、输入输出与试用方法。</p></section>
+<nav aria-label="按任务查看"><a aria-current="page" href="index.html">全部</a><a href="task-chat.html">对话与推理</a><a href="task-code.html">编程与代码审查</a><a href="task-vision.html">图文与视频理解</a><a href="task-image.html">图像生成与编辑</a><a href="task-video.html">视频生成</a><a href="task-audio.html">语音合成与转写</a><a href="task-tools.html">搜索与文档识别</a></nav>
+<div id="filters" hidden><input type="search" placeholder="搜索模型 ID、系列或任务" aria-label="搜索模型"><select aria-label="按系列筛选"><option value="">全部系列</option><option>Claude</option><option>Codex</option><option>DeepSeek</option><option>Doubao</option><option>GLM</option><option>GPT</option><option>Gemini</option><option>Grok</option><option>Kimi</option><option>MiMo</option><option>MiniMax</option><option>Nano Banana</option><option>Qwen</option><option>Seedance</option><option>Seedream</option></select><button id="clear">重置</button></div>
+<section id="compare" hidden><div class="line"><h2>模型对比</h2><button id="cancel">清空对比</button></div><div class="scroll"></div></section>
+<h2 id="count" aria-live="polite">141 个条目</h2><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;报告改写&quot;, &quot;选型说明&quot;: &quot;Claude Fable 5 可将长材料重组为面向不同读者的叙述，适合从同一份材料衍生多个版本。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-fable-5" data-cat="chat" data-series="Claude">
+<small>Claude　/　对话与推理</small>
+<h3><a href="claude-fable-5.html">claude-fable-5</a></h3><b>报告改写</b>
+<p>Claude Fable 5 可将长材料重组为面向不同读者的叙述，适合从同一份材料衍生多个版本。</p><div class="line"><a href="claude-fable-5.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-fable-5" aria-pressed="false" aria-label="对比 claude-fable-5">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;研究材料转演示稿&quot;, &quot;选型说明&quot;: &quot;Claude Fable 5.1 面向跨文档任务，可将表格和研究结论组织成演示大纲。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-fable-5-1" data-cat="chat" data-series="Claude">
+<small>Claude　/　对话与推理</small>
+<h3><a href="claude-fable-5-1.html">claude-fable-5-1</a></h3><b>研究材料转演示稿</b>
+<p>Claude Fable 5.1 面向跨文档任务，可将表格和研究结论组织成演示大纲。</p><div class="line"><a href="claude-fable-5-1.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-fable-5-1" aria-pressed="false" aria-label="对比 claude-fable-5-1">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;对话分类别名&quot;, &quot;选型说明&quot;: &quot;Claude Haiku 4.5 的短横线写法可用作日常对话标识，需与带日期的版本区分记录。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-haiku-4-5" data-cat="chat" data-series="Claude">
+<small>Claude　/　对话与推理</small>
+<h3><a href="claude-haiku-4-5.html">claude-haiku-4-5</a></h3><b>对话分类别名</b>
+<p>Claude Haiku 4.5 的短横线写法可用作日常对话标识，需与带日期的版本区分记录。</p><div class="line"><a href="claude-haiku-4-5.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-haiku-4-5" aria-pressed="false" aria-label="对比 claude-haiku-4-5">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;短回复基准&quot;, &quot;选型说明&quot;: &quot;Claude Haiku 4.5 的日期标识可用于复测客服短回复，把模型版本和提示词改动分开记录。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-haiku-4-5-20251001" data-cat="chat" data-series="Claude">
+<small>Claude　/　对话与推理</small>
+<h3><a href="claude-haiku-4-5-20251001.html">claude-haiku-4-5-20251001</a></h3><b>短回复基准</b>
+<p>Claude Haiku 4.5 的日期标识可用于复测客服短回复，把模型版本和提示词改动分开记录。</p><div class="line"><a href="claude-haiku-4-5-20251001.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-haiku-4-5-20251001" aria-pressed="false" aria-label="对比 claude-haiku-4-5-20251001">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;小数点命名兼容&quot;, &quot;选型说明&quot;: &quot;Claude Haiku 4.5 的小数点写法是单独的接入标识，调用时应按可用列表原样填写。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-haiku-4.5" data-cat="chat" data-series="Claude">
+<small>Claude　/　对话与推理</small>
+<h3><a href="claude-haiku-4.5.html">claude-haiku-4.5</a></h3><b>小数点命名兼容</b>
+<p>Claude Haiku 4.5 的小数点写法是单独的接入标识，调用时应按可用列表原样填写。</p><div class="line"><a href="claude-haiku-4.5.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-haiku-4.5" aria-pressed="false" aria-label="对比 claude-haiku-4.5">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;多轮客服对话&quot;, &quot;选型说明&quot;: &quot;Claude Haiku 5.5 在目录中用于对话与文本处理，可先测试多轮上下文中的偏好保留。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-haiku-5-5" data-cat="chat" data-series="Claude">
+<small>Claude　/　对话与推理</small>
+<h3><a href="claude-haiku-5-5.html">claude-haiku-5-5</a></h3><b>多轮客服对话</b>
+<p>Claude Haiku 5.5 在目录中用于对话与文本处理，可先测试多轮上下文中的偏好保留。</p><div class="line"><a href="claude-haiku-5-5.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-haiku-5-5" aria-pressed="false" aria-label="对比 claude-haiku-5-5">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;技术方案评估&quot;, &quot;选型说明&quot;: &quot;Claude Opus 4.5 的日期版本适合给复杂方案评审建立可复查的对照样本。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-opus-4-5-20251101" data-cat="chat" data-series="Claude">
+<small>Claude　/　对话与推理</small>
+<h3><a href="claude-opus-4-5-20251101.html">claude-opus-4-5-20251101</a></h3><b>技术方案评估</b>
+<p>Claude Opus 4.5 的日期版本适合给复杂方案评审建立可复查的对照样本。</p><div class="line"><a href="claude-opus-4-5-20251101.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-opus-4-5-20251101" aria-pressed="false" aria-label="对比 claude-opus-4-5-20251101">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;长文档核对&quot;, &quot;选型说明&quot;: &quot;Claude Opus 4.6 可用于对照跨章节的定义、例外条款和执行细则。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-opus-4-6" data-cat="chat" data-series="Claude">
+<small>Claude　/　对话与推理</small>
+<h3><a href="claude-opus-4-6.html">claude-opus-4-6</a></h3><b>长文档核对</b>
+<p>Claude Opus 4.6 可用于对照跨章节的定义、例外条款和执行细则。</p><div class="line"><a href="claude-opus-4-6.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-opus-4-6" aria-pressed="false" aria-label="对比 claude-opus-4-6">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;架构决策记录&quot;, &quot;选型说明&quot;: &quot;Claude Opus 4.7 侧重复杂推理，可把设计讨论整理成有依据的技术决策记录。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-opus-4-7" data-cat="chat" data-series="Claude">
+<small>Claude　/　对话与推理</small>
+<h3><a href="claude-opus-4-7.html">claude-opus-4-7</a></h3><b>架构决策记录</b>
+<p>Claude Opus 4.7 侧重复杂推理，可把设计讨论整理成有依据的技术决策记录。</p><div class="line"><a href="claude-opus-4-7.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-opus-4-7" aria-pressed="false" aria-label="对比 claude-opus-4-7">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;多阶段重构&quot;, &quot;选型说明&quot;: &quot;Claude Opus 4.8 适合将复杂代码变更拆成可独立验收的小步骤。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-opus-4-8" data-cat="code" data-series="Claude">
+<small>Claude　/　编程与代码审查</small>
+<h3><a href="claude-opus-4-8.html">claude-opus-4-8</a></h3><b>多阶段重构</b>
+<p>Claude Opus 4.8 适合将复杂代码变更拆成可独立验收的小步骤。</p><div class="line"><a href="claude-opus-4-8.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-opus-4-8" aria-pressed="false" aria-label="对比 claude-opus-4-8">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;跨团队项目规划&quot;, &quot;选型说明&quot;: &quot;Claude Opus 5 面向长任务，可交叉分析设计、实现与交付过程中的依赖。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-opus-5" data-cat="chat" data-series="Claude">
+<small>Claude　/　对话与推理</small>
+<h3><a href="claude-opus-5.html">claude-opus-5</a></h3><b>跨团队项目规划</b>
+<p>Claude Opus 5 面向长任务，可交叉分析设计、实现与交付过程中的依赖。</p><div class="line"><a href="claude-opus-5.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-opus-5" aria-pressed="false" aria-label="对比 claude-opus-5">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;大型工程重构&quot;, &quot;选型说明&quot;: &quot;Claude Opus 5.5 可用于长流程编程和系统级修改，适合分析跨包依赖与迁移风险。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-opus-5-5" data-cat="code" data-series="Claude">
+<small>Claude　/　编程与代码审查</small>
+<h3><a href="claude-opus-5-5.html">claude-opus-5-5</a></h3><b>大型工程重构</b>
+<p>Claude Opus 5.5 可用于长流程编程和系统级修改，适合分析跨包依赖与迁移风险。</p><div class="line"><a href="claude-opus-5-5.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-opus-5-5" aria-pressed="false" aria-label="对比 claude-opus-5-5">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;文档与代码同步&quot;, &quot;选型说明&quot;: &quot;Claude Sonnet 4.5 的日期标识适合对照代码修改更新文档示例。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-sonnet-4-5-20250929" data-cat="code" data-series="Claude">
+<small>Claude　/　编程与代码审查</small>
+<h3><a href="claude-sonnet-4-5-20250929.html">claude-sonnet-4-5-20250929</a></h3><b>文档与代码同步</b>
+<p>Claude Sonnet 4.5 的日期标识适合对照代码修改更新文档示例。</p><div class="line"><a href="claude-sonnet-4-5-20250929.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-sonnet-4-5-20250929" aria-pressed="false" aria-label="对比 claude-sonnet-4-5-20250929">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;前端组件改造&quot;, &quot;选型说明&quot;: &quot;Claude Sonnet 4.6 适合日常编程和技术写作，可同时处理组件改动与使用说明。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-sonnet-4-6" data-cat="code" data-series="Claude">
+<small>Claude　/　编程与代码审查</small>
+<h3><a href="claude-sonnet-4-6.html">claude-sonnet-4-6</a></h3><b>前端组件改造</b>
+<p>Claude Sonnet 4.6 适合日常编程和技术写作，可同时处理组件改动与使用说明。</p><div class="line"><a href="claude-sonnet-4-6.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-sonnet-4-6" aria-pressed="false" aria-label="对比 claude-sonnet-4-6">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;业务流程实现&quot;, &quot;选型说明&quot;: &quot;Claude Sonnet 5 可用于把产品流程转成接口设计与可执行测试。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-sonnet-5" data-cat="code" data-series="Claude">
+<small>Claude　/　编程与代码审查</small>
+<h3><a href="claude-sonnet-5.html">claude-sonnet-5</a></h3><b>业务流程实现</b>
+<p>Claude Sonnet 5 可用于把产品流程转成接口设计与可执行测试。</p><div class="line"><a href="claude-sonnet-5.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-sonnet-5" aria-pressed="false" aria-label="对比 claude-sonnet-5">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;变更审查&quot;, &quot;选型说明&quot;: &quot;Codex Auto Review 是代码审查用途的标识。适合围绕已有变更检查行为回归，输出可复现的问题。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="codex-auto-review" data-cat="code" data-series="Codex">
+<small>Codex　/　编程与代码审查</small>
+<h3><a href="codex-auto-review.html">codex-auto-review</a></h3><b>变更审查</b>
+<p>Codex Auto Review 是代码审查用途的标识。适合围绕已有变更检查行为回归，输出可复现的问题。</p><div class="line"><a href="codex-auto-review.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="codex-auto-review" aria-pressed="false" aria-label="对比 codex-auto-review">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;语音合成与转写&quot;, &quot;试用方向&quot;: &quot;录音转文字&quot;, &quot;选型说明&quot;: &quot;DeepSeek ASR 用于将录音转成文字。目录提及 PCM WAV 与 Ogg Opus，接入时应核对音频编码。&quot;, &quot;接口&quot;: &quot;/v1/tools/asr&quot;}" data-id="deepseek-asr" data-cat="audio" data-series="DeepSeek">
+<small>DeepSeek　/　语音合成与转写</small>
+<h3><a href="deepseek-asr.html">deepseek-asr</a></h3><b>录音转文字</b>
+<p>DeepSeek ASR 用于将录音转成文字。目录提及 PCM WAV 与 Ogg Opus，接入时应核对音频编码。</p><div class="line"><a href="deepseek-asr.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="deepseek-asr" aria-pressed="false" aria-label="对比 deepseek-asr">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;搜索与文档识别&quot;, &quot;试用方向&quot;: &quot;网页正文提取&quot;, &quot;选型说明&quot;: &quot;DeepSeek Fetch 接受已知网页地址，返回标题和 Markdown 正文。它适合获取指定页面，并不负责发现链接。&quot;, &quot;接口&quot;: &quot;/v1/tools/fetch&quot;}" data-id="deepseek-fetch" data-cat="tools" data-series="DeepSeek">
+<small>DeepSeek　/　搜索与文档识别</small>
+<h3><a href="deepseek-fetch.html">deepseek-fetch</a></h3><b>网页正文提取</b>
+<p>DeepSeek Fetch 接受已知网页地址，返回标题和 Markdown 正文。它适合获取指定页面，并不负责发现链接。</p><div class="line"><a href="deepseek-fetch.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="deepseek-fetch" aria-pressed="false" aria-label="对比 deepseek-fetch">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;通用对话别名&quot;, &quot;选型说明&quot;: &quot;DeepSeek Flash 在本次快照中指向 V4.1 Flash 1017。可用简短标识接入，在回归测试时另记实际版本。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions / /v1/responses / /v1/messages&quot;}" data-id="deepseek-flash" data-cat="vision" data-series="DeepSeek">
+<small>DeepSeek　/　图文与视频理解</small>
+<h3><a href="deepseek-flash.html">deepseek-flash</a></h3><b>通用对话别名</b>
+<p>DeepSeek Flash 在本次快照中指向 V4.1 Flash 1017。可用简短标识接入，在回归测试时另记实际版本。</p><div class="line"><a href="deepseek-flash.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="deepseek-flash" aria-pressed="false" aria-label="对比 deepseek-flash">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;搜索与文档识别&quot;, &quot;试用方向&quot;: &quot;版面文字识别&quot;, &quot;选型说明&quot;: &quot;DeepSeek OCR 可从文档或图片中提取文字与布局信息，适合扫描资料入库前的内容还原。&quot;, &quot;接口&quot;: &quot;/v1/tools/ocr&quot;}" data-id="deepseek-ocr" data-cat="tools" data-series="DeepSeek">
+<small>DeepSeek　/　搜索与文档识别</small>
+<h3><a href="deepseek-ocr.html">deepseek-ocr</a></h3><b>版面文字识别</b>
+<p>DeepSeek OCR 可从文档或图片中提取文字与布局信息，适合扫描资料入库前的内容还原。</p><div class="line"><a href="deepseek-ocr.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="deepseek-ocr" aria-pressed="false" aria-label="对比 deepseek-ocr">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;搜索与文档识别&quot;, &quot;试用方向&quot;: &quot;网页检索&quot;, &quot;选型说明&quot;: &quot;DeepSeek Search 根据检索词返回候选网页及摘要，适合先找出处，再按链接提取原文。&quot;, &quot;接口&quot;: &quot;/v1/tools/search&quot;}" data-id="deepseek-search" data-cat="tools" data-series="DeepSeek">
+<small>DeepSeek　/　搜索与文档识别</small>
+<h3><a href="deepseek-search.html">deepseek-search</a></h3><b>网页检索</b>
+<p>DeepSeek Search 根据检索词返回候选网页及摘要，适合先找出处，再按链接提取原文。</p><div class="line"><a href="deepseek-search.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="deepseek-search" aria-pressed="false" aria-label="对比 deepseek-search">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;语音合成与转写&quot;, &quot;输入&quot;: &quot;文本&quot;, &quot;输出&quot;: &quot;音频&quot;, &quot;试用方向&quot;: &quot;多语种语音合成&quot;, &quot;选型说明&quot;: &quot;DeepSeek TTS 把文字转换为音频，适合普通话、粤语与英语播报。与 ASR 的输入输出方向相反。&quot;, &quot;接口&quot;: &quot;/v1/tools/tts&quot;}" data-id="deepseek-tts" data-cat="audio" data-series="DeepSeek">
+<small>DeepSeek　/　语音合成与转写</small>
+<h3><a href="deepseek-tts.html">deepseek-tts</a></h3><b>多语种语音合成</b>
+<p>DeepSeek TTS 把文字转换为音频，适合普通话、粤语与英语播报。与 ASR 的输入输出方向相反。</p><div class="line"><a href="deepseek-tts.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="deepseek-tts" aria-pressed="false" aria-label="对比 deepseek-tts">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;多语言技术说明&quot;, &quot;选型说明&quot;: &quot;DeepSeek V3.2 适合将代码逻辑转成多语言说明，也可用来交叉检查示例与文档。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="deepseek-v3.2" data-cat="chat" data-series="DeepSeek">
+<small>DeepSeek　/　对话与推理</small>
+<h3><a href="deepseek-v3.2.html">deepseek-v3.2</a></h3><b>多语言技术说明</b>
+<p>DeepSeek V3.2 适合将代码逻辑转成多语言说明，也可用来交叉检查示例与文档。</p><div class="line"><a href="deepseek-v3.2.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="deepseek-v3.2" aria-pressed="false" aria-label="对比 deepseek-v3.2">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;客服工单分流&quot;, &quot;选型说明&quot;: &quot;DeepSeek V4 Flash 面向大量短请求。对于固定标签的工单分类，先验证边界样本，再考虑批量使用。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="deepseek-v4-flash" data-cat="chat" data-series="DeepSeek">
+<small>DeepSeek　/　对话与推理</small>
+<h3><a href="deepseek-v4-flash.html">deepseek-v4-flash</a></h3><b>客服工单分流</b>
+<p>DeepSeek V4 Flash 面向大量短请求。对于固定标签的工单分类，先验证边界样本，再考虑批量使用。</p><div class="line"><a href="deepseek-v4-flash.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="deepseek-v4-flash" aria-pressed="false" aria-label="对比 deepseek-v4-flash">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;检索结果摘要&quot;, &quot;选型说明&quot;: &quot;DeepSeek V4 Flash 0731 可用于批量处理检索片段。保留版本后缀便于追踪线上摘要差异。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="deepseek-v4-flash-0731" data-cat="chat" data-series="DeepSeek">
+<small>DeepSeek　/　对话与推理</small>
+<h3><a href="deepseek-v4-flash-0731.html">deepseek-v4-flash-0731</a></h3><b>检索结果摘要</b>
+<p>DeepSeek V4 Flash 0731 可用于批量处理检索片段。保留版本后缀便于追踪线上摘要差异。</p><div class="line"><a href="deepseek-v4-flash-0731.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="deepseek-v4-flash-0731" aria-pressed="false" aria-label="对比 deepseek-v4-flash-0731">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;多条件规划&quot;, &quot;选型说明&quot;: &quot;DeepSeek V4 Pro 偏向复杂推理和长文档分析，可将分散的限制整理成可验证的方案。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="deepseek-v4-pro" data-cat="chat" data-series="DeepSeek">
+<small>DeepSeek　/　对话与推理</small>
+<h3><a href="deepseek-v4-pro.html">deepseek-v4-pro</a></h3><b>多条件规划</b>
+<p>DeepSeek V4 Pro 偏向复杂推理和长文档分析，可将分散的限制整理成可验证的方案。</p><div class="line"><a href="deepseek-v4-pro.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="deepseek-v4-pro" aria-pressed="false" aria-label="对比 deepseek-v4-pro">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;固定版本回归&quot;, &quot;选型说明&quot;: &quot;DeepSeek V4 Pro 0813 是带版本后缀的推理标识，适合与不带后缀的路由对照测试结构化输出。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="deepseek-v4-pro-0813" data-cat="chat" data-series="DeepSeek">
+<small>DeepSeek　/　对话与推理</small>
+<h3><a href="deepseek-v4-pro-0813.html">deepseek-v4-pro-0813</a></h3><b>固定版本回归</b>
+<p>DeepSeek V4 Pro 0813 是带版本后缀的推理标识，适合与不带后缀的路由对照测试结构化输出。</p><div class="line"><a href="deepseek-v4-pro-0813.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="deepseek-v4-pro-0813" aria-pressed="false" aria-label="对比 deepseek-v4-pro-0813">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;系列别名对照&quot;, &quot;选型说明&quot;: &quot;DeepSeek V4.1 Flash 是系列标识，目录还列出 deepseek-flash 和带 1017 后缀的版本。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions / /v1/responses / /v1/messages&quot;}" data-id="deepseek-v4.1-flash" data-cat="chat" data-series="DeepSeek">
+<small>DeepSeek　/　对话与推理</small>
+<h3><a href="deepseek-v4.1-flash.html">deepseek-v4.1-flash</a></h3><b>系列别名对照</b>
+<p>DeepSeek V4.1 Flash 是系列标识，目录还列出 deepseek-flash 和带 1017 后缀的版本。</p><div class="line"><a href="deepseek-v4.1-flash.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="deepseek-v4.1-flash" aria-pressed="false" aria-label="对比 deepseek-v4.1-flash">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;图文版本回归&quot;, &quot;选型说明&quot;: &quot;DeepSeek V4.1 Flash 1017 是目录记录的具体版本，可作为图文抽取与工具选择的回归基准。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions / /v1/responses / /v1/messages&quot;}" data-id="deepseek-v4.1-flash-1017" data-cat="vision" data-series="DeepSeek">
+<small>DeepSeek　/　图文与视频理解</small>
+<h3><a href="deepseek-v4.1-flash-1017.html">deepseek-v4.1-flash-1017</a></h3><b>图文版本回归</b>
+<p>DeepSeek V4.1 Flash 1017 是目录记录的具体版本，可作为图文抽取与工具选择的回归基准。</p><div class="line"><a href="deepseek-v4.1-flash-1017.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="deepseek-v4.1-flash-1017" aria-pressed="false" aria-label="对比 deepseek-v4.1-flash-1017">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;带日期的豆包路由&quot;, &quot;选型说明&quot;: &quot;豆包 Seed 2.1 Pro 的短横线标识包含版本后缀 260628，适合在配置中明确记录所用名称。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="doubao-seed-2-1-pro-260628" data-cat="chat" data-series="Doubao">
+<small>Doubao　/　对话与推理</small>
+<h3><a href="doubao-seed-2-1-pro-260628.html">doubao-seed-2-1-pro-260628</a></h3><b>带日期的豆包路由</b>
+<p>豆包 Seed 2.1 Pro 的短横线标识包含版本后缀 260628，适合在配置中明确记录所用名称。</p><div class="line"><a href="doubao-seed-2-1-pro-260628.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="doubao-seed-2-1-pro-260628" aria-pressed="false" aria-label="对比 doubao-seed-2-1-pro-260628">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;企业代码维护&quot;, &quot;选型说明&quot;: &quot;豆包 Seed 2.0 Code 偏向软件开发，可辅助定位老项目中需要同步修改的调用方。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="doubao-seed-2.0-code" data-cat="code" data-series="Doubao">
+<small>Doubao　/　编程与代码审查</small>
+<h3><a href="doubao-seed-2.0-code.html">doubao-seed-2.0-code</a></h3><b>企业代码维护</b>
+<p>豆包 Seed 2.0 Code 偏向软件开发，可辅助定位老项目中需要同步修改的调用方。</p><div class="line"><a href="doubao-seed-2.0-code.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="doubao-seed-2.0-code" aria-pressed="false" aria-label="对比 doubao-seed-2.0-code">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;企业消息整理&quot;, &quot;选型说明&quot;: &quot;豆包 Seed 2.0 Lite 面向反复出现的办公任务，可用于会议记录和待办提取。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="doubao-seed-2.0-lite" data-cat="chat" data-series="Doubao">
+<small>Doubao　/　对话与推理</small>
+<h3><a href="doubao-seed-2.0-lite.html">Doubao-Seed-2.0-lite</a></h3><b>企业消息整理</b>
+<p>豆包 Seed 2.0 Lite 面向反复出现的办公任务，可用于会议记录和待办提取。</p><div class="line"><a href="doubao-seed-2.0-lite.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="doubao-seed-2.0-lite" aria-pressed="false" aria-label="对比 Doubao-Seed-2.0-lite">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;实时意图分类&quot;, &quot;选型说明&quot;: &quot;豆包 Seed 2.0 Mini 适合先做短句分类，再将不确定的请求交给人工或更复杂的流程。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="doubao-seed-2.0-mini" data-cat="chat" data-series="Doubao">
+<small>Doubao　/　对话与推理</small>
+<h3><a href="doubao-seed-2.0-mini.html">doubao-seed-2.0-mini</a></h3><b>实时意图分类</b>
+<p>豆包 Seed 2.0 Mini 适合先做短句分类，再将不确定的请求交给人工或更复杂的流程。</p><div class="line"><a href="doubao-seed-2.0-mini.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="doubao-seed-2.0-mini" aria-pressed="false" aria-label="对比 doubao-seed-2.0-mini">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;综合业务分析&quot;, &quot;选型说明&quot;: &quot;豆包 Seed 2.0 Pro 可用于把客户反馈整合成有优先级的产品建议。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="doubao-seed-2.0-pro" data-cat="chat" data-series="Doubao">
+<small>Doubao　/　对话与推理</small>
+<h3><a href="doubao-seed-2.0-pro.html">Doubao-Seed-2.0-pro</a></h3><b>综合业务分析</b>
+<p>豆包 Seed 2.0 Pro 可用于把客户反馈整合成有优先级的产品建议。</p><div class="line"><a href="doubao-seed-2.0-pro.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="doubao-seed-2.0-pro" aria-pressed="false" aria-label="对比 Doubao-Seed-2.0-pro">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;下划线路由核对&quot;, &quot;选型说明&quot;: &quot;豆包 Seed 2.1 Pro 另有全下划线写法。不要在配置导入时自动把它转成短横线。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="doubao_seed_2_1_pro_260628" data-cat="chat" data-series="Doubao">
+<small>Doubao　/　对话与推理</small>
+<h3><a href="doubao_seed_2_1_pro_260628.html">doubao_seed_2_1_pro_260628</a></h3><b>下划线路由核对</b>
+<p>豆包 Seed 2.1 Pro 另有全下划线写法。不要在配置导入时自动把它转成短横线。</p><div class="line"><a href="doubao_seed_2_1_pro_260628.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="doubao_seed_2_1_pro_260628" aria-pressed="false" aria-label="对比 doubao_seed_2_1_pro_260628">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;图片说明生成&quot;, &quot;选型说明&quot;: &quot;Gemini 2.5 Flash 可用于将图片中的主要信息转换成简洁文本。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-2.5-flash:generateContent&quot;}" data-id="gemini-2.5-flash" data-cat="vision" data-series="Gemini">
+<small>Gemini　/　图文与视频理解</small>
+<h3><a href="gemini-2.5-flash.html">gemini-2.5-flash</a></h3><b>图片说明生成</b>
+<p>Gemini 2.5 Flash 可用于将图片中的主要信息转换成简洁文本。</p><div class="line"><a href="gemini-2.5-flash.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-2.5-flash" aria-pressed="false" aria-label="对比 gemini-2.5-flash">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;图片&quot;, &quot;试用方向&quot;: &quot;局部改色&quot;, &quot;选型说明&quot;: &quot;Gemini 2.5 Flash Image 适合围绕一张参考图做局部编辑，如调整材质或颜色。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-2.5-flash-image:generateContent&quot;}" data-id="gemini-2.5-flash-image" data-cat="image" data-series="Gemini">
+<small>Gemini　/　图像生成与编辑</small>
+<h3><a href="gemini-2.5-flash-image.html">gemini-2.5-flash-image</a></h3><b>局部改色</b>
+<p>Gemini 2.5 Flash Image 适合围绕一张参考图做局部编辑，如调整材质或颜色。</p><div class="line"><a href="gemini-2.5-flash-image.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-2.5-flash-image" aria-pressed="false" aria-label="对比 gemini-2.5-flash-image">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;图片&quot;, &quot;试用方向&quot;: &quot;预览版编辑对照&quot;, &quot;选型说明&quot;: &quot;Gemini 2.5 Flash Image Preview 可用来与同系列无后缀标识比较局部修改效果。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-2.5-flash-image-preview:generateContent&quot;}" data-id="gemini-2.5-flash-image-preview" data-cat="image" data-series="Gemini">
+<small>Gemini　/　图像生成与编辑</small>
+<h3><a href="gemini-2.5-flash-image-preview.html">gemini-2.5-flash-image-preview</a></h3><b>预览版编辑对照</b>
+<p>Gemini 2.5 Flash Image Preview 可用来与同系列无后缀标识比较局部修改效果。</p><div class="line"><a href="gemini-2.5-flash-image-preview.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-2.5-flash-image-preview" aria-pressed="false" aria-label="对比 gemini-2.5-flash-image-preview">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;图文推导&quot;, &quot;选型说明&quot;: &quot;Gemini 2.5 Pro 适合联合分析复杂图示与文字约束，并给出可核查的解释。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-2.5-pro:generateContent&quot;}" data-id="gemini-2.5-pro" data-cat="vision" data-series="Gemini">
+<small>Gemini　/　图文与视频理解</small>
+<h3><a href="gemini-2.5-pro.html">gemini-2.5-pro</a></h3><b>图文推导</b>
+<p>Gemini 2.5 Pro 适合联合分析复杂图示与文字约束，并给出可核查的解释。</p><div class="line"><a href="gemini-2.5-pro.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-2.5-pro" aria-pressed="false" aria-label="对比 gemini-2.5-pro">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;多模态对话&quot;, &quot;选型说明&quot;: &quot;Gemini 3 Flash 是无预览后缀的接入标识，可用于围绕图片进行多轮追问。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3-flash:generateContent&quot;}" data-id="gemini-3-flash" data-cat="vision" data-series="Gemini">
+<small>Gemini　/　图文与视频理解</small>
+<h3><a href="gemini-3-flash.html">gemini-3-flash</a></h3><b>多模态对话</b>
+<p>Gemini 3 Flash 是无预览后缀的接入标识，可用于围绕图片进行多轮追问。</p><div class="line"><a href="gemini-3-flash.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3-flash" aria-pressed="false" aria-label="对比 gemini-3-flash">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;多媒体预览验证&quot;, &quot;选型说明&quot;: &quot;Gemini 3 Flash Preview 可用于尝试图像、音频和视频理解任务，适合提前检查输入兼容性。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3-flash-preview:generateContent&quot;}" data-id="gemini-3-flash-preview" data-cat="vision" data-series="Gemini">
+<small>Gemini　/　图文与视频理解</small>
+<h3><a href="gemini-3-flash-preview.html">gemini-3-flash-preview</a></h3><b>多媒体预览验证</b>
+<p>Gemini 3 Flash Preview 可用于尝试图像、音频和视频理解任务，适合提前检查输入兼容性。</p><div class="line"><a href="gemini-3-flash-preview.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3-flash-preview" aria-pressed="false" aria-label="对比 gemini-3-flash-preview">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本、图片&quot;, &quot;试用方向&quot;: &quot;视觉版式设计&quot;, &quot;选型说明&quot;: &quot;Gemini 3 Pro Image 是图像生成与编辑标识，也是本目录 Nano Banana Pro 的目标路径。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3-pro-image:generateContent&quot;}" data-id="gemini-3-pro-image" data-cat="image" data-series="Gemini">
+<small>Gemini　/　图像生成与编辑</small>
+<h3><a href="gemini-3-pro-image.html">gemini-3-pro-image</a></h3><b>视觉版式设计</b>
+<p>Gemini 3 Pro Image 是图像生成与编辑标识，也是本目录 Nano Banana Pro 的目标路径。</p><div class="line"><a href="gemini-3-pro-image.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3-pro-image" aria-pressed="false" aria-label="对比 gemini-3-pro-image">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;图片、文本&quot;, &quot;输出&quot;: &quot;图片&quot;, &quot;试用方向&quot;: &quot;海报打样&quot;, &quot;选型说明&quot;: &quot;Gemini 3 Pro Image Preview 可用于测试包含文字、产品和背景的复杂排版。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3-pro-image-preview:generateContent&quot;}" data-id="gemini-3-pro-image-preview" data-cat="image" data-series="Gemini">
+<small>Gemini　/　图像生成与编辑</small>
+<h3><a href="gemini-3-pro-image-preview.html">gemini-3-pro-image-preview</a></h3><b>海报打样</b>
+<p>Gemini 3 Pro Image Preview 可用于测试包含文字、产品和背景的复杂排版。</p><div class="line"><a href="gemini-3-pro-image-preview.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3-pro-image-preview" aria-pressed="false" aria-label="对比 gemini-3-pro-image-preview">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;复杂材料预览&quot;, &quot;选型说明&quot;: &quot;Gemini 3 Pro Preview 适合试验跨材料推理，需与名称中包含 Image 的图像生成路由区分。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3-pro-preview:generateContent&quot;}" data-id="gemini-3-pro-preview" data-cat="vision" data-series="Gemini">
+<small>Gemini　/　图文与视频理解</small>
+<h3><a href="gemini-3-pro-preview.html">gemini-3-pro-preview</a></h3><b>复杂材料预览</b>
+<p>Gemini 3 Pro Preview 适合试验跨材料推理，需与名称中包含 Image 的图像生成路由区分。</p><div class="line"><a href="gemini-3-pro-preview.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3-pro-preview" aria-pressed="false" aria-label="对比 gemini-3-pro-preview">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;图片&quot;, &quot;试用方向&quot;: &quot;系列插画&quot;, &quot;选型说明&quot;: &quot;Gemini 3.1 Flash Image 支持图像生成与编辑，适合同一主题的多轮迭代。目录中的 Nano Banana 2 也指向这一路径。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3.1-flash-image:generateContent&quot;}" data-id="gemini-3.1-flash-image" data-cat="image" data-series="Gemini">
+<small>Gemini　/　图像生成与编辑</small>
+<h3><a href="gemini-3.1-flash-image.html">gemini-3.1-flash-image</a></h3><b>系列插画</b>
+<p>Gemini 3.1 Flash Image 支持图像生成与编辑，适合同一主题的多轮迭代。目录中的 Nano Banana 2 也指向这一路径。</p><div class="line"><a href="gemini-3.1-flash-image.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3.1-flash-image" aria-pressed="false" aria-label="对比 gemini-3.1-flash-image">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;图片&quot;, &quot;试用方向&quot;: &quot;连续编辑测试&quot;, &quot;选型说明&quot;: &quot;Gemini 3.1 Flash Image Preview 是预览标识。连续编辑时可重点测试第二次修改是否覆盖第一次的结果。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3.1-flash-image-preview:generateContent&quot;}" data-id="gemini-3.1-flash-image-preview" data-cat="image" data-series="Gemini">
+<small>Gemini　/　图像生成与编辑</small>
+<h3><a href="gemini-3.1-flash-image-preview.html">gemini-3.1-flash-image-preview</a></h3><b>连续编辑测试</b>
+<p>Gemini 3.1 Flash Image Preview 是预览标识。连续编辑时可重点测试第二次修改是否覆盖第一次的结果。</p><div class="line"><a href="gemini-3.1-flash-image-preview.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3.1-flash-image-preview" aria-pressed="false" aria-label="对比 gemini-3.1-flash-image-preview">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;内容粗筛&quot;, &quot;选型说明&quot;: &quot;Gemini 3.1 Flash Lite 适合先从大量简短输入中筛出值得进一步分析的材料。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3.1-flash-lite:generateContent&quot;}" data-id="gemini-3.1-flash-lite" data-cat="chat" data-series="Gemini">
+<small>Gemini　/　对话与推理</small>
+<h3><a href="gemini-3.1-flash-lite.html">gemini-3.1-flash-lite</a></h3><b>内容粗筛</b>
+<p>Gemini 3.1 Flash Lite 适合先从大量简短输入中筛出值得进一步分析的材料。</p><div class="line"><a href="gemini-3.1-flash-lite.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3.1-flash-lite" aria-pressed="false" aria-label="对比 gemini-3.1-flash-lite">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;语音合成与转写&quot;, &quot;输入&quot;: &quot;文本&quot;, &quot;输出&quot;: &quot;音频&quot;, &quot;试用方向&quot;: &quot;旁白合成&quot;, &quot;选型说明&quot;: &quot;Gemini 3.1 Flash TTS Preview 是语音生成预览标识。它与普通 Flash 的文本输出用途不同。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3.1-flash-tts-preview:generateContent&quot;}" data-id="gemini-3.1-flash-tts-preview" data-cat="audio" data-series="Gemini">
+<small>Gemini　/　语音合成与转写</small>
+<h3><a href="gemini-3.1-flash-tts-preview.html">gemini-3.1-flash-tts-preview</a></h3><b>旁白合成</b>
+<p>Gemini 3.1 Flash TTS Preview 是语音生成预览标识。它与普通 Flash 的文本输出用途不同。</p><div class="line"><a href="gemini-3.1-flash-tts-preview.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3.1-flash-tts-preview" aria-pressed="false" aria-label="对比 gemini-3.1-flash-tts-preview">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;多模态研究预览&quot;, &quot;选型说明&quot;: &quot;Gemini 3.1 Pro Preview 适合试验复杂材料中的图文互证。预览标识应单独记录验证时间。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3.1-pro-preview:generateContent&quot;}" data-id="gemini-3.1-pro-preview" data-cat="vision" data-series="Gemini">
+<small>Gemini　/　图文与视频理解</small>
+<h3><a href="gemini-3.1-pro-preview.html">gemini-3.1-pro-preview</a></h3><b>多模态研究预览</b>
+<p>Gemini 3.1 Pro Preview 适合试验复杂材料中的图文互证。预览标识应单独记录验证时间。</p><div class="line"><a href="gemini-3.1-pro-preview.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3.1-pro-preview" aria-pressed="false" aria-label="对比 gemini-3.1-pro-preview">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;课程视频摘要&quot;, &quot;选型说明&quot;: &quot;Gemini 3.5 Flash 可用于多模态内容理解，适合把长课件拆成便于回看的小节。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3.5-flash:generateContent&quot;}" data-id="gemini-3.5-flash" data-cat="vision" data-series="Gemini">
+<small>Gemini　/　图文与视频理解</small>
+<h3><a href="gemini-3.5-flash.html">gemini-3.5-flash</a></h3><b>课程视频摘要</b>
+<p>Gemini 3.5 Flash 可用于多模态内容理解，适合把长课件拆成便于回看的小节。</p><div class="line"><a href="gemini-3.5-flash.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3.5-flash" aria-pressed="false" aria-label="对比 gemini-3.5-flash">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;大批量短问答&quot;, &quot;选型说明&quot;: &quot;Gemini 3.5 Flash Lite 偏向轻量任务，可作为高频 FAQ 路由的候选。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3.5-flash-lite:generateContent&quot;}" data-id="gemini-3.5-flash-lite" data-cat="chat" data-series="Gemini">
+<small>Gemini　/　对话与推理</small>
+<h3><a href="gemini-3.5-flash-lite.html">gemini-3.5-flash-lite</a></h3><b>大批量短问答</b>
+<p>Gemini 3.5 Flash Lite 偏向轻量任务，可作为高频 FAQ 路由的候选。</p><div class="line"><a href="gemini-3.5-flash-lite.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3.5-flash-lite" aria-pressed="false" aria-label="对比 gemini-3.5-flash-lite">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;批量摘要与归档&quot;, &quot;选型说明&quot;: &quot;Gemini 3.6 Flash 适合将不同长度的材料归为统一格式，便于后续检索。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3.6-flash:generateContent&quot;}" data-id="gemini-3.6-flash" data-cat="chat" data-series="Gemini">
+<small>Gemini　/　对话与推理</small>
+<h3><a href="gemini-3.6-flash.html">gemini-3.6-flash</a></h3><b>批量摘要与归档</b>
+<p>Gemini 3.6 Flash 适合将不同长度的材料归为统一格式，便于后续检索。</p><div class="line"><a href="gemini-3.6-flash.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3.6-flash" aria-pressed="false" aria-label="对比 gemini-3.6-flash">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;操作演示转文档&quot;, &quot;选型说明&quot;: &quot;Gemini 3.7 Flash 可将演示内容整理成操作指南，适合测试画面与文字的对应关系。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3.7-flash:generateContent&quot;}" data-id="gemini-3.7-flash" data-cat="vision" data-series="Gemini">
+<small>Gemini　/　图文与视频理解</small>
+<h3><a href="gemini-3.7-flash.html">gemini-3.7-flash</a></h3><b>操作演示转文档</b>
+<p>Gemini 3.7 Flash 可将演示内容整理成操作指南，适合测试画面与文字的对应关系。</p><div class="line"><a href="gemini-3.7-flash.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3.7-flash" aria-pressed="false" aria-label="对比 gemini-3.7-flash">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;多模态通用基线&quot;, &quot;选型说明&quot;: &quot;Gemini 3.8 Flash 是同系列多个推理档位的对照入口，适合先测日常任务再比较不同后缀。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3.8-flash:generateContent&quot;}" data-id="gemini-3.8-flash" data-cat="chat" data-series="Gemini">
+<small>Gemini　/　对话与推理</small>
+<h3><a href="gemini-3.8-flash.html">gemini-3.8-flash</a></h3><b>多模态通用基线</b>
+<p>Gemini 3.8 Flash 是同系列多个推理档位的对照入口，适合先测日常任务再比较不同后缀。</p><div class="line"><a href="gemini-3.8-flash.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3.8-flash" aria-pressed="false" aria-label="对比 gemini-3.8-flash">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;高强度推理对照&quot;, &quot;选型说明&quot;: &quot;Gemini 3.8 Flash High 面向多约束推理，可和 Medium 档比较额外耗时换来的准确率变化。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3.8-flash-high:generateContent&quot;}" data-id="gemini-3.8-flash-high" data-cat="chat" data-series="Gemini">
+<small>Gemini　/　对话与推理</small>
+<h3><a href="gemini-3.8-flash-high.html">gemini-3.8-flash-high</a></h3><b>高强度推理对照</b>
+<p>Gemini 3.8 Flash High 面向多约束推理，可和 Medium 档比较额外耗时换来的准确率变化。</p><div class="line"><a href="gemini-3.8-flash-high.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3.8-flash-high" aria-pressed="false" aria-label="对比 gemini-3.8-flash-high">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;低强度快速分类&quot;, &quot;选型说明&quot;: &quot;Gemini 3.8 Flash Low 适合先测短输入的响应速度，尤其是标签范围明确的请求。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3.8-flash-low:generateContent&quot;}" data-id="gemini-3.8-flash-low" data-cat="chat" data-series="Gemini">
+<small>Gemini　/　对话与推理</small>
+<h3><a href="gemini-3.8-flash-low.html">gemini-3.8-flash-low</a></h3><b>低强度快速分类</b>
+<p>Gemini 3.8 Flash Low 适合先测短输入的响应速度，尤其是标签范围明确的请求。</p><div class="line"><a href="gemini-3.8-flash-low.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3.8-flash-low" aria-pressed="false" aria-label="对比 gemini-3.8-flash-low">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;中档推理基线&quot;, &quot;选型说明&quot;: &quot;Gemini 3.8 Flash Medium 可用于需要少量推导的日常分析，作为 Low 和 High 的中间对照。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3.8-flash-medium:generateContent&quot;}" data-id="gemini-3.8-flash-medium" data-cat="chat" data-series="Gemini">
+<small>Gemini　/　对话与推理</small>
+<h3><a href="gemini-3.8-flash-medium.html">gemini-3.8-flash-medium</a></h3><b>中档推理基线</b>
+<p>Gemini 3.8 Flash Medium 可用于需要少量推导的日常分析，作为 Low 和 High 的中间对照。</p><div class="line"><a href="gemini-3.8-flash-medium.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3.8-flash-medium" aria-pressed="false" aria-label="对比 gemini-3.8-flash-medium">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;混合难度请求&quot;, &quot;选型说明&quot;: &quot;Gemini 3.8 Flash Tiered 是分级推理标识，适合在简单问答和复杂问题混合的队列中测试。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3.8-flash-tiered:generateContent&quot;}" data-id="gemini-3.8-flash-tiered" data-cat="chat" data-series="Gemini">
+<small>Gemini　/　对话与推理</small>
+<h3><a href="gemini-3.8-flash-tiered.html">gemini-3.8-flash-tiered</a></h3><b>混合难度请求</b>
+<p>Gemini 3.8 Flash Tiered 是分级推理标识，适合在简单问答和复杂问题混合的队列中测试。</p><div class="line"><a href="gemini-3.8-flash-tiered.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3.8-flash-tiered" aria-pressed="false" aria-label="对比 gemini-3.8-flash-tiered">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;项目文档问答&quot;, &quot;选型说明&quot;: &quot;Gemini 4 Argon 可用于跨文档问答与编程辅助，适合从变更记录追溯功能演进。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-4-argon:generateContent&quot;}" data-id="gemini-4-argon" data-cat="chat" data-series="Gemini">
+<small>Gemini　/　对话与推理</small>
+<h3><a href="gemini-4-argon.html">gemini-4-argon</a></h3><b>项目文档问答</b>
+<p>Gemini 4 Argon 可用于跨文档问答与编程辅助，适合从变更记录追溯功能演进。</p><div class="line"><a href="gemini-4-argon.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-4-argon" aria-pressed="false" aria-label="对比 gemini-4-argon">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;编辑与写作&quot;, &quot;选型说明&quot;: &quot;Gemini 4 Carbon 适用于文档处理和内容创作，可用来统一多位作者的写作风格。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-4-carbon:generateContent&quot;}" data-id="gemini-4-carbon" data-cat="chat" data-series="Gemini">
+<small>Gemini　/　对话与推理</small>
+<h3><a href="gemini-4-carbon.html">gemini-4-carbon</a></h3><b>编辑与写作</b>
+<p>Gemini 4 Carbon 适用于文档处理和内容创作，可用来统一多位作者的写作风格。</p><div class="line"><a href="gemini-4-carbon.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-4-carbon" aria-pressed="false" aria-label="对比 gemini-4-carbon">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;通用工具编排&quot;, &quot;选型说明&quot;: &quot;Gemini 4 Hydrogen 是系列基础标识，可用来建立对话、编程和任务规划的对照结果。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-4-hydrogen:generateContent&quot;}" data-id="gemini-4-hydrogen" data-cat="chat" data-series="Gemini">
+<small>Gemini　/　对话与推理</small>
+<h3><a href="gemini-4-hydrogen.html">gemini-4-hydrogen</a></h3><b>通用工具编排</b>
+<p>Gemini 4 Hydrogen 是系列基础标识，可用来建立对话、编程和任务规划的对照结果。</p><div class="line"><a href="gemini-4-hydrogen.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-4-hydrogen" aria-pressed="false" aria-label="对比 gemini-4-hydrogen">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;复杂依赖判断&quot;, &quot;选型说明&quot;: &quot;Gemini 4 Hydrogen High 适合需要多步推理的工程决策，可用于梳理复杂依赖图。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-4-hydrogen-high:generateContent&quot;}" data-id="gemini-4-hydrogen-high" data-cat="chat" data-series="Gemini">
+<small>Gemini　/　对话与推理</small>
+<h3><a href="gemini-4-hydrogen-high.html">gemini-4-hydrogen-high</a></h3><b>复杂依赖判断</b>
+<p>Gemini 4 Hydrogen High 适合需要多步推理的工程决策，可用于梳理复杂依赖图。</p><div class="line"><a href="gemini-4-hydrogen-high.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-4-hydrogen-high" aria-pressed="false" aria-label="对比 gemini-4-hydrogen-high">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;轻量办公处理&quot;, &quot;选型说明&quot;: &quot;Gemini 4 Hydrogen Low 适合短文本的快速处理，例如在固定模板内改写日程提醒。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-4-hydrogen-low:generateContent&quot;}" data-id="gemini-4-hydrogen-low" data-cat="chat" data-series="Gemini">
+<small>Gemini　/　对话与推理</small>
+<h3><a href="gemini-4-hydrogen-low.html">gemini-4-hydrogen-low</a></h3><b>轻量办公处理</b>
+<p>Gemini 4 Hydrogen Low 适合短文本的快速处理，例如在固定模板内改写日程提醒。</p><div class="line"><a href="gemini-4-hydrogen-low.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-4-hydrogen-low" aria-pressed="false" aria-label="对比 gemini-4-hydrogen-low">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;中等难度决策&quot;, &quot;选型说明&quot;: &quot;Gemini 4 Hydrogen Medium 可用于在多个候选方案间按明确权重打分。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-4-hydrogen-medium:generateContent&quot;}" data-id="gemini-4-hydrogen-medium" data-cat="chat" data-series="Gemini">
+<small>Gemini　/　对话与推理</small>
+<h3><a href="gemini-4-hydrogen-medium.html">gemini-4-hydrogen-medium</a></h3><b>中等难度决策</b>
+<p>Gemini 4 Hydrogen Medium 可用于在多个候选方案间按明确权重打分。</p><div class="line"><a href="gemini-4-hydrogen-medium.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-4-hydrogen-medium" aria-pressed="false" aria-label="对比 gemini-4-hydrogen-medium">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;联网资料核对&quot;, &quot;选型说明&quot;: &quot;Gemini 4 Hydrogen Sonar 是目录标注的联网检索版本，适合需要从公开网页核查来源的任务。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-4-hydrogen-sonar:generateContent&quot;}" data-id="gemini-4-hydrogen-sonar" data-cat="chat" data-series="Gemini">
+<small>Gemini　/　对话与推理</small>
+<h3><a href="gemini-4-hydrogen-sonar.html">gemini-4-hydrogen-sonar</a></h3><b>联网资料核对</b>
+<p>Gemini 4 Hydrogen Sonar 是目录标注的联网检索版本，适合需要从公开网页核查来源的任务。</p><div class="line"><a href="gemini-4-hydrogen-sonar.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-4-hydrogen-sonar" aria-pressed="false" aria-label="对比 gemini-4-hydrogen-sonar">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;分级长流程推理&quot;, &quot;选型说明&quot;: &quot;Gemini 4 Hydrogen Tiered High 可用于难度随阶段变化的代理任务，适合观察工作量如何分布。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-4-hydrogen-tiered-high:generateContent&quot;}" data-id="gemini-4-hydrogen-tiered-high" data-cat="chat" data-series="Gemini">
+<small>Gemini　/　对话与推理</small>
+<h3><a href="gemini-4-hydrogen-tiered-high.html">gemini-4-hydrogen-tiered-high</a></h3><b>分级长流程推理</b>
+<p>Gemini 4 Hydrogen Tiered High 可用于难度随阶段变化的代理任务，适合观察工作量如何分布。</p><div class="line"><a href="gemini-4-hydrogen-tiered-high.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-4-hydrogen-tiered-high" aria-pressed="false" aria-label="对比 gemini-4-hydrogen-tiered-high">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;分级数学推理&quot;, &quot;选型说明&quot;: &quot;Gemini 4 Hydrogen Tiered XHigh 面向高难度推理，可用于测试简单子题与复杂证明混合的题组。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-4-hydrogen-tiered-xhigh:generateContent&quot;}" data-id="gemini-4-hydrogen-tiered-xhigh" data-cat="chat" data-series="Gemini">
+<small>Gemini　/　对话与推理</small>
+<h3><a href="gemini-4-hydrogen-tiered-xhigh.html">gemini-4-hydrogen-tiered-xhigh</a></h3><b>分级数学推理</b>
+<p>Gemini 4 Hydrogen Tiered XHigh 面向高难度推理，可用于测试简单子题与复杂证明混合的题组。</p><div class="line"><a href="gemini-4-hydrogen-tiered-xhigh.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-4-hydrogen-tiered-xhigh" aria-pressed="false" aria-label="对比 gemini-4-hydrogen-tiered-xhigh">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;高难度反例搜索&quot;, &quot;选型说明&quot;: &quot;Gemini 4 Hydrogen XHigh 是高推理强度标识，适合需要完整论证或寻找反例的任务。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-4-hydrogen-xhigh:generateContent&quot;}" data-id="gemini-4-hydrogen-xhigh" data-cat="chat" data-series="Gemini">
+<small>Gemini　/　对话与推理</small>
+<h3><a href="gemini-4-hydrogen-xhigh.html">gemini-4-hydrogen-xhigh</a></h3><b>高难度反例搜索</b>
+<p>Gemini 4 Hydrogen XHigh 是高推理强度标识，适合需要完整论证或寻找反例的任务。</p><div class="line"><a href="gemini-4-hydrogen-xhigh.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-4-hydrogen-xhigh" aria-pressed="false" aria-label="对比 gemini-4-hydrogen-xhigh">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;通用分析与创作&quot;, &quot;选型说明&quot;: &quot;Gemini 4 Neon 可以作为同系列基准，用一份材料同时测试事实提取与文字表达。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-4-neon:generateContent&quot;}" data-id="gemini-4-neon" data-cat="chat" data-series="Gemini">
+<small>Gemini　/　对话与推理</small>
+<h3><a href="gemini-4-neon.html">gemini-4-neon</a></h3><b>通用分析与创作</b>
+<p>Gemini 4 Neon 可以作为同系列基准，用一份材料同时测试事实提取与文字表达。</p><div class="line"><a href="gemini-4-neon.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-4-neon" aria-pressed="false" aria-label="对比 gemini-4-neon">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;复杂代码分析&quot;, &quot;选型说明&quot;: &quot;Gemini 4 Neon High 面向推理密集的编程问题，可用于分析异步任务中的执行顺序。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-4-neon-high:generateContent&quot;}" data-id="gemini-4-neon-high" data-cat="code" data-series="Gemini">
+<small>Gemini　/　编程与代码审查</small>
+<h3><a href="gemini-4-neon-high.html">gemini-4-neon-high</a></h3><b>复杂代码分析</b>
+<p>Gemini 4 Neon High 面向推理密集的编程问题，可用于分析异步任务中的执行顺序。</p><div class="line"><a href="gemini-4-neon-high.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-4-neon-high" aria-pressed="false" aria-label="对比 gemini-4-neon-high">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;高频短文整理&quot;, &quot;选型说明&quot;: &quot;Gemini 4 Neon Low 偏向响应速度，可用于把短文本整理成便于检索的统一格式。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-4-neon-low:generateContent&quot;}" data-id="gemini-4-neon-low" data-cat="chat" data-series="Gemini">
+<small>Gemini　/　对话与推理</small>
+<h3><a href="gemini-4-neon-low.html">gemini-4-neon-low</a></h3><b>高频短文整理</b>
+<p>Gemini 4 Neon Low 偏向响应速度，可用于把短文本整理成便于检索的统一格式。</p><div class="line"><a href="gemini-4-neon-low.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-4-neon-low" aria-pressed="false" aria-label="对比 gemini-4-neon-low">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;数据解释&quot;, &quot;选型说明&quot;: &quot;Gemini 4 Neon Medium 可用来解释需要简单计算的业务指标，适合把计算过程与结论分别验收。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-4-neon-medium:generateContent&quot;}" data-id="gemini-4-neon-medium" data-cat="chat" data-series="Gemini">
+<small>Gemini　/　对话与推理</small>
+<h3><a href="gemini-4-neon-medium.html">gemini-4-neon-medium</a></h3><b>数据解释</b>
+<p>Gemini 4 Neon Medium 可用来解释需要简单计算的业务指标，适合把计算过程与结论分别验收。</p><div class="line"><a href="gemini-4-neon-medium.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-4-neon-medium" aria-pressed="false" aria-label="对比 gemini-4-neon-medium">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;深度方案验证&quot;, &quot;选型说明&quot;: &quot;Gemini 4 Neon XHigh 可用于高复杂度系统设计中的极端情况分析。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-4-neon-xhigh:generateContent&quot;}" data-id="gemini-4-neon-xhigh" data-cat="chat" data-series="Gemini">
+<small>Gemini　/　对话与推理</small>
+<h3><a href="gemini-4-neon-xhigh.html">gemini-4-neon-xhigh</a></h3><b>深度方案验证</b>
+<p>Gemini 4 Neon XHigh 可用于高复杂度系统设计中的极端情况分析。</p><div class="line"><a href="gemini-4-neon-xhigh.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-4-neon-xhigh" aria-pressed="false" aria-label="对比 gemini-4-neon-xhigh">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;滚动别名监测&quot;, &quot;选型说明&quot;: &quot;Gemini Flash Lite Latest 是可变别名。对输出格式敏感的业务应保留一组固定样本，便于发现映射变化。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-flash-lite-latest:generateContent&quot;}" data-id="gemini-flash-lite-latest" data-cat="chat" data-series="Gemini">
+<small>Gemini　/　对话与推理</small>
+<h3><a href="gemini-flash-lite-latest.html">gemini-flash-lite-latest</a></h3><b>滚动别名监测</b>
+<p>Gemini Flash Lite Latest 是可变别名。对输出格式敏感的业务应保留一组固定样本，便于发现映射变化。</p><div class="line"><a href="gemini-flash-lite-latest.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-flash-lite-latest" aria-pressed="false" aria-label="对比 gemini-flash-lite-latest">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;图片&quot;, &quot;试用方向&quot;: &quot;多轮参考图编辑&quot;, &quot;选型说明&quot;: &quot;Gemini Nano Banana 2.1 是图像编辑路由，目录中的 nano-banana-2.1 指向同一接口路径。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-nano-banana-2.1:generateContent&quot;}" data-id="gemini-nano-banana-2.1" data-cat="image" data-series="Gemini">
+<small>Gemini　/　图像生成与编辑</small>
+<h3><a href="gemini-nano-banana-2.1.html">gemini-nano-banana-2.1</a></h3><b>多轮参考图编辑</b>
+<p>Gemini Nano Banana 2.1 是图像编辑路由，目录中的 nano-banana-2.1 指向同一接口路径。</p><div class="line"><a href="gemini-nano-banana-2.1.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-nano-banana-2.1" aria-pressed="false" aria-label="对比 gemini-nano-banana-2.1">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;跨模块开发&quot;, &quot;选型说明&quot;: &quot;GLM 5.0 侧重多步骤工程任务，可以先梳理模块依赖，再根据依赖安排修改顺序。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="glm-5.0" data-cat="code" data-series="GLM">
+<small>GLM　/　编程与代码审查</small>
+<h3><a href="glm-5.0.html">GLM-5.0</a></h3><b>跨模块开发</b>
+<p>GLM 5.0 侧重多步骤工程任务，可以先梳理模块依赖，再根据依赖安排修改顺序。</p><div class="line"><a href="glm-5.0.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="glm-5.0" aria-pressed="false" aria-label="对比 GLM-5.0">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;大型项目迁移&quot;, &quot;选型说明&quot;: &quot;GLM 5.2 面向长上下文开发，适合对照多份接口规范拆解迁移任务。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="glm-5.2" data-cat="code" data-series="GLM">
+<small>GLM　/　编程与代码审查</small>
+<h3><a href="glm-5.2.html">glm-5.2</a></h3><b>大型项目迁移</b>
+<p>GLM 5.2 面向长上下文开发，适合对照多份接口规范拆解迁移任务。</p><div class="line"><a href="glm-5.2.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="glm-5.2" aria-pressed="false" aria-label="对比 glm-5.2">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;控制推理篇幅&quot;, &quot;选型说明&quot;: &quot;GLM 5.3 的目录说明提到思考长度控制。可用约束较多、答案明确的问题比较不同设置。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="glm-5.3" data-cat="chat" data-series="GLM">
+<small>GLM　/　对话与推理</small>
+<h3><a href="glm-5.3.html">glm-5.3</a></h3><b>控制推理篇幅</b>
+<p>GLM 5.3 的目录说明提到思考长度控制。可用约束较多、答案明确的问题比较不同设置。</p><div class="line"><a href="glm-5.3.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="glm-5.3" aria-pressed="false" aria-label="对比 glm-5.3">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;试用方向&quot;: &quot;多模态文件整理&quot;, &quot;选型说明&quot;: &quot;GLM 5.3 Flash 面向图文、视频和文件理解，适合整理跨格式资料中的共同信息。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="glm-5.3-flash" data-cat="vision" data-series="GLM">
+<small>GLM　/　图文与视频理解</small>
+<h3><a href="glm-5.3-flash.html">glm-5.3-flash</a></h3><b>多模态文件整理</b>
+<p>GLM 5.3 Flash 面向图文、视频和文件理解，适合整理跨格式资料中的共同信息。</p><div class="line"><a href="glm-5.3-flash.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="glm-5.3-flash" aria-pressed="false" aria-label="对比 glm-5.3-flash">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;界面截图分析&quot;, &quot;选型说明&quot;: &quot;GLM 5V Turbo 面向图文理解，可把界面截图中的异常整理成可沟通的缺陷描述。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="glm-5v-turbo" data-cat="vision" data-series="GLM">
+<small>GLM　/　图文与视频理解</small>
+<h3><a href="glm-5v-turbo.html">glm-5v-turbo</a></h3><b>界面截图分析</b>
+<p>GLM 5V Turbo 面向图文理解，可把界面截图中的异常整理成可沟通的缺陷描述。</p><div class="line"><a href="glm-5v-turbo.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="glm-5v-turbo" aria-pressed="false" aria-label="对比 glm-5v-turbo">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;试用方向&quot;: &quot;图表问答&quot;, &quot;选型说明&quot;: &quot;GLM4.6V 面向视觉理解，可把截图中的布局和数据放在同一次问答里分析。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="glm4.6v" data-cat="vision" data-series="GLM">
+<small>GLM　/　图文与视频理解</small>
+<h3><a href="glm4.6v.html">GLM4.6V</a></h3><b>图表问答</b>
+<p>GLM4.6V 面向视觉理解，可把截图中的布局和数据放在同一次问答里分析。</p><div class="line"><a href="glm4.6v.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="glm4.6v" aria-pressed="false" aria-label="对比 GLM4.6V">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;编辑器短迭代&quot;, &quot;选型说明&quot;: &quot;GPT 5.3 Codex Spark 面向频繁的小步编程交互，适合补全短函数或局部修改。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="gpt-5.3-codex-spark" data-cat="code" data-series="GPT">
+<small>GPT　/　编程与代码审查</small>
+<h3><a href="gpt-5.3-codex-spark.html">gpt-5.3-codex-spark</a></h3><b>编辑器短迭代</b>
+<p>GPT 5.3 Codex Spark 面向频繁的小步编程交互，适合补全短函数或局部修改。</p><div class="line"><a href="gpt-5.3-codex-spark.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-5.3-codex-spark" aria-pressed="false" aria-label="对比 gpt-5.3-codex-spark">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;数据分析脚本&quot;, &quot;选型说明&quot;: &quot;GPT 5.4 可将自然语言规则转换成分析代码，适合同时需要解释和实现的任务。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="gpt-5.4" data-cat="chat" data-series="GPT">
+<small>GPT　/　对话与推理</small>
+<h3><a href="gpt-5.4.html">gpt-5.4</a></h3><b>数据分析脚本</b>
+<p>GPT 5.4 可将自然语言规则转换成分析代码，适合同时需要解释和实现的任务。</p><div class="line"><a href="gpt-5.4.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-5.4" aria-pressed="false" aria-label="对比 gpt-5.4">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;短文本抽取&quot;, &quot;选型说明&quot;: &quot;GPT 5.4 Mini 面向日常高频任务，可将非结构化消息转换成紧凑的字段集合。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="gpt-5.4-mini" data-cat="chat" data-series="GPT">
+<small>GPT　/　对话与推理</small>
+<h3><a href="gpt-5.4-mini.html">gpt-5.4-mini</a></h3><b>短文本抽取</b>
+<p>GPT 5.4 Mini 面向日常高频任务，可将非结构化消息转换成紧凑的字段集合。</p><div class="line"><a href="gpt-5.4-mini.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-5.4-mini" aria-pressed="false" aria-label="对比 gpt-5.4-mini">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;标签规范化&quot;, &quot;选型说明&quot;: &quot;GPT 5.4 OpenAI Compact 是适合做短输入批处理的目录标识，适用于将同义标签映射到统一词表。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="gpt-5.4-openai-compact" data-cat="chat" data-series="GPT">
+<small>GPT　/　对话与推理</small>
+<h3><a href="gpt-5.4-openai-compact.html">gpt-5.4-openai-compact</a></h3><b>标签规范化</b>
+<p>GPT 5.4 OpenAI Compact 是适合做短输入批处理的目录标识，适用于将同义标签映射到统一词表。</p><div class="line"><a href="gpt-5.4-openai-compact.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-5.4-openai-compact" aria-pressed="false" aria-label="对比 gpt-5.4-openai-compact">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;产品需求评审&quot;, &quot;选型说明&quot;: &quot;GPT 5.5 适合把产品约束、代码影响和测试建议放在一次评审中分析。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="gpt-5.5" data-cat="chat" data-series="GPT">
+<small>GPT　/　对话与推理</small>
+<h3><a href="gpt-5.5.html">gpt-5.5</a></h3><b>产品需求评审</b>
+<p>GPT 5.5 适合把产品约束、代码影响和测试建议放在一次评审中分析。</p><div class="line"><a href="gpt-5.5.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-5.5" aria-pressed="false" aria-label="对比 gpt-5.5">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;批量内容改写&quot;, &quot;选型说明&quot;: &quot;GPT 5.5 OpenAI Compact 面向重复调用，可用于在限定字数内压缩通知并保留关键信息。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="gpt-5.5-openai-compact" data-cat="chat" data-series="GPT">
+<small>GPT　/　对话与推理</small>
+<h3><a href="gpt-5.5-openai-compact.html">gpt-5.5-openai-compact</a></h3><b>批量内容改写</b>
+<p>GPT 5.5 OpenAI Compact 面向重复调用，可用于在限定字数内压缩通知并保留关键信息。</p><div class="line"><a href="gpt-5.5-openai-compact.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-5.5-openai-compact" aria-pressed="false" aria-label="对比 gpt-5.5-openai-compact">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;推理与校验&quot;, &quot;选型说明&quot;: &quot;GPT 5.6 Sol 可用于需要交叉验证的专业分析，尤其适合比较多个候选解的约束条件。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="gpt-5.6-sol" data-cat="chat" data-series="GPT">
+<small>GPT　/　对话与推理</small>
+<h3><a href="gpt-5.6-sol.html">gpt-5.6-sol</a></h3><b>推理与校验</b>
+<p>GPT 5.6 Sol 可用于需要交叉验证的专业分析，尤其适合比较多个候选解的约束条件。</p><div class="line"><a href="gpt-5.6-sol.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-5.6-sol" aria-pressed="false" aria-label="对比 gpt-5.6-sol">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;多步骤项目交付&quot;, &quot;选型说明&quot;: &quot;GPT 6 Astra 可围绕同一需求展开设计、实现和验证，适合需要持续维护上下文的工程任务。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="gpt-6-astra" data-cat="code" data-series="GPT">
+<small>GPT　/　编程与代码审查</small>
+<h3><a href="gpt-6-astra.html">gpt-6-astra</a></h3><b>多步骤项目交付</b>
+<p>GPT 6 Astra 可围绕同一需求展开设计、实现和验证，适合需要持续维护上下文的工程任务。</p><div class="line"><a href="gpt-6-astra.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-6-astra" aria-pressed="false" aria-label="对比 gpt-6-astra">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;日常工作助理&quot;, &quot;选型说明&quot;: &quot;GPT 6 Sol 可处理对话、代码与文档，适合在一次交互中把会议记录转成工作安排。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="gpt-6-sol" data-cat="chat" data-series="GPT">
+<small>GPT　/　对话与推理</small>
+<h3><a href="gpt-6-sol.html">gpt-6-sol</a></h3><b>日常工作助理</b>
+<p>GPT 6 Sol 可处理对话、代码与文档，适合在一次交互中把会议记录转成工作安排。</p><div class="line"><a href="gpt-6-sol.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-6-sol" aria-pressed="false" aria-label="对比 gpt-6-sol">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;工具任务编排&quot;, &quot;选型说明&quot;: &quot;GPT 6.1 Sol 可用来拆分文档处理、编程和智能代理任务，适合给每一步定义输入输出。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="gpt-6.1-sol" data-cat="chat" data-series="GPT">
+<small>GPT　/　对话与推理</small>
+<h3><a href="gpt-6.1-sol.html">gpt-6.1-sol</a></h3><b>工具任务编排</b>
+<p>GPT 6.1 Sol 可用来拆分文档处理、编程和智能代理任务，适合给每一步定义输入输出。</p><div class="line"><a href="gpt-6.1-sol.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-6.1-sol" aria-pressed="false" aria-label="对比 gpt-6.1-sol">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;端到端功能修改&quot;, &quot;选型说明&quot;: &quot;GPT 6.2 Astra 适合结合设计稿和现有代码完成多阶段修改，可先要求列出可检查的验收点。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions / /v1/responses&quot;}" data-id="gpt-6.2-astra" data-cat="code" data-series="GPT">
+<small>GPT　/　编程与代码审查</small>
+<h3><a href="gpt-6.2-astra.html">gpt-6.2-astra</a></h3><b>端到端功能修改</b>
+<p>GPT 6.2 Astra 适合结合设计稿和现有代码完成多阶段修改，可先要求列出可检查的验收点。</p><div class="line"><a href="gpt-6.2-astra.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-6.2-astra" aria-pressed="false" aria-label="对比 gpt-6.2-astra">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;图文办公流程&quot;, &quot;选型说明&quot;: &quot;GPT 6.2 Sol 可处理文本和图片，目录同时列出 Chat Completions 与 Responses 两种接口。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions / /v1/responses&quot;}" data-id="gpt-6.2-sol" data-cat="vision" data-series="GPT">
+<small>GPT　/　图文与视频理解</small>
+<h3><a href="gpt-6.2-sol.html">gpt-6.2-sol</a></h3><b>图文办公流程</b>
+<p>GPT 6.2 Sol 可处理文本和图片，目录同时列出 Chat Completions 与 Responses 两种接口。</p><div class="line"><a href="gpt-6.2-sol.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-6.2-sol" aria-pressed="false" aria-label="对比 gpt-6.2-sol">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;输入&quot;: &quot;文本、图片、音频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;代码与视觉验收&quot;, &quot;选型说明&quot;: &quot;GPT 6.3 Astra 面向复杂编程和视觉设计，可结合界面截图与代码逐步检查实施结果。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions / /v1/responses&quot;}" data-id="gpt-6.3-astra" data-cat="code" data-series="GPT">
+<small>GPT　/　编程与代码审查</small>
+<h3><a href="gpt-6.3-astra.html">gpt-6.3-astra</a></h3><b>代码与视觉验收</b>
+<p>GPT 6.3 Astra 面向复杂编程和视觉设计，可结合界面截图与代码逐步检查实施结果。</p><div class="line"><a href="gpt-6.3-astra.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-6.3-astra" aria-pressed="false" aria-label="对比 gpt-6.3-astra">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本&quot;, &quot;输出&quot;: &quot;文本、图片&quot;, &quot;分辨率&quot;: &quot;1k&quot;, &quot;画幅&quot;: &quot;1:1、16:9、9:16、4:3、3:4&quot;, &quot;附件上限&quot;: &quot;5 个&quot;, &quot;试用方向&quot;: &quot;商品主图换景&quot;, &quot;选型说明&quot;: &quot;GPT Image 2 可从文案起稿，也可沿用参考图编辑。目录列出五种构图比例，适合为同一件商品准备横竖两套画面。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="gpt-image-2" data-cat="image" data-series="GPT">
+<small>GPT　/　图像生成与编辑</small>
+<h3><a href="gpt-image-2.html">gpt-image-2</a></h3><b>商品主图换景</b>
+<p>GPT Image 2 可从文案起稿，也可沿用参考图编辑。目录列出五种构图比例，适合为同一件商品准备横竖两套画面。</p><div class="line"><a href="gpt-image-2.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-image-2" aria-pressed="false" aria-label="对比 gpt-image-2">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本&quot;, &quot;输出&quot;: &quot;文本、图片&quot;, &quot;分辨率&quot;: &quot;1k&quot;, &quot;画幅&quot;: &quot;1:1、16:9、9:16、4:3、3:4&quot;, &quot;附件上限&quot;: &quot;1 个&quot;, &quot;试用方向&quot;: &quot;参考图复用&quot;, &quot;选型说明&quot;: &quot;GPT Image 2.5 的配置列出单张参考图及五种画幅，适合从一张主图延伸多个尺寸。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="gpt-image-2.5" data-cat="image" data-series="GPT">
+<small>GPT　/　图像生成与编辑</small>
+<h3><a href="gpt-image-2.5.html">gpt-image-2.5</a></h3><b>参考图复用</b>
+<p>GPT Image 2.5 的配置列出单张参考图及五种画幅，适合从一张主图延伸多个尺寸。</p><div class="line"><a href="gpt-image-2.5.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-image-2.5" aria-pressed="false" aria-label="对比 gpt-image-2.5">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本&quot;, &quot;输出&quot;: &quot;文本、图片&quot;, &quot;附件上限&quot;: &quot;4 个&quot;, &quot;试用方向&quot;: &quot;广告构图探索&quot;, &quot;选型说明&quot;: &quot;GPT Image 2.5 Flare 是图像生成与编辑标识，可围绕同一产品快速试验多个视觉方向。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="gpt-image-2.5-flare" data-cat="image" data-series="GPT">
+<small>GPT　/　图像生成与编辑</small>
+<h3><a href="gpt-image-2.5-flare.html">gpt-image-2.5-flare</a></h3><b>广告构图探索</b>
+<p>GPT Image 2.5 Flare 是图像生成与编辑标识，可围绕同一产品快速试验多个视觉方向。</p><div class="line"><a href="gpt-image-2.5-flare.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-image-2.5-flare" aria-pressed="false" aria-label="对比 gpt-image-2.5-flare">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本&quot;, &quot;输出&quot;: &quot;文本、图片&quot;, &quot;附件上限&quot;: &quot;4 个&quot;, &quot;试用方向&quot;: &quot;精细材质表现&quot;, &quot;选型说明&quot;: &quot;GPT Image 2.5 Sunburst 可用于强调细节的视觉创作，适合先在小范围试验不同表面材质。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="gpt-image-2.5-sunburst" data-cat="image" data-series="GPT">
+<small>GPT　/　图像生成与编辑</small>
+<h3><a href="gpt-image-2.5-sunburst.html">gpt-image-2.5-sunburst</a></h3><b>精细材质表现</b>
+<p>GPT Image 2.5 Sunburst 可用于强调细节的视觉创作，适合先在小范围试验不同表面材质。</p><div class="line"><a href="gpt-image-2.5-sunburst.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-image-2.5-sunburst" aria-pressed="false" aria-label="对比 gpt-image-2.5-sunburst">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;图片&quot;, &quot;试用方向&quot;: &quot;图像编辑别名&quot;, &quot;选型说明&quot;: &quot;GPT Image 2.6 是渠道别名，适合文生图和参考图修改。需要复现实验时还应记录实际映射版本。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="gpt-image-2.6" data-cat="image" data-series="GPT">
+<small>GPT　/　图像生成与编辑</small>
+<h3><a href="gpt-image-2.6.html">gpt-image-2.6</a></h3><b>图像编辑别名</b>
+<p>GPT Image 2.6 是渠道别名，适合文生图和参考图修改。需要复现实验时还应记录实际映射版本。</p><div class="line"><a href="gpt-image-2.6.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-image-2.6" aria-pressed="false" aria-label="对比 gpt-image-2.6">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;双语润色&quot;, &quot;选型说明&quot;: &quot;Grok 4.3 是通用语言模型标识，可用于语义保留要求明确的短文改写。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="grok-4.3" data-cat="chat" data-series="Grok">
+<small>Grok　/　对话与推理</small>
+<h3><a href="grok-4.3.html">grok-4.3</a></h3><b>双语润色</b>
+<p>Grok 4.3 是通用语言模型标识，可用于语义保留要求明确的短文改写。</p><div class="line"><a href="grok-4.3.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="grok-4.3" aria-pressed="false" aria-label="对比 grok-4.3">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;观点梳理&quot;, &quot;选型说明&quot;: &quot;Grok 4.5 可用于对话和分析，适合从讨论中区分事实、观点与待验证假设。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="grok-4.5" data-cat="chat" data-series="Grok">
+<small>Grok　/　对话与推理</small>
+<h3><a href="grok-4.5.html">grok-4.5</a></h3><b>观点梳理</b>
+<p>Grok 4.5 可用于对话和分析，适合从讨论中区分事实、观点与待验证假设。</p><div class="line"><a href="grok-4.5.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="grok-4.5" aria-pressed="false" aria-label="对比 grok-4.5">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;逻辑冲突排查&quot;, &quot;选型说明&quot;: &quot;Grok 4.6 可用于多条件推理和编程，适合检查业务规则是否覆盖所有情况。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="grok-4.6" data-cat="chat" data-series="Grok">
+<small>Grok　/　对话与推理</small>
+<h3><a href="grok-4.6.html">grok-4.6</a></h3><b>逻辑冲突排查</b>
+<p>Grok 4.6 可用于多条件推理和编程，适合检查业务规则是否覆盖所有情况。</p><div class="line"><a href="grok-4.6.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="grok-4.6" aria-pressed="false" aria-label="对比 grok-4.6">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;代理任务拆解&quot;, &quot;选型说明&quot;: &quot;Grok 4.7 可用于将复杂目标拆成有依赖关系的工具调用计划。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="grok-4.7" data-cat="chat" data-series="Grok">
+<small>Grok　/　对话与推理</small>
+<h3><a href="grok-4.7.html">grok-4.7</a></h3><b>代理任务拆解</b>
+<p>Grok 4.7 可用于将复杂目标拆成有依赖关系的工具调用计划。</p><div class="line"><a href="grok-4.7.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="grok-4.7" aria-pressed="false" aria-label="对比 grok-4.7">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;输入&quot;: &quot;文本&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;项目开发助手&quot;, &quot;选型说明&quot;: &quot;Grok Build 是无版本后缀的编程标识，可用于解释既有项目的目录和运行步骤。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="grok-build" data-cat="code" data-series="Grok">
+<small>Grok　/　编程与代码审查</small>
+<h3><a href="grok-build.html">grok-build</a></h3><b>项目开发助手</b>
+<p>Grok Build 是无版本后缀的编程标识，可用于解释既有项目的目录和运行步骤。</p><div class="line"><a href="grok-build.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="grok-build" aria-pressed="false" aria-label="对比 grok-build">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;输入&quot;: &quot;文本&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;构建错误定位&quot;, &quot;选型说明&quot;: &quot;Grok Build 0.1 是带版本的开发辅助标识，可从构建日志中找出最早出现的有效错误。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="grok-build-0.1" data-cat="code" data-series="Grok">
+<small>Grok　/　编程与代码审查</small>
+<h3><a href="grok-build-0.1.html">grok-build-0.1</a></h3><b>构建错误定位</b>
+<p>Grok Build 0.1 是带版本的开发辅助标识，可从构建日志中找出最早出现的有效错误。</p><div class="line"><a href="grok-build-0.1.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="grok-build-0.1" aria-pressed="false" aria-label="对比 grok-build-0.1">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;图片&quot;, &quot;分辨率&quot;: &quot;1k、2k&quot;, &quot;画幅&quot;: &quot;auto、1:1、16:9、9:16、4:3、3:4、3:2、2:3、2:1、1:2、19.5:9、9:19.5、20:9、9:20、21:9、5:2&quot;, &quot;附件上限&quot;: &quot;5 个&quot;, &quot;试用方向&quot;: &quot;参考图换背景&quot;, &quot;选型说明&quot;: &quot;Grok Imagine Image 可用文字生成图片，也可在已有图片上编辑，配置列出多种长宽比。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="grok-imagine-image" data-cat="image" data-series="Grok">
+<small>Grok　/　图像生成与编辑</small>
+<h3><a href="grok-imagine-image.html">grok-imagine-image</a></h3><b>参考图换背景</b>
+<p>Grok Imagine Image 可用文字生成图片，也可在已有图片上编辑，配置列出多种长宽比。</p><div class="line"><a href="grok-imagine-image.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="grok-imagine-image" aria-pressed="false" aria-label="对比 grok-imagine-image">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;图片&quot;, &quot;分辨率&quot;: &quot;1k、2k&quot;, &quot;画幅&quot;: &quot;auto、1:1、16:9、9:16、4:3、3:4、3:2、2:3、2:1、1:2、19.5:9、9:19.5、20:9、9:20、21:9、5:2&quot;, &quot;附件上限&quot;: &quot;5 个&quot;, &quot;试用方向&quot;: &quot;多图合成&quot;, &quot;选型说明&quot;: &quot;Grok Imagine Image 2.0 面向文生图与多参考图编辑，可将主体和场景分别作为参考。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="grok-imagine-image-2.0" data-cat="image" data-series="Grok">
+<small>Grok　/　图像生成与编辑</small>
+<h3><a href="grok-imagine-image-2.0.html">grok-imagine-image-2.0</a></h3><b>多图合成</b>
+<p>Grok Imagine Image 2.0 面向文生图与多参考图编辑，可将主体和场景分别作为参考。</p><div class="line"><a href="grok-imagine-image-2.0.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="grok-imagine-image-2.0" aria-pressed="false" aria-label="对比 grok-imagine-image-2.0">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;图片&quot;, &quot;分辨率&quot;: &quot;1k、2k&quot;, &quot;画幅&quot;: &quot;auto、1:1、16:9、9:16、4:3、3:4、3:2、2:3、2:1、1:2、19.5:9、9:19.5、20:9、9:20&quot;, &quot;附件上限&quot;: &quot;3 个&quot;, &quot;试用方向&quot;: &quot;旧版图像标识迁移&quot;, &quot;选型说明&quot;: &quot;Grok Imagine Image Quality 是历史兼容标识。迁移前可先与常规图像入口对照实际映射与参数支持。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="grok-imagine-image-quality" data-cat="image" data-series="Grok">
+<small>Grok　/　图像生成与编辑</small>
+<h3><a href="grok-imagine-image-quality.html">grok-imagine-image-quality</a></h3><b>旧版图像标识迁移</b>
+<p>Grok Imagine Image Quality 是历史兼容标识。迁移前可先与常规图像入口对照实际映射与参数支持。</p><div class="line"><a href="grok-imagine-image-quality.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="grok-imagine-image-quality" aria-pressed="false" aria-label="对比 grok-imagine-image-quality">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;视频生成&quot;, &quot;输入&quot;: &quot;文本、图片、视频&quot;, &quot;输出&quot;: &quot;视频&quot;, &quot;分辨率&quot;: &quot;480p、720p&quot;, &quot;画幅&quot;: &quot;16:9、9:16、1:1、4:3、3:4、3:2、2:3、21:9、5:2&quot;, &quot;时长&quot;: &quot;1–15 秒&quot;, &quot;附件上限&quot;: &quot;7 个&quot;, &quot;试用方向&quot;: &quot;视频编辑与续写&quot;, &quot;选型说明&quot;: &quot;Grok Imagine Video 的目录配置上限为 720p，并列出参考图、编辑与视频续写用途。&quot;, &quot;接口&quot;: &quot;/v1/videos&quot;}" data-id="grok-imagine-video" data-cat="video" data-series="Grok">
+<small>Grok　/　视频生成</small>
+<h3><a href="grok-imagine-video.html">grok-imagine-video</a></h3><b>视频编辑与续写</b>
+<p>Grok Imagine Video 的目录配置上限为 720p，并列出参考图、编辑与视频续写用途。</p><div class="line"><a href="grok-imagine-video.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="grok-imagine-video" aria-pressed="false" aria-label="对比 grok-imagine-video">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;视频生成&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;视频&quot;, &quot;分辨率&quot;: &quot;480p、720p、1080p&quot;, &quot;画幅&quot;: &quot;16:9、9:16、1:1、4:3、3:4、3:2、2:3、21:9、5:2&quot;, &quot;时长&quot;: &quot;1–15 秒&quot;, &quot;试用方向&quot;: &quot;高清图生视频&quot;, &quot;选型说明&quot;: &quot;Grok Imagine Video 1.5 的目录说明标注原生 1080p，可结合参考素材测试运动细节。&quot;, &quot;接口&quot;: &quot;/v1/videos&quot;}" data-id="grok-imagine-video-1.5" data-cat="video" data-series="Grok">
+<small>Grok　/　视频生成</small>
+<h3><a href="grok-imagine-video-1.5.html">grok-imagine-video-1.5</a></h3><b>高清图生视频</b>
+<p>Grok Imagine Video 1.5 的目录说明标注原生 1080p，可结合参考素材测试运动细节。</p><div class="line"><a href="grok-imagine-video-1.5.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="grok-imagine-video-1.5" aria-pressed="false" aria-label="对比 grok-imagine-video-1.5">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;视频生成&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;视频&quot;, &quot;分辨率&quot;: &quot;480p、720p、1080p&quot;, &quot;画幅&quot;: &quot;16:9、9:16、1:1、4:3、3:4、3:2、2:3、21:9、5:2&quot;, &quot;时长&quot;: &quot;1–15 秒&quot;, &quot;附件上限&quot;: &quot;1 个&quot;, &quot;试用方向&quot;: &quot;单图视频预演&quot;, &quot;选型说明&quot;: &quot;Grok Imagine Video 1.5 Lite 支持单图起稿。目录说明其 1080p 来自 720p 放大，适合与原生输出对照。&quot;, &quot;接口&quot;: &quot;/v1/videos&quot;}" data-id="grok-imagine-video-1.5-lite" data-cat="video" data-series="Grok">
+<small>Grok　/　视频生成</small>
+<h3><a href="grok-imagine-video-1.5-lite.html">grok-imagine-video-1.5-lite</a></h3><b>单图视频预演</b>
+<p>Grok Imagine Video 1.5 Lite 支持单图起稿。目录说明其 1080p 来自 720p 放大，适合与原生输出对照。</p><div class="line"><a href="grok-imagine-video-1.5-lite.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="grok-imagine-video-1.5-lite" aria-pressed="false" aria-label="对比 grok-imagine-video-1.5-lite">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;方案论证&quot;, &quot;选型说明&quot;: &quot;Kimi K2 Thinking 侧重多步推理，可用于寻找方案中的隐含假设和反例。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="kimi-k2-thinking" data-cat="chat" data-series="Kimi">
+<small>Kimi　/　对话与推理</small>
+<h3><a href="kimi-k2-thinking.html">Kimi-K2-Thinking</a></h3><b>方案论证</b>
+<p>Kimi K2 Thinking 侧重多步推理，可用于寻找方案中的隐含假设和反例。</p><div class="line"><a href="kimi-k2-thinking.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="kimi-k2-thinking" aria-pressed="false" aria-label="对比 Kimi-K2-Thinking">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;需求拆解&quot;, &quot;选型说明&quot;: &quot;Kimi K2.6 可用于编程和长任务规划，适合将混合了背景与需求的文档拆成验收清单。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="kimi-k2.6" data-cat="chat" data-series="Kimi">
+<small>Kimi　/　对话与推理</small>
+<h3><a href="kimi-k2.6.html">kimi-k2.6</a></h3><b>需求拆解</b>
+<p>Kimi K2.6 可用于编程和长任务规划，适合将混合了背景与需求的文档拆成验收清单。</p><div class="line"><a href="kimi-k2.6.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="kimi-k2.6" aria-pressed="false" aria-label="对比 kimi-k2.6">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;代码库导读&quot;, &quot;选型说明&quot;: &quot;Kimi K2.7 Code 面向项目级代码理解和修改，可先定位入口，再沿调用链解释业务规则。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="kimi-k2.7-code" data-cat="code" data-series="Kimi">
+<small>Kimi　/　编程与代码审查</small>
+<h3><a href="kimi-k2.7-code.html">kimi-k2.7-code</a></h3><b>代码库导读</b>
+<p>Kimi K2.7 Code 面向项目级代码理解和修改，可先定位入口，再沿调用链解释业务规则。</p><div class="line"><a href="kimi-k2.7-code.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="kimi-k2.7-code" aria-pressed="false" aria-label="对比 kimi-k2.7-code">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;输入&quot;: &quot;文本、图片、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;编程响应对照&quot;, &quot;选型说明&quot;: &quot;Kimi K2.7 Code Highspeed 是高速版本标识，适合与普通版对照评估开发交互延迟。接入前先核对供应状态。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="kimi-k2.7-code-highspeed" data-cat="code" data-series="Kimi">
+<small>Kimi　/　编程与代码审查</small>
+<h3><a href="kimi-k2.7-code-highspeed.html">kimi-k2.7-code-highspeed</a></h3><b>编程响应对照</b>
+<p>Kimi K2.7 Code Highspeed 是高速版本标识，适合与普通版对照评估开发交互延迟。接入前先核对供应状态。</p><div class="line"><a href="kimi-k2.7-code-highspeed.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="kimi-k2.7-code-highspeed" aria-pressed="false" aria-label="对比 kimi-k2.7-code-highspeed">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;跨文档研究&quot;, &quot;选型说明&quot;: &quot;Kimi K3 适合将多份长材料合并成一份带来源的研究提纲。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="kimi-k3" data-cat="chat" data-series="Kimi">
+<small>Kimi　/　对话与推理</small>
+<h3><a href="kimi-k3.html">kimi-k3</a></h3><b>跨文档研究</b>
+<p>Kimi K3 适合将多份长材料合并成一份带来源的研究提纲。</p><div class="line"><a href="kimi-k3.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="kimi-k3" aria-pressed="false" aria-label="对比 kimi-k3">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;输入&quot;: &quot;文本、图片、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;图文研究与代码&quot;, &quot;选型说明&quot;: &quot;Kimi K3.1 Pro 可联合分析长文档与图片或视频，适合从研究材料提炼可验证的实现步骤。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="kimi-k3.1-pro" data-cat="vision" data-series="Kimi">
+<small>Kimi　/　图文与视频理解</small>
+<h3><a href="kimi-k3.1-pro.html">kimi-k3.1-pro</a></h3><b>图文研究与代码</b>
+<p>Kimi K3.1 Pro 可联合分析长文档与图片或视频，适合从研究材料提炼可验证的实现步骤。</p><div class="line"><a href="kimi-k3.1-pro.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="kimi-k3.1-pro" aria-pressed="false" aria-label="对比 kimi-k3.1-pro">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;高速长文档问答&quot;, &quot;选型说明&quot;: &quot;Kimi K3.1 Pro Highspeed 可用于需要多次追问的长材料分析，可与同系列 Pro 做同题对照。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="kimi-k3.1-pro-highspeed" data-cat="chat" data-series="Kimi">
+<small>Kimi　/　对话与推理</small>
+<h3><a href="kimi-k3.1-pro-highspeed.html">kimi-k3.1-pro-highspeed</a></h3><b>高速长文档问答</b>
+<p>Kimi K3.1 Pro Highspeed 可用于需要多次追问的长材料分析，可与同系列 Pro 做同题对照。</p><div class="line"><a href="kimi-k3.1-pro-highspeed.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="kimi-k3.1-pro-highspeed" aria-pressed="false" aria-label="对比 kimi-k3.1-pro-highspeed">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;科研任务拆解&quot;, &quot;选型说明&quot;: &quot;小米 MiMo V2.6 Pro 面向长流程推理，可用于从研究假设推导实验设计与验证步骤。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="mimo-v2.6-pro" data-cat="chat" data-series="MiMo">
+<small>MiMo　/　对话与推理</small>
+<h3><a href="mimo-v2.6-pro.html">mimo-v2.6-pro</a></h3><b>科研任务拆解</b>
+<p>小米 MiMo V2.6 Pro 面向长流程推理，可用于从研究假设推导实验设计与验证步骤。</p><div class="line"><a href="mimo-v2.6-pro.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="mimo-v2.6-pro" aria-pressed="false" aria-label="对比 mimo-v2.6-pro">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;输入&quot;: &quot;文本、图片、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;大型代码库理解&quot;, &quot;选型说明&quot;: &quot;MiniMax M3 面向软件开发与多步骤工具任务，可结合图片和视频定位项目中的交互逻辑。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions / /v1/messages&quot;}" data-id="minimax-m3" data-cat="code" data-series="MiniMax">
+<small>MiniMax　/　编程与代码审查</small>
+<h3><a href="minimax-m3.html">minimax-m3</a></h3><b>大型代码库理解</b>
+<p>MiniMax M3 面向软件开发与多步骤工具任务，可结合图片和视频定位项目中的交互逻辑。</p><div class="line"><a href="minimax-m3.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="minimax-m3" aria-pressed="false" aria-label="对比 minimax-m3">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;输入&quot;: &quot;文本、图片、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;长流程交互开发&quot;, &quot;选型说明&quot;: &quot;MiniMax M4 适合将视觉材料、开发步骤和验证结果串成完整工程任务，可用于交互页面实现。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions / /v1/messages&quot;}" data-id="minimax-m4" data-cat="code" data-series="MiniMax">
+<small>MiniMax　/　编程与代码审查</small>
+<h3><a href="minimax-m4.html">minimax-m4</a></h3><b>长流程交互开发</b>
+<p>MiniMax M4 适合将视觉材料、开发步骤和验证结果串成完整工程任务，可用于交互页面实现。</p><div class="line"><a href="minimax-m4.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="minimax-m4" aria-pressed="false" aria-label="对比 minimax-m4">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本、图片&quot;, &quot;试用方向&quot;: &quot;Nano Banana 2 别名&quot;, &quot;选型说明&quot;: &quot;Nano Banana 2 在快照中映射到 Gemini 3.1 Flash Image。使用原生路径时，模型名已经写在 URL 中。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3.1-flash-image:generateContent&quot;}" data-id="nano-banana-2" data-cat="image" data-series="Nano Banana">
+<small>Nano Banana　/　图像生成与编辑</small>
+<h3><a href="nano-banana-2.html">nano-banana-2</a></h3><b>Nano Banana 2 别名</b>
+<p>Nano Banana 2 在快照中映射到 Gemini 3.1 Flash Image。使用原生路径时，模型名已经写在 URL 中。</p><div class="line"><a href="nano-banana-2.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="nano-banana-2" aria-pressed="false" aria-label="对比 nano-banana-2">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本、图片&quot;, &quot;试用方向&quot;: &quot;Nano Banana 2.1 别名&quot;, &quot;选型说明&quot;: &quot;Nano Banana 2.1 对应 Gemini Nano Banana 2.1 图像路径，适合围绕参考素材连续修改角色细节。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-nano-banana-2.1:generateContent&quot;}" data-id="nano-banana-2.1" data-cat="image" data-series="Nano Banana">
+<small>Nano Banana　/　图像生成与编辑</small>
+<h3><a href="nano-banana-2.1.html">nano-banana-2.1</a></h3><b>Nano Banana 2.1 别名</b>
+<p>Nano Banana 2.1 对应 Gemini Nano Banana 2.1 图像路径，适合围绕参考素材连续修改角色细节。</p><div class="line"><a href="nano-banana-2.1.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="nano-banana-2.1" aria-pressed="false" aria-label="对比 nano-banana-2.1">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本、图片&quot;, &quot;试用方向&quot;: &quot;Nano Banana Pro 别名&quot;, &quot;选型说明&quot;: &quot;Nano Banana Pro 在此目录指向 Gemini 3 Pro Image，可用来设计具有明确版式限制的营销图。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3-pro-image:generateContent&quot;}" data-id="nano-banana-pro" data-cat="image" data-series="Nano Banana">
+<small>Nano Banana　/　图像生成与编辑</small>
+<h3><a href="nano-banana-pro.html">nano-banana-pro</a></h3><b>Nano Banana Pro 别名</b>
+<p>Nano Banana Pro 在此目录指向 Gemini 3 Pro Image，可用来设计具有明确版式限制的营销图。</p><div class="line"><a href="nano-banana-pro.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="nano-banana-pro" aria-pressed="false" aria-label="对比 nano-banana-pro">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;语音合成与转写&quot;, &quot;试用方向&quot;: &quot;多语言播报&quot;, &quot;选型说明&quot;: &quot;Qwen3 TTS Flash 用于文本转语音。短通知中的地名、数字和中英文切换适合作为试听样本。&quot;, &quot;接口&quot;: &quot;/v1/audio/speech&quot;}" data-id="qwen3-tts-flash" data-cat="audio" data-series="Qwen">
+<small>Qwen　/　语音合成与转写</small>
+<h3><a href="qwen3-tts-flash.html">qwen3-tts-flash</a></h3><b>多语言播报</b>
+<p>Qwen3 TTS Flash 用于文本转语音。短通知中的地名、数字和中英文切换适合作为试听样本。</p><div class="line"><a href="qwen3-tts-flash.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="qwen3-tts-flash" aria-pressed="false" aria-label="对比 qwen3-tts-flash">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;通用文本基线&quot;, &quot;选型说明&quot;: &quot;Qwen3.5 是简写标识。目录说明提及 122B-A10B，复现实验时还需确认实际路由版本。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="qwen3.5" data-cat="chat" data-series="Qwen">
+<small>Qwen　/　对话与推理</small>
+<h3><a href="qwen3.5.html">Qwen3.5</a></h3><b>通用文本基线</b>
+<p>Qwen3.5 是简写标识。目录说明提及 122B-A10B，复现实验时还需确认实际路由版本。</p><div class="line"><a href="qwen3.5.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="qwen3.5" aria-pressed="false" aria-label="对比 Qwen3.5">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;试用方向&quot;: &quot;视觉表单理解&quot;, &quot;选型说明&quot;: &quot;Qwen 3.5 Plus 是视觉语言方向的条目，可将表单图像中的标签与填写内容配对。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="qwen3.5-plus" data-cat="vision" data-series="Qwen">
+<small>Qwen　/　图文与视频理解</small>
+<h3><a href="qwen3.5-plus.html">qwen3.5-plus</a></h3><b>视觉表单理解</b>
+<p>Qwen 3.5 Plus 是视觉语言方向的条目，可将表单图像中的标签与填写内容配对。</p><div class="line"><a href="qwen3.5-plus.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="qwen3.5-plus" aria-pressed="false" aria-label="对比 qwen3.5-plus">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;复杂问答&quot;, &quot;选型说明&quot;: &quot;Qwen 3.7 Max 可用于需要联合多条规则才能回答的知识库问题。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="qwen3.7-max" data-cat="chat" data-series="Qwen">
+<small>Qwen　/　对话与推理</small>
+<h3><a href="qwen3.7-max.html">qwen3.7-max</a></h3><b>复杂问答</b>
+<p>Qwen 3.7 Max 可用于需要联合多条规则才能回答的知识库问题。</p><div class="line"><a href="qwen3.7-max.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="qwen3.7-max" aria-pressed="false" aria-label="对比 qwen3.7-max">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;思考模式对照&quot;, &quot;选型说明&quot;: &quot;通义千问 Qwen 3.8 Flash 的资料列出思考与非思考模式，可按任务复杂度分别评估。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="qwen3.8-flash" data-cat="chat" data-series="Qwen">
+<small>Qwen　/　对话与推理</small>
+<h3><a href="qwen3.8-flash.html">qwen3.8-flash</a></h3><b>思考模式对照</b>
+<p>通义千问 Qwen 3.8 Flash 的资料列出思考与非思考模式，可按任务复杂度分别评估。</p><div class="line"><a href="qwen3.8-flash.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="qwen3.8-flash" aria-pressed="false" aria-label="对比 qwen3.8-flash">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;办公自动化&quot;, &quot;选型说明&quot;: &quot;Qwen 3.8 Max 面向编程与办公任务，适合把表格处理规则转成可复用脚本。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="qwen3.8-max" data-cat="chat" data-series="Qwen">
+<small>Qwen　/　对话与推理</small>
+<h3><a href="qwen3.8-max.html">qwen3.8-max</a></h3><b>办公自动化</b>
+<p>Qwen 3.8 Max 面向编程与办公任务，适合把表格处理规则转成可复用脚本。</p><div class="line"><a href="qwen3.8-max.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="qwen3.8-max" aria-pressed="false" aria-label="对比 qwen3.8-max">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;Flash 命名兼容&quot;, &quot;选型说明&quot;: &quot;Qwen 3.8 Flash 的下划线标识适合验证原有配置迁移。能否使用不同思考模式取决于映射。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="qwen3.8_flash" data-cat="chat" data-series="Qwen">
+<small>Qwen　/　对话与推理</small>
+<h3><a href="qwen3.8_flash.html">qwen3.8_flash</a></h3><b>Flash 命名兼容</b>
+<p>Qwen 3.8 Flash 的下划线标识适合验证原有配置迁移。能否使用不同思考模式取决于映射。</p><div class="line"><a href="qwen3.8_flash.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="qwen3.8_flash" aria-pressed="false" aria-label="对比 qwen3.8_flash">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;Max 命名兼容&quot;, &quot;选型说明&quot;: &quot;Qwen 3.8 Max 的下划线标识与短横线标识分别收录，适合检查客户端是否保留完整名称。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="qwen3.8_max" data-cat="chat" data-series="Qwen">
+<small>Qwen　/　对话与推理</small>
+<h3><a href="qwen3.8_max.html">qwen3.8_max</a></h3><b>Max 命名兼容</b>
+<p>Qwen 3.8 Max 的下划线标识与短横线标识分别收录，适合检查客户端是否保留完整名称。</p><div class="line"><a href="qwen3.8_max.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="qwen3.8_max" aria-pressed="false" aria-label="对比 qwen3.8_max">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;视频生成&quot;, &quot;输入&quot;: &quot;视频&quot;, &quot;输出&quot;: &quot;视频&quot;, &quot;分辨率&quot;: &quot;480p、720p、1080p&quot;, &quot;画幅&quot;: &quot;16:9、9:16、1:1、4:3、3:4&quot;, &quot;时长&quot;: &quot;4–30 秒&quot;, &quot;试用方向&quot;: &quot;长镜头版本测试&quot;, &quot;选型说明&quot;: &quot;豆包 Seedance 2.5 的日期标识列出最长 30 秒的时长选项。它与短名称的接口记录不同，接入前要确认路由。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="doubao-seedance-2-5-260628" data-cat="video" data-series="Seedance">
+<small>Seedance　/　视频生成</small>
+<h3><a href="doubao-seedance-2-5-260628.html">doubao-seedance-2-5-260628</a></h3><b>长镜头版本测试</b>
+<p>豆包 Seedance 2.5 的日期标识列出最长 30 秒的时长选项。它与短名称的接口记录不同，接入前要确认路由。</p><div class="line"><a href="doubao-seedance-2-5-260628.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="doubao-seedance-2-5-260628" aria-pressed="false" aria-label="对比 doubao-seedance-2-5-260628">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;视频生成&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;视频、音频&quot;, &quot;分辨率&quot;: &quot;480p、720p、1080p&quot;, &quot;画幅&quot;: &quot;16:9、9:16、1:1、4:3、3:4&quot;, &quot;时长&quot;: &quot;4–15 秒&quot;, &quot;试用方向&quot;: &quot;音画同步短片&quot;, &quot;选型说明&quot;: &quot;Seedance 2.0 可结合多种参考素材进行短片创作。目录给出的可选时长为 4 至 15 秒。&quot;, &quot;接口&quot;: &quot;/api/v3/contents/generations/tasks&quot;}" data-id="seedance2.0" data-cat="video" data-series="Seedance">
+<small>Seedance　/　视频生成</small>
+<h3><a href="seedance2.0.html">seedance2.0</a></h3><b>音画同步短片</b>
+<p>Seedance 2.0 可结合多种参考素材进行短片创作。目录给出的可选时长为 4 至 15 秒。</p><div class="line"><a href="seedance2.0.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="seedance2.0" aria-pressed="false" aria-label="对比 seedance2.0">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;视频生成&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;视频、音频&quot;, &quot;分辨率&quot;: &quot;480p、720p&quot;, &quot;画幅&quot;: &quot;16:9、9:16、1:1、4:3、3:4&quot;, &quot;时长&quot;: &quot;4–15 秒&quot;, &quot;试用方向&quot;: &quot;动作预演&quot;, &quot;选型说明&quot;: &quot;Seedance 2.0 Fast 适合快速试拍，目录列出 480p 和 720p，可先用短镜头确认运动路线。&quot;, &quot;接口&quot;: &quot;/api/v3/contents/generations/tasks&quot;}" data-id="seedance2.0fast" data-cat="video" data-series="Seedance">
+<small>Seedance　/　视频生成</small>
+<h3><a href="seedance2.0fast.html">seedance2.0fast</a></h3><b>动作预演</b>
+<p>Seedance 2.0 Fast 适合快速试拍，目录列出 480p 和 720p，可先用短镜头确认运动路线。</p><div class="line"><a href="seedance2.0fast.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="seedance2.0fast" aria-pressed="false" aria-label="对比 seedance2.0fast">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;视频生成&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;视频&quot;, &quot;分辨率&quot;: &quot;480p、720p&quot;, &quot;时长&quot;: &quot;4–15 秒&quot;, &quot;试用方向&quot;: &quot;批量分镜草稿&quot;, &quot;选型说明&quot;: &quot;Seedance 2.0 Mini 面向轻量视频创作，适合用一组短片筛选最终分镜。&quot;, &quot;接口&quot;: &quot;/api/v3/contents/generations/tasks&quot;}" data-id="seedance2.0mini" data-cat="video" data-series="Seedance">
+<small>Seedance　/　视频生成</small>
+<h3><a href="seedance2.0mini.html">seedance2.0mini</a></h3><b>批量分镜草稿</b>
+<p>Seedance 2.0 Mini 面向轻量视频创作，适合用一组短片筛选最终分镜。</p><div class="line"><a href="seedance2.0mini.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="seedance2.0mini" aria-pressed="false" aria-label="对比 seedance2.0mini">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;视频生成&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;视频&quot;, &quot;分辨率&quot;: &quot;480p、720p、1080p&quot;, &quot;画幅&quot;: &quot;16:9、9:16、1:1、4:3、3:4&quot;, &quot;时长&quot;: &quot;4–30 秒&quot;, &quot;试用方向&quot;: &quot;长镜头叙事&quot;, &quot;选型说明&quot;: &quot;Seedance 2.5 的目录时长上限为 30 秒，适合尝试较长的连续运动或多段动作。&quot;, &quot;接口&quot;: &quot;/api/v3/contents/generations/tasks&quot;}" data-id="seedance2.5" data-cat="video" data-series="Seedance">
+<small>Seedance　/　视频生成</small>
+<h3><a href="seedance2.5.html">seedance2.5</a></h3><b>长镜头叙事</b>
+<p>Seedance 2.5 的目录时长上限为 30 秒，适合尝试较长的连续运动或多段动作。</p><div class="line"><a href="seedance2.5.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="seedance2.5" aria-pressed="false" aria-label="对比 seedance2.5">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;试用方向&quot;: &quot;场景概念图&quot;, &quot;选型说明&quot;: &quot;豆包 Seedream 4.0 面向图像创作，可用来探索构图、色调与空间层次。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="doubao-seedream-4.0" data-cat="image" data-series="Seedream">
+<small>Seedream　/　图像生成与编辑</small>
+<h3><a href="doubao-seedream-4.0.html">doubao-seedream-4.0</a></h3><b>场景概念图</b>
+<p>豆包 Seedream 4.0 面向图像创作，可用来探索构图、色调与空间层次。</p><div class="line"><a href="doubao-seedream-4.0.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="doubao-seedream-4.0" aria-pressed="false" aria-label="对比 doubao-seedream-4.0">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;试用方向&quot;: &quot;人物造型延续&quot;, &quot;选型说明&quot;: &quot;豆包 Seedream 4.5 可用于围绕参考形象进行多场景图像创作。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="doubao-seedream-4.5" data-cat="image" data-series="Seedream">
+<small>Seedream　/　图像生成与编辑</small>
+<h3><a href="doubao-seedream-4.5.html">doubao-seedream-4.5</a></h3><b>人物造型延续</b>
+<p>豆包 Seedream 4.5 可用于围绕参考形象进行多场景图像创作。</p><div class="line"><a href="doubao-seedream-4.5.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="doubao-seedream-4.5" aria-pressed="false" aria-label="对比 doubao-seedream-4.5">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;试用方向&quot;: &quot;商业视觉设计&quot;, &quot;选型说明&quot;: &quot;豆包 Seedream 5.0 Pro 面向图像创作，适合需要精细控制材质和光线的产品效果图。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="doubao-seedream-5-0-pro" data-cat="image" data-series="Seedream">
+<small>Seedream　/　图像生成与编辑</small>
+<h3><a href="doubao-seedream-5-0-pro.html">doubao-seedream-5-0-pro</a></h3><b>商业视觉设计</b>
+<p>豆包 Seedream 5.0 Pro 面向图像创作，适合需要精细控制材质和光线的产品效果图。</p><div class="line"><a href="doubao-seedream-5-0-pro.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="doubao-seedream-5-0-pro" aria-pressed="false" aria-label="对比 doubao-seedream-5-0-pro">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;试用方向&quot;: &quot;电商图批量草稿&quot;, &quot;选型说明&quot;: &quot;豆包 Seedream 5.0 Lite 适合在选定正式构图前测试多套商品图方向。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="doubao-seedream-5.0-lite" data-cat="image" data-series="Seedream">
+<small>Seedream　/　图像生成与编辑</small>
+<h3><a href="doubao-seedream-5.0-lite.html">doubao-seedream-5.0-lite</a></h3><b>电商图批量草稿</b>
+<p>豆包 Seedream 5.0 Lite 适合在选定正式构图前测试多套商品图方向。</p><div class="line"><a href="doubao-seedream-5.0-lite.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="doubao-seedream-5.0-lite" aria-pressed="false" aria-label="对比 doubao-seedream-5.0-lite">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

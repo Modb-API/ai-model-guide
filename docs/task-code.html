@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>编程与代码审查模型怎么选 · API 与试用示例 | ModbAPI 模型指南</title><meta name="description" content="补全、审查与跨文件重构需要不同的验证方式。用同一份代码和测试集，比较通过的用例、意外改动和需要人工返工的地方。">
+
+<meta property="og:title" content="编程与代码审查模型怎么选 · API 与试用示例"><meta property="og:description" content="补全、审查与跨文件重构需要不同的验证方式。用同一份代码和测试集，比较通过的用例、意外改动和需要人工返工的地方。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "编程与代码审查模型怎么选 · API 与试用示例", "description": "补全、审查与跨文件重构需要不同的验证方式。用同一份代码和测试集，比较通过的用例、意外改动和需要人工返工的地方。", "inLanguage": "zh-CN"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github">访问 ModbAPI ↗</a></header>
+<main>
+<section class="hero"><small>AI MODEL GUIDE　 /　 2026-12-13</small><h1>编程与代码审查模型怎么选</h1><p>补全、审查与跨文件重构需要不同的验证方式。用同一份代码和测试集，比较通过的用例、意外改动和需要人工返工的地方。</p></section>
+<nav aria-label="按任务查看"><a  href="index.html">全部</a><a href="task-chat.html">对话与推理</a><a aria-current="page" href="task-code.html">编程与代码审查</a><a href="task-vision.html">图文与视频理解</a><a href="task-image.html">图像生成与编辑</a><a href="task-video.html">视频生成</a><a href="task-audio.html">语音合成与转写</a><a href="task-tools.html">搜索与文档识别</a></nav>
+<div id="filters" hidden><input type="search" placeholder="搜索模型 ID、系列或任务" aria-label="搜索模型"><select aria-label="按系列筛选"><option value="">全部系列</option><option>Claude</option><option>Codex</option><option>Doubao</option><option>GLM</option><option>GPT</option><option>Gemini</option><option>Grok</option><option>Kimi</option><option>MiniMax</option></select><button id="clear">重置</button></div>
+<section id="compare" hidden><div class="line"><h2>模型对比</h2><button id="cancel">清空对比</button></div><div class="scroll"></div></section>
+<h2 id="count" aria-live="polite">20 个条目</h2><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;多阶段重构&quot;, &quot;选型说明&quot;: &quot;Claude Opus 4.8 适合将复杂代码变更拆成可独立验收的小步骤。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-opus-4-8" data-cat="code" data-series="Claude">
+<small>Claude　/　编程与代码审查</small>
+<h3><a href="claude-opus-4-8.html">claude-opus-4-8</a></h3><b>多阶段重构</b>
+<p>Claude Opus 4.8 适合将复杂代码变更拆成可独立验收的小步骤。</p><div class="line"><a href="claude-opus-4-8.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-opus-4-8" aria-pressed="false" aria-label="对比 claude-opus-4-8">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;大型工程重构&quot;, &quot;选型说明&quot;: &quot;Claude Opus 5.5 可用于长流程编程和系统级修改，适合分析跨包依赖与迁移风险。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-opus-5-5" data-cat="code" data-series="Claude">
+<small>Claude　/　编程与代码审查</small>
+<h3><a href="claude-opus-5-5.html">claude-opus-5-5</a></h3><b>大型工程重构</b>
+<p>Claude Opus 5.5 可用于长流程编程和系统级修改，适合分析跨包依赖与迁移风险。</p><div class="line"><a href="claude-opus-5-5.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-opus-5-5" aria-pressed="false" aria-label="对比 claude-opus-5-5">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;文档与代码同步&quot;, &quot;选型说明&quot;: &quot;Claude Sonnet 4.5 的日期标识适合对照代码修改更新文档示例。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-sonnet-4-5-20250929" data-cat="code" data-series="Claude">
+<small>Claude　/　编程与代码审查</small>
+<h3><a href="claude-sonnet-4-5-20250929.html">claude-sonnet-4-5-20250929</a></h3><b>文档与代码同步</b>
+<p>Claude Sonnet 4.5 的日期标识适合对照代码修改更新文档示例。</p><div class="line"><a href="claude-sonnet-4-5-20250929.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-sonnet-4-5-20250929" aria-pressed="false" aria-label="对比 claude-sonnet-4-5-20250929">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;前端组件改造&quot;, &quot;选型说明&quot;: &quot;Claude Sonnet 4.6 适合日常编程和技术写作，可同时处理组件改动与使用说明。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-sonnet-4-6" data-cat="code" data-series="Claude">
+<small>Claude　/　编程与代码审查</small>
+<h3><a href="claude-sonnet-4-6.html">claude-sonnet-4-6</a></h3><b>前端组件改造</b>
+<p>Claude Sonnet 4.6 适合日常编程和技术写作，可同时处理组件改动与使用说明。</p><div class="line"><a href="claude-sonnet-4-6.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-sonnet-4-6" aria-pressed="false" aria-label="对比 claude-sonnet-4-6">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;业务流程实现&quot;, &quot;选型说明&quot;: &quot;Claude Sonnet 5 可用于把产品流程转成接口设计与可执行测试。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-sonnet-5" data-cat="code" data-series="Claude">
+<small>Claude　/　编程与代码审查</small>
+<h3><a href="claude-sonnet-5.html">claude-sonnet-5</a></h3><b>业务流程实现</b>
+<p>Claude Sonnet 5 可用于把产品流程转成接口设计与可执行测试。</p><div class="line"><a href="claude-sonnet-5.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-sonnet-5" aria-pressed="false" aria-label="对比 claude-sonnet-5">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;变更审查&quot;, &quot;选型说明&quot;: &quot;Codex Auto Review 是代码审查用途的标识。适合围绕已有变更检查行为回归，输出可复现的问题。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="codex-auto-review" data-cat="code" data-series="Codex">
+<small>Codex　/　编程与代码审查</small>
+<h3><a href="codex-auto-review.html">codex-auto-review</a></h3><b>变更审查</b>
+<p>Codex Auto Review 是代码审查用途的标识。适合围绕已有变更检查行为回归，输出可复现的问题。</p><div class="line"><a href="codex-auto-review.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="codex-auto-review" aria-pressed="false" aria-label="对比 codex-auto-review">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;企业代码维护&quot;, &quot;选型说明&quot;: &quot;豆包 Seed 2.0 Code 偏向软件开发，可辅助定位老项目中需要同步修改的调用方。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="doubao-seed-2.0-code" data-cat="code" data-series="Doubao">
+<small>Doubao　/　编程与代码审查</small>
+<h3><a href="doubao-seed-2.0-code.html">doubao-seed-2.0-code</a></h3><b>企业代码维护</b>
+<p>豆包 Seed 2.0 Code 偏向软件开发，可辅助定位老项目中需要同步修改的调用方。</p><div class="line"><a href="doubao-seed-2.0-code.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="doubao-seed-2.0-code" aria-pressed="false" aria-label="对比 doubao-seed-2.0-code">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;复杂代码分析&quot;, &quot;选型说明&quot;: &quot;Gemini 4 Neon High 面向推理密集的编程问题，可用于分析异步任务中的执行顺序。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-4-neon-high:generateContent&quot;}" data-id="gemini-4-neon-high" data-cat="code" data-series="Gemini">
+<small>Gemini　/　编程与代码审查</small>
+<h3><a href="gemini-4-neon-high.html">gemini-4-neon-high</a></h3><b>复杂代码分析</b>
+<p>Gemini 4 Neon High 面向推理密集的编程问题，可用于分析异步任务中的执行顺序。</p><div class="line"><a href="gemini-4-neon-high.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-4-neon-high" aria-pressed="false" aria-label="对比 gemini-4-neon-high">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;跨模块开发&quot;, &quot;选型说明&quot;: &quot;GLM 5.0 侧重多步骤工程任务，可以先梳理模块依赖，再根据依赖安排修改顺序。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="glm-5.0" data-cat="code" data-series="GLM">
+<small>GLM　/　编程与代码审查</small>
+<h3><a href="glm-5.0.html">GLM-5.0</a></h3><b>跨模块开发</b>
+<p>GLM 5.0 侧重多步骤工程任务，可以先梳理模块依赖，再根据依赖安排修改顺序。</p><div class="line"><a href="glm-5.0.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="glm-5.0" aria-pressed="false" aria-label="对比 GLM-5.0">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;大型项目迁移&quot;, &quot;选型说明&quot;: &quot;GLM 5.2 面向长上下文开发，适合对照多份接口规范拆解迁移任务。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="glm-5.2" data-cat="code" data-series="GLM">
+<small>GLM　/　编程与代码审查</small>
+<h3><a href="glm-5.2.html">glm-5.2</a></h3><b>大型项目迁移</b>
+<p>GLM 5.2 面向长上下文开发，适合对照多份接口规范拆解迁移任务。</p><div class="line"><a href="glm-5.2.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="glm-5.2" aria-pressed="false" aria-label="对比 glm-5.2">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;编辑器短迭代&quot;, &quot;选型说明&quot;: &quot;GPT 5.3 Codex Spark 面向频繁的小步编程交互，适合补全短函数或局部修改。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="gpt-5.3-codex-spark" data-cat="code" data-series="GPT">
+<small>GPT　/　编程与代码审查</small>
+<h3><a href="gpt-5.3-codex-spark.html">gpt-5.3-codex-spark</a></h3><b>编辑器短迭代</b>
+<p>GPT 5.3 Codex Spark 面向频繁的小步编程交互，适合补全短函数或局部修改。</p><div class="line"><a href="gpt-5.3-codex-spark.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-5.3-codex-spark" aria-pressed="false" aria-label="对比 gpt-5.3-codex-spark">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;多步骤项目交付&quot;, &quot;选型说明&quot;: &quot;GPT 6 Astra 可围绕同一需求展开设计、实现和验证，适合需要持续维护上下文的工程任务。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="gpt-6-astra" data-cat="code" data-series="GPT">
+<small>GPT　/　编程与代码审查</small>
+<h3><a href="gpt-6-astra.html">gpt-6-astra</a></h3><b>多步骤项目交付</b>
+<p>GPT 6 Astra 可围绕同一需求展开设计、实现和验证，适合需要持续维护上下文的工程任务。</p><div class="line"><a href="gpt-6-astra.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-6-astra" aria-pressed="false" aria-label="对比 gpt-6-astra">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;端到端功能修改&quot;, &quot;选型说明&quot;: &quot;GPT 6.2 Astra 适合结合设计稿和现有代码完成多阶段修改，可先要求列出可检查的验收点。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions / /v1/responses&quot;}" data-id="gpt-6.2-astra" data-cat="code" data-series="GPT">
+<small>GPT　/　编程与代码审查</small>
+<h3><a href="gpt-6.2-astra.html">gpt-6.2-astra</a></h3><b>端到端功能修改</b>
+<p>GPT 6.2 Astra 适合结合设计稿和现有代码完成多阶段修改，可先要求列出可检查的验收点。</p><div class="line"><a href="gpt-6.2-astra.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-6.2-astra" aria-pressed="false" aria-label="对比 gpt-6.2-astra">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;输入&quot;: &quot;文本、图片、音频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;代码与视觉验收&quot;, &quot;选型说明&quot;: &quot;GPT 6.3 Astra 面向复杂编程和视觉设计，可结合界面截图与代码逐步检查实施结果。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions / /v1/responses&quot;}" data-id="gpt-6.3-astra" data-cat="code" data-series="GPT">
+<small>GPT　/　编程与代码审查</small>
+<h3><a href="gpt-6.3-astra.html">gpt-6.3-astra</a></h3><b>代码与视觉验收</b>
+<p>GPT 6.3 Astra 面向复杂编程和视觉设计，可结合界面截图与代码逐步检查实施结果。</p><div class="line"><a href="gpt-6.3-astra.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-6.3-astra" aria-pressed="false" aria-label="对比 gpt-6.3-astra">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;输入&quot;: &quot;文本&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;项目开发助手&quot;, &quot;选型说明&quot;: &quot;Grok Build 是无版本后缀的编程标识，可用于解释既有项目的目录和运行步骤。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="grok-build" data-cat="code" data-series="Grok">
+<small>Grok　/　编程与代码审查</small>
+<h3><a href="grok-build.html">grok-build</a></h3><b>项目开发助手</b>
+<p>Grok Build 是无版本后缀的编程标识，可用于解释既有项目的目录和运行步骤。</p><div class="line"><a href="grok-build.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="grok-build" aria-pressed="false" aria-label="对比 grok-build">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;输入&quot;: &quot;文本&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;构建错误定位&quot;, &quot;选型说明&quot;: &quot;Grok Build 0.1 是带版本的开发辅助标识，可从构建日志中找出最早出现的有效错误。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="grok-build-0.1" data-cat="code" data-series="Grok">
+<small>Grok　/　编程与代码审查</small>
+<h3><a href="grok-build-0.1.html">grok-build-0.1</a></h3><b>构建错误定位</b>
+<p>Grok Build 0.1 是带版本的开发辅助标识，可从构建日志中找出最早出现的有效错误。</p><div class="line"><a href="grok-build-0.1.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="grok-build-0.1" aria-pressed="false" aria-label="对比 grok-build-0.1">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;代码库导读&quot;, &quot;选型说明&quot;: &quot;Kimi K2.7 Code 面向项目级代码理解和修改，可先定位入口，再沿调用链解释业务规则。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="kimi-k2.7-code" data-cat="code" data-series="Kimi">
+<small>Kimi　/　编程与代码审查</small>
+<h3><a href="kimi-k2.7-code.html">kimi-k2.7-code</a></h3><b>代码库导读</b>
+<p>Kimi K2.7 Code 面向项目级代码理解和修改，可先定位入口，再沿调用链解释业务规则。</p><div class="line"><a href="kimi-k2.7-code.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="kimi-k2.7-code" aria-pressed="false" aria-label="对比 kimi-k2.7-code">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;输入&quot;: &quot;文本、图片、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;编程响应对照&quot;, &quot;选型说明&quot;: &quot;Kimi K2.7 Code Highspeed 是高速版本标识，适合与普通版对照评估开发交互延迟。接入前先核对供应状态。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="kimi-k2.7-code-highspeed" data-cat="code" data-series="Kimi">
+<small>Kimi　/　编程与代码审查</small>
+<h3><a href="kimi-k2.7-code-highspeed.html">kimi-k2.7-code-highspeed</a></h3><b>编程响应对照</b>
+<p>Kimi K2.7 Code Highspeed 是高速版本标识，适合与普通版对照评估开发交互延迟。接入前先核对供应状态。</p><div class="line"><a href="kimi-k2.7-code-highspeed.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="kimi-k2.7-code-highspeed" aria-pressed="false" aria-label="对比 kimi-k2.7-code-highspeed">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;输入&quot;: &quot;文本、图片、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;大型代码库理解&quot;, &quot;选型说明&quot;: &quot;MiniMax M3 面向软件开发与多步骤工具任务，可结合图片和视频定位项目中的交互逻辑。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions / /v1/messages&quot;}" data-id="minimax-m3" data-cat="code" data-series="MiniMax">
+<small>MiniMax　/　编程与代码审查</small>
+<h3><a href="minimax-m3.html">minimax-m3</a></h3><b>大型代码库理解</b>
+<p>MiniMax M3 面向软件开发与多步骤工具任务，可结合图片和视频定位项目中的交互逻辑。</p><div class="line"><a href="minimax-m3.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="minimax-m3" aria-pressed="false" aria-label="对比 minimax-m3">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;输入&quot;: &quot;文本、图片、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;长流程交互开发&quot;, &quot;选型说明&quot;: &quot;MiniMax M4 适合将视觉材料、开发步骤和验证结果串成完整工程任务，可用于交互页面实现。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions / /v1/messages&quot;}" data-id="minimax-m4" data-cat="code" data-series="MiniMax">
+<small>MiniMax　/　编程与代码审查</small>
+<h3><a href="minimax-m4.html">minimax-m4</a></h3><b>长流程交互开发</b>
+<p>MiniMax M4 适合将视觉材料、开发步骤和验证结果串成完整工程任务，可用于交互页面实现。</p><div class="line"><a href="minimax-m4.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="minimax-m4" aria-pressed="false" aria-label="对比 minimax-m4">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

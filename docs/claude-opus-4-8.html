@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>claude-opus-4-8 API：多阶段重构 | ModbAPI 模型指南</title><meta name="description" content="Claude Opus 4.8 适合将复杂代码变更拆成可独立验收的小步骤。">
+
+<meta property="og:title" content="claude-opus-4-8 API：多阶段重构"><meta property="og:description" content="Claude Opus 4.8 适合将复杂代码变更拆成可独立验收的小步骤。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "claude-opus-4-8 API：多阶段重构", "description": "Claude Opus 4.8 适合将复杂代码变更拆成可独立验收的小步骤。", "inLanguage": "zh-CN"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github">访问 ModbAPI ↗</a></header>
+<main>
+<nav><a href="index.html">全部模型</a> / <a href="task-code.html">编程与代码审查</a> / Claude</nav>
+<section class="detail"><div><small>多阶段重构</small><h1>claude-opus-4-8</h1><p>Claude Opus 4.8 适合将复杂代码变更拆成可独立验收的小步骤。</p>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github">在 ModbAPI 查看可用性与价格 ↗</a>
+<h2>怎么试用 claude-opus-4-8？</h2><blockquote>将一个直接读写文件的模块改为可替换存储层，逐步列出兼容性测试，确认每步都能单独回退。</blockquote></div>
+<aside><h2>API 接入信息</h2><div class="line"><code id="model">claude-opus-4-8</code><button id="copy" hidden>复制 ID</button></div>
+<dl><dt>任务</dt><dd>编程与代码审查</dd></dl><h3>目录接口路径</h3><code>/v1/messages</code><p>调用前请核对实际路由和参数。</p></aside></section>
+<h2>相关条目</h2><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;大型工程重构&quot;, &quot;选型说明&quot;: &quot;Claude Opus 5.5 可用于长流程编程和系统级修改，适合分析跨包依赖与迁移风险。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-opus-5-5" data-cat="code" data-series="Claude">
+<small>Claude　/　编程与代码审查</small>
+<h3><a href="claude-opus-5-5.html">claude-opus-5-5</a></h3><b>大型工程重构</b>
+<p>Claude Opus 5.5 可用于长流程编程和系统级修改，适合分析跨包依赖与迁移风险。</p><div class="line"><a href="claude-opus-5-5.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-opus-5-5" aria-pressed="false" aria-label="对比 claude-opus-5-5">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;文档与代码同步&quot;, &quot;选型说明&quot;: &quot;Claude Sonnet 4.5 的日期标识适合对照代码修改更新文档示例。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-sonnet-4-5-20250929" data-cat="code" data-series="Claude">
+<small>Claude　/　编程与代码审查</small>
+<h3><a href="claude-sonnet-4-5-20250929.html">claude-sonnet-4-5-20250929</a></h3><b>文档与代码同步</b>
+<p>Claude Sonnet 4.5 的日期标识适合对照代码修改更新文档示例。</p><div class="line"><a href="claude-sonnet-4-5-20250929.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-sonnet-4-5-20250929" aria-pressed="false" aria-label="对比 claude-sonnet-4-5-20250929">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;前端组件改造&quot;, &quot;选型说明&quot;: &quot;Claude Sonnet 4.6 适合日常编程和技术写作，可同时处理组件改动与使用说明。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-sonnet-4-6" data-cat="code" data-series="Claude">
+<small>Claude　/　编程与代码审查</small>
+<h3><a href="claude-sonnet-4-6.html">claude-sonnet-4-6</a></h3><b>前端组件改造</b>
+<p>Claude Sonnet 4.6 适合日常编程和技术写作，可同时处理组件改动与使用说明。</p><div class="line"><a href="claude-sonnet-4-6.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-sonnet-4-6" aria-pressed="false" aria-label="对比 claude-sonnet-4-6">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

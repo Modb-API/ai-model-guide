@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>gemini-3.1-flash-tts-preview API：旁白合成 | ModbAPI 模型指南</title><meta name="description" content="Gemini 3.1 Flash TTS Preview 是语音生成预览标识。它与普通 Flash 的文本输出用途不同。">
+
+<meta property="og:title" content="gemini-3.1-flash-tts-preview API：旁白合成"><meta property="og:description" content="Gemini 3.1 Flash TTS Preview 是语音生成预览标识。它与普通 Flash 的文本输出用途不同。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "gemini-3.1-flash-tts-preview API：旁白合成", "description": "Gemini 3.1 Flash TTS Preview 是语音生成预览标识。它与普通 Flash 的文本输出用途不同。", "inLanguage": "zh-CN"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github">访问 ModbAPI ↗</a></header>
+<main>
+<nav><a href="index.html">全部模型</a> / <a href="task-audio.html">语音合成与转写</a> / Gemini</nav>
+<section class="detail"><div><small>旁白合成</small><h1>gemini-3.1-flash-tts-preview</h1><p>Gemini 3.1 Flash TTS Preview 是语音生成预览标识。它与普通 Flash 的文本输出用途不同。</p>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github">在 ModbAPI 查看可用性与价格 ↗</a>
+<h2>怎么试用 gemini-3.1-flash-tts-preview？</h2><blockquote>用同一段展馆介绍试听两种不同节奏，比较专有名词读音和句间停顿。</blockquote></div>
+<aside><h2>API 接入信息</h2><div class="line"><code id="model">gemini-3.1-flash-tts-preview</code><button id="copy" hidden>复制 ID</button></div>
+<dl><dt>任务</dt><dd>语音合成与转写</dd><dt>输入</dt><dd>文本</dd><dt>输出</dt><dd>音频</dd></dl><h3>目录接口路径</h3><code>/v1beta/models/gemini-3.1-flash-tts-preview:generateContent</code><p>调用前请核对实际路由和参数。</p></aside></section>
+<h2>相关条目</h2><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;语音合成与转写&quot;, &quot;试用方向&quot;: &quot;多语言播报&quot;, &quot;选型说明&quot;: &quot;Qwen3 TTS Flash 用于文本转语音。短通知中的地名、数字和中英文切换适合作为试听样本。&quot;, &quot;接口&quot;: &quot;/v1/audio/speech&quot;}" data-id="qwen3-tts-flash" data-cat="audio" data-series="Qwen">
+<small>Qwen　/　语音合成与转写</small>
+<h3><a href="qwen3-tts-flash.html">qwen3-tts-flash</a></h3><b>多语言播报</b>
+<p>Qwen3 TTS Flash 用于文本转语音。短通知中的地名、数字和中英文切换适合作为试听样本。</p><div class="line"><a href="qwen3-tts-flash.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="qwen3-tts-flash" aria-pressed="false" aria-label="对比 qwen3-tts-flash">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;语音合成与转写&quot;, &quot;输入&quot;: &quot;文本&quot;, &quot;输出&quot;: &quot;音频&quot;, &quot;试用方向&quot;: &quot;多语种语音合成&quot;, &quot;选型说明&quot;: &quot;DeepSeek TTS 把文字转换为音频，适合普通话、粤语与英语播报。与 ASR 的输入输出方向相反。&quot;, &quot;接口&quot;: &quot;/v1/tools/tts&quot;}" data-id="deepseek-tts" data-cat="audio" data-series="DeepSeek">
+<small>DeepSeek　/　语音合成与转写</small>
+<h3><a href="deepseek-tts.html">deepseek-tts</a></h3><b>多语种语音合成</b>
+<p>DeepSeek TTS 把文字转换为音频，适合普通话、粤语与英语播报。与 ASR 的输入输出方向相反。</p><div class="line"><a href="deepseek-tts.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="deepseek-tts" aria-pressed="false" aria-label="对比 deepseek-tts">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;语音合成与转写&quot;, &quot;试用方向&quot;: &quot;录音转文字&quot;, &quot;选型说明&quot;: &quot;DeepSeek ASR 用于将录音转成文字。目录提及 PCM WAV 与 Ogg Opus，接入时应核对音频编码。&quot;, &quot;接口&quot;: &quot;/v1/tools/asr&quot;}" data-id="deepseek-asr" data-cat="audio" data-series="DeepSeek">
+<small>DeepSeek　/　语音合成与转写</small>
+<h3><a href="deepseek-asr.html">deepseek-asr</a></h3><b>录音转文字</b>
+<p>DeepSeek ASR 用于将录音转成文字。目录提及 PCM WAV 与 Ogg Opus，接入时应核对音频编码。</p><div class="line"><a href="deepseek-asr.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="deepseek-asr" aria-pressed="false" aria-label="对比 deepseek-asr">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

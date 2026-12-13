@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>deepseek-ocr API：版面文字识别 | ModbAPI 模型指南</title><meta name="description" content="DeepSeek OCR 可从文档或图片中提取文字与布局信息，适合扫描资料入库前的内容还原。">
+
+<meta property="og:title" content="deepseek-ocr API：版面文字识别"><meta property="og:description" content="DeepSeek OCR 可从文档或图片中提取文字与布局信息，适合扫描资料入库前的内容还原。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "deepseek-ocr API：版面文字识别", "description": "DeepSeek OCR 可从文档或图片中提取文字与布局信息，适合扫描资料入库前的内容还原。", "inLanguage": "zh-CN"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github">访问 ModbAPI ↗</a></header>
+<main>
+<nav><a href="index.html">全部模型</a> / <a href="task-tools.html">搜索与文档识别</a> / DeepSeek</nav>
+<section class="detail"><div><small>版面文字识别</small><h1>deepseek-ocr</h1><p>DeepSeek OCR 可从文档或图片中提取文字与布局信息，适合扫描资料入库前的内容还原。</p>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github">在 ModbAPI 查看可用性与价格 ↗</a>
+<h2>怎么试用 deepseek-ocr？</h2><blockquote>选一页含双栏和跨列表格的扫描件，核对阅读顺序、表头及小数点。</blockquote><a href="https://api-docs.deepseek.com/zh-cn/guides/ocr">快照附带的参考资料 ↗</a></div>
+<aside><h2>API 接入信息</h2><div class="line"><code id="model">deepseek-ocr</code><button id="copy" hidden>复制 ID</button></div>
+<dl><dt>任务</dt><dd>搜索与文档识别</dd></dl><h3>目录接口路径</h3><code>/v1/tools/ocr</code><p>调用前请核对实际路由和参数。</p></aside></section>
+<h2>相关条目</h2><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;搜索与文档识别&quot;, &quot;试用方向&quot;: &quot;网页正文提取&quot;, &quot;选型说明&quot;: &quot;DeepSeek Fetch 接受已知网页地址，返回标题和 Markdown 正文。它适合获取指定页面，并不负责发现链接。&quot;, &quot;接口&quot;: &quot;/v1/tools/fetch&quot;}" data-id="deepseek-fetch" data-cat="tools" data-series="DeepSeek">
+<small>DeepSeek　/　搜索与文档识别</small>
+<h3><a href="deepseek-fetch.html">deepseek-fetch</a></h3><b>网页正文提取</b>
+<p>DeepSeek Fetch 接受已知网页地址，返回标题和 Markdown 正文。它适合获取指定页面，并不负责发现链接。</p><div class="line"><a href="deepseek-fetch.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="deepseek-fetch" aria-pressed="false" aria-label="对比 deepseek-fetch">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;搜索与文档识别&quot;, &quot;试用方向&quot;: &quot;网页检索&quot;, &quot;选型说明&quot;: &quot;DeepSeek Search 根据检索词返回候选网页及摘要，适合先找出处，再按链接提取原文。&quot;, &quot;接口&quot;: &quot;/v1/tools/search&quot;}" data-id="deepseek-search" data-cat="tools" data-series="DeepSeek">
+<small>DeepSeek　/　搜索与文档识别</small>
+<h3><a href="deepseek-search.html">deepseek-search</a></h3><b>网页检索</b>
+<p>DeepSeek Search 根据检索词返回候选网页及摘要，适合先找出处，再按链接提取原文。</p><div class="line"><a href="deepseek-search.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="deepseek-search" aria-pressed="false" aria-label="对比 deepseek-search">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;语音合成与转写&quot;, &quot;试用方向&quot;: &quot;录音转文字&quot;, &quot;选型说明&quot;: &quot;DeepSeek ASR 用于将录音转成文字。目录提及 PCM WAV 与 Ogg Opus，接入时应核对音频编码。&quot;, &quot;接口&quot;: &quot;/v1/tools/asr&quot;}" data-id="deepseek-asr" data-cat="audio" data-series="DeepSeek">
+<small>DeepSeek　/　语音合成与转写</small>
+<h3><a href="deepseek-asr.html">deepseek-asr</a></h3><b>录音转文字</b>
+<p>DeepSeek ASR 用于将录音转成文字。目录提及 PCM WAV 与 Ogg Opus，接入时应核对音频编码。</p><div class="line"><a href="deepseek-asr.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="deepseek-asr" aria-pressed="false" aria-label="对比 deepseek-asr">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

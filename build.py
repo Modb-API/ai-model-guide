@@ -1,7 +1,6 @@
 """Generate the GitHub handbook and a self-contained Pages site. Python 3.9+."""
 import argparse
 import json
-import os
 import re
 import shutil
 from html import escape as esc
@@ -9,7 +8,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / 'site'
+OUT = ROOT / 'docs'
+SITE_URL = ROOT / 'site-url.txt'
 CTA = 'https://modbapi.com/zh/?utm_source=github'
 DATA = json.loads((ROOT / 'data/models.json').read_text(encoding='utf-8'))
 DATE, MODELS = DATA['snapshot'], DATA['models']
@@ -59,10 +59,12 @@ def put(file, text):
     file.write_text(text.rstrip()+'\n',encoding='utf-8')
 
 
-def markdown():
-    intro = f'''# AI 模型指南 · AI Model Guide
+def markdown(base):
+    intro = f'''# AI 模型选型与 API 指南 · AI Model Guide
 
-按任务查找 GPT、Claude、Gemini、DeepSeek、Kimi、Qwen、Grok 等系列的模型 ID、接口路径和试用方法。**{len(MODELS)} 个模型与服务标识**，快照日期 {DATE}。
+按任务对比 GPT、Claude、Gemini、DeepSeek、Kimi、通义千问 Qwen、Grok、智谱 GLM、豆包、MiniMax 和小米 MiMo。收录 **{len(MODELS)} 个模型与服务标识**，更新于 {DATE}。
+
+用 `Ctrl + F` 或 `⌘ + F` 搜索模型名或任务，例如「代码审查」「图生视频」「语音合成」。点击模型 ID 可查看接口路径、试用题和验收方法。
 
 [在 ModbAPI 查看可用模型与价格 ↗]({CTA}) · [JSON 数据](data/models.json) · [维护与发布](CONTRIBUTING.md)
 
@@ -79,13 +81,16 @@ def markdown():
 {NOTICE}
 
 '''
+    if base:
+        intro = intro.replace('[JSON 数据]', f'[在线筛选与对比]({base}) · [JSON 数据]')
+    intro += '## 按任务查找模型\n\n'
     intro += ' · '.join(f'[{t}](#{k})' for k,(t,_) in KIND.items())+'\n'
     for key,(label,tip) in KIND.items():
         entries = [m for m in MODELS if m['category']==key]
-        intro += f'\n<a id="{key}"></a>\n\n## {label}（{len(entries)}）\n\n{tip}\n\n| 模型 ID | 试用方向 | 接入 |\n| --- | --- | --- |\n'
+        intro += f'\n<a name="{key}"></a>\n\n## {label}（{len(entries)}）\n\n{tip}\n\n| 模型 ID | 模型简介与适用场景 | 接入 |\n| --- | --- | --- |\n'
         for m in entries:
             name = m['id']
-            intro += f'| [`{name}`](models/{slug(m)}.md) | {m["topic"]} | [ModbAPI ↗]({CTA}) |\n'
+            intro += f'| [`{name}`](models/{slug(m)}.md) | **{m["topic"]}**：{m["summary"]} | [ModbAPI ↗]({CTA}) |\n'
             rows = '\n'.join(f'| {k} | {v} |' for k,v in specs(m).items())
             paths = '\n'.join(f'- `{p}`' for p in m['paths']) or '快照未注明路径，请先确认接入协议。'
             links = ' · '.join(f'[{x["id"]}]({slug(x)}.md)' for x in related(m))
@@ -139,15 +144,19 @@ def cards(items):
 def website(base):
     pages=[]
     def page(file,title,desc,body,kind='CollectionPage'):
-        url=base+file
+        url=base+file if base else (file or 'index.html')
         pages.append(url)
         schema={'@context':'https://schema.org','@type':kind,'name':title,'description':desc,
-                'url':url,'inLanguage':'zh-CN'}
+                'inLanguage':'zh-CN'}
+        address = ''
+        if base:
+            schema['url'] = url
+            address = f'<link rel="canonical" href="{esc(url)}"><meta property="og:url" content="{esc(url)}">'
         structured=json.dumps(schema,ensure_ascii=False).replace('<','\\u003c')
         put(OUT/(file or 'index.html'), f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} | ModbAPI 模型指南</title><meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{esc(url)}"><meta property="og:url" content="{esc(url)}">
+{address}
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="{'article' if kind=='TechArticle' else 'website'}">
 <link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
@@ -190,25 +199,35 @@ def website(base):
 <dl>{fields}</dl><h3>目录接口路径</h3>{paths}<p>调用前请核对实际路由和参数。</p></aside></section>
 <h2>相关条目</h2>{cards(related(m))}''','TechArticle')
     put(OUT/'llms.txt','\n'.join(index))
-    put(OUT/'robots.txt',f'User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml')
-    sitemap='\n'.join(f'<url><loc>{esc(p)}</loc></url>' for p in pages)
-    put(OUT/'sitemap.xml',f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sitemap}\n</urlset>')
+    (OUT/'.nojekyll').touch()
+    robots = 'User-agent: *\nAllow: /'
+    if base:
+        robots += f'\nSitemap: {base}sitemap.xml'
+        sitemap='\n'.join(f'<url><loc>{esc(p)}</loc></url>' for p in pages)
+        put(OUT/'sitemap.xml',f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sitemap}\n</urlset>')
+    else:
+        (OUT/'sitemap.xml').unlink(missing_ok=True)
+    put(OUT/'robots.txt', robots)
     shutil.copyfile(ROOT/'data/models.json', OUT/'models.json')
     for asset in ['guide.css','guide.js']:
         shutil.copyfile(ROOT/'assets'/asset,OUT/asset)
-    print(f'{len(MODELS)} entries, {len(pages)} HTML pages · {base}')
+    print(f'{len(MODELS)} entries, {len(pages)} static HTML pages', base)
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('--base',default=os.getenv('SITE_URL','http://localhost:8000'))
+    parser.add_argument('--base', help='Save a public HTTPS site root for future builds')
     args=parser.parse_args()
-    base=args.base.rstrip('/')+'/'
-    url=urlsplit(base)
-    if not url.hostname or url.scheme not in ('http','https') or url.query or url.fragment:
-        parser.error('Expected a site URL including scheme and optional project path')
+    base = args.base if args.base is not None else (SITE_URL.read_text().strip() if SITE_URL.exists() else '')
+    if base:
+        base = base.rstrip('/')+'/'
+        url=urlsplit(base)
+        if url.scheme!='https' or not url.hostname or url.username or url.query or url.fragment:
+            parser.error('Expected a public HTTPS URL including optional project path')
     ids=[slug(m) for m in MODELS]
     if len(set(ids))!=len(ids) or not all(re.fullmatch(r'[a-z0-9][a-z0-9._-]*',s) for s in ids):
         parser.error('Invalid or conflicting model ID')
-    markdown()
+    if args.base is not None:
+        put(SITE_URL, base)
+    markdown(base)
     website(base)

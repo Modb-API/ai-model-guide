@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>视频生成模型怎么选 · API 与试用示例 | ModbAPI 模型指南</title><meta name="description" content="先用短片验证主体与运动轨迹，再决定是否延长。比较时保持时长、分辨率和素材一致，并区分原生输出与放大输出。">
+
+<meta property="og:title" content="视频生成模型怎么选 · API 与试用示例"><meta property="og:description" content="先用短片验证主体与运动轨迹，再决定是否延长。比较时保持时长、分辨率和素材一致，并区分原生输出与放大输出。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "视频生成模型怎么选 · API 与试用示例", "description": "先用短片验证主体与运动轨迹，再决定是否延长。比较时保持时长、分辨率和素材一致，并区分原生输出与放大输出。", "inLanguage": "zh-CN"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github">访问 ModbAPI ↗</a></header>
+<main>
+<section class="hero"><small>AI MODEL GUIDE　 /　 2026-12-13</small><h1>视频生成模型怎么选</h1><p>先用短片验证主体与运动轨迹，再决定是否延长。比较时保持时长、分辨率和素材一致，并区分原生输出与放大输出。</p></section>
+<nav aria-label="按任务查看"><a  href="index.html">全部</a><a href="task-chat.html">对话与推理</a><a href="task-code.html">编程与代码审查</a><a href="task-vision.html">图文与视频理解</a><a href="task-image.html">图像生成与编辑</a><a aria-current="page" href="task-video.html">视频生成</a><a href="task-audio.html">语音合成与转写</a><a href="task-tools.html">搜索与文档识别</a></nav>
+<div id="filters" hidden><input type="search" placeholder="搜索模型 ID、系列或任务" aria-label="搜索模型"><select aria-label="按系列筛选"><option value="">全部系列</option><option>Grok</option><option>Seedance</option></select><button id="clear">重置</button></div>
+<section id="compare" hidden><div class="line"><h2>模型对比</h2><button id="cancel">清空对比</button></div><div class="scroll"></div></section>
+<h2 id="count" aria-live="polite">8 个条目</h2><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;视频生成&quot;, &quot;输入&quot;: &quot;文本、图片、视频&quot;, &quot;输出&quot;: &quot;视频&quot;, &quot;分辨率&quot;: &quot;480p、720p&quot;, &quot;画幅&quot;: &quot;16:9、9:16、1:1、4:3、3:4、3:2、2:3、21:9、5:2&quot;, &quot;时长&quot;: &quot;1–15 秒&quot;, &quot;附件上限&quot;: &quot;7 个&quot;, &quot;试用方向&quot;: &quot;视频编辑与续写&quot;, &quot;选型说明&quot;: &quot;Grok Imagine Video 的目录配置上限为 720p，并列出参考图、编辑与视频续写用途。&quot;, &quot;接口&quot;: &quot;/v1/videos&quot;}" data-id="grok-imagine-video" data-cat="video" data-series="Grok">
+<small>Grok　/　视频生成</small>
+<h3><a href="grok-imagine-video.html">grok-imagine-video</a></h3><b>视频编辑与续写</b>
+<p>Grok Imagine Video 的目录配置上限为 720p，并列出参考图、编辑与视频续写用途。</p><div class="line"><a href="grok-imagine-video.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="grok-imagine-video" aria-pressed="false" aria-label="对比 grok-imagine-video">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;视频生成&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;视频&quot;, &quot;分辨率&quot;: &quot;480p、720p、1080p&quot;, &quot;画幅&quot;: &quot;16:9、9:16、1:1、4:3、3:4、3:2、2:3、21:9、5:2&quot;, &quot;时长&quot;: &quot;1–15 秒&quot;, &quot;试用方向&quot;: &quot;高清图生视频&quot;, &quot;选型说明&quot;: &quot;Grok Imagine Video 1.5 的目录说明标注原生 1080p，可结合参考素材测试运动细节。&quot;, &quot;接口&quot;: &quot;/v1/videos&quot;}" data-id="grok-imagine-video-1.5" data-cat="video" data-series="Grok">
+<small>Grok　/　视频生成</small>
+<h3><a href="grok-imagine-video-1.5.html">grok-imagine-video-1.5</a></h3><b>高清图生视频</b>
+<p>Grok Imagine Video 1.5 的目录说明标注原生 1080p，可结合参考素材测试运动细节。</p><div class="line"><a href="grok-imagine-video-1.5.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="grok-imagine-video-1.5" aria-pressed="false" aria-label="对比 grok-imagine-video-1.5">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;视频生成&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;视频&quot;, &quot;分辨率&quot;: &quot;480p、720p、1080p&quot;, &quot;画幅&quot;: &quot;16:9、9:16、1:1、4:3、3:4、3:2、2:3、21:9、5:2&quot;, &quot;时长&quot;: &quot;1–15 秒&quot;, &quot;附件上限&quot;: &quot;1 个&quot;, &quot;试用方向&quot;: &quot;单图视频预演&quot;, &quot;选型说明&quot;: &quot;Grok Imagine Video 1.5 Lite 支持单图起稿。目录说明其 1080p 来自 720p 放大，适合与原生输出对照。&quot;, &quot;接口&quot;: &quot;/v1/videos&quot;}" data-id="grok-imagine-video-1.5-lite" data-cat="video" data-series="Grok">
+<small>Grok　/　视频生成</small>
+<h3><a href="grok-imagine-video-1.5-lite.html">grok-imagine-video-1.5-lite</a></h3><b>单图视频预演</b>
+<p>Grok Imagine Video 1.5 Lite 支持单图起稿。目录说明其 1080p 来自 720p 放大，适合与原生输出对照。</p><div class="line"><a href="grok-imagine-video-1.5-lite.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="grok-imagine-video-1.5-lite" aria-pressed="false" aria-label="对比 grok-imagine-video-1.5-lite">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;视频生成&quot;, &quot;输入&quot;: &quot;视频&quot;, &quot;输出&quot;: &quot;视频&quot;, &quot;分辨率&quot;: &quot;480p、720p、1080p&quot;, &quot;画幅&quot;: &quot;16:9、9:16、1:1、4:3、3:4&quot;, &quot;时长&quot;: &quot;4–30 秒&quot;, &quot;试用方向&quot;: &quot;长镜头版本测试&quot;, &quot;选型说明&quot;: &quot;豆包 Seedance 2.5 的日期标识列出最长 30 秒的时长选项。它与短名称的接口记录不同，接入前要确认路由。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="doubao-seedance-2-5-260628" data-cat="video" data-series="Seedance">
+<small>Seedance　/　视频生成</small>
+<h3><a href="doubao-seedance-2-5-260628.html">doubao-seedance-2-5-260628</a></h3><b>长镜头版本测试</b>
+<p>豆包 Seedance 2.5 的日期标识列出最长 30 秒的时长选项。它与短名称的接口记录不同，接入前要确认路由。</p><div class="line"><a href="doubao-seedance-2-5-260628.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="doubao-seedance-2-5-260628" aria-pressed="false" aria-label="对比 doubao-seedance-2-5-260628">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;视频生成&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;视频、音频&quot;, &quot;分辨率&quot;: &quot;480p、720p、1080p&quot;, &quot;画幅&quot;: &quot;16:9、9:16、1:1、4:3、3:4&quot;, &quot;时长&quot;: &quot;4–15 秒&quot;, &quot;试用方向&quot;: &quot;音画同步短片&quot;, &quot;选型说明&quot;: &quot;Seedance 2.0 可结合多种参考素材进行短片创作。目录给出的可选时长为 4 至 15 秒。&quot;, &quot;接口&quot;: &quot;/api/v3/contents/generations/tasks&quot;}" data-id="seedance2.0" data-cat="video" data-series="Seedance">
+<small>Seedance　/　视频生成</small>
+<h3><a href="seedance2.0.html">seedance2.0</a></h3><b>音画同步短片</b>
+<p>Seedance 2.0 可结合多种参考素材进行短片创作。目录给出的可选时长为 4 至 15 秒。</p><div class="line"><a href="seedance2.0.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="seedance2.0" aria-pressed="false" aria-label="对比 seedance2.0">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;视频生成&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;视频、音频&quot;, &quot;分辨率&quot;: &quot;480p、720p&quot;, &quot;画幅&quot;: &quot;16:9、9:16、1:1、4:3、3:4&quot;, &quot;时长&quot;: &quot;4–15 秒&quot;, &quot;试用方向&quot;: &quot;动作预演&quot;, &quot;选型说明&quot;: &quot;Seedance 2.0 Fast 适合快速试拍，目录列出 480p 和 720p，可先用短镜头确认运动路线。&quot;, &quot;接口&quot;: &quot;/api/v3/contents/generations/tasks&quot;}" data-id="seedance2.0fast" data-cat="video" data-series="Seedance">
+<small>Seedance　/　视频生成</small>
+<h3><a href="seedance2.0fast.html">seedance2.0fast</a></h3><b>动作预演</b>
+<p>Seedance 2.0 Fast 适合快速试拍，目录列出 480p 和 720p，可先用短镜头确认运动路线。</p><div class="line"><a href="seedance2.0fast.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="seedance2.0fast" aria-pressed="false" aria-label="对比 seedance2.0fast">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;视频生成&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;视频&quot;, &quot;分辨率&quot;: &quot;480p、720p&quot;, &quot;时长&quot;: &quot;4–15 秒&quot;, &quot;试用方向&quot;: &quot;批量分镜草稿&quot;, &quot;选型说明&quot;: &quot;Seedance 2.0 Mini 面向轻量视频创作，适合用一组短片筛选最终分镜。&quot;, &quot;接口&quot;: &quot;/api/v3/contents/generations/tasks&quot;}" data-id="seedance2.0mini" data-cat="video" data-series="Seedance">
+<small>Seedance　/　视频生成</small>
+<h3><a href="seedance2.0mini.html">seedance2.0mini</a></h3><b>批量分镜草稿</b>
+<p>Seedance 2.0 Mini 面向轻量视频创作，适合用一组短片筛选最终分镜。</p><div class="line"><a href="seedance2.0mini.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="seedance2.0mini" aria-pressed="false" aria-label="对比 seedance2.0mini">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;视频生成&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;视频&quot;, &quot;分辨率&quot;: &quot;480p、720p、1080p&quot;, &quot;画幅&quot;: &quot;16:9、9:16、1:1、4:3、3:4&quot;, &quot;时长&quot;: &quot;4–30 秒&quot;, &quot;试用方向&quot;: &quot;长镜头叙事&quot;, &quot;选型说明&quot;: &quot;Seedance 2.5 的目录时长上限为 30 秒，适合尝试较长的连续运动或多段动作。&quot;, &quot;接口&quot;: &quot;/api/v3/contents/generations/tasks&quot;}" data-id="seedance2.5" data-cat="video" data-series="Seedance">
+<small>Seedance　/　视频生成</small>
+<h3><a href="seedance2.5.html">seedance2.5</a></h3><b>长镜头叙事</b>
+<p>Seedance 2.5 的目录时长上限为 30 秒，适合尝试较长的连续运动或多段动作。</p><div class="line"><a href="seedance2.5.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="seedance2.5" aria-pressed="false" aria-label="对比 seedance2.5">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

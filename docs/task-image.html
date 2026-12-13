@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>图像生成与编辑模型怎么选 · API 与试用示例 | ModbAPI 模型指南</title><meta name="description" content="文生图看构图和文字，参考图编辑还要检查没被要求修改的区域。先确定画幅和参考图数量，再用同一张原图比较。">
+
+<meta property="og:title" content="图像生成与编辑模型怎么选 · API 与试用示例"><meta property="og:description" content="文生图看构图和文字，参考图编辑还要检查没被要求修改的区域。先确定画幅和参考图数量，再用同一张原图比较。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "图像生成与编辑模型怎么选 · API 与试用示例", "description": "文生图看构图和文字，参考图编辑还要检查没被要求修改的区域。先确定画幅和参考图数量，再用同一张原图比较。", "inLanguage": "zh-CN"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github">访问 ModbAPI ↗</a></header>
+<main>
+<section class="hero"><small>AI MODEL GUIDE　 /　 2026-12-13</small><h1>图像生成与编辑模型怎么选</h1><p>文生图看构图和文字，参考图编辑还要检查没被要求修改的区域。先确定画幅和参考图数量，再用同一张原图比较。</p></section>
+<nav aria-label="按任务查看"><a  href="index.html">全部</a><a href="task-chat.html">对话与推理</a><a href="task-code.html">编程与代码审查</a><a href="task-vision.html">图文与视频理解</a><a aria-current="page" href="task-image.html">图像生成与编辑</a><a href="task-video.html">视频生成</a><a href="task-audio.html">语音合成与转写</a><a href="task-tools.html">搜索与文档识别</a></nav>
+<div id="filters" hidden><input type="search" placeholder="搜索模型 ID、系列或任务" aria-label="搜索模型"><select aria-label="按系列筛选"><option value="">全部系列</option><option>GPT</option><option>Gemini</option><option>Grok</option><option>Nano Banana</option><option>Seedream</option></select><button id="clear">重置</button></div>
+<section id="compare" hidden><div class="line"><h2>模型对比</h2><button id="cancel">清空对比</button></div><div class="scroll"></div></section>
+<h2 id="count" aria-live="polite">22 个条目</h2><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;图片&quot;, &quot;试用方向&quot;: &quot;局部改色&quot;, &quot;选型说明&quot;: &quot;Gemini 2.5 Flash Image 适合围绕一张参考图做局部编辑，如调整材质或颜色。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-2.5-flash-image:generateContent&quot;}" data-id="gemini-2.5-flash-image" data-cat="image" data-series="Gemini">
+<small>Gemini　/　图像生成与编辑</small>
+<h3><a href="gemini-2.5-flash-image.html">gemini-2.5-flash-image</a></h3><b>局部改色</b>
+<p>Gemini 2.5 Flash Image 适合围绕一张参考图做局部编辑，如调整材质或颜色。</p><div class="line"><a href="gemini-2.5-flash-image.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-2.5-flash-image" aria-pressed="false" aria-label="对比 gemini-2.5-flash-image">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;图片&quot;, &quot;试用方向&quot;: &quot;预览版编辑对照&quot;, &quot;选型说明&quot;: &quot;Gemini 2.5 Flash Image Preview 可用来与同系列无后缀标识比较局部修改效果。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-2.5-flash-image-preview:generateContent&quot;}" data-id="gemini-2.5-flash-image-preview" data-cat="image" data-series="Gemini">
+<small>Gemini　/　图像生成与编辑</small>
+<h3><a href="gemini-2.5-flash-image-preview.html">gemini-2.5-flash-image-preview</a></h3><b>预览版编辑对照</b>
+<p>Gemini 2.5 Flash Image Preview 可用来与同系列无后缀标识比较局部修改效果。</p><div class="line"><a href="gemini-2.5-flash-image-preview.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-2.5-flash-image-preview" aria-pressed="false" aria-label="对比 gemini-2.5-flash-image-preview">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本、图片&quot;, &quot;试用方向&quot;: &quot;视觉版式设计&quot;, &quot;选型说明&quot;: &quot;Gemini 3 Pro Image 是图像生成与编辑标识，也是本目录 Nano Banana Pro 的目标路径。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3-pro-image:generateContent&quot;}" data-id="gemini-3-pro-image" data-cat="image" data-series="Gemini">
+<small>Gemini　/　图像生成与编辑</small>
+<h3><a href="gemini-3-pro-image.html">gemini-3-pro-image</a></h3><b>视觉版式设计</b>
+<p>Gemini 3 Pro Image 是图像生成与编辑标识，也是本目录 Nano Banana Pro 的目标路径。</p><div class="line"><a href="gemini-3-pro-image.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3-pro-image" aria-pressed="false" aria-label="对比 gemini-3-pro-image">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;图片、文本&quot;, &quot;输出&quot;: &quot;图片&quot;, &quot;试用方向&quot;: &quot;海报打样&quot;, &quot;选型说明&quot;: &quot;Gemini 3 Pro Image Preview 可用于测试包含文字、产品和背景的复杂排版。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3-pro-image-preview:generateContent&quot;}" data-id="gemini-3-pro-image-preview" data-cat="image" data-series="Gemini">
+<small>Gemini　/　图像生成与编辑</small>
+<h3><a href="gemini-3-pro-image-preview.html">gemini-3-pro-image-preview</a></h3><b>海报打样</b>
+<p>Gemini 3 Pro Image Preview 可用于测试包含文字、产品和背景的复杂排版。</p><div class="line"><a href="gemini-3-pro-image-preview.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3-pro-image-preview" aria-pressed="false" aria-label="对比 gemini-3-pro-image-preview">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;图片&quot;, &quot;试用方向&quot;: &quot;系列插画&quot;, &quot;选型说明&quot;: &quot;Gemini 3.1 Flash Image 支持图像生成与编辑，适合同一主题的多轮迭代。目录中的 Nano Banana 2 也指向这一路径。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3.1-flash-image:generateContent&quot;}" data-id="gemini-3.1-flash-image" data-cat="image" data-series="Gemini">
+<small>Gemini　/　图像生成与编辑</small>
+<h3><a href="gemini-3.1-flash-image.html">gemini-3.1-flash-image</a></h3><b>系列插画</b>
+<p>Gemini 3.1 Flash Image 支持图像生成与编辑，适合同一主题的多轮迭代。目录中的 Nano Banana 2 也指向这一路径。</p><div class="line"><a href="gemini-3.1-flash-image.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3.1-flash-image" aria-pressed="false" aria-label="对比 gemini-3.1-flash-image">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;图片&quot;, &quot;试用方向&quot;: &quot;连续编辑测试&quot;, &quot;选型说明&quot;: &quot;Gemini 3.1 Flash Image Preview 是预览标识。连续编辑时可重点测试第二次修改是否覆盖第一次的结果。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3.1-flash-image-preview:generateContent&quot;}" data-id="gemini-3.1-flash-image-preview" data-cat="image" data-series="Gemini">
+<small>Gemini　/　图像生成与编辑</small>
+<h3><a href="gemini-3.1-flash-image-preview.html">gemini-3.1-flash-image-preview</a></h3><b>连续编辑测试</b>
+<p>Gemini 3.1 Flash Image Preview 是预览标识。连续编辑时可重点测试第二次修改是否覆盖第一次的结果。</p><div class="line"><a href="gemini-3.1-flash-image-preview.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3.1-flash-image-preview" aria-pressed="false" aria-label="对比 gemini-3.1-flash-image-preview">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;图片&quot;, &quot;试用方向&quot;: &quot;多轮参考图编辑&quot;, &quot;选型说明&quot;: &quot;Gemini Nano Banana 2.1 是图像编辑路由，目录中的 nano-banana-2.1 指向同一接口路径。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-nano-banana-2.1:generateContent&quot;}" data-id="gemini-nano-banana-2.1" data-cat="image" data-series="Gemini">
+<small>Gemini　/　图像生成与编辑</small>
+<h3><a href="gemini-nano-banana-2.1.html">gemini-nano-banana-2.1</a></h3><b>多轮参考图编辑</b>
+<p>Gemini Nano Banana 2.1 是图像编辑路由，目录中的 nano-banana-2.1 指向同一接口路径。</p><div class="line"><a href="gemini-nano-banana-2.1.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-nano-banana-2.1" aria-pressed="false" aria-label="对比 gemini-nano-banana-2.1">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本&quot;, &quot;输出&quot;: &quot;文本、图片&quot;, &quot;分辨率&quot;: &quot;1k&quot;, &quot;画幅&quot;: &quot;1:1、16:9、9:16、4:3、3:4&quot;, &quot;附件上限&quot;: &quot;5 个&quot;, &quot;试用方向&quot;: &quot;商品主图换景&quot;, &quot;选型说明&quot;: &quot;GPT Image 2 可从文案起稿，也可沿用参考图编辑。目录列出五种构图比例，适合为同一件商品准备横竖两套画面。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="gpt-image-2" data-cat="image" data-series="GPT">
+<small>GPT　/　图像生成与编辑</small>
+<h3><a href="gpt-image-2.html">gpt-image-2</a></h3><b>商品主图换景</b>
+<p>GPT Image 2 可从文案起稿，也可沿用参考图编辑。目录列出五种构图比例，适合为同一件商品准备横竖两套画面。</p><div class="line"><a href="gpt-image-2.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-image-2" aria-pressed="false" aria-label="对比 gpt-image-2">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本&quot;, &quot;输出&quot;: &quot;文本、图片&quot;, &quot;分辨率&quot;: &quot;1k&quot;, &quot;画幅&quot;: &quot;1:1、16:9、9:16、4:3、3:4&quot;, &quot;附件上限&quot;: &quot;1 个&quot;, &quot;试用方向&quot;: &quot;参考图复用&quot;, &quot;选型说明&quot;: &quot;GPT Image 2.5 的配置列出单张参考图及五种画幅，适合从一张主图延伸多个尺寸。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="gpt-image-2.5" data-cat="image" data-series="GPT">
+<small>GPT　/　图像生成与编辑</small>
+<h3><a href="gpt-image-2.5.html">gpt-image-2.5</a></h3><b>参考图复用</b>
+<p>GPT Image 2.5 的配置列出单张参考图及五种画幅，适合从一张主图延伸多个尺寸。</p><div class="line"><a href="gpt-image-2.5.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-image-2.5" aria-pressed="false" aria-label="对比 gpt-image-2.5">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本&quot;, &quot;输出&quot;: &quot;文本、图片&quot;, &quot;附件上限&quot;: &quot;4 个&quot;, &quot;试用方向&quot;: &quot;广告构图探索&quot;, &quot;选型说明&quot;: &quot;GPT Image 2.5 Flare 是图像生成与编辑标识，可围绕同一产品快速试验多个视觉方向。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="gpt-image-2.5-flare" data-cat="image" data-series="GPT">
+<small>GPT　/　图像生成与编辑</small>
+<h3><a href="gpt-image-2.5-flare.html">gpt-image-2.5-flare</a></h3><b>广告构图探索</b>
+<p>GPT Image 2.5 Flare 是图像生成与编辑标识，可围绕同一产品快速试验多个视觉方向。</p><div class="line"><a href="gpt-image-2.5-flare.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-image-2.5-flare" aria-pressed="false" aria-label="对比 gpt-image-2.5-flare">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本&quot;, &quot;输出&quot;: &quot;文本、图片&quot;, &quot;附件上限&quot;: &quot;4 个&quot;, &quot;试用方向&quot;: &quot;精细材质表现&quot;, &quot;选型说明&quot;: &quot;GPT Image 2.5 Sunburst 可用于强调细节的视觉创作，适合先在小范围试验不同表面材质。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="gpt-image-2.5-sunburst" data-cat="image" data-series="GPT">
+<small>GPT　/　图像生成与编辑</small>
+<h3><a href="gpt-image-2.5-sunburst.html">gpt-image-2.5-sunburst</a></h3><b>精细材质表现</b>
+<p>GPT Image 2.5 Sunburst 可用于强调细节的视觉创作，适合先在小范围试验不同表面材质。</p><div class="line"><a href="gpt-image-2.5-sunburst.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-image-2.5-sunburst" aria-pressed="false" aria-label="对比 gpt-image-2.5-sunburst">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;图片&quot;, &quot;试用方向&quot;: &quot;图像编辑别名&quot;, &quot;选型说明&quot;: &quot;GPT Image 2.6 是渠道别名，适合文生图和参考图修改。需要复现实验时还应记录实际映射版本。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="gpt-image-2.6" data-cat="image" data-series="GPT">
+<small>GPT　/　图像生成与编辑</small>
+<h3><a href="gpt-image-2.6.html">gpt-image-2.6</a></h3><b>图像编辑别名</b>
+<p>GPT Image 2.6 是渠道别名，适合文生图和参考图修改。需要复现实验时还应记录实际映射版本。</p><div class="line"><a href="gpt-image-2.6.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-image-2.6" aria-pressed="false" aria-label="对比 gpt-image-2.6">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;图片&quot;, &quot;分辨率&quot;: &quot;1k、2k&quot;, &quot;画幅&quot;: &quot;auto、1:1、16:9、9:16、4:3、3:4、3:2、2:3、2:1、1:2、19.5:9、9:19.5、20:9、9:20、21:9、5:2&quot;, &quot;附件上限&quot;: &quot;5 个&quot;, &quot;试用方向&quot;: &quot;参考图换背景&quot;, &quot;选型说明&quot;: &quot;Grok Imagine Image 可用文字生成图片，也可在已有图片上编辑，配置列出多种长宽比。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="grok-imagine-image" data-cat="image" data-series="Grok">
+<small>Grok　/　图像生成与编辑</small>
+<h3><a href="grok-imagine-image.html">grok-imagine-image</a></h3><b>参考图换背景</b>
+<p>Grok Imagine Image 可用文字生成图片，也可在已有图片上编辑，配置列出多种长宽比。</p><div class="line"><a href="grok-imagine-image.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="grok-imagine-image" aria-pressed="false" aria-label="对比 grok-imagine-image">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;图片&quot;, &quot;分辨率&quot;: &quot;1k、2k&quot;, &quot;画幅&quot;: &quot;auto、1:1、16:9、9:16、4:3、3:4、3:2、2:3、2:1、1:2、19.5:9、9:19.5、20:9、9:20、21:9、5:2&quot;, &quot;附件上限&quot;: &quot;5 个&quot;, &quot;试用方向&quot;: &quot;多图合成&quot;, &quot;选型说明&quot;: &quot;Grok Imagine Image 2.0 面向文生图与多参考图编辑，可将主体和场景分别作为参考。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="grok-imagine-image-2.0" data-cat="image" data-series="Grok">
+<small>Grok　/　图像生成与编辑</small>
+<h3><a href="grok-imagine-image-2.0.html">grok-imagine-image-2.0</a></h3><b>多图合成</b>
+<p>Grok Imagine Image 2.0 面向文生图与多参考图编辑，可将主体和场景分别作为参考。</p><div class="line"><a href="grok-imagine-image-2.0.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="grok-imagine-image-2.0" aria-pressed="false" aria-label="对比 grok-imagine-image-2.0">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;图片&quot;, &quot;分辨率&quot;: &quot;1k、2k&quot;, &quot;画幅&quot;: &quot;auto、1:1、16:9、9:16、4:3、3:4、3:2、2:3、2:1、1:2、19.5:9、9:19.5、20:9、9:20&quot;, &quot;附件上限&quot;: &quot;3 个&quot;, &quot;试用方向&quot;: &quot;旧版图像标识迁移&quot;, &quot;选型说明&quot;: &quot;Grok Imagine Image Quality 是历史兼容标识。迁移前可先与常规图像入口对照实际映射与参数支持。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="grok-imagine-image-quality" data-cat="image" data-series="Grok">
+<small>Grok　/　图像生成与编辑</small>
+<h3><a href="grok-imagine-image-quality.html">grok-imagine-image-quality</a></h3><b>旧版图像标识迁移</b>
+<p>Grok Imagine Image Quality 是历史兼容标识。迁移前可先与常规图像入口对照实际映射与参数支持。</p><div class="line"><a href="grok-imagine-image-quality.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="grok-imagine-image-quality" aria-pressed="false" aria-label="对比 grok-imagine-image-quality">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本、图片&quot;, &quot;试用方向&quot;: &quot;Nano Banana 2 别名&quot;, &quot;选型说明&quot;: &quot;Nano Banana 2 在快照中映射到 Gemini 3.1 Flash Image。使用原生路径时，模型名已经写在 URL 中。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3.1-flash-image:generateContent&quot;}" data-id="nano-banana-2" data-cat="image" data-series="Nano Banana">
+<small>Nano Banana　/　图像生成与编辑</small>
+<h3><a href="nano-banana-2.html">nano-banana-2</a></h3><b>Nano Banana 2 别名</b>
+<p>Nano Banana 2 在快照中映射到 Gemini 3.1 Flash Image。使用原生路径时，模型名已经写在 URL 中。</p><div class="line"><a href="nano-banana-2.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="nano-banana-2" aria-pressed="false" aria-label="对比 nano-banana-2">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本、图片&quot;, &quot;试用方向&quot;: &quot;Nano Banana 2.1 别名&quot;, &quot;选型说明&quot;: &quot;Nano Banana 2.1 对应 Gemini Nano Banana 2.1 图像路径，适合围绕参考素材连续修改角色细节。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-nano-banana-2.1:generateContent&quot;}" data-id="nano-banana-2.1" data-cat="image" data-series="Nano Banana">
+<small>Nano Banana　/　图像生成与编辑</small>
+<h3><a href="nano-banana-2.1.html">nano-banana-2.1</a></h3><b>Nano Banana 2.1 别名</b>
+<p>Nano Banana 2.1 对应 Gemini Nano Banana 2.1 图像路径，适合围绕参考素材连续修改角色细节。</p><div class="line"><a href="nano-banana-2.1.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="nano-banana-2.1" aria-pressed="false" aria-label="对比 nano-banana-2.1">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本、图片&quot;, &quot;试用方向&quot;: &quot;Nano Banana Pro 别名&quot;, &quot;选型说明&quot;: &quot;Nano Banana Pro 在此目录指向 Gemini 3 Pro Image，可用来设计具有明确版式限制的营销图。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3-pro-image:generateContent&quot;}" data-id="nano-banana-pro" data-cat="image" data-series="Nano Banana">
+<small>Nano Banana　/　图像生成与编辑</small>
+<h3><a href="nano-banana-pro.html">nano-banana-pro</a></h3><b>Nano Banana Pro 别名</b>
+<p>Nano Banana Pro 在此目录指向 Gemini 3 Pro Image，可用来设计具有明确版式限制的营销图。</p><div class="line"><a href="nano-banana-pro.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="nano-banana-pro" aria-pressed="false" aria-label="对比 nano-banana-pro">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;试用方向&quot;: &quot;场景概念图&quot;, &quot;选型说明&quot;: &quot;豆包 Seedream 4.0 面向图像创作，可用来探索构图、色调与空间层次。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="doubao-seedream-4.0" data-cat="image" data-series="Seedream">
+<small>Seedream　/　图像生成与编辑</small>
+<h3><a href="doubao-seedream-4.0.html">doubao-seedream-4.0</a></h3><b>场景概念图</b>
+<p>豆包 Seedream 4.0 面向图像创作，可用来探索构图、色调与空间层次。</p><div class="line"><a href="doubao-seedream-4.0.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="doubao-seedream-4.0" aria-pressed="false" aria-label="对比 doubao-seedream-4.0">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;试用方向&quot;: &quot;人物造型延续&quot;, &quot;选型说明&quot;: &quot;豆包 Seedream 4.5 可用于围绕参考形象进行多场景图像创作。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="doubao-seedream-4.5" data-cat="image" data-series="Seedream">
+<small>Seedream　/　图像生成与编辑</small>
+<h3><a href="doubao-seedream-4.5.html">doubao-seedream-4.5</a></h3><b>人物造型延续</b>
+<p>豆包 Seedream 4.5 可用于围绕参考形象进行多场景图像创作。</p><div class="line"><a href="doubao-seedream-4.5.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="doubao-seedream-4.5" aria-pressed="false" aria-label="对比 doubao-seedream-4.5">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;试用方向&quot;: &quot;商业视觉设计&quot;, &quot;选型说明&quot;: &quot;豆包 Seedream 5.0 Pro 面向图像创作，适合需要精细控制材质和光线的产品效果图。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="doubao-seedream-5-0-pro" data-cat="image" data-series="Seedream">
+<small>Seedream　/　图像生成与编辑</small>
+<h3><a href="doubao-seedream-5-0-pro.html">doubao-seedream-5-0-pro</a></h3><b>商业视觉设计</b>
+<p>豆包 Seedream 5.0 Pro 面向图像创作，适合需要精细控制材质和光线的产品效果图。</p><div class="line"><a href="doubao-seedream-5-0-pro.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="doubao-seedream-5-0-pro" aria-pressed="false" aria-label="对比 doubao-seedream-5-0-pro">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;试用方向&quot;: &quot;电商图批量草稿&quot;, &quot;选型说明&quot;: &quot;豆包 Seedream 5.0 Lite 适合在选定正式构图前测试多套商品图方向。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="doubao-seedream-5.0-lite" data-cat="image" data-series="Seedream">
+<small>Seedream　/　图像生成与编辑</small>
+<h3><a href="doubao-seedream-5.0-lite.html">doubao-seedream-5.0-lite</a></h3><b>电商图批量草稿</b>
+<p>豆包 Seedream 5.0 Lite 适合在选定正式构图前测试多套商品图方向。</p><div class="line"><a href="doubao-seedream-5.0-lite.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="doubao-seedream-5.0-lite" aria-pressed="false" aria-label="对比 doubao-seedream-5.0-lite">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

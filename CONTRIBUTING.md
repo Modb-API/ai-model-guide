@@ -2,32 +2,32 @@
 
 目录以 2026-12-13 的 ModbAPI 模型记录为初始资料。147 行中，去掉 2 行已删除记录、合并 4 行重复标识，得到 141 个可区分的模型与服务 ID。重名时以最后一条未删除记录为准。不同标点或大小写的名称不要自动替换。`category` 是编辑选定的主要试用场景；它不代表能力上限。技术字段缺失时留空，不从模型名称推测路径或价格。参考链接来自原始记录，并不表示已独立核实。
 
-## 更新内容
+## 直接公开仓库
 
-编辑 `data/models.json`，更新快照日期、模型标识、简要介绍和可验证的试用任务。不要上传 SQL、数据库配置、私有请求或密钥。删除条目时一并移除对应的旧 Markdown 与本地 HTML，检查 README 中的精选链接。
+`README.md` 按任务列出全部模型和简介，`models/` 里的 Markdown 详情可从 GitHub 直接阅读。两者都不依赖网站或脚本。公开后可以在仓库 About 填写简介「AI 模型选型与 API 指南，按任务比较大语言模型、图像、视频与语音服务，附模型 ID、接口路径和试用题」。
 
-只需 Python 3.9 或更高版本，无需第三方依赖。在仓库根目录执行：
+## 可选：发布静态网页
+
+双击 `docs/index.html` 即可离线浏览、筛选和对比。所有网页、样式、脚本与公开数据都在 `docs/`，可将这个目录直接交给静态托管服务。正文和链接无需执行 JavaScript 即可读取。
+
+使用 GitHub Pages 时，在仓库 **Settings → Pages** 选择 **Deploy from a branch**，指定 **main /docs** 并保存。项目不需要自定义工作流。将正式网址填到仓库 About 的 Website 栏。
+
+确定正式网址后，把下面示例地址替换为实际站点根地址（包含项目路径），在仓库根目录运行：
+
+```sh
+python3 build.py --base https://example.org/ai-model-guide/
+python3 check.py
+```
+
+提交 `site-url.txt`、`README.md` 和 `docs/` 的更新。此后生成器沿用保存的网址，生成规范网址、分享链接、`sitemap.xml` 和绝对地址版 `llms.txt`。没有正式网址时使用相对链接，不发布占位站点地图。
+
+## 更新模型
+
+维护脚本仅供编辑使用，要求 Python 3.9 或更高版本。修改 `data/models.json` 中的快照日期、标识、简介和试用任务，再运行：
 
 ```sh
 python3 build.py
 python3 check.py
-python3 -m http.server 8000 --directory site --bind 127.0.0.1
 ```
 
-访问 `http://localhost:8000/`，或直接打开 `site/index.html`。提交数据、生成的 `README.md` 和 `models/`，不要提交本地 `site/`。自托管可执行 `python3 build.py --base https://example.org/ai-model-guide/`，然后发布 `site/` 的内容。
-
-## GitHub Pages 首次发布
-
-1. 在目标账号下新建空的公开仓库 `ai-model-guide`。把下列命令中的 `OWNER` 换成账号或组织名，在本地项目根目录执行：
-
-   ```sh
-   git remote add origin https://github.com/OWNER/ai-model-guide.git
-   git push -u origin main
-   ```
-
-2. 在仓库 Settings → Pages → Build and deployment 将 Source 设为 GitHub Actions。初次推送时若未启用 Pages，在 Actions 中重新运行 `Check and publish model guide`。工作流按实际 Pages 地址生成 canonical、分享卡片元信息、站点地图及文本索引。
-3. 在 About 填入部署后的站点地址。简介可用「AI 模型选型与 API 指南：按任务对比 GPT、Claude、Gemini、DeepSeek 等模型，附图像、视频、编程和语音试用题」。Topics 可用 `ai-models`、`llm`、`model-comparison`、`multimodal`、`image-generation`、`video-generation`、`chinese`。
-4. 打开站点首页和一个模型页，核对分享地址、模型 ID 与来源链接。验证站点所有权后，在 Google Search Console、Bing Webmaster Tools 提交站点下的 `sitemap.xml`。项目子路径的 `robots.txt` 不能代替域名根目录的规则。
-5. 后续按搜索词补充真实用例和可复现对比，记录日期、输入、参数、费用与局限。`llms.txt` 是便于读取的文本目录，不是排名保证。站点可发现性与引流分开看：前者看收录和点击，后者在 ModbAPI 侧按 `utm_source=github` 统计。
-
-参考：[GitHub Pages 自定义工作流](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) · [Google 生成式搜索指南](https://developers.google.com/search/docs/appearance/ai-features)
+删除模型时一并移除旧 Markdown 和 HTML，检查首页精选链接。将更新后的数据、`README.md`、`models/` 和 `docs/` 一起提交。请只提交公开资料。

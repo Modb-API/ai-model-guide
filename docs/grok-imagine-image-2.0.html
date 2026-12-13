@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>grok-imagine-image-2.0 API：多图合成 | ModbAPI 模型指南</title><meta name="description" content="Grok Imagine Image 2.0 面向文生图与多参考图编辑，可将主体和场景分别作为参考。">
+
+<meta property="og:title" content="grok-imagine-image-2.0 API：多图合成"><meta property="og:description" content="Grok Imagine Image 2.0 面向文生图与多参考图编辑，可将主体和场景分别作为参考。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "grok-imagine-image-2.0 API：多图合成", "description": "Grok Imagine Image 2.0 面向文生图与多参考图编辑，可将主体和场景分别作为参考。", "inLanguage": "zh-CN"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github">访问 ModbAPI ↗</a></header>
+<main>
+<nav><a href="index.html">全部模型</a> / <a href="task-image.html">图像生成与编辑</a> / Grok</nav>
+<section class="detail"><div><small>多图合成</small><h1>grok-imagine-image-2.0</h1><p>Grok Imagine Image 2.0 面向文生图与多参考图编辑，可将主体和场景分别作为参考。</p>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github">在 ModbAPI 查看可用性与价格 ↗</a>
+<h2>怎么试用 grok-imagine-image-2.0？</h2><blockquote>把图一的台灯放进图二的书房，检查灯罩比例和桌面投影是否符合场景光线。</blockquote><a href="https://docs.grok.com/developers/models/grok-imagine-image-2.0">快照附带的参考资料 ↗</a></div>
+<aside><h2>API 接入信息</h2><div class="line"><code id="model">grok-imagine-image-2.0</code><button id="copy" hidden>复制 ID</button></div>
+<dl><dt>任务</dt><dd>图像生成与编辑</dd><dt>输入</dt><dd>文本、图片</dd><dt>输出</dt><dd>图片</dd><dt>分辨率</dt><dd>1k、2k</dd><dt>画幅</dt><dd>auto、1:1、16:9、9:16、4:3、3:4、3:2、2:3、2:1、1:2、19.5:9、9:19.5、20:9、9:20、21:9、5:2</dd><dt>附件上限</dt><dd>5 个</dd></dl><h3>目录接口路径</h3><code>/v1/images/generations</code><p>调用前请核对实际路由和参数。</p></aside></section>
+<h2>相关条目</h2><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;图片&quot;, &quot;分辨率&quot;: &quot;1k、2k&quot;, &quot;画幅&quot;: &quot;auto、1:1、16:9、9:16、4:3、3:4、3:2、2:3、2:1、1:2、19.5:9、9:19.5、20:9、9:20、21:9、5:2&quot;, &quot;附件上限&quot;: &quot;5 个&quot;, &quot;试用方向&quot;: &quot;参考图换背景&quot;, &quot;选型说明&quot;: &quot;Grok Imagine Image 可用文字生成图片，也可在已有图片上编辑，配置列出多种长宽比。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="grok-imagine-image" data-cat="image" data-series="Grok">
+<small>Grok　/　图像生成与编辑</small>
+<h3><a href="grok-imagine-image.html">grok-imagine-image</a></h3><b>参考图换背景</b>
+<p>Grok Imagine Image 可用文字生成图片，也可在已有图片上编辑，配置列出多种长宽比。</p><div class="line"><a href="grok-imagine-image.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="grok-imagine-image" aria-pressed="false" aria-label="对比 grok-imagine-image">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;图片&quot;, &quot;分辨率&quot;: &quot;1k、2k&quot;, &quot;画幅&quot;: &quot;auto、1:1、16:9、9:16、4:3、3:4、3:2、2:3、2:1、1:2、19.5:9、9:19.5、20:9、9:20&quot;, &quot;附件上限&quot;: &quot;3 个&quot;, &quot;试用方向&quot;: &quot;旧版图像标识迁移&quot;, &quot;选型说明&quot;: &quot;Grok Imagine Image Quality 是历史兼容标识。迁移前可先与常规图像入口对照实际映射与参数支持。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="grok-imagine-image-quality" data-cat="image" data-series="Grok">
+<small>Grok　/　图像生成与编辑</small>
+<h3><a href="grok-imagine-image-quality.html">grok-imagine-image-quality</a></h3><b>旧版图像标识迁移</b>
+<p>Grok Imagine Image Quality 是历史兼容标识。迁移前可先与常规图像入口对照实际映射与参数支持。</p><div class="line"><a href="grok-imagine-image-quality.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="grok-imagine-image-quality" aria-pressed="false" aria-label="对比 grok-imagine-image-quality">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;图片&quot;, &quot;试用方向&quot;: &quot;局部改色&quot;, &quot;选型说明&quot;: &quot;Gemini 2.5 Flash Image 适合围绕一张参考图做局部编辑，如调整材质或颜色。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-2.5-flash-image:generateContent&quot;}" data-id="gemini-2.5-flash-image" data-cat="image" data-series="Gemini">
+<small>Gemini　/　图像生成与编辑</small>
+<h3><a href="gemini-2.5-flash-image.html">gemini-2.5-flash-image</a></h3><b>局部改色</b>
+<p>Gemini 2.5 Flash Image 适合围绕一张参考图做局部编辑，如调整材质或颜色。</p><div class="line"><a href="gemini-2.5-flash-image.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-2.5-flash-image" aria-pressed="false" aria-label="对比 gemini-2.5-flash-image">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

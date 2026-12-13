@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>gemini-3.8-flash-low API：低强度快速分类 | ModbAPI 模型指南</title><meta name="description" content="Gemini 3.8 Flash Low 适合先测短输入的响应速度，尤其是标签范围明确的请求。">
+
+<meta property="og:title" content="gemini-3.8-flash-low API：低强度快速分类"><meta property="og:description" content="Gemini 3.8 Flash Low 适合先测短输入的响应速度，尤其是标签范围明确的请求。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "gemini-3.8-flash-low API：低强度快速分类", "description": "Gemini 3.8 Flash Low 适合先测短输入的响应速度，尤其是标签范围明确的请求。", "inLanguage": "zh-CN"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github">访问 ModbAPI ↗</a></header>
+<main>
+<nav><a href="index.html">全部模型</a> / <a href="task-chat.html">对话与推理</a> / Gemini</nav>
+<section class="detail"><div><small>低强度快速分类</small><h1>gemini-3.8-flash-low</h1><p>Gemini 3.8 Flash Low 适合先测短输入的响应速度，尤其是标签范围明确的请求。</p>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github">在 ModbAPI 查看可用性与价格 ↗</a>
+<h2>怎么试用 gemini-3.8-flash-low？</h2><blockquote>将十个商品标题按指定目录归类，记录格式错误数和每次响应时间。</blockquote></div>
+<aside><h2>API 接入信息</h2><div class="line"><code id="model">gemini-3.8-flash-low</code><button id="copy" hidden>复制 ID</button></div>
+<dl><dt>任务</dt><dd>对话与推理</dd><dt>输入</dt><dd>文本、图片、音频、视频</dd><dt>输出</dt><dd>文本</dd></dl><h3>目录接口路径</h3><code>/v1beta/models/gemini-3.8-flash-low:generateContent</code><p>调用前请核对实际路由和参数。</p></aside></section>
+<h2>相关条目</h2><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;多模态通用基线&quot;, &quot;选型说明&quot;: &quot;Gemini 3.8 Flash 是同系列多个推理档位的对照入口，适合先测日常任务再比较不同后缀。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3.8-flash:generateContent&quot;}" data-id="gemini-3.8-flash" data-cat="chat" data-series="Gemini">
+<small>Gemini　/　对话与推理</small>
+<h3><a href="gemini-3.8-flash.html">gemini-3.8-flash</a></h3><b>多模态通用基线</b>
+<p>Gemini 3.8 Flash 是同系列多个推理档位的对照入口，适合先测日常任务再比较不同后缀。</p><div class="line"><a href="gemini-3.8-flash.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3.8-flash" aria-pressed="false" aria-label="对比 gemini-3.8-flash">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;高强度推理对照&quot;, &quot;选型说明&quot;: &quot;Gemini 3.8 Flash High 面向多约束推理，可和 Medium 档比较额外耗时换来的准确率变化。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3.8-flash-high:generateContent&quot;}" data-id="gemini-3.8-flash-high" data-cat="chat" data-series="Gemini">
+<small>Gemini　/　对话与推理</small>
+<h3><a href="gemini-3.8-flash-high.html">gemini-3.8-flash-high</a></h3><b>高强度推理对照</b>
+<p>Gemini 3.8 Flash High 面向多约束推理，可和 Medium 档比较额外耗时换来的准确率变化。</p><div class="line"><a href="gemini-3.8-flash-high.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3.8-flash-high" aria-pressed="false" aria-label="对比 gemini-3.8-flash-high">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;中档推理基线&quot;, &quot;选型说明&quot;: &quot;Gemini 3.8 Flash Medium 可用于需要少量推导的日常分析，作为 Low 和 High 的中间对照。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3.8-flash-medium:generateContent&quot;}" data-id="gemini-3.8-flash-medium" data-cat="chat" data-series="Gemini">
+<small>Gemini　/　对话与推理</small>
+<h3><a href="gemini-3.8-flash-medium.html">gemini-3.8-flash-medium</a></h3><b>中档推理基线</b>
+<p>Gemini 3.8 Flash Medium 可用于需要少量推导的日常分析，作为 Low 和 High 的中间对照。</p><div class="line"><a href="gemini-3.8-flash-medium.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3.8-flash-medium" aria-pressed="false" aria-label="对比 gemini-3.8-flash-medium">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>
