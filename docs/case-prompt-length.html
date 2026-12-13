@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>摘要字数如何精确验收 | ModbAPI 模型指南</title><meta name="description" content="提示词约束与交付格式｜把“今晚八点开始停水”改写为恰好六个汉字，不加标点，保留今晚、八点、停水。">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/case-prompt-length.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/case-prompt-length.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="摘要字数如何精确验收"><meta name="twitter:description" content="提示词约束与交付格式｜把“今晚八点开始停水”改写为恰好六个汉字，不加标点，保留今晚、八点、停水。">
+<meta property="og:locale" content="zh_CN"><meta property="og:title" content="摘要字数如何精确验收"><meta property="og:description" content="提示词约束与交付格式｜把“今晚八点开始停水”改写为恰好六个汉字，不加标点，保留今晚、八点、停水。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "摘要字数如何精确验收", "description": "提示词约束与交付格式｜把“今晚八点开始停水”改写为恰好六个汉字，不加标点，保留今晚、八点、停水。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/case-prompt-length.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=case-prompt-length.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="practice.html">自测题库</a><a href="task-chat.html">对话与推理</a></nav>
+<section class="exercise"><small>提示词约束与交付格式　/　01 · 12</small><h1>摘要字数如何精确验收</h1>
+<div class="line"><h2>题目</h2><button id="copy" hidden>复制题目</button></div>
+<pre><code id="model">把“今晚八点开始停水”改写为恰好六个汉字，不加标点，保留今晚、八点、停水。</code></pre>
+<div id="choices" hidden><h2>哪个回答更符合题意？</h2><div></div><p role="status"></p></div>
+<details id="solution"><summary>查看答案与解析</summary>
+<h3>参考答案</h3><code>今晚八点停水</code><h3>常见误答</h3><code>今晚八点将停水</code>
+<p>三个指定词各占两个汉字，已经用完六个位置。插入语气词会破坏长度约束。</p></details>
+<h2>如何复测</h2><p>只复制题目进行测试，保留模型原始输出。逐项核对长度、顺序、词语和边界符；如有多种合法写法，以题目中可观察的约束为准。</p>
+<p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=case-prompt-length&amp;utm_term=case-web">在 ModbAPI 选择模型 ↗</a></p>
+<nav><a href="case-prompt-order.html">下一题：分类输出如何保持输入顺序 →</a></nav></section><section class="related-tools"><h2>配套工具</h2><p><a href="https://modb-api.github.io/ai-prompt-library/">行业提示词样例库</a> · 按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。</p><p><a href="https://modb-api.github.io/prompt-matrix/">提示词批量生成器 · Prompt Matrix</a> · 把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

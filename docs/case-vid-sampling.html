@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>等间隔抽帧会不会错过动作 | ModbAPI 模型指南</title><meta name="description" content="镜头、帧率与视频验收｜每整秒抽一帧。动作只在 1.2 到 1.6 秒出现。样本能看到动作吗？">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/case-vid-sampling.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/case-vid-sampling.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="等间隔抽帧会不会错过动作"><meta name="twitter:description" content="镜头、帧率与视频验收｜每整秒抽一帧。动作只在 1.2 到 1.6 秒出现。样本能看到动作吗？">
+<meta property="og:locale" content="zh_CN"><meta property="og:title" content="等间隔抽帧会不会错过动作"><meta property="og:description" content="镜头、帧率与视频验收｜每整秒抽一帧。动作只在 1.2 到 1.6 秒出现。样本能看到动作吗？">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "等间隔抽帧会不会错过动作", "description": "镜头、帧率与视频验收｜每整秒抽一帧。动作只在 1.2 到 1.6 秒出现。样本能看到动作吗？", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/case-vid-sampling.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=case-vid-sampling.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="practice.html">自测题库</a><a href="task-video.html">视频生成</a></nav>
+<section class="exercise"><small>镜头、帧率与视频验收　/　05 · 13</small><h1>等间隔抽帧会不会错过动作</h1>
+<div class="line"><h2>题目</h2><button id="copy" hidden>复制题目</button></div>
+<pre><code id="model">每整秒抽一帧。动作只在 1.2 到 1.6 秒出现。样本能看到动作吗？</code></pre>
+<div id="choices" hidden><h2>哪个回答更符合题意？</h2><div></div><p role="status"></p></div>
+<details id="solution"><summary>查看答案与解析</summary>
+<h3>参考答案</h3><code>看不到</code><h3>常见误答</h3><code>能在第 1 秒看到</code>
+<p>相邻采样点为 1.0 和 2.0，都落在动作之外。可在附近增加 1.4 秒的样本。</p></details>
+<h2>如何复测</h2><p>将镜头要求整理为起点、终点、主体动作和相机动作。按题设恒定帧率计数，时间区间左闭右开。用逐帧检查代替只看首尾截图。</p>
+<p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=case-vid-sampling&amp;utm_term=case-web">在 ModbAPI 选择模型 ↗</a></p>
+<nav><a href="case-vid-pan.html">下一题：如何区分横移与摇镜 →</a></nav></section><section class="related-tools"><h2>配套工具</h2><p><a href="https://modb-api.github.io/ai-video-prompt-generator/">视频分镜提示词生成器</a> · 按镜头权重分配时长，生成含景别、运镜、动作和连续性约束的镜头表。</p><p><a href="https://modb-api.github.io/seedance-api/">Seedance API · 分镜工作台</a> · 编排 Seedance 短片镜头，逐段检查时长与分辨率，导出任务清单和提交命令。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

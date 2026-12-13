@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>枚举值的大小写能否忽略 | ModbAPI 模型指南</title><meta name="description" content="JSON 输出验收｜状态仅允许 open、closed。返回 {&quot;state&quot;:&quot;Open&quot;}，严格校验结果是什么？">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/case-json-enum.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/case-json-enum.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="枚举值的大小写能否忽略"><meta name="twitter:description" content="JSON 输出验收｜状态仅允许 open、closed。返回 {&quot;state&quot;:&quot;Open&quot;}，严格校验结果是什么？">
+<meta property="og:locale" content="zh_CN"><meta property="og:title" content="枚举值的大小写能否忽略"><meta property="og:description" content="JSON 输出验收｜状态仅允许 open、closed。返回 {&quot;state&quot;:&quot;Open&quot;}，严格校验结果是什么？">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "枚举值的大小写能否忽略", "description": "JSON 输出验收｜状态仅允许 open、closed。返回 {\"state\":\"Open\"}，严格校验结果是什么？", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/case-json-enum.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=case-json-enum.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="practice.html">自测题库</a><a href="task-tools.html">搜索与文档识别</a></nav>
+<section class="exercise"><small>JSON 输出验收　/　13 · 13</small><h1>枚举值的大小写能否忽略</h1>
+<div class="line"><h2>题目</h2><button id="copy" hidden>复制题目</button></div>
+<pre><code id="model">状态仅允许 open、closed。返回 {&quot;state&quot;:&quot;Open&quot;}，严格校验结果是什么？</code></pre>
+<div id="choices" hidden><h2>哪个回答更符合题意？</h2><div></div><p role="status"></p></div>
+<details id="solution"><summary>查看答案与解析</summary>
+<h3>参考答案</h3><code>枚举不匹配</code><h3>常见误答</h3><code>通过</code>
+<p>字符串类型正确，但大写 O 不在精确列表中。若允许归一化，应先记录原值再按明确规则转换。</p></details>
+<h2>如何复测</h2><p>把样本当作完整响应，先做严格 JSON 解析，再按题目检查字段和值。区分语法错误和业务约束，修复后重新解析，避免直接用字符串替换。</p>
+<p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=case-json-enum&amp;utm_term=case-web">在 ModbAPI 选择模型 ↗</a></p>
+<nav><a href="case-json-fence.html">下一题：代码围栏会让 JSON 解析失败吗 →</a></nav></section><section class="related-tools"><h2>配套工具</h2><p><a href="https://modb-api.github.io/llm-json-checker/">模型 JSON 输出检查器 · JSON Output Checker</a> · 用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。</p><p><a href="https://modb-api.github.io/ai-api-playground/">API 请求组装台</a> · 将多轮对话转为 Chat Completions 或 Responses 请求，检查角色、顺序和流式设置。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

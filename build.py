@@ -1,5 +1,6 @@
 """Generate the GitHub handbook and a self-contained Pages site. Python 3.9+."""
 import argparse
+from practice import CASE_TOOLS, COUNT, browse, publish_exercises
 from recipes import TUTORIALS, LIVE, recipe, referral, export_tables, DATE
 from resources import TOOLS, tool_md, tool_html, selection, export_resources
 import json
@@ -71,6 +72,8 @@ def markdown(base):
 用 `Ctrl + F` 或 `⌘ + F` 搜索模型名或任务，例如「代码审查」「图生视频」「语音合成」。点击模型 ID 可查看接口路径、试用题和验收方法。
 
 [在 ModbAPI 查看可用模型与价格 ↗]({CTA}) · [JSON 数据](data/models.json) · [维护与发布](CONTRIBUTING.md)
+
+[模型自测题库：{COUNT} 道案例与解析](tutorials/practice.md)
 
 ## 从一个任务开始
 
@@ -184,7 +187,9 @@ def website(base):
         pages.append(url)
         stem = file.removesuffix('.html')
         items_for_page = TOOLS
-        if stem in BY_SLUG:
+        if stem in CASE_TOOLS:
+            items_for_page = CASE_TOOLS[stem]
+        elif stem in BY_SLUG:
             items_for_page = selection(BY_SLUG[stem], [stem])
         elif stem.startswith('task-'):
             items_for_page = selection(stem[5:])
@@ -223,6 +228,7 @@ def website(base):
         page('task-'+key+'.html' if key else '', heading+' · API 与试用示例',tip,f'''
 <section class="hero"><small>AI MODEL GUIDE　 /　 {DATE}</small><h1>{heading}</h1><p>{tip}</p></section>
 <nav aria-label="按任务查看"><a {current} href="index.html">全部</a>{nav}</nav>
+{browse(key)}
 <details><summary>实战教程与选型对比 · {len(TUTORIALS)} 篇</summary><ul>{guides}</ul></details>
 <p><a href="capabilities.csv">能力与协议表</a> · <a href="prices.csv">参考价历史</a> · <a href="https://github.com/Modb-API/ai-model-guide/blob/main/BENCHMARK.md">如何记录延迟、质量与费用</a></p>
 <div id="filters" hidden><input type="search" placeholder="搜索模型 ID、系列或任务" aria-label="搜索模型"><select aria-label="按系列筛选"><option value="">全部系列</option>{series}</select><button id="clear">重置</button></div>
@@ -262,6 +268,7 @@ def website(base):
 <p>在本机设置 MODB_API_KEY。执行生成请求可能计费。示例使用兼容接口，不要直接替换为上游路径。</p>
 <pre><code>{esc(cmd)}</code></pre><p>{esc(inspect)}</p><h2>如何估算费用和验收？</h2><p>{esc(rate)}</p><p>{esc(KIND[cat][1])}</p>{further}
 <h2>相关条目</h2>{cards(related(m))}''','TechArticle')
+    publish_exercises(page, put, index, base, KIND)
     put(OUT/'llms.txt','\n'.join(index))
     (OUT/'.nojekyll').touch()
     robots = 'User-agent: *\nAllow: /'

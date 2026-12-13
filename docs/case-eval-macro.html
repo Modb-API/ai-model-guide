@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宏平均如何看待小类别 | ModbAPI 模型指南</title><meta name="description" content="模型盲测与评估设计｜两类召回率分别 100% 和 50%，样本量 90 和 10。宏平均召回率是多少？">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/case-eval-macro.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/case-eval-macro.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="宏平均如何看待小类别"><meta name="twitter:description" content="模型盲测与评估设计｜两类召回率分别 100% 和 50%，样本量 90 和 10。宏平均召回率是多少？">
+<meta property="og:locale" content="zh_CN"><meta property="og:title" content="宏平均如何看待小类别"><meta property="og:description" content="模型盲测与评估设计｜两类召回率分别 100% 和 50%，样本量 90 和 10。宏平均召回率是多少？">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "宏平均如何看待小类别", "description": "模型盲测与评估设计｜两类召回率分别 100% 和 50%，样本量 90 和 10。宏平均召回率是多少？", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/case-eval-macro.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=case-eval-macro.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="practice.html">自测题库</a><a href="task-chat.html">对话与推理</a></nav>
+<section class="exercise"><small>模型盲测与评估设计　/　04 · 12</small><h1>宏平均如何看待小类别</h1>
+<div class="line"><h2>题目</h2><button id="copy" hidden>复制题目</button></div>
+<pre><code id="model">两类召回率分别 100% 和 50%，样本量 90 和 10。宏平均召回率是多少？</code></pre>
+<div id="choices" hidden><h2>哪个回答更符合题意？</h2><div></div><p role="status"></p></div>
+<details id="solution"><summary>查看答案与解析</summary>
+<h3>参考答案</h3><code>75%</code><h3>常见误答</h3><code>95%</code>
+<p>宏平均让每个类别权重相同。按样本量加权会使第一类主导，得到 95%。</p></details>
+<h2>如何复测</h2><p>先冻结样本、通过规则和分母，再匿名比较两组输出。记录未完成、平局和缺失项，用原始计数复算指标，避免从小样本推断普遍结论。</p>
+<p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=case-eval-macro&amp;utm_term=case-web">在 ModbAPI 选择模型 ↗</a></p>
+<nav><a href="case-eval-f1.html">下一题：精确率与召回率怎样合成 F1 →</a></nav></section><section class="related-tools"><h2>配套工具</h2><p><a href="https://modb-api.github.io/llm-blind-test/">AI 模型回答盲测台 · Blind Pair Review</a> · 导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。</p><p><a href="https://modb-api.github.io/ai-model-compare/">AI 模型能力对照表</a> · 按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

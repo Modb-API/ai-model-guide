@@ -202,6 +202,202 @@
 - [deepseek-ocr](https://modb-api.github.io/ai-model-guide/deepseek-ocr.html): DeepSeek OCR 可从文档或图片中提取文字与布局信息，适合扫描资料入库前的内容还原。
 - [deepseek-search](https://modb-api.github.io/ai-model-guide/deepseek-search.html): DeepSeek Search 根据检索词返回候选网页及摘要，适合先找出处，再按链接提取原文。
 
+## [AI 模型自测题库：193 道实战案例](https://modb-api.github.io/ai-model-guide/practice.html)
+
+- [从会议纪要提取负责人](https://modb-api.github.io/ai-model-guide/case-meeting-owner.html): 阿宁提议改版，小南负责周五交付，阿宁验收。谁负责交付？
+- [客服摘要如何区分申请和到账](https://modb-api.github.io/ai-model-guide/case-refund-status.html): 周一提交退款，周二审核通过，预计周五入账。截至周三能确认什么？
+- [从多版说明中选择生效条款](https://modb-api.github.io/ai-model-guide/case-version-rule.html): 旧规不限次数，新规自 6 月 1 日起每天三次。5 月 31 日提交的请求适用哪条？
+- [表单缺失值和地名猜测](https://modb-api.github.io/ai-model-guide/case-missing-city.html): “联系人：上海组小林；收件地：待定”。提取收件城市，缺失用 null。
+- [中文否定句里的商品数量](https://modb-api.github.io/ai-model-guide/case-negated-order.html): 不要两盒装，改成三包独立装，赠品照旧。提取最终购买数量和单位。
+- [区分作者结论和受访者观点](https://modb-api.github.io/ai-model-guide/case-quote-scope.html): 报道写道：顾客说“应该延时营业”。店方未回应。店方承诺了什么？
+- [多轮工单如何保留更正值](https://modb-api.github.io/ai-model-guide/case-ticket-merge.html): 首条：订单 B71，型号 S。追问后回复：订单号写反了，是 B17，型号没错。给出最终记录。
+- [提取活动门槛的上下界](https://modb-api.github.io/ai-model-guide/case-range-bound.html): 活动限满 100 且不足 200 的订单，金额以元计。边界 100、200 哪些入选？
+- [跨月相对日期怎么还原](https://modb-api.github.io/ai-model-guide/case-relative-day.html): 基准日是 2024-02-28，消息写“后天发货”。输出公历日期。
+- [保留产品编号中的前导零](https://modb-api.github.io/ai-model-guide/case-part-number.html): “SKU 00042，库存 007 件”。按字符串编号、整数库存输出二元组。
+- [提取有前提的发布计划](https://modb-api.github.io/ai-model-guide/case-conditional.html): “若压测通过，周一上线；压测仍在排队。”能把周一列为确定上线日吗？
+- [多份通知冲突时怎么回答](https://modb-api.github.io/ai-model-guide/case-conflict-source.html): 同一会议，两份无时间戳、同等权威的通知分别写 301 和 302。只根据材料给出地点。
+- [从报价单识别收费单位](https://modb-api.github.io/ai-model-guide/case-unit-scope.html): “支持费 30 元／账号／月，培训费 50 元／场。”哪个字段依赖账号数？
+- [依赖关系如何确定执行顺序](https://modb-api.github.io/ai-model-guide/case-queue-order.html): 清洗要晚于导入，发布要晚于校验，校验依赖清洗。四步串行，第二步是什么？
+- [排班交集有多长](https://modb-api.github.io/ai-model-guide/case-shift-cover.html): 甲 09:15–12:00，乙 10:40–13:20。两人能同时值班多少分钟？
+- [满减和折扣先后顺序](https://modb-api.github.io/ai-model-guide/case-cart-cap.html): 标价 210，先打九折，再判断是否满 200 减 20。实付多少？
+- [按种类分箱如何向上取整](https://modb-api.github.io/ai-model-guide/case-box-packing.html): 红杯 7 个、蓝杯 5 个，每箱 4 个且不能混装。至少需要几箱？
+- [往返平均速度为何不是算术平均](https://modb-api.github.io/ai-model-guide/case-round-trip.html): 去回各 60 公里，去程时速 30，回程时速 60。全程平均时速？
+- [预留库存和可售库存](https://modb-api.github.io/ai-model-guide/case-remaining-stock.html): 仓库实存 40 件，其中 8 件已预留。取消其中 3 件预留，无出库。还可售多少件？
+- [固定时差下的跨日会议](https://modb-api.github.io/ai-model-guide/case-clock-zone.html): 线上会议为 12 月 31 日 18:30 UTC。换到 UTC+8 是哪一天几点？
+- [偶数个用时如何求中位数](https://modb-api.github.io/ai-model-guide/case-median-even.html): 四次耗时 12、4、9、55 秒，按常规定义取中位数。
+- [并行任务的关键路径](https://modb-api.github.io/ai-model-guide/case-serial-parallel.html): 准备 2 分钟后，A 跑 6 分钟，B 跑 4 分钟，可同时开始。全部完成后汇总 1 分钟。最短用时？
+- [重叠名单如何去重计数](https://modb-api.github.io/ai-model-guide/case-unique-people.html): 活动 A 有 21 人，B 有 18 人，其中 7 人都来过。至少参加一次的有几人？
+- [恢复原价需要涨多少](https://modb-api.github.io/ai-model-guide/case-reverse-percent.html): 数值从 100 降至 80，再恢复到 100。第二段相对涨幅是多少？
+- [轮值表的余数陷阱](https://modb-api.github.io/ai-model-guide/case-cyclic-duty.html): 甲乙丙丁每人轮一天，第一天甲。第 30 天谁值班？
+- [带硬性门槛的方案筛选](https://modb-api.github.io/ai-model-guide/case-budget-choice.html): 要求费用不超过 8、准确率至少 90%。A 为 6 和 89%，B 为 8 和 90%。哪项可行？
+- [Python 默认列表为什么残留记录](https://modb-api.github.io/ai-model-guide/case-py-default.html): def add(x, a=[]): a.append(x); return len(a) 连续调用 add(1)、add(2)，第二次返回几？
+- [二维列表的行为什么一起改变](https://modb-api.github.io/ai-model-guide/case-py-alias.html): Python 中 a=[[0]*2]*2，执行 a[0][0]=1 后 a[1][0] 是多少？
+- [Python 切片的右端点](https://modb-api.github.io/ai-model-guide/case-py-slice.html): 取 'ABCDE'[1:4]，结果中是否包含 E？给出字符串。
+- [合并字段时漏掉最后一条](https://modb-api.github.io/ai-model-guide/case-py-zip.html): list(zip(['A','B'],[2])) 在 Python 中生成几个元组？
+- [负数整除导致分桶偏移](https://modb-api.github.io/ai-model-guide/case-py-floor.html): Python 表达式 -7 // 3 的值是多少？
+- [JavaScript 数值排序错位](https://modb-api.github.io/ai-model-guide/case-js-sort.html): [2,10,3].sort() 的第一个数是多少？
+- [默认参数为什么吞掉显式零](https://modb-api.github.io/ai-model-guide/case-js-zero.html): JavaScript 中 n 为 0，使用 n 或 5 的逻辑或表达式得到什么？若只想替换空值怎么办？
+- [字符数量和 UTF-16 长度](https://modb-api.github.io/ai-model-guide/case-js-length.html): JavaScript 中 'A😀'.length 是多少？
+- [parseInt 用作 map 回调的陷阱](https://modb-api.github.io/ai-model-guide/case-js-map.html): JavaScript 对 ['1','2','3'].map(parseInt) 求值，第二项是什么？
+- [对象展开能否隔离嵌套修改](https://modb-api.github.io/ai-model-guide/case-js-copy.html): JavaScript 中 a={x:{n:1}}，b={...a}，令 b.x.n=4。读取 a.x.n。
+- [删除列表元素时为什么会漏项](https://modb-api.github.io/ai-model-guide/case-py-pop.html): Python 中 a=[2,4,5]，for x in a: 遇到偶数就执行 a.remove(x)。遍历结束后剩什么？
+- [循环里创建的函数读到哪个值](https://modb-api.github.io/ai-model-guide/case-py-closure.html): Python 执行 fs=[lambda: i for i in range(3)]。循环结束后 fs[0]() 返回什么？
+- [配置字符串 false 为什么为真](https://modb-api.github.io/ai-model-guide/case-py-truth.html): Python 中 bool('false') 的结果是什么？
+- [COUNT 列和 COUNT 星号的区别](https://modb-api.github.io/ai-model-guide/case-count-null.html): 三行评分分别为 0、NULL、5。SELECT COUNT(score),COUNT(*) 的结果？
+- [LEFT JOIN 后为什么少了客户](https://modb-api.github.io/ai-model-guide/case-left-filter.html): A 有已付订单，B 没订单。左连接后 WHERE orders.state='paid'，返回几个客户？
+- [订单关联明细后金额翻倍](https://modb-api.github.io/ai-model-guide/case-join-fanout.html): 一笔 80 元订单有三行明细，内连接后直接 SUM(订单金额) 得到多少？
+- [合并日志怎样保留重复事件](https://modb-api.github.io/ai-model-guide/case-union-dupes.html): 表一仅含两行 A，表二仅含一行 A，只查询事件名。UNION ALL 返回几行？
+- [为什么等于 NULL 查不到行](https://modb-api.github.io/ai-model-guide/case-null-equality.html): 字段值为 NULL、0、1。按 SQL 三值逻辑，WHERE x = NULL 选中几行？
+- [NOT IN 列表含空值的影响](https://modb-api.github.io/ai-model-guide/case-not-in-null.html): 表中 x 为 1、2、3。WHERE x NOT IN (2,NULL) 留下哪些？
+- [AVG 的分母包含缺失记录吗](https://modb-api.github.io/ai-model-guide/case-avg-denom.html): 样本为 2、4、NULL。直接取 AVG(x) 是多少？
+- [闭区间为什么重复记录午夜](https://modb-api.github.io/ai-model-guide/case-between-time.html): 事件恰在 6 月 2 日 00:00。连续两天均使用 BETWEEN 当日零点 AND 次日零点，共命中几次？
+- [并列成绩后的名次如何计算](https://modb-api.github.io/ai-model-guide/case-rank-ties.html): 分数 95、95、80，按分数降序。80 的 RANK 和 DENSE_RANK 分别是多少？
+- [最近一条记录为何不稳定](https://modb-api.github.io/ai-model-guide/case-latest-row.html): 两条记录更新时间相同，ID 为 8、9。只按时间倒序取首条，能保证选中 9 吗？
+- [跨组通过率怎样汇总](https://modb-api.github.io/ai-model-guide/case-weighted-rate.html): A 组测试 1 次、通过 1 次，B 组测试 9 次、通过 3 次。合并后的通过率？
+- [GROUP BY 缺失类别如何分组](https://modb-api.github.io/ai-model-guide/case-group-null.html): 地区列为 NULL、NULL、东、东、西。按地区分组后有几组？
+- [聚合前过滤与聚合后过滤](https://modb-api.github.io/ai-model-guide/case-having-row.html): 甲两笔各 6 元，乙一笔 11 元。找总额超过 10 元的客户，应该返回谁？
+- [代码围栏会让 JSON 解析失败吗](https://modb-api.github.io/ai-model-guide/case-json-fence.html): 响应由 三个反引号加 json、换行、{"ok":true}、换行和三个反引号组成。整段能直接解析吗？
+- [JSON 数组的尾逗号](https://modb-api.github.io/ai-model-guide/case-json-trailing.html): 检查 {"ids":[1,2,]} 是否符合严格 JSON。
+- [双重编码的对象怎样识别](https://modb-api.github.io/ai-model-guide/case-json-double.html): 解析 "{\"id\":3}" 一次，得到字符串还是对象？
+- [空数组能满足至少一项吗](https://modb-api.github.io/ai-model-guide/case-json-empty.html): 约定 items 必须是至少含一项的数组。{"items":[]} 能通过语法和业务两层吗？
+- [字符串分数和数值分数](https://modb-api.github.io/ai-model-guide/case-json-numeric.html): 要求 score 为 0 到 1 的数值。检查 {"score":"0.9"}。
+- [布尔值的大小写怎么办](https://modb-api.github.io/ai-model-guide/case-json-bool.html): 响应 {"done":True} 直接作为 JSON 解析，应该怎样修改？
+- [多余字段应该在哪一层拦截](https://modb-api.github.io/ai-model-guide/case-json-extra.html): 仅允许 name 字段。收到 {"name":"林","age":20}，应报告什么？
+- [如何区分字段缺失和显式 null](https://modb-api.github.io/ai-model-guide/case-json-null.html): 要求 comment 必须出现，值允许为空。{} 和 {"comment":null} 哪个合格？
+- [长整数 ID 的精度丢失](https://modb-api.github.io/ai-model-guide/case-json-precision.html): 编号 9007199254740993 要经过 JavaScript 普通 JSON.parse 并保持每一位。应如何编码？
+- [重复键能否作为多值字段](https://modb-api.github.io/ai-model-guide/case-json-repeat.html): {"tag":"红","tag":"蓝"} 要跨解析器保留两个标签，怎样改写？
+- [逐行 JSON 和单个文档](https://modb-api.github.io/ai-model-guide/case-json-lines.html): 文件第一行 {"id":1}，第二行 {"id":2}。作为单个 JSON 文档能读入吗？
+- [字符串内的真实换行](https://modb-api.github.io/ai-model-guide/case-json-control.html): 字段 text 的双引号中间含一个实际换行。如何在 JSON 源文本里表示这个换行？
+- [枚举值的大小写能否忽略](https://modb-api.github.io/ai-model-guide/case-json-enum.html): 状态仅允许 open、closed。返回 {"state":"Open"}，严格校验结果是什么？
+- [SSE 数据行与事件边界](https://modb-api.github.io/ai-model-guide/case-sse-blank.html): 依次收到 data: A、data: B、空行。这构成几个 SSE 消息事件？
+- [心跳行会生成模型内容吗](https://modb-api.github.io/ai-model-guide/case-sse-comment.html): 流只有一行 : ping，随后空行。应向对话正文添加几个字符？
+- [网络分片恰好切开 JSON](https://modb-api.github.io/ai-model-guide/case-sse-split.html): 一条事件的 data 内容按两块到达：{"n": 和 12}，之后才有空行。何时解析？
+- [中文字符跨字节块乱码](https://modb-api.github.io/ai-model-guide/case-sse-utf8.html): “中”的 UTF-8 字节 E4 B8 AD 在 B8 后分块。怎样解码才能保留原字？
+- [结束标志为什么引发解析错误](https://modb-api.github.io/ai-model-guide/case-sse-done.html): 约定 data: [DONE] 表示结束，其余数据为 JSON。收到此行对应的完整事件后怎么办？
+- [多个候选的增量如何拼接](https://modb-api.github.io/ai-model-guide/case-sse-choice.html): 依次收到索引 0 的甲、索引 1 的乙、索引 0 的丙。候选 0 正文是什么？
+- [首个事件与首字延迟](https://modb-api.github.io/ai-model-guide/case-sse-metrics.html): 请求后 80 ms 收到角色，200 ms 收到第一个非空正文，900 ms 结束。按首个正文统计首字延迟。
+- [断流能否判定完整成功](https://modb-api.github.io/ai-model-guide/case-sse-tail.html): 业务协议要求结束事件。已收到三段正文后连接断开，没有结束事件。该如何标记？
+- [异步受理和最终成功](https://modb-api.github.io/ai-model-guide/case-api-accepted.html): 创建任务返回 accepted 和任务号，下一次查询为 running。现在应展示下载链接吗？
+- [客户端超时会取消任务吗](https://modb-api.github.io/ai-model-guide/case-api-timeout.html): 客户端等了 10 秒后超时，服务端没有返回终态。能断定任务失败且未产生费用吗？
+- [退避重试的总次数](https://modb-api.github.io/ai-model-guide/case-api-retry.html): 规则为首次调用后最多重试三次，间隔依次 1、2、4 秒。若一直失败，共调用几次、等待多久？
+- [返回 HTML 为何报 JSON 错误](https://modb-api.github.io/ai-model-guide/case-api-mime.html): 状态 200，响应类型 text/html，正文从 <!doctype html> 开始。优先检查哪里？
+- [总超时如何限制下一次尝试](https://modb-api.github.io/ai-model-guide/case-api-budget.html): 端到端预算 12 秒，首次请求耗时 8 秒，退避 3 秒。下一次尝试最多还剩多久？
+- [上下文还容得下多少正文](https://modb-api.github.io/ai-model-guide/case-ctx-reserve.html): 窗口 8192，系统说明 512，历史 2048，希望保留 1024 输出。正文最多多少？
+- [工具描述占了多少输入空间](https://modb-api.github.io/ai-model-guide/case-ctx-tools.html): 工具定义各 180，共 5 个；用户输入 600，其他开销忽略。总输入是多少？
+- [整段历史重传的累计输入](https://modb-api.github.io/ai-model-guide/case-ctx-history.html): 三轮分别发送 100、200、300 Token 的完整输入。累计输入是多少？
+- [摘要替换历史能净省多少](https://modb-api.github.io/ai-model-guide/case-ctx-summary.html): 原历史 3600，替换成 500 摘要并额外保留 800 原文。净减少多少？
+- [对话裁剪要删几轮](https://modb-api.github.io/ai-model-guide/case-ctx-turn.html): 超出 350，最早三轮分别占 200、175、600。只能从最早开始按整轮删。至少删几轮？
+- [能放下几段检索片段](https://modb-api.github.io/ai-model-guide/case-ctx-retrieval.html): 剩余 1000，每段正文 240、来源标记 20。完整片段最多放几段？
+- [输出上限和剩余窗口谁优先](https://modb-api.github.io/ai-model-guide/case-ctx-ceiling.html): 可用窗口还剩 3000，单次输出上限 2048，用户请求 2500。可行上界是多少？
+- [安全余量应该从哪里扣](https://modb-api.github.io/ai-model-guide/case-ctx-margin.html): 窗口 10000，规定总窗口的 10% 留空，另预留 2000 输出。输入上限？
+- [缓存命中能否减少窗口占用](https://modb-api.github.io/ai-model-guide/case-ctx-cache.html): 输入 5000 中有 4000 命中缓存，题设缓存只改变价格。窗口中输入占多少？
+- [滑动窗口重复发送了多少](https://modb-api.github.io/ai-model-guide/case-ctx-overlap.html): 三段各 500，相邻段重叠 100，首尾不重叠。覆盖多少不同 Token？
+- [把短标签换成详细说明的代价](https://modb-api.github.io/ai-model-guide/case-ctx-expand.html): 20 条记录，每条标签由 3 Token 改为 15 Token，其余不变。额外占多少？
+- [批次总量等于单条窗口吗](https://modb-api.github.io/ai-model-guide/case-ctx-batch.html): 两个独立请求各输入 6000、输出预留 1000，单请求窗口 8000。单条是否越界？
+- [压缩到原文的四分之一意味着什么](https://modb-api.github.io/ai-model-guide/case-ctx-ratio.html): 8000 Token 报告压缩到原来的 25%。最终长度和节省比例是多少？
+- [每百万 Token 的单次费用](https://modb-api.github.io/ai-model-guide/case-price-million.html): 输入 2000、输出 500，单价分别为每百万 2 元和 8 元。单次合计？
+- [缓存命中和未命中如何分账](https://modb-api.github.io/ai-model-guide/case-price-cache.html): 共输入 10000，其中 6000 命中。命中每千 0.1 元，未命中每千 0.5 元。输入费？
+- [每个成功任务实际花费](https://modb-api.github.io/ai-model-guide/case-price-success.html): 100 次调用合计 45 元，90 次成功，失败费用已计入。每次成功均摊多少？
+- [固定预算能完成多少整次请求](https://modb-api.github.io/ai-model-guide/case-price-limit.html): 预算 10 元，每次固定 0.32 元，不允许超支。最多调用几次？
+- [阶梯计价怎样分段](https://modb-api.github.io/ai-model-guide/case-price-tier.html): 前 1000 次每次 0.1 元，超出部分 0.06 元。总计 1200 次，费用多少？
+- [按次舍入与汇总舍入的差异](https://modb-api.github.io/ai-model-guide/case-price-round.html): 单次 0.004 元，共 1000 次，只在汇总后保留两位小数。合计？
+- [视频按秒计费怎么处理废片](https://modb-api.github.io/ai-model-guide/case-price-video.html): 每秒 0.2 元，生成三条各 5 秒，仅选一条。三次都收费，交付这条的成本？
+- [包月和按量何时持平](https://modb-api.github.io/ai-model-guide/case-price-flat.html): 月费 60 元不限次，按量每次 0.15 元。多少次费用相等？
+- [历史价格变动百分比](https://modb-api.github.io/ai-model-guide/case-price-history.html): 同一计量单位单价从 8 元变为 6 元。相对旧价下降多少？
+- [缺失输出价能否直接排名](https://modb-api.github.io/ai-model-guide/case-price-missing.html): A 只有输入价 1，B 输入价 2、输出价 3。输入输出都非零，能否确定 A 总价更低？
+- [混合路由的平均费用](https://modb-api.github.io/ai-model-guide/case-price-mix.html): 每 10 次请求有 8 次走 0.1 元方案，2 次走 0.6 元方案。平均每次多少？
+- [免费额度跨日能否结转](https://modb-api.github.io/ai-model-guide/case-price-free.html): 每天前 100 次免费，不结转；超额每次 1 元。两天分别调用 20 和 160 次。应付多少？
+- [每千和每百万怎样比较](https://modb-api.github.io/ai-model-guide/case-price-unit.html): A 每千 0.003 元，B 每百万 4 元。相同输入量下哪个更低？
+- [向量原始数据有多大](https://modb-api.github.io/ai-model-guide/case-vec-bytes.html): 1000 条，每条 768 维，每维 4 字节，不计索引。共多少字节？
+- [最后一批嵌入请求有多少条](https://modb-api.github.io/ai-model-guide/case-vec-batch.html): 130 个文本，每批最多 32 个，按顺序尽量装满。需几批，最后一批多少条？
+- [余弦相似度如何处理长度](https://modb-api.github.io/ai-model-guide/case-vec-cos.html): 查询 (1,0)，候选 A=(4,3)、B=(1,0)。按余弦相似度谁更近？
+- [零向量的余弦值能算吗](https://modb-api.github.io/ai-model-guide/case-vec-zero.html): 查询 (0,0)，候选 (1,2)。按原始余弦公式返回几？
+- [不同维度向量能直接点积吗](https://modb-api.github.io/ai-model-guide/case-vec-dim.html): 索引为 768 维，查询为 1024 维。直接截短查询是否足以保证可比？
+- [检索前五条的精确率](https://modb-api.github.io/ai-model-guide/case-rag-precision.html): 前五项相关性为 对、错、对、错、错，库中相关项共 8 个。Precision@5？
+- [检索漏掉多少相关文档](https://modb-api.github.io/ai-model-guide/case-rag-recall.html): 标准相关集 A、B、C、D，返回 C、X、A。召回率是多少？
+- [首条命中的倒数排名](https://modb-api.github.io/ai-model-guide/case-rag-mrr.html): 两次查询的首个相关结果分别在第 1 和第 4 位。MRR 是多少？
+- [多个片段如何按来源去重](https://modb-api.github.io/ai-model-guide/case-rag-parent.html): 前四段来自 A1、A2、B1、C1，字母代表文档。要求两份不同来源，按首现顺序取哪两段？
+- [重叠切块怎样保留文末](https://modb-api.github.io/ai-model-guide/case-rag-chunk.html): 文档长 950，块长 400、重叠 100，从位置 0 开始。最后一个必要块从哪里开始？
+- [引用的段落支持结论吗](https://modb-api.github.io/ai-model-guide/case-rag-cite.html): 段一写“周末开门”，段二写“周日十点开门”。回答“周日十点开门”应直接引用哪段？
+- [知识库如何过滤过期条款](https://modb-api.github.io/ai-model-guide/case-rag-date.html): 两段均相关，甲已失效但得分 0.99，乙仍生效得分 0.85。问现行规定，应采用哪段？
+- [空检索结果如何验收](https://modb-api.github.io/ai-model-guide/case-rag-empty.html): 要求回答必须来自给定文档且附出处。检索返回空列表，模型应该怎么处理？
+- [财报表头的万元如何换算](https://modb-api.github.io/ai-model-guide/case-ocr-scale.html): 表头“营收（万元）”，南区单元格为 2.35。换算成元。
+- [表格横杠能否识别为零](https://modb-api.github.io/ai-model-guide/case-ocr-blank.html): 图例规定 — 表示未统计。甲为 0，乙为 —。有效观测数量是多少？
+- [两层表头怎么找对应列](https://modb-api.github.io/ai-model-guide/case-ocr-header.html): 上层为去年、今年，各有计划和实际两列。下方一行依次为 5、6、8、7。今年实际是多少？
+- [小计行如何避免重复相加](https://modb-api.github.io/ai-model-guide/case-ocr-total.html): 表格行依次为 A 12、B 18、小计 30、C 4。明细合计？
+- [括号金额的符号识别](https://modb-api.github.io/ai-model-guide/case-ocr-negative.html): 图例注明括号为负数，收支两行是 120 和 (35)。净额多少？
+- [柱状图截断纵轴如何比较](https://modb-api.github.io/ai-model-guide/case-chart-base.html): 纵轴从 90 起，两柱顶端为 95 和 100。第二项比第一项高多少个数值单位？
+- [双轴图的单位怎么选](https://modb-api.github.io/ai-model-guide/case-chart-dual.html): 左轴销量 0–100，右轴利润率 0–20%。折线对应右轴，点在轴高一半处。利润率多少？
+- [堆叠柱顶部读数是分段值吗](https://modb-api.github.io/ai-model-guide/case-chart-stack.html): 堆叠柱从零起，第一段顶端为 40，第二段顶端为 65。第二段本身是多少？
+- [百分比和百分点怎么区分](https://modb-api.github.io/ai-model-guide/case-chart-points.html): 图中转化率从 4% 到 6%。增加了几个百分点？
+- [对数坐标的中点是多少](https://modb-api.github.io/ai-model-guide/case-chart-log.html): 纵轴为以 10 为底的对数轴，标记在 10 与 1000 的正中间。对应数值？
+- [脚注是否改变销售额口径](https://modb-api.github.io/ai-model-guide/case-ocr-footnote.html): 表中“销售额 80*”，脚注“* 不含退款 5，净额需另扣”。净额是多少？
+- [小数点与千分位如何辨认](https://modb-api.github.io/ai-model-guide/case-ocr-locale.html): 票据注明点为千分符，逗号为小数符，金额显示 1.234,50。用小数点表示。
+- [旋转后的单元格如何定位](https://modb-api.github.io/ai-model-guide/case-ocr-rotation.html): 两行分别为 A B 和 C D。整张表顺时针转 90 度后，左上角是什么？
+- [横图居中裁成正方形](https://modb-api.github.io/ai-model-guide/case-img-square.html): 原图 1600×900，不缩放，居中取最大正方形。左右各裁多少像素？
+- [竖图完整装入横向画布](https://modb-api.github.io/ai-model-guide/case-img-fit.html): 800×1200 图片等比放入 1200×900，允许补边。实际图像尺寸？
+- [铺满背景时会裁哪一边](https://modb-api.github.io/ai-model-guide/case-img-cover.html): 1200×800 横图等比铺满 600×600。缩放后需要裁掉哪个方向多少像素？
+- [竖屏封面的等比宽度](https://modb-api.github.io/ai-model-guide/case-img-ratio.html): 保持 9:16，高度 1920，目标宽度多少？
+- [边长翻倍后像素开销](https://modb-api.github.io/ai-model-guide/case-img-area.html): 从 512×512 到 1024×1024，总像素是原来的几倍？
+- [商品图四周统一留白](https://modb-api.github.io/ai-model-guide/case-img-padding.html): 主体包围盒 640×480，上下左右各加 40 像素。最小画布多大？
+- [多张样图拼版如何算间距](https://modb-api.github.io/ai-model-guide/case-img-grid.html): 横向并排 4 张宽 256 的图，相邻间隔 12，无外边距。总宽度多少？
+- [透明通道占用多少内存](https://modb-api.github.io/ai-model-guide/case-img-rgba.html): 1024×1024，RGBA 每通道 8 位，忽略行填充。原始像素占多少 MiB？
+- [印刷稿如何由英寸换算像素](https://modb-api.github.io/ai-model-guide/case-img-print.html): 成品 6×4 英寸，要求每英寸 300 像素，无出血。最低尺寸？
+- [参考图向左扩展后的坐标](https://modb-api.github.io/ai-model-guide/case-img-offset.html): 只在左侧扩展 200 像素，上下不变。原主体中心在 (300,250)，新坐标是什么？
+- [圆形头像的安全区域](https://modb-api.github.io/ai-model-guide/case-img-profile.html): 头像圆心 (100,100)，半径 100，关键点 (180,180) 会保留吗？
+- [超长画面分片接缝怎么定位](https://modb-api.github.io/ai-model-guide/case-img-tile.html): 左右两张宽 1024 的切片，水平重叠 128。无其他裁切，拼好后多宽？
+- [旋转图片时标注框怎么变](https://modb-api.github.io/ai-model-guide/case-img-rotate.html): 宽 120、高 60 的轴对齐矩形随图旋转 90 度。新包围框的宽高？
+- [五秒短片的总帧数](https://modb-api.github.io/ai-model-guide/case-vid-frames.html): 恒定 24 fps，时长 5 秒，第一帧编号为 0。最后一帧编号？
+- [逐帧剪辑怎么计算片段长度](https://modb-api.github.io/ai-model-guide/case-vid-cut.html): 30 fps，保留第 60 帧到第 119 帧，含两端。片段多长？
+- [交叉淡化后的实际总时长](https://modb-api.github.io/ai-model-guide/case-vid-transition.html): 三条各 4 秒的镜头，两个接点分别重叠 0.5 秒。合成多长？
+- [高帧率素材如何做慢动作](https://modb-api.github.io/ai-model-guide/case-vid-speed.html): 录制 2 秒、120 fps，保留全部帧按 30 fps 播放。成片时长？
+- [等间隔抽帧会不会错过动作](https://modb-api.github.io/ai-model-guide/case-vid-sampling.html): 每整秒抽一帧。动作只在 1.2 到 1.6 秒出现。样本能看到动作吗？
+- [如何区分横移与摇镜](https://modb-api.github.io/ai-model-guide/case-vid-pan.html): 要求摄影机原地向右转，机位中心不动。应写向右摇镜还是平行右移？
+- [固定主体时如何检查漂移](https://modb-api.github.io/ai-model-guide/case-vid-anchor.html): 要求标志中心横坐标保持 500，容差 ±5。三帧为 498、506、501。是否通过？
+- [循环动画为什么会停顿一帧](https://modb-api.github.io/ai-model-guide/case-vid-loop.html): 每帧前进 90 度，已有 0、90、180、270。无缝循环时要再附加 360 度帧吗？
+- [遮挡后主体一致性怎么检查](https://modb-api.github.io/ai-model-guide/case-vid-occlusion.html): 红杯从柱子后经过，重新出现时杯柄由左变右，镜头固定且杯子只平移。是否满足要求？
+- [分镜脚本的动作时间预算](https://modb-api.github.io/ai-model-guide/case-vid-story.html): 8 秒短片，开头静止 1 秒，结尾停留 2 秒。中间两个连续动作等长，各能用多久？
+- [声画错位要移动几帧](https://modb-api.github.io/ai-model-guide/case-vid-sync.html): 25 fps，拍手画面比声音晚 120 毫秒，保持声音不动。画面应如何对齐？
+- [码率换算成文件体积](https://modb-api.github.io/ai-model-guide/case-vid-rate.html): 视频码率 8 Mbit/s，时长 15 秒，忽略音轨和封装。按十进制估算多少 MB？
+- [横屏转竖屏会保留哪个主体](https://modb-api.github.io/ai-model-guide/case-vid-crop.html): 1920×1080 居中截取宽 608 的竖幅。两人横坐标 400 和 1000，谁在画面内？
+- [整轨字幕提前了如何校正](https://modb-api.github.io/ai-model-guide/case-srt-shift.html): 台词实际开始于 00:00:03,200，字幕开始于 00:00:02,750。全轨固定偏移多少？
+- [相邻字幕重叠多少毫秒](https://modb-api.github.io/ai-model-guide/case-srt-overlap.html): 第一条结束于 00:00:05,100，第二条开始于 00:00:04,850。重叠多久？
+- [固定偏移能修复逐渐增大的误差吗](https://modb-api.github.io/ai-model-guide/case-srt-drift.html): 开头字幕同步，十分钟时字幕慢一秒，二十分钟时慢两秒。只平移整轨能否全程对齐？
+- [字幕每秒阅读字数怎么计算](https://modb-api.github.io/ai-model-guide/case-srt-speed.html): 一条字幕 18 个计数字符，显示 1.5 秒，题设上限每秒 10 字。是否合格？
+- [毫秒相加如何跨分钟](https://modb-api.github.io/ai-model-guide/case-srt-carry.html): 将 00:00:59,800 延后 350 毫秒。输出 SRT 时间戳。
+- [字幕提前到负时间怎么处理](https://modb-api.github.io/ai-model-guide/case-srt-zero.html): 字幕为 0.2 到 1.2 秒，整轨提前 0.5 秒。规定仅裁去零点前部分。新范围？
+- [英文转写的词错率](https://modb-api.github.io/ai-model-guide/case-asr-wer.html): 参考为 we need blue cups，识别为 we want cups。按最少词级编辑计算 WER。
+- [中文转写插入字如何计错](https://modb-api.github.io/ai-model-guide/case-asr-cer.html): 参考“今天下雨”，识别“今天下大雨”。不计标点，字错率 CER 为多少？
+- [说话人标签互换一定算错吗](https://modb-api.github.io/ai-model-guide/case-asr-diar.html): 参考中甲说第一句、乙说第二句。预测中 S2 说第一句、S1 说第二句。只评聚类，是否正确？
+- [语音合成的停顿预算](https://modb-api.github.io/ai-model-guide/case-tts-pause.html): 四句话朗读共 9 秒，仅在相邻句子间停顿 0.4 秒。合成后时长？
+- [逐位朗读编号如何保留零](https://modb-api.github.io/ai-model-guide/case-tts-number.html): 原稿写“取件码 0305”，要求逐位普通读数，零读作零。目标读法是什么？
+- [未压缩音频的数据量](https://modb-api.github.io/ai-model-guide/case-audio-pcm.html): 单声道 16000 Hz，16 位 PCM，时长 10 秒，忽略文件头。数据多少字节？
+- [怎样判断转写是否快于实时](https://modb-api.github.io/ai-model-guide/case-audio-real.html): 60 秒音频用 15 秒完成，实时因子定义为处理时间除音频时长。结果是多少？
+- [含平局的胜率怎么计算](https://modb-api.github.io/ai-model-guide/case-eval-tie.html): A 胜 6 次，B 胜 2 次，平局 2 次。题设平局各得半分，A 得分率？
+- [交换顺序后偏好反转怎么办](https://modb-api.github.io/ai-model-guide/case-eval-position.html): 第一次 A 在左时选 A，第二次交换位置后选 B，两个答案的内容不变。能判 A 稳胜吗？
+- [拒答样本该不该进分母](https://modb-api.github.io/ai-model-guide/case-eval-abstain.html): 20 道必须作答的题，答对 15，答错 2，拒答 3。按全部题计准确率。
+- [宏平均如何看待小类别](https://modb-api.github.io/ai-model-guide/case-eval-macro.html): 两类召回率分别 100% 和 50%，样本量 90 和 10。宏平均召回率是多少？
+- [精确率与召回率怎样合成 F1](https://modb-api.github.io/ai-model-guide/case-eval-f1.html): 精确率 1，召回率 0.5。求 F1，保留三位小数。
+- [多次生成至少一次正确怎么算](https://modb-api.github.io/ai-model-guide/case-eval-pass.html): 三道题，每题生成两次，结果分别为 对错、错错、对对。按题计算至少一次正确的比例。
+- [最近秩法计算 P95](https://modb-api.github.io/ai-model-guide/case-eval-p95.html): 20 次延迟排序后依次为 1 到 20 秒。用 ceil(0.95 × n) 作为从 1 开始的名次。P95 是多少？
+- [怎样比较只跑了一部分的模型](https://modb-api.github.io/ai-model-guide/case-eval-pair.html): A 跑题 1、2、3，B 跑题 2、3、4。要按同一道题配对比较，能用几对？
+- [示例与测试集重复会有什么影响](https://modb-api.github.io/ai-model-guide/case-eval-leak.html): 评测有 50 道题，其中 8 道连答案都在提示词中出现。移除直接重复后剩几道？
+- [比较两版模型的净提升](https://modb-api.github.io/ai-model-guide/case-eval-delta.html): 同样 100 道题，新版把 8 道错题答对，又把 3 道对题答错。准确率净变化？
+- [双评审的一致率](https://modb-api.github.io/ai-model-guide/case-eval-agree.html): 12 个样本，两人均通过 6 个、均拒绝 3 个，其余有分歧。原始一致率？
+- [质量门槛和速度怎么一起比较](https://modb-api.github.io/ai-model-guide/case-eval-gate.html): 先要求正确率至少 95%，再选耗时短的。甲 94% 和 1 秒，乙 96% 和 2 秒。选谁？
+- [摘要字数如何精确验收](https://modb-api.github.io/ai-model-guide/case-prompt-length.html): 把“今晚八点开始停水”改写为恰好六个汉字，不加标点，保留今晚、八点、停水。
+- [分类输出如何保持输入顺序](https://modb-api.github.io/ai-model-guide/case-prompt-order.html): 对 B:好、A:差、C:好 依次标注正或负，只返回英文逗号分隔的标签。
+- [去重时怎样保留首次出现的写法](https://modb-api.github.io/ai-model-guide/case-prompt-dedupe.html): 输入 Tea、tea、COFFEE、Tea，忽略大小写去重，保留首次拼写，使用英文逗号连接。
+- [文本脱敏如何保留其他数字](https://modb-api.github.io/ai-model-guide/case-prompt-redact.html): 将“工单42，编号867530”中的六位编号只显示末两位，前四位用星号替换，其他不变。
+- [术语表如何处理长短词冲突](https://modb-api.github.io/ai-model-guide/case-prompt-glossary.html): 术语表：云盘→Drive，云→Cloud。按最长匹配翻译“云盘”，只返回译文。
+- [CSV 含逗号的字段怎么输出](https://modb-api.github.io/ai-model-guide/case-prompt-csv.html): 输出一行逗号分隔的 CSV，两列分别为 Lee, Jo 和 7。仅必要时加双引号。
+- [拆分清单时如何处理括号](https://modb-api.github.io/ai-model-guide/case-prompt-split.html): 把“茶（红、绿）、水”按最外层顿号拆分，用中文分号连接，保留括号内容。
+- [小数显示必须保留末尾零吗](https://modb-api.github.io/ai-model-guide/case-prompt-round.html): 把 0.5 格式化成恰好两位小数的百分数，只输出结果。
+- [原文摘录可以替换同义词吗](https://modb-api.github.io/ai-model-guide/case-prompt-verbatim.html): 从“样机尚未完成验收”中原样摘取表示否定的两个字。
+- [仅转换指定分隔符前的文字](https://modb-api.github.io/ai-model-guide/case-prompt-stop.html): 将 ab:cd:ef 第一个冒号前的字母改为大写，其他字符不变。
+- [相同分数如何保持原输入顺序](https://modb-api.github.io/ai-model-guide/case-prompt-stable.html): 输入 C=8、B=9、A=8。按分数降序，同分保留先后，输出连续字母。
+- [限定标签集如何处理未知意图](https://modb-api.github.io/ai-model-guide/case-prompt-unknown.html): 只允许“退款”“物流”“其他”。消息“如何修改昵称？”只返回一个标签。
+
 
 ## 配套工具
 

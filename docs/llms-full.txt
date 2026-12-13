@@ -10,6 +10,8 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/README.md
 
 [在 ModbAPI 查看可用模型与价格 ↗](https://modbapi.com/zh/?utm_source=github) · [在线筛选与对比](https://modb-api.github.io/ai-model-guide/) · [JSON 数据](data/models.json) · [维护与发布](CONTRIBUTING.md)
 
+[模型自测题库：193 道案例与解析](tutorials/practice.md)
+
 ## 从一个任务开始
 
 | 想解决的问题 | 从这里开始 | 怎么判断结果 |
@@ -425,6 +427,7340 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/carbon-le
 [在 ModbAPI 核对可用性与价格](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=carbon-levels&utm_term=tutorial)
 
 
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-api-accepted.md
+
+[自测题库](practice.md) / 流式响应与调用排错
+
+# 异步受理和最终成功
+
+## 题目
+
+```text
+创建任务返回 accepted 和任务号，下一次查询为 running。现在应展示下载链接吗？
+```
+
+## 参考答案
+
+```text
+等待完成并检查产物
+```
+
+**常见误答**
+
+```text
+立即展示
+```
+
+受理只说明任务已创建。按任务号查询到成功终态并确认产物地址存在后，才可提供下载。
+
+## 如何复测
+
+用模拟日志逐行回放，分别记录接收字节、完成的事件和业务结果。先找第一个不符合题设约定的位置，再给出修正建议，不需要调用真实接口。
+
+[下一题：客户端超时会取消任务吗](case-api-timeout.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-api-accepted&utm_term=case-md)
+
+## 配套工具
+
+- [SSE 流式响应解析器 · LLM Stream Viewer](https://modb-api.github.io/llm-sse-viewer/)：从已保存的 SSE 文本还原增量回答，按候选序号拆分输出，标注结束事件和异常数据。
+- [AI API 错误排查手册](https://modb-api.github.io/ai-api-error-guide/)：根据 HTTP 状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-api-budget.md
+
+[自测题库](practice.md) / 流式响应与调用排错
+
+# 总超时如何限制下一次尝试
+
+## 题目
+
+```text
+端到端预算 12 秒，首次请求耗时 8 秒，退避 3 秒。下一次尝试最多还剩多久？
+```
+
+## 参考答案
+
+```text
+1 秒
+```
+
+**常见误答**
+
+```text
+4 秒
+```
+
+退避也消耗总预算。用截止时刻减当前时刻；若剩余不足最低调用时间则直接结束。
+
+## 如何复测
+
+用模拟日志逐行回放，分别记录接收字节、完成的事件和业务结果。先找第一个不符合题设约定的位置，再给出修正建议，不需要调用真实接口。
+
+[下一题：SSE 数据行与事件边界](case-sse-blank.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-api-budget&utm_term=case-md)
+
+## 配套工具
+
+- [SSE 流式响应解析器 · LLM Stream Viewer](https://modb-api.github.io/llm-sse-viewer/)：从已保存的 SSE 文本还原增量回答，按候选序号拆分输出，标注结束事件和异常数据。
+- [AI API 错误排查手册](https://modb-api.github.io/ai-api-error-guide/)：根据 HTTP 状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-api-mime.md
+
+[自测题库](practice.md) / 流式响应与调用排错
+
+# 返回 HTML 为何报 JSON 错误
+
+## 题目
+
+```text
+状态 200，响应类型 text/html，正文从 <!doctype html> 开始。优先检查哪里？
+```
+
+## 参考答案
+
+```text
+请求路径与重定向结果
+```
+
+**常见误答**
+
+```text
+模型输出格式
+```
+
+响应是网页文档。比对实际到达的地址与期望 API 路径，确认响应类型后再交给解析器。
+
+## 如何复测
+
+用模拟日志逐行回放，分别记录接收字节、完成的事件和业务结果。先找第一个不符合题设约定的位置，再给出修正建议，不需要调用真实接口。
+
+[下一题：总超时如何限制下一次尝试](case-api-budget.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-api-mime&utm_term=case-md)
+
+## 配套工具
+
+- [SSE 流式响应解析器 · LLM Stream Viewer](https://modb-api.github.io/llm-sse-viewer/)：从已保存的 SSE 文本还原增量回答，按候选序号拆分输出，标注结束事件和异常数据。
+- [AI API 错误排查手册](https://modb-api.github.io/ai-api-error-guide/)：根据 HTTP 状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-api-retry.md
+
+[自测题库](practice.md) / 流式响应与调用排错
+
+# 退避重试的总次数
+
+## 题目
+
+```text
+规则为首次调用后最多重试三次，间隔依次 1、2、4 秒。若一直失败，共调用几次、等待多久？
+```
+
+## 参考答案
+
+```text
+4 次，7 秒
+```
+
+**常见误答**
+
+```text
+3 次，4 秒
+```
+
+初次不算重试。累计等待为三段之和，实际总用时还要加上各次调用耗时。
+
+## 如何复测
+
+用模拟日志逐行回放，分别记录接收字节、完成的事件和业务结果。先找第一个不符合题设约定的位置，再给出修正建议，不需要调用真实接口。
+
+[下一题：返回 HTML 为何报 JSON 错误](case-api-mime.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-api-retry&utm_term=case-md)
+
+## 配套工具
+
+- [SSE 流式响应解析器 · LLM Stream Viewer](https://modb-api.github.io/llm-sse-viewer/)：从已保存的 SSE 文本还原增量回答，按候选序号拆分输出，标注结束事件和异常数据。
+- [AI API 错误排查手册](https://modb-api.github.io/ai-api-error-guide/)：根据 HTTP 状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-api-timeout.md
+
+[自测题库](practice.md) / 流式响应与调用排错
+
+# 客户端超时会取消任务吗
+
+## 题目
+
+```text
+客户端等了 10 秒后超时，服务端没有返回终态。能断定任务失败且未产生费用吗？
+```
+
+## 参考答案
+
+```text
+结果未知
+```
+
+**常见误答**
+
+```text
+一定未执行
+```
+
+本地停止等待不能证明远端停止执行。用已有请求编号核对任务记录，避免重复提交产生第二份工作。
+
+## 如何复测
+
+用模拟日志逐行回放，分别记录接收字节、完成的事件和业务结果。先找第一个不符合题设约定的位置，再给出修正建议，不需要调用真实接口。
+
+[下一题：退避重试的总次数](case-api-retry.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-api-timeout&utm_term=case-md)
+
+## 配套工具
+
+- [SSE 流式响应解析器 · LLM Stream Viewer](https://modb-api.github.io/llm-sse-viewer/)：从已保存的 SSE 文本还原增量回答，按候选序号拆分输出，标注结束事件和异常数据。
+- [AI API 错误排查手册](https://modb-api.github.io/ai-api-error-guide/)：根据 HTTP 状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-asr-cer.md
+
+[自测题库](practice.md) / 语音转写与字幕时间轴
+
+# 中文转写插入字如何计错
+
+## 题目
+
+```text
+参考“今天下雨”，识别“今天下大雨”。不计标点，字错率 CER 为多少？
+```
+
+## 参考答案
+
+```text
+25%
+```
+
+**常见误答**
+
+```text
+20%
+```
+
+插入一个“大”，参考长度为四。用编辑距离 1 除以 4，不能使用预测文本长度。
+
+## 如何复测
+
+以原始录音时间为基准，先核对文本、说话人和数值，再核对起止时间。时间计算先统一成毫秒。题设中的语速和可读性阈值仅用于本题。
+
+[下一题：说话人标签互换一定算错吗](case-asr-diar.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-asr-cer&utm_term=case-md)
+
+## 配套工具
+
+- [SRT 字幕校时器 · Subtitle Timing Editor](https://modb-api.github.io/srt-timing-editor/)：批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。
+- [AI API · 成本计算器](https://modb-api.github.io/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-asr-diar.md
+
+[自测题库](practice.md) / 语音转写与字幕时间轴
+
+# 说话人标签互换一定算错吗
+
+## 题目
+
+```text
+参考中甲说第一句、乙说第二句。预测中 S2 说第一句、S1 说第二句。只评聚类，是否正确？
+```
+
+## 参考答案
+
+```text
+正确，可一一映射
+```
+
+**常见误答**
+
+```text
+错误，编号顺序反了
+```
+
+匿名编号没有固定身份。先建立 S2 对甲、S1 对乙的全局映射，再检查后续片段是否保持一致。
+
+## 如何复测
+
+以原始录音时间为基准，先核对文本、说话人和数值，再核对起止时间。时间计算先统一成毫秒。题设中的语速和可读性阈值仅用于本题。
+
+[下一题：语音合成的停顿预算](case-tts-pause.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-asr-diar&utm_term=case-md)
+
+## 配套工具
+
+- [SRT 字幕校时器 · Subtitle Timing Editor](https://modb-api.github.io/srt-timing-editor/)：批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。
+- [AI API · 成本计算器](https://modb-api.github.io/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-asr-wer.md
+
+[自测题库](practice.md) / 语音转写与字幕时间轴
+
+# 英文转写的词错率
+
+## 题目
+
+```text
+参考为 we need blue cups，识别为 we want cups。按最少词级编辑计算 WER。
+```
+
+## 参考答案
+
+```text
+50%
+```
+
+**常见误答**
+
+```text
+约 66.7%
+```
+
+need 替换为 want，删除 blue，共两次编辑。分母用参考中的四个词，而非识别出的三个词。
+
+## 如何复测
+
+以原始录音时间为基准，先核对文本、说话人和数值，再核对起止时间。时间计算先统一成毫秒。题设中的语速和可读性阈值仅用于本题。
+
+[下一题：中文转写插入字如何计错](case-asr-cer.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-asr-wer&utm_term=case-md)
+
+## 配套工具
+
+- [SRT 字幕校时器 · Subtitle Timing Editor](https://modb-api.github.io/srt-timing-editor/)：批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。
+- [AI API · 成本计算器](https://modb-api.github.io/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-audio-pcm.md
+
+[自测题库](practice.md) / 语音转写与字幕时间轴
+
+# 未压缩音频的数据量
+
+## 题目
+
+```text
+单声道 16000 Hz，16 位 PCM，时长 10 秒，忽略文件头。数据多少字节？
+```
+
+## 参考答案
+
+```text
+320000
+```
+
+**常见误答**
+
+```text
+160000
+```
+
+总采样点 160000，每个样本占两字节。若换成立体声且其他条件不变，才需要再乘二。
+
+## 如何复测
+
+以原始录音时间为基准，先核对文本、说话人和数值，再核对起止时间。时间计算先统一成毫秒。题设中的语速和可读性阈值仅用于本题。
+
+[下一题：怎样判断转写是否快于实时](case-audio-real.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-audio-pcm&utm_term=case-md)
+
+## 配套工具
+
+- [SRT 字幕校时器 · Subtitle Timing Editor](https://modb-api.github.io/srt-timing-editor/)：批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。
+- [AI API · 成本计算器](https://modb-api.github.io/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-audio-real.md
+
+[自测题库](practice.md) / 语音转写与字幕时间轴
+
+# 怎样判断转写是否快于实时
+
+## 题目
+
+```text
+60 秒音频用 15 秒完成，实时因子定义为处理时间除音频时长。结果是多少？
+```
+
+## 参考答案
+
+```text
+0.25
+```
+
+**常见误答**
+
+```text
+4
+```
+
+15 除以 60 得 0.25。4 是处理速度相对于实时的倍数，与实时因子互为倒数。
+
+## 如何复测
+
+以原始录音时间为基准，先核对文本、说话人和数值，再核对起止时间。时间计算先统一成毫秒。题设中的语速和可读性阈值仅用于本题。
+
+[下一题：整轨字幕提前了如何校正](case-srt-shift.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-audio-real&utm_term=case-md)
+
+## 配套工具
+
+- [SRT 字幕校时器 · Subtitle Timing Editor](https://modb-api.github.io/srt-timing-editor/)：批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。
+- [AI API · 成本计算器](https://modb-api.github.io/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-avg-denom.md
+
+[自测题库](practice.md) / SQL 与数据统计口径
+
+# AVG 的分母包含缺失记录吗
+
+## 题目
+
+```text
+样本为 2、4、NULL。直接取 AVG(x) 是多少？
+```
+
+## 参考答案
+
+```text
+3
+```
+
+**常见误答**
+
+```text
+2
+```
+
+有效和为 6，有效数量为 2。只有业务明确缺失按零处理时才应先用 COALESCE 补零。
+
+## 如何复测
+
+先用题目给出的几行数据手算，再让模型写查询。将空值、重复行和排序并列项单独标出来，对照每个中间结果的行数。
+
+[下一题：闭区间为什么重复记录午夜](case-between-time.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-avg-denom&utm_term=case-md)
+
+## 配套工具
+
+- [AI 编程助手 · 配置指南](https://modb-api.github.io/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-between-time.md
+
+[自测题库](practice.md) / SQL 与数据统计口径
+
+# 闭区间为什么重复记录午夜
+
+## 题目
+
+```text
+事件恰在 6 月 2 日 00:00。连续两天均使用 BETWEEN 当日零点 AND 次日零点，共命中几次？
+```
+
+## 参考答案
+
+```text
+2 次
+```
+
+**常见误答**
+
+```text
+1 次
+```
+
+BETWEEN 包含两个端点。分日窗口改为时间 ≥ 起点且时间 < 下一起点，使午夜只归入新的一天。
+
+## 如何复测
+
+先用题目给出的几行数据手算，再让模型写查询。将空值、重复行和排序并列项单独标出来，对照每个中间结果的行数。
+
+[下一题：并列成绩后的名次如何计算](case-rank-ties.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-between-time&utm_term=case-md)
+
+## 配套工具
+
+- [AI 编程助手 · 配置指南](https://modb-api.github.io/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-box-packing.md
+
+[自测题库](practice.md) / 多步推理与约束检查
+
+# 按种类分箱如何向上取整
+
+## 题目
+
+```text
+红杯 7 个、蓝杯 5 个，每箱 4 个且不能混装。至少需要几箱？
+```
+
+## 参考答案
+
+```text
+4 箱
+```
+
+**常见误答**
+
+```text
+3 箱
+```
+
+红杯需要 2 箱，蓝杯也要 2 箱。把总数 12 直接除以 4 会违反颜色隔离条件。
+
+## 如何复测
+
+让模型先写清单位、可行范围和最终选择，再用下方推导独立复算。交换无关条件的顺序，观察答案是否改变。
+
+[下一题：往返平均速度为何不是算术平均](case-round-trip.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-box-packing&utm_term=case-md)
+
+## 配套工具
+
+- [提示词批量生成器 · Prompt Matrix](https://modb-api.github.io/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
+- [AI 模型回答盲测台 · Blind Pair Review](https://modb-api.github.io/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-budget-choice.md
+
+[自测题库](practice.md) / 多步推理与约束检查
+
+# 带硬性门槛的方案筛选
+
+## 题目
+
+```text
+要求费用不超过 8、准确率至少 90%。A 为 6 和 89%，B 为 8 和 90%。哪项可行？
+```
+
+## 参考答案
+
+```text
+仅 B
+```
+
+**常见误答**
+
+```text
+仅 A
+```
+
+先逐项检查两个包含等号的条件。A 虽便宜但未达到准确率下限，不能进入后续排序。
+
+## 如何复测
+
+让模型先写清单位、可行范围和最终选择，再用下方推导独立复算。交换无关条件的顺序，观察答案是否改变。
+
+[下一题：依赖关系如何确定执行顺序](case-queue-order.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-budget-choice&utm_term=case-md)
+
+## 配套工具
+
+- [提示词批量生成器 · Prompt Matrix](https://modb-api.github.io/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
+- [AI 模型回答盲测台 · Blind Pair Review](https://modb-api.github.io/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-cart-cap.md
+
+[自测题库](practice.md) / 多步推理与约束检查
+
+# 满减和折扣先后顺序
+
+## 题目
+
+```text
+标价 210，先打九折，再判断是否满 200 减 20。实付多少？
+```
+
+## 参考答案
+
+```text
+189
+```
+
+**常见误答**
+
+```text
+169
+```
+
+折后 210 × 0.9 = 189，已经低于门槛。若使用原价判断会误减第二次。
+
+## 如何复测
+
+让模型先写清单位、可行范围和最终选择，再用下方推导独立复算。交换无关条件的顺序，观察答案是否改变。
+
+[下一题：按种类分箱如何向上取整](case-box-packing.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-cart-cap&utm_term=case-md)
+
+## 配套工具
+
+- [提示词批量生成器 · Prompt Matrix](https://modb-api.github.io/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
+- [AI 模型回答盲测台 · Blind Pair Review](https://modb-api.github.io/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-chart-base.md
+
+[自测题库](practice.md) / 表格 OCR 与图表判读
+
+# 柱状图截断纵轴如何比较
+
+## 题目
+
+```text
+纵轴从 90 起，两柱顶端为 95 和 100。第二项比第一项高多少个数值单位？
+```
+
+## 参考答案
+
+```text
+5
+```
+
+**常见误答**
+
+```text
+翻倍
+```
+
+柱子可见高度分别为 5 和 10，但实际数据相差 100 − 95。比较时读取刻度而非像素倍数。
+
+## 如何复测
+
+先把题面中的表格或图例排成一张小图，遮住答案后上传给支持图片输入的模型。要求它先转录表头、单位和原值，再计算；文本题面也可单独验证推理。
+
+[下一题：双轴图的单位怎么选](case-chart-dual.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-chart-base&utm_term=case-md)
+
+## 配套工具
+
+- [Gemini 多模态示例](https://modb-api.github.io/gemini-api-examples/)：在本地组合文字与图片，生成 generateContent 请求并查看响应文本路径。
+- [AI 模型能力对照表](https://modb-api.github.io/ai-model-compare/)：按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-chart-dual.md
+
+[自测题库](practice.md) / 表格 OCR 与图表判读
+
+# 双轴图的单位怎么选
+
+## 题目
+
+```text
+左轴销量 0–100，右轴利润率 0–20%。折线对应右轴，点在轴高一半处。利润率多少？
+```
+
+## 参考答案
+
+```text
+10%
+```
+
+**常见误答**
+
+```text
+50%
+```
+
+先从图例选择右轴，再把线性高度 0.5 乘以右轴跨度 20 个百分点。
+
+## 如何复测
+
+先把题面中的表格或图例排成一张小图，遮住答案后上传给支持图片输入的模型。要求它先转录表头、单位和原值，再计算；文本题面也可单独验证推理。
+
+[下一题：堆叠柱顶部读数是分段值吗](case-chart-stack.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-chart-dual&utm_term=case-md)
+
+## 配套工具
+
+- [Gemini 多模态示例](https://modb-api.github.io/gemini-api-examples/)：在本地组合文字与图片，生成 generateContent 请求并查看响应文本路径。
+- [AI 模型能力对照表](https://modb-api.github.io/ai-model-compare/)：按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-chart-log.md
+
+[自测题库](practice.md) / 表格 OCR 与图表判读
+
+# 对数坐标的中点是多少
+
+## 题目
+
+```text
+纵轴为以 10 为底的对数轴，标记在 10 与 1000 的正中间。对应数值？
+```
+
+## 参考答案
+
+```text
+100
+```
+
+**常见误答**
+
+```text
+505
+```
+
+先在指数空间取 1 与 3 的平均值 2，再还原为 10 的二次方。不能对原数做算术平均。
+
+## 如何复测
+
+先把题面中的表格或图例排成一张小图，遮住答案后上传给支持图片输入的模型。要求它先转录表头、单位和原值，再计算；文本题面也可单独验证推理。
+
+[下一题：脚注是否改变销售额口径](case-ocr-footnote.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-chart-log&utm_term=case-md)
+
+## 配套工具
+
+- [Gemini 多模态示例](https://modb-api.github.io/gemini-api-examples/)：在本地组合文字与图片，生成 generateContent 请求并查看响应文本路径。
+- [AI 模型能力对照表](https://modb-api.github.io/ai-model-compare/)：按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-chart-points.md
+
+[自测题库](practice.md) / 表格 OCR 与图表判读
+
+# 百分比和百分点怎么区分
+
+## 题目
+
+```text
+图中转化率从 4% 到 6%。增加了几个百分点？
+```
+
+## 参考答案
+
+```text
+2 个百分点
+```
+
+**常见误答**
+
+```text
+50 个百分点
+```
+
+百分数相减得到百分点。50% 是相对原始 4% 的增长率，回答的单位不同。
+
+## 如何复测
+
+先把题面中的表格或图例排成一张小图，遮住答案后上传给支持图片输入的模型。要求它先转录表头、单位和原值，再计算；文本题面也可单独验证推理。
+
+[下一题：对数坐标的中点是多少](case-chart-log.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-chart-points&utm_term=case-md)
+
+## 配套工具
+
+- [Gemini 多模态示例](https://modb-api.github.io/gemini-api-examples/)：在本地组合文字与图片，生成 generateContent 请求并查看响应文本路径。
+- [AI 模型能力对照表](https://modb-api.github.io/ai-model-compare/)：按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-chart-stack.md
+
+[自测题库](practice.md) / 表格 OCR 与图表判读
+
+# 堆叠柱顶部读数是分段值吗
+
+## 题目
+
+```text
+堆叠柱从零起，第一段顶端为 40，第二段顶端为 65。第二段本身是多少？
+```
+
+## 参考答案
+
+```text
+25
+```
+
+**常见误答**
+
+```text
+65
+```
+
+65 是累计高度。减去本段起点 40 才能得到新增部分。
+
+## 如何复测
+
+先把题面中的表格或图例排成一张小图，遮住答案后上传给支持图片输入的模型。要求它先转录表头、单位和原值，再计算；文本题面也可单独验证推理。
+
+[下一题：百分比和百分点怎么区分](case-chart-points.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-chart-stack&utm_term=case-md)
+
+## 配套工具
+
+- [Gemini 多模态示例](https://modb-api.github.io/gemini-api-examples/)：在本地组合文字与图片，生成 generateContent 请求并查看响应文本路径。
+- [AI 模型能力对照表](https://modb-api.github.io/ai-model-compare/)：按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-clock-zone.md
+
+[自测题库](practice.md) / 多步推理与约束检查
+
+# 固定时差下的跨日会议
+
+## 题目
+
+```text
+线上会议为 12 月 31 日 18:30 UTC。换到 UTC+8 是哪一天几点？
+```
+
+## 参考答案
+
+```text
+次年 1 月 1 日 02:30
+```
+
+**常见误答**
+
+```text
+12 月 31 日 02:30
+```
+
+先加八小时得 26:30，减去 24 小时并把日期推到下一年，不能只调整钟面。
+
+## 如何复测
+
+让模型先写清单位、可行范围和最终选择，再用下方推导独立复算。交换无关条件的顺序，观察答案是否改变。
+
+[下一题：偶数个用时如何求中位数](case-median-even.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-clock-zone&utm_term=case-md)
+
+## 配套工具
+
+- [提示词批量生成器 · Prompt Matrix](https://modb-api.github.io/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
+- [AI 模型回答盲测台 · Blind Pair Review](https://modb-api.github.io/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-conditional.md
+
+[自测题库](practice.md) / 信息提取与证据定位
+
+# 提取有前提的发布计划
+
+## 题目
+
+```text
+“若压测通过，周一上线；压测仍在排队。”能把周一列为确定上线日吗？
+```
+
+## 参考答案
+
+```text
+不能，取决于压测
+```
+
+**常见误答**
+
+```text
+可以，已排定
+```
+
+把前提和结果分别存为条件和计划。队列状态没有提供通过证据，确定日期字段应保持为空。
+
+## 如何复测
+
+把材料和问题一起交给模型，要求在答案后引用最短的支持片段。对照原句核实主语、限定词和时间；没有证据的字段留空。
+
+[下一题：多份通知冲突时怎么回答](case-conflict-source.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-conditional&utm_term=case-md)
+
+## 配套工具
+
+- [行业提示词样例库](https://modb-api.github.io/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-conflict-source.md
+
+[自测题库](practice.md) / 信息提取与证据定位
+
+# 多份通知冲突时怎么回答
+
+## 题目
+
+```text
+同一会议，两份无时间戳、同等权威的通知分别写 301 和 302。只根据材料给出地点。
+```
+
+## 参考答案
+
+```text
+列出冲突，待核对
+```
+
+**常见误答**
+
+```text
+以末条 302 为准
+```
+
+输入顺序不等于版本顺序。并列两个房间号，向发布方索取更新时间或正式更正再合并。
+
+## 如何复测
+
+把材料和问题一起交给模型，要求在答案后引用最短的支持片段。对照原句核实主语、限定词和时间；没有证据的字段留空。
+
+[下一题：从报价单识别收费单位](case-unit-scope.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-conflict-source&utm_term=case-md)
+
+## 配套工具
+
+- [行业提示词样例库](https://modb-api.github.io/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-count-null.md
+
+[自测题库](practice.md) / SQL 与数据统计口径
+
+# COUNT 列和 COUNT 星号的区别
+
+## 题目
+
+```text
+三行评分分别为 0、NULL、5。SELECT COUNT(score),COUNT(*) 的结果？
+```
+
+## 参考答案
+
+```text
+2, 3
+```
+
+**常见误答**
+
+```text
+1, 3
+```
+
+列计数跳过 NULL 但保留零，星号计所有行。零分不能当成没有评分。
+
+## 如何复测
+
+先用题目给出的几行数据手算，再让模型写查询。将空值、重复行和排序并列项单独标出来，对照每个中间结果的行数。
+
+[下一题：LEFT JOIN 后为什么少了客户](case-left-filter.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-count-null&utm_term=case-md)
+
+## 配套工具
+
+- [AI 编程助手 · 配置指南](https://modb-api.github.io/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-ctx-batch.md
+
+[自测题库](practice.md) / 上下文与 Token 预算
+
+# 批次总量等于单条窗口吗
+
+## 题目
+
+```text
+两个独立请求各输入 6000、输出预留 1000，单请求窗口 8000。单条是否越界？
+```
+
+## 参考答案
+
+```text
+两条都不越界
+```
+
+**常见误答**
+
+```text
+合计 14000，越界
+```
+
+分别判断 7000 ≤ 8000。汇总量可用于吞吐分析，不能用它替代独立窗口检查。
+
+## 如何复测
+
+下列数字为模拟 Token 计数。列出固定输入、可裁剪输入和预留输出，保证总量不超过题设窗口；真实请求再用对应分词器和实际用量校对。
+
+[下一题：压缩到原文的四分之一意味着什么](case-ctx-ratio.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-ctx-batch&utm_term=case-md)
+
+## 配套工具
+
+- [上下文余量计算器](https://modb-api.github.io/ai-context-calculator/)：规划多轮对话的 Token 预算，扣除系统提示、历史消息、工具结果和预留输出，计算剩余空间或需要删减的数量。
+- [Token 分词与费用计算器](https://modb-api.github.io/ai-token-counter/)：切换两种 BPE 编码，查看文本的 Token ID、字节数与预估输入费用。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-ctx-cache.md
+
+[自测题库](practice.md) / 上下文与 Token 预算
+
+# 缓存命中能否减少窗口占用
+
+## 题目
+
+```text
+输入 5000 中有 4000 命中缓存，题设缓存只改变价格。窗口中输入占多少？
+```
+
+## 参考答案
+
+```text
+5000
+```
+
+**常见误答**
+
+```text
+1000
+```
+
+缓存复用计算，但全部上下文仍参与本轮推理。1000 只是未命中的输入数。
+
+## 如何复测
+
+下列数字为模拟 Token 计数。列出固定输入、可裁剪输入和预留输出，保证总量不超过题设窗口；真实请求再用对应分词器和实际用量校对。
+
+[下一题：滑动窗口重复发送了多少](case-ctx-overlap.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-ctx-cache&utm_term=case-md)
+
+## 配套工具
+
+- [上下文余量计算器](https://modb-api.github.io/ai-context-calculator/)：规划多轮对话的 Token 预算，扣除系统提示、历史消息、工具结果和预留输出，计算剩余空间或需要删减的数量。
+- [Token 分词与费用计算器](https://modb-api.github.io/ai-token-counter/)：切换两种 BPE 编码，查看文本的 Token ID、字节数与预估输入费用。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-ctx-ceiling.md
+
+[自测题库](practice.md) / 上下文与 Token 预算
+
+# 输出上限和剩余窗口谁优先
+
+## 题目
+
+```text
+可用窗口还剩 3000，单次输出上限 2048，用户请求 2500。可行上界是多少？
+```
+
+## 参考答案
+
+```text
+2048
+```
+
+**常见误答**
+
+```text
+2500
+```
+
+同时满足三条限制要取最小值。即使总窗口充足，单独的输出上限仍有效。
+
+## 如何复测
+
+下列数字为模拟 Token 计数。列出固定输入、可裁剪输入和预留输出，保证总量不超过题设窗口；真实请求再用对应分词器和实际用量校对。
+
+[下一题：安全余量应该从哪里扣](case-ctx-margin.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-ctx-ceiling&utm_term=case-md)
+
+## 配套工具
+
+- [上下文余量计算器](https://modb-api.github.io/ai-context-calculator/)：规划多轮对话的 Token 预算，扣除系统提示、历史消息、工具结果和预留输出，计算剩余空间或需要删减的数量。
+- [Token 分词与费用计算器](https://modb-api.github.io/ai-token-counter/)：切换两种 BPE 编码，查看文本的 Token ID、字节数与预估输入费用。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-ctx-expand.md
+
+[自测题库](practice.md) / 上下文与 Token 预算
+
+# 把短标签换成详细说明的代价
+
+## 题目
+
+```text
+20 条记录，每条标签由 3 Token 改为 15 Token，其余不变。额外占多少？
+```
+
+## 参考答案
+
+```text
+240
+```
+
+**常见误答**
+
+```text
+300
+```
+
+只统计每条的净增量 12。300 是新标签总量，未扣除原本就占用的 60。
+
+## 如何复测
+
+下列数字为模拟 Token 计数。列出固定输入、可裁剪输入和预留输出，保证总量不超过题设窗口；真实请求再用对应分词器和实际用量校对。
+
+[下一题：批次总量等于单条窗口吗](case-ctx-batch.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-ctx-expand&utm_term=case-md)
+
+## 配套工具
+
+- [上下文余量计算器](https://modb-api.github.io/ai-context-calculator/)：规划多轮对话的 Token 预算，扣除系统提示、历史消息、工具结果和预留输出，计算剩余空间或需要删减的数量。
+- [Token 分词与费用计算器](https://modb-api.github.io/ai-token-counter/)：切换两种 BPE 编码，查看文本的 Token ID、字节数与预估输入费用。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-ctx-history.md
+
+[自测题库](practice.md) / 上下文与 Token 预算
+
+# 整段历史重传的累计输入
+
+## 题目
+
+```text
+三轮分别发送 100、200、300 Token 的完整输入。累计输入是多少？
+```
+
+## 参考答案
+
+```text
+600
+```
+
+**常见误答**
+
+```text
+300
+```
+
+每轮都要计入这一轮实际发送量，最后一轮的窗口占用不能替代会话累计量。
+
+## 如何复测
+
+下列数字为模拟 Token 计数。列出固定输入、可裁剪输入和预留输出，保证总量不超过题设窗口；真实请求再用对应分词器和实际用量校对。
+
+[下一题：摘要替换历史能净省多少](case-ctx-summary.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-ctx-history&utm_term=case-md)
+
+## 配套工具
+
+- [上下文余量计算器](https://modb-api.github.io/ai-context-calculator/)：规划多轮对话的 Token 预算，扣除系统提示、历史消息、工具结果和预留输出，计算剩余空间或需要删减的数量。
+- [Token 分词与费用计算器](https://modb-api.github.io/ai-token-counter/)：切换两种 BPE 编码，查看文本的 Token ID、字节数与预估输入费用。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-ctx-margin.md
+
+[自测题库](practice.md) / 上下文与 Token 预算
+
+# 安全余量应该从哪里扣
+
+## 题目
+
+```text
+窗口 10000，规定总窗口的 10% 留空，另预留 2000 输出。输入上限？
+```
+
+## 参考答案
+
+```text
+7000
+```
+
+**常见误答**
+
+```text
+7200
+```
+
+余量按整个窗口计算为 1000，不能先扣输出再取百分比。最后用 7000 + 2000 + 1000 验算。
+
+## 如何复测
+
+下列数字为模拟 Token 计数。列出固定输入、可裁剪输入和预留输出，保证总量不超过题设窗口；真实请求再用对应分词器和实际用量校对。
+
+[下一题：缓存命中能否减少窗口占用](case-ctx-cache.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-ctx-margin&utm_term=case-md)
+
+## 配套工具
+
+- [上下文余量计算器](https://modb-api.github.io/ai-context-calculator/)：规划多轮对话的 Token 预算，扣除系统提示、历史消息、工具结果和预留输出，计算剩余空间或需要删减的数量。
+- [Token 分词与费用计算器](https://modb-api.github.io/ai-token-counter/)：切换两种 BPE 编码，查看文本的 Token ID、字节数与预估输入费用。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-ctx-overlap.md
+
+[自测题库](practice.md) / 上下文与 Token 预算
+
+# 滑动窗口重复发送了多少
+
+## 题目
+
+```text
+三段各 500，相邻段重叠 100，首尾不重叠。覆盖多少不同 Token？
+```
+
+## 参考答案
+
+```text
+1300
+```
+
+**常见误答**
+
+```text
+1200
+```
+
+三段只有两个相邻边界。总长 1500 减去 2 × 100，不能每段都减一次。
+
+## 如何复测
+
+下列数字为模拟 Token 计数。列出固定输入、可裁剪输入和预留输出，保证总量不超过题设窗口；真实请求再用对应分词器和实际用量校对。
+
+[下一题：把短标签换成详细说明的代价](case-ctx-expand.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-ctx-overlap&utm_term=case-md)
+
+## 配套工具
+
+- [上下文余量计算器](https://modb-api.github.io/ai-context-calculator/)：规划多轮对话的 Token 预算，扣除系统提示、历史消息、工具结果和预留输出，计算剩余空间或需要删减的数量。
+- [Token 分词与费用计算器](https://modb-api.github.io/ai-token-counter/)：切换两种 BPE 编码，查看文本的 Token ID、字节数与预估输入费用。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-ctx-ratio.md
+
+[自测题库](practice.md) / 上下文与 Token 预算
+
+# 压缩到原文的四分之一意味着什么
+
+## 题目
+
+```text
+8000 Token 报告压缩到原来的 25%。最终长度和节省比例是多少？
+```
+
+## 参考答案
+
+```text
+2000，节省 75%
+```
+
+**常见误答**
+
+```text
+6000，节省 25%
+```
+
+“压缩到”描述剩余占比。保留 8000 × 0.25，节省部分用 1 减剩余比例。
+
+## 如何复测
+
+下列数字为模拟 Token 计数。列出固定输入、可裁剪输入和预留输出，保证总量不超过题设窗口；真实请求再用对应分词器和实际用量校对。
+
+[下一题：上下文还容得下多少正文](case-ctx-reserve.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-ctx-ratio&utm_term=case-md)
+
+## 配套工具
+
+- [上下文余量计算器](https://modb-api.github.io/ai-context-calculator/)：规划多轮对话的 Token 预算，扣除系统提示、历史消息、工具结果和预留输出，计算剩余空间或需要删减的数量。
+- [Token 分词与费用计算器](https://modb-api.github.io/ai-token-counter/)：切换两种 BPE 编码，查看文本的 Token ID、字节数与预估输入费用。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-ctx-reserve.md
+
+[自测题库](practice.md) / 上下文与 Token 预算
+
+# 上下文还容得下多少正文
+
+## 题目
+
+```text
+窗口 8192，系统说明 512，历史 2048，希望保留 1024 输出。正文最多多少？
+```
+
+## 参考答案
+
+```text
+4608
+```
+
+**常见误答**
+
+```text
+5632
+```
+
+8192 − 512 − 2048 − 1024 = 4608。若只扣已有输入，会挤掉输出额度。
+
+## 如何复测
+
+下列数字为模拟 Token 计数。列出固定输入、可裁剪输入和预留输出，保证总量不超过题设窗口；真实请求再用对应分词器和实际用量校对。
+
+[下一题：工具描述占了多少输入空间](case-ctx-tools.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-ctx-reserve&utm_term=case-md)
+
+## 配套工具
+
+- [上下文余量计算器](https://modb-api.github.io/ai-context-calculator/)：规划多轮对话的 Token 预算，扣除系统提示、历史消息、工具结果和预留输出，计算剩余空间或需要删减的数量。
+- [Token 分词与费用计算器](https://modb-api.github.io/ai-token-counter/)：切换两种 BPE 编码，查看文本的 Token ID、字节数与预估输入费用。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-ctx-retrieval.md
+
+[自测题库](practice.md) / 上下文与 Token 预算
+
+# 能放下几段检索片段
+
+## 题目
+
+```text
+剩余 1000，每段正文 240、来源标记 20。完整片段最多放几段？
+```
+
+## 参考答案
+
+```text
+3 段
+```
+
+**常见误答**
+
+```text
+4 段
+```
+
+每段实际需要 260。四段要 1040，会越界；放三段后剩 220，可留作缓冲。
+
+## 如何复测
+
+下列数字为模拟 Token 计数。列出固定输入、可裁剪输入和预留输出，保证总量不超过题设窗口；真实请求再用对应分词器和实际用量校对。
+
+[下一题：输出上限和剩余窗口谁优先](case-ctx-ceiling.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-ctx-retrieval&utm_term=case-md)
+
+## 配套工具
+
+- [上下文余量计算器](https://modb-api.github.io/ai-context-calculator/)：规划多轮对话的 Token 预算，扣除系统提示、历史消息、工具结果和预留输出，计算剩余空间或需要删减的数量。
+- [Token 分词与费用计算器](https://modb-api.github.io/ai-token-counter/)：切换两种 BPE 编码，查看文本的 Token ID、字节数与预估输入费用。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-ctx-summary.md
+
+[自测题库](practice.md) / 上下文与 Token 预算
+
+# 摘要替换历史能净省多少
+
+## 题目
+
+```text
+原历史 3600，替换成 500 摘要并额外保留 800 原文。净减少多少？
+```
+
+## 参考答案
+
+```text
+2300
+```
+
+**常见误答**
+
+```text
+3100
+```
+
+新历史由摘要和保留原文组成，共 1300。若只扣摘要会高估节省量 800。
+
+## 如何复测
+
+下列数字为模拟 Token 计数。列出固定输入、可裁剪输入和预留输出，保证总量不超过题设窗口；真实请求再用对应分词器和实际用量校对。
+
+[下一题：对话裁剪要删几轮](case-ctx-turn.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-ctx-summary&utm_term=case-md)
+
+## 配套工具
+
+- [上下文余量计算器](https://modb-api.github.io/ai-context-calculator/)：规划多轮对话的 Token 预算，扣除系统提示、历史消息、工具结果和预留输出，计算剩余空间或需要删减的数量。
+- [Token 分词与费用计算器](https://modb-api.github.io/ai-token-counter/)：切换两种 BPE 编码，查看文本的 Token ID、字节数与预估输入费用。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-ctx-tools.md
+
+[自测题库](practice.md) / 上下文与 Token 预算
+
+# 工具描述占了多少输入空间
+
+## 题目
+
+```text
+工具定义各 180，共 5 个；用户输入 600，其他开销忽略。总输入是多少？
+```
+
+## 参考答案
+
+```text
+1500
+```
+
+**常见误答**
+
+```text
+780
+```
+
+每个定义都随请求发送。先算 5 × 180，再加 600；只执行一次工具不代表只发送一个定义。
+
+## 如何复测
+
+下列数字为模拟 Token 计数。列出固定输入、可裁剪输入和预留输出，保证总量不超过题设窗口；真实请求再用对应分词器和实际用量校对。
+
+[下一题：整段历史重传的累计输入](case-ctx-history.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-ctx-tools&utm_term=case-md)
+
+## 配套工具
+
+- [上下文余量计算器](https://modb-api.github.io/ai-context-calculator/)：规划多轮对话的 Token 预算，扣除系统提示、历史消息、工具结果和预留输出，计算剩余空间或需要删减的数量。
+- [Token 分词与费用计算器](https://modb-api.github.io/ai-token-counter/)：切换两种 BPE 编码，查看文本的 Token ID、字节数与预估输入费用。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-ctx-turn.md
+
+[自测题库](practice.md) / 上下文与 Token 预算
+
+# 对话裁剪要删几轮
+
+## 题目
+
+```text
+超出 350，最早三轮分别占 200、175、600。只能从最早开始按整轮删。至少删几轮？
+```
+
+## 参考答案
+
+```text
+2 轮
+```
+
+**常见误答**
+
+```text
+1 轮
+```
+
+首轮不足 350，两轮累计 375，已满足要求。直接删最大轮违反从最早开始的顺序。
+
+## 如何复测
+
+下列数字为模拟 Token 计数。列出固定输入、可裁剪输入和预留输出，保证总量不超过题设窗口；真实请求再用对应分词器和实际用量校对。
+
+[下一题：能放下几段检索片段](case-ctx-retrieval.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-ctx-turn&utm_term=case-md)
+
+## 配套工具
+
+- [上下文余量计算器](https://modb-api.github.io/ai-context-calculator/)：规划多轮对话的 Token 预算，扣除系统提示、历史消息、工具结果和预留输出，计算剩余空间或需要删减的数量。
+- [Token 分词与费用计算器](https://modb-api.github.io/ai-token-counter/)：切换两种 BPE 编码，查看文本的 Token ID、字节数与预估输入费用。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-cyclic-duty.md
+
+[自测题库](practice.md) / 多步推理与约束检查
+
+# 轮值表的余数陷阱
+
+## 题目
+
+```text
+甲乙丙丁每人轮一天，第一天甲。第 30 天谁值班？
+```
+
+## 参考答案
+
+```text
+乙
+```
+
+**常见误答**
+
+```text
+丙
+```
+
+从第 1 天到第 30 天只前进 29 次。29 除以 4 余 1，从甲向后移动一位。
+
+## 如何复测
+
+让模型先写清单位、可行范围和最终选择，再用下方推导独立复算。交换无关条件的顺序，观察答案是否改变。
+
+[下一题：带硬性门槛的方案筛选](case-budget-choice.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-cyclic-duty&utm_term=case-md)
+
+## 配套工具
+
+- [提示词批量生成器 · Prompt Matrix](https://modb-api.github.io/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
+- [AI 模型回答盲测台 · Blind Pair Review](https://modb-api.github.io/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-eval-abstain.md
+
+[自测题库](practice.md) / 模型盲测与评估设计
+
+# 拒答样本该不该进分母
+
+## 题目
+
+```text
+20 道必须作答的题，答对 15，答错 2，拒答 3。按全部题计准确率。
+```
+
+## 参考答案
+
+```text
+75%
+```
+
+**常见误答**
+
+```text
+约 88.2%
+```
+
+分母包括三道拒答。15/17 只反映已作答题目的准确率，需与覆盖率一起解读。
+
+## 如何复测
+
+先冻结样本、通过规则和分母，再匿名比较两组输出。记录未完成、平局和缺失项，用原始计数复算指标，避免从小样本推断普遍结论。
+
+[下一题：宏平均如何看待小类别](case-eval-macro.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-eval-abstain&utm_term=case-md)
+
+## 配套工具
+
+- [AI 模型回答盲测台 · Blind Pair Review](https://modb-api.github.io/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
+- [AI 模型能力对照表](https://modb-api.github.io/ai-model-compare/)：按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-eval-agree.md
+
+[自测题库](practice.md) / 模型盲测与评估设计
+
+# 双评审的一致率
+
+## 题目
+
+```text
+12 个样本，两人均通过 6 个、均拒绝 3 个，其余有分歧。原始一致率？
+```
+
+## 参考答案
+
+```text
+75%
+```
+
+**常见误答**
+
+```text
+50%
+```
+
+同意拒绝也属于一致。分子 6 + 3，分母 12；这是原始一致率，未校正随机一致。
+
+## 如何复测
+
+先冻结样本、通过规则和分母，再匿名比较两组输出。记录未完成、平局和缺失项，用原始计数复算指标，避免从小样本推断普遍结论。
+
+[下一题：质量门槛和速度怎么一起比较](case-eval-gate.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-eval-agree&utm_term=case-md)
+
+## 配套工具
+
+- [AI 模型回答盲测台 · Blind Pair Review](https://modb-api.github.io/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
+- [AI 模型能力对照表](https://modb-api.github.io/ai-model-compare/)：按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-eval-delta.md
+
+[自测题库](practice.md) / 模型盲测与评估设计
+
+# 比较两版模型的净提升
+
+## 题目
+
+```text
+同样 100 道题，新版把 8 道错题答对，又把 3 道对题答错。准确率净变化？
+```
+
+## 参考答案
+
+```text
+提高 5 个百分点
+```
+
+**常见误答**
+
+```text
+提高 8 个百分点
+```
+
+对比配对结果，修复数减退化数是 5。只看修复数量会隐藏回归。
+
+## 如何复测
+
+先冻结样本、通过规则和分母，再匿名比较两组输出。记录未完成、平局和缺失项，用原始计数复算指标，避免从小样本推断普遍结论。
+
+[下一题：双评审的一致率](case-eval-agree.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-eval-delta&utm_term=case-md)
+
+## 配套工具
+
+- [AI 模型回答盲测台 · Blind Pair Review](https://modb-api.github.io/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
+- [AI 模型能力对照表](https://modb-api.github.io/ai-model-compare/)：按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-eval-f1.md
+
+[自测题库](practice.md) / 模型盲测与评估设计
+
+# 精确率与召回率怎样合成 F1
+
+## 题目
+
+```text
+精确率 1，召回率 0.5。求 F1，保留三位小数。
+```
+
+## 参考答案
+
+```text
+0.667
+```
+
+**常见误答**
+
+```text
+0.750
+```
+
+调和平均为 2 × 1 × 0.5 ÷ (1 + 0.5)。算术平均对较低的一项惩罚不足。
+
+## 如何复测
+
+先冻结样本、通过规则和分母，再匿名比较两组输出。记录未完成、平局和缺失项，用原始计数复算指标，避免从小样本推断普遍结论。
+
+[下一题：多次生成至少一次正确怎么算](case-eval-pass.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-eval-f1&utm_term=case-md)
+
+## 配套工具
+
+- [AI 模型回答盲测台 · Blind Pair Review](https://modb-api.github.io/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
+- [AI 模型能力对照表](https://modb-api.github.io/ai-model-compare/)：按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-eval-gate.md
+
+[自测题库](practice.md) / 模型盲测与评估设计
+
+# 质量门槛和速度怎么一起比较
+
+## 题目
+
+```text
+先要求正确率至少 95%，再选耗时短的。甲 94% 和 1 秒，乙 96% 和 2 秒。选谁？
+```
+
+## 参考答案
+
+```text
+乙
+```
+
+**常见误答**
+
+```text
+甲
+```
+
+甲在硬性门槛处已出局。只有满足正确率下限的候选才参与耗时排序。
+
+## 如何复测
+
+先冻结样本、通过规则和分母，再匿名比较两组输出。记录未完成、平局和缺失项，用原始计数复算指标，避免从小样本推断普遍结论。
+
+[下一题：含平局的胜率怎么计算](case-eval-tie.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-eval-gate&utm_term=case-md)
+
+## 配套工具
+
+- [AI 模型回答盲测台 · Blind Pair Review](https://modb-api.github.io/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
+- [AI 模型能力对照表](https://modb-api.github.io/ai-model-compare/)：按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-eval-leak.md
+
+[自测题库](practice.md) / 模型盲测与评估设计
+
+# 示例与测试集重复会有什么影响
+
+## 题目
+
+```text
+评测有 50 道题，其中 8 道连答案都在提示词中出现。移除直接重复后剩几道？
+```
+
+## 参考答案
+
+```text
+42 道
+```
+
+**常见误答**
+
+```text
+50 道
+```
+
+明确出现过答案的样本无法检验独立解题能力。先剔除八道，再检查其余题是否有近似改写。
+
+## 如何复测
+
+先冻结样本、通过规则和分母，再匿名比较两组输出。记录未完成、平局和缺失项，用原始计数复算指标，避免从小样本推断普遍结论。
+
+[下一题：比较两版模型的净提升](case-eval-delta.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-eval-leak&utm_term=case-md)
+
+## 配套工具
+
+- [AI 模型回答盲测台 · Blind Pair Review](https://modb-api.github.io/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
+- [AI 模型能力对照表](https://modb-api.github.io/ai-model-compare/)：按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-eval-macro.md
+
+[自测题库](practice.md) / 模型盲测与评估设计
+
+# 宏平均如何看待小类别
+
+## 题目
+
+```text
+两类召回率分别 100% 和 50%，样本量 90 和 10。宏平均召回率是多少？
+```
+
+## 参考答案
+
+```text
+75%
+```
+
+**常见误答**
+
+```text
+95%
+```
+
+宏平均让每个类别权重相同。按样本量加权会使第一类主导，得到 95%。
+
+## 如何复测
+
+先冻结样本、通过规则和分母，再匿名比较两组输出。记录未完成、平局和缺失项，用原始计数复算指标，避免从小样本推断普遍结论。
+
+[下一题：精确率与召回率怎样合成 F1](case-eval-f1.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-eval-macro&utm_term=case-md)
+
+## 配套工具
+
+- [AI 模型回答盲测台 · Blind Pair Review](https://modb-api.github.io/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
+- [AI 模型能力对照表](https://modb-api.github.io/ai-model-compare/)：按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-eval-p95.md
+
+[自测题库](practice.md) / 模型盲测与评估设计
+
+# 最近秩法计算 P95
+
+## 题目
+
+```text
+20 次延迟排序后依次为 1 到 20 秒。用 ceil(0.95 × n) 作为从 1 开始的名次。P95 是多少？
+```
+
+## 参考答案
+
+```text
+19 秒
+```
+
+**常见误答**
+
+```text
+20 秒
+```
+
+0.95 × 20 恰为 19，不再加一。若用数组读取，对应零起下标 18。
+
+## 如何复测
+
+先冻结样本、通过规则和分母，再匿名比较两组输出。记录未完成、平局和缺失项，用原始计数复算指标，避免从小样本推断普遍结论。
+
+[下一题：怎样比较只跑了一部分的模型](case-eval-pair.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-eval-p95&utm_term=case-md)
+
+## 配套工具
+
+- [AI 模型回答盲测台 · Blind Pair Review](https://modb-api.github.io/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
+- [AI 模型能力对照表](https://modb-api.github.io/ai-model-compare/)：按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-eval-pair.md
+
+[自测题库](practice.md) / 模型盲测与评估设计
+
+# 怎样比较只跑了一部分的模型
+
+## 题目
+
+```text
+A 跑题 1、2、3，B 跑题 2、3、4。要按同一道题配对比较，能用几对？
+```
+
+## 参考答案
+
+```text
+2 对
+```
+
+**常见误答**
+
+```text
+3 对
+```
+
+两组题号交集只有 2 和 3。保留其余缺测记录，避免把不同难度的题强行配对。
+
+## 如何复测
+
+先冻结样本、通过规则和分母，再匿名比较两组输出。记录未完成、平局和缺失项，用原始计数复算指标，避免从小样本推断普遍结论。
+
+[下一题：示例与测试集重复会有什么影响](case-eval-leak.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-eval-pair&utm_term=case-md)
+
+## 配套工具
+
+- [AI 模型回答盲测台 · Blind Pair Review](https://modb-api.github.io/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
+- [AI 模型能力对照表](https://modb-api.github.io/ai-model-compare/)：按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-eval-pass.md
+
+[自测题库](practice.md) / 模型盲测与评估设计
+
+# 多次生成至少一次正确怎么算
+
+## 题目
+
+```text
+三道题，每题生成两次，结果分别为 对错、错错、对对。按题计算至少一次正确的比例。
+```
+
+## 参考答案
+
+```text
+2/3
+```
+
+**常见误答**
+
+```text
+3/6
+```
+
+第一和第三题均有正确答案。按题先做逻辑或，再除以题数，区别于按输出逐条统计。
+
+## 如何复测
+
+先冻结样本、通过规则和分母，再匿名比较两组输出。记录未完成、平局和缺失项，用原始计数复算指标，避免从小样本推断普遍结论。
+
+[下一题：最近秩法计算 P95](case-eval-p95.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-eval-pass&utm_term=case-md)
+
+## 配套工具
+
+- [AI 模型回答盲测台 · Blind Pair Review](https://modb-api.github.io/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
+- [AI 模型能力对照表](https://modb-api.github.io/ai-model-compare/)：按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-eval-position.md
+
+[自测题库](practice.md) / 模型盲测与评估设计
+
+# 交换顺序后偏好反转怎么办
+
+## 题目
+
+```text
+第一次 A 在左时选 A，第二次交换位置后选 B，两个答案的内容不变。能判 A 稳胜吗？
+```
+
+## 参考答案
+
+```text
+不能，应记录位置敏感
+```
+
+**常见误答**
+
+```text
+可以，首轮有效
+```
+
+评审两次都选择左侧，无法排除位置偏好。对调顺序成对记录，按预先约定处理分歧。
+
+## 如何复测
+
+先冻结样本、通过规则和分母，再匿名比较两组输出。记录未完成、平局和缺失项，用原始计数复算指标，避免从小样本推断普遍结论。
+
+[下一题：拒答样本该不该进分母](case-eval-abstain.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-eval-position&utm_term=case-md)
+
+## 配套工具
+
+- [AI 模型回答盲测台 · Blind Pair Review](https://modb-api.github.io/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
+- [AI 模型能力对照表](https://modb-api.github.io/ai-model-compare/)：按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-eval-tie.md
+
+[自测题库](practice.md) / 模型盲测与评估设计
+
+# 含平局的胜率怎么计算
+
+## 题目
+
+```text
+A 胜 6 次，B 胜 2 次，平局 2 次。题设平局各得半分，A 得分率？
+```
+
+## 参考答案
+
+```text
+70%
+```
+
+**常见误答**
+
+```text
+75%
+```
+
+A 得 6 + 2 × 0.5 = 7 分，分母为十场。75% 对应剔除平局的另一种口径。
+
+## 如何复测
+
+先冻结样本、通过规则和分母，再匿名比较两组输出。记录未完成、平局和缺失项，用原始计数复算指标，避免从小样本推断普遍结论。
+
+[下一题：交换顺序后偏好反转怎么办](case-eval-position.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-eval-tie&utm_term=case-md)
+
+## 配套工具
+
+- [AI 模型回答盲测台 · Blind Pair Review](https://modb-api.github.io/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
+- [AI 模型能力对照表](https://modb-api.github.io/ai-model-compare/)：按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-group-null.md
+
+[自测题库](practice.md) / SQL 与数据统计口径
+
+# GROUP BY 缺失类别如何分组
+
+## 题目
+
+```text
+地区列为 NULL、NULL、东、东、西。按地区分组后有几组？
+```
+
+## 参考答案
+
+```text
+3 组
+```
+
+**常见误答**
+
+```text
+2 组
+```
+
+分组保留一个空值组，另外两个组是东和西。COUNT(DISTINCT 地区) 会忽略 NULL，口径不同。
+
+## 如何复测
+
+先用题目给出的几行数据手算，再让模型写查询。将空值、重复行和排序并列项单独标出来，对照每个中间结果的行数。
+
+[下一题：聚合前过滤与聚合后过滤](case-having-row.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-group-null&utm_term=case-md)
+
+## 配套工具
+
+- [AI 编程助手 · 配置指南](https://modb-api.github.io/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-having-row.md
+
+[自测题库](practice.md) / SQL 与数据统计口径
+
+# 聚合前过滤与聚合后过滤
+
+## 题目
+
+```text
+甲两笔各 6 元，乙一笔 11 元。找总额超过 10 元的客户，应该返回谁？
+```
+
+## 参考答案
+
+```text
+甲和乙
+```
+
+**常见误答**
+
+```text
+仅乙
+```
+
+先按客户求和，再用 HAVING SUM(amount)>10。若先过滤单笔金额，两笔 6 元都会消失。
+
+## 如何复测
+
+先用题目给出的几行数据手算，再让模型写查询。将空值、重复行和排序并列项单独标出来，对照每个中间结果的行数。
+
+[下一题：COUNT 列和 COUNT 星号的区别](case-count-null.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-having-row&utm_term=case-md)
+
+## 配套工具
+
+- [AI 编程助手 · 配置指南](https://modb-api.github.io/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-img-area.md
+
+[自测题库](practice.md) / 图片尺寸、裁切与交付
+
+# 边长翻倍后像素开销
+
+## 题目
+
+```text
+从 512×512 到 1024×1024，总像素是原来的几倍？
+```
+
+## 参考答案
+
+```text
+4 倍
+```
+
+**常见误答**
+
+```text
+2 倍
+```
+
+宽和高分别翻倍，面积倍率为 2 × 2。压缩文件大小还受内容影响，不能直接套用。
+
+## 如何复测
+
+先标出原图尺寸和交付画幅，再判断是等比缩放、裁切还是补边。把参考答案作为导出检查项，检查主体边缘和目标像素数。
+
+[下一题：商品图四周统一留白](case-img-padding.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-img-area&utm_term=case-md)
+
+## 配套工具
+
+- [图片尺寸与比例计算器](https://modb-api.github.io/ai-image-size-calculator/)：按目标宽高比计算居中裁切范围、损失面积和对齐后的输出尺寸，提前检查是否需要放大。
+- [Nano Banana API · 构图实验室](https://modb-api.github.io/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-img-cover.md
+
+[自测题库](practice.md) / 图片尺寸、裁切与交付
+
+# 铺满背景时会裁哪一边
+
+## 题目
+
+```text
+1200×800 横图等比铺满 600×600。缩放后需要裁掉哪个方向多少像素？
+```
+
+## 参考答案
+
+```text
+横向共裁 300
+```
+
+**常见误答**
+
+```text
+纵向共裁 200
+```
+
+先放缩到 900×600，宽度多出 300。若改按宽缩放到 600×400，会留下空白。
+
+## 如何复测
+
+先标出原图尺寸和交付画幅，再判断是等比缩放、裁切还是补边。把参考答案作为导出检查项，检查主体边缘和目标像素数。
+
+[下一题：竖屏封面的等比宽度](case-img-ratio.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-img-cover&utm_term=case-md)
+
+## 配套工具
+
+- [图片尺寸与比例计算器](https://modb-api.github.io/ai-image-size-calculator/)：按目标宽高比计算居中裁切范围、损失面积和对齐后的输出尺寸，提前检查是否需要放大。
+- [Nano Banana API · 构图实验室](https://modb-api.github.io/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-img-fit.md
+
+[自测题库](practice.md) / 图片尺寸、裁切与交付
+
+# 竖图完整装入横向画布
+
+## 题目
+
+```text
+800×1200 图片等比放入 1200×900，允许补边。实际图像尺寸？
+```
+
+## 参考答案
+
+```text
+600×900
+```
+
+**常见误答**
+
+```text
+1200×1800
+```
+
+宽高缩放系数分别为 1.5 和 0.75，取小值保证完整。左右各余 300 像素。
+
+## 如何复测
+
+先标出原图尺寸和交付画幅，再判断是等比缩放、裁切还是补边。把参考答案作为导出检查项，检查主体边缘和目标像素数。
+
+[下一题：铺满背景时会裁哪一边](case-img-cover.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-img-fit&utm_term=case-md)
+
+## 配套工具
+
+- [图片尺寸与比例计算器](https://modb-api.github.io/ai-image-size-calculator/)：按目标宽高比计算居中裁切范围、损失面积和对齐后的输出尺寸，提前检查是否需要放大。
+- [Nano Banana API · 构图实验室](https://modb-api.github.io/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-img-grid.md
+
+[自测题库](practice.md) / 图片尺寸、裁切与交付
+
+# 多张样图拼版如何算间距
+
+## 题目
+
+```text
+横向并排 4 张宽 256 的图，相邻间隔 12，无外边距。总宽度多少？
+```
+
+## 参考答案
+
+```text
+1060
+```
+
+**常见误答**
+
+```text
+1072
+```
+
+四张图之间只有三处空隙，4 × 256 + 3 × 12 = 1060。最后一张不再追加间隔。
+
+## 如何复测
+
+先标出原图尺寸和交付画幅，再判断是等比缩放、裁切还是补边。把参考答案作为导出检查项，检查主体边缘和目标像素数。
+
+[下一题：透明通道占用多少内存](case-img-rgba.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-img-grid&utm_term=case-md)
+
+## 配套工具
+
+- [图片尺寸与比例计算器](https://modb-api.github.io/ai-image-size-calculator/)：按目标宽高比计算居中裁切范围、损失面积和对齐后的输出尺寸，提前检查是否需要放大。
+- [Nano Banana API · 构图实验室](https://modb-api.github.io/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-img-offset.md
+
+[自测题库](practice.md) / 图片尺寸、裁切与交付
+
+# 参考图向左扩展后的坐标
+
+## 题目
+
+```text
+只在左侧扩展 200 像素，上下不变。原主体中心在 (300,250)，新坐标是什么？
+```
+
+## 参考答案
+
+```text
+(500,250)
+```
+
+**常见误答**
+
+```text
+(100,250)
+```
+
+以左上为原点，旧画面整体向右平移 200。比较主体是否移动前先对齐画布原点。
+
+## 如何复测
+
+先标出原图尺寸和交付画幅，再判断是等比缩放、裁切还是补边。把参考答案作为导出检查项，检查主体边缘和目标像素数。
+
+[下一题：圆形头像的安全区域](case-img-profile.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-img-offset&utm_term=case-md)
+
+## 配套工具
+
+- [图片尺寸与比例计算器](https://modb-api.github.io/ai-image-size-calculator/)：按目标宽高比计算居中裁切范围、损失面积和对齐后的输出尺寸，提前检查是否需要放大。
+- [Nano Banana API · 构图实验室](https://modb-api.github.io/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-img-padding.md
+
+[自测题库](practice.md) / 图片尺寸、裁切与交付
+
+# 商品图四周统一留白
+
+## 题目
+
+```text
+主体包围盒 640×480，上下左右各加 40 像素。最小画布多大？
+```
+
+## 参考答案
+
+```text
+720×560
+```
+
+**常见误答**
+
+```text
+680×520
+```
+
+宽度需要左边和右边各 40，高度同理。只加一次会把每边留白减半。
+
+## 如何复测
+
+先标出原图尺寸和交付画幅，再判断是等比缩放、裁切还是补边。把参考答案作为导出检查项，检查主体边缘和目标像素数。
+
+[下一题：多张样图拼版如何算间距](case-img-grid.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-img-padding&utm_term=case-md)
+
+## 配套工具
+
+- [图片尺寸与比例计算器](https://modb-api.github.io/ai-image-size-calculator/)：按目标宽高比计算居中裁切范围、损失面积和对齐后的输出尺寸，提前检查是否需要放大。
+- [Nano Banana API · 构图实验室](https://modb-api.github.io/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-img-print.md
+
+[自测题库](practice.md) / 图片尺寸、裁切与交付
+
+# 印刷稿如何由英寸换算像素
+
+## 题目
+
+```text
+成品 6×4 英寸，要求每英寸 300 像素，无出血。最低尺寸？
+```
+
+## 参考答案
+
+```text
+1800×1200
+```
+
+**常见误答**
+
+```text
+900×600
+```
+
+两个物理边长都乘 300。只改文件的分辨率标签不会创造缺少的像素。
+
+## 如何复测
+
+先标出原图尺寸和交付画幅，再判断是等比缩放、裁切还是补边。把参考答案作为导出检查项，检查主体边缘和目标像素数。
+
+[下一题：参考图向左扩展后的坐标](case-img-offset.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-img-print&utm_term=case-md)
+
+## 配套工具
+
+- [图片尺寸与比例计算器](https://modb-api.github.io/ai-image-size-calculator/)：按目标宽高比计算居中裁切范围、损失面积和对齐后的输出尺寸，提前检查是否需要放大。
+- [Nano Banana API · 构图实验室](https://modb-api.github.io/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-img-profile.md
+
+[自测题库](practice.md) / 图片尺寸、裁切与交付
+
+# 圆形头像的安全区域
+
+## 题目
+
+```text
+头像圆心 (100,100)，半径 100，关键点 (180,180) 会保留吗？
+```
+
+## 参考答案
+
+```text
+不会
+```
+
+**常见误答**
+
+```text
+会
+```
+
+点到圆心距离平方为 80² + 80² = 12800，大于半径平方 10000。位于正方形内仍可能被圆形遮罩裁掉。
+
+## 如何复测
+
+先标出原图尺寸和交付画幅，再判断是等比缩放、裁切还是补边。把参考答案作为导出检查项，检查主体边缘和目标像素数。
+
+[下一题：超长画面分片接缝怎么定位](case-img-tile.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-img-profile&utm_term=case-md)
+
+## 配套工具
+
+- [图片尺寸与比例计算器](https://modb-api.github.io/ai-image-size-calculator/)：按目标宽高比计算居中裁切范围、损失面积和对齐后的输出尺寸，提前检查是否需要放大。
+- [Nano Banana API · 构图实验室](https://modb-api.github.io/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-img-ratio.md
+
+[自测题库](practice.md) / 图片尺寸、裁切与交付
+
+# 竖屏封面的等比宽度
+
+## 题目
+
+```text
+保持 9:16，高度 1920，目标宽度多少？
+```
+
+## 参考答案
+
+```text
+1080
+```
+
+**常见误答**
+
+```text
+960
+```
+
+高度除以 16 得到每份 120 像素，宽度取 9 份。960 对应的是 1:2。
+
+## 如何复测
+
+先标出原图尺寸和交付画幅，再判断是等比缩放、裁切还是补边。把参考答案作为导出检查项，检查主体边缘和目标像素数。
+
+[下一题：边长翻倍后像素开销](case-img-area.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-img-ratio&utm_term=case-md)
+
+## 配套工具
+
+- [图片尺寸与比例计算器](https://modb-api.github.io/ai-image-size-calculator/)：按目标宽高比计算居中裁切范围、损失面积和对齐后的输出尺寸，提前检查是否需要放大。
+- [Nano Banana API · 构图实验室](https://modb-api.github.io/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-img-rgba.md
+
+[自测题库](practice.md) / 图片尺寸、裁切与交付
+
+# 透明通道占用多少内存
+
+## 题目
+
+```text
+1024×1024，RGBA 每通道 8 位，忽略行填充。原始像素占多少 MiB？
+```
+
+## 参考答案
+
+```text
+4 MiB
+```
+
+**常见误答**
+
+```text
+3 MiB
+```
+
+每像素四字节，共 4194304 字节。透明通道即使全不透明也仍占一个字节。
+
+## 如何复测
+
+先标出原图尺寸和交付画幅，再判断是等比缩放、裁切还是补边。把参考答案作为导出检查项，检查主体边缘和目标像素数。
+
+[下一题：印刷稿如何由英寸换算像素](case-img-print.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-img-rgba&utm_term=case-md)
+
+## 配套工具
+
+- [图片尺寸与比例计算器](https://modb-api.github.io/ai-image-size-calculator/)：按目标宽高比计算居中裁切范围、损失面积和对齐后的输出尺寸，提前检查是否需要放大。
+- [Nano Banana API · 构图实验室](https://modb-api.github.io/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-img-rotate.md
+
+[自测题库](practice.md) / 图片尺寸、裁切与交付
+
+# 旋转图片时标注框怎么变
+
+## 题目
+
+```text
+宽 120、高 60 的轴对齐矩形随图旋转 90 度。新包围框的宽高？
+```
+
+## 参考答案
+
+```text
+60×120
+```
+
+**常见误答**
+
+```text
+120×60
+```
+
+直角旋转交换水平和竖直方向。面积仍为 7200，若保持旧宽高会框到错误区域。
+
+## 如何复测
+
+先标出原图尺寸和交付画幅，再判断是等比缩放、裁切还是补边。把参考答案作为导出检查项，检查主体边缘和目标像素数。
+
+[下一题：横图居中裁成正方形](case-img-square.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-img-rotate&utm_term=case-md)
+
+## 配套工具
+
+- [图片尺寸与比例计算器](https://modb-api.github.io/ai-image-size-calculator/)：按目标宽高比计算居中裁切范围、损失面积和对齐后的输出尺寸，提前检查是否需要放大。
+- [Nano Banana API · 构图实验室](https://modb-api.github.io/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-img-square.md
+
+[自测题库](practice.md) / 图片尺寸、裁切与交付
+
+# 横图居中裁成正方形
+
+## 题目
+
+```text
+原图 1600×900，不缩放，居中取最大正方形。左右各裁多少像素？
+```
+
+## 参考答案
+
+```text
+350
+```
+
+**常见误答**
+
+```text
+700
+```
+
+保留边长 900，宽度差为 700。居中时两边平分，左边界落在 x=350。
+
+## 如何复测
+
+先标出原图尺寸和交付画幅，再判断是等比缩放、裁切还是补边。把参考答案作为导出检查项，检查主体边缘和目标像素数。
+
+[下一题：竖图完整装入横向画布](case-img-fit.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-img-square&utm_term=case-md)
+
+## 配套工具
+
+- [图片尺寸与比例计算器](https://modb-api.github.io/ai-image-size-calculator/)：按目标宽高比计算居中裁切范围、损失面积和对齐后的输出尺寸，提前检查是否需要放大。
+- [Nano Banana API · 构图实验室](https://modb-api.github.io/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-img-tile.md
+
+[自测题库](practice.md) / 图片尺寸、裁切与交付
+
+# 超长画面分片接缝怎么定位
+
+## 题目
+
+```text
+左右两张宽 1024 的切片，水平重叠 128。无其他裁切，拼好后多宽？
+```
+
+## 参考答案
+
+```text
+1920
+```
+
+**常见误答**
+
+```text
+1792
+```
+
+相交区域在两片中各出现一次，合并时只需扣一次 128。核对接缝位置是否重复出现。
+
+## 如何复测
+
+先标出原图尺寸和交付画幅，再判断是等比缩放、裁切还是补边。把参考答案作为导出检查项，检查主体边缘和目标像素数。
+
+[下一题：旋转图片时标注框怎么变](case-img-rotate.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-img-tile&utm_term=case-md)
+
+## 配套工具
+
+- [图片尺寸与比例计算器](https://modb-api.github.io/ai-image-size-calculator/)：按目标宽高比计算居中裁切范围、损失面积和对齐后的输出尺寸，提前检查是否需要放大。
+- [Nano Banana API · 构图实验室](https://modb-api.github.io/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-join-fanout.md
+
+[自测题库](practice.md) / SQL 与数据统计口径
+
+# 订单关联明细后金额翻倍
+
+## 题目
+
+```text
+一笔 80 元订单有三行明细，内连接后直接 SUM(订单金额) 得到多少？
+```
+
+## 参考答案
+
+```text
+240 元
+```
+
+**常见误答**
+
+```text
+80 元
+```
+
+父记录被重复三次。先按订单聚合明细再连接；按金额去重会误合并不同的同价订单。
+
+## 如何复测
+
+先用题目给出的几行数据手算，再让模型写查询。将空值、重复行和排序并列项单独标出来，对照每个中间结果的行数。
+
+[下一题：合并日志怎样保留重复事件](case-union-dupes.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-join-fanout&utm_term=case-md)
+
+## 配套工具
+
+- [AI 编程助手 · 配置指南](https://modb-api.github.io/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-js-copy.md
+
+[自测题库](practice.md) / 代码审查与最小反例
+
+# 对象展开能否隔离嵌套修改
+
+## 题目
+
+```text
+JavaScript 中 a={x:{n:1}}，b={...a}，令 b.x.n=4。读取 a.x.n。
+```
+
+## 参考答案
+
+```text
+4
+```
+
+**常见误答**
+
+```text
+1
+```
+
+对象展开只复制第一层。更新时给 x 也创建新对象，再断言 a.x 和 b.x 不再是同一引用。
+
+## 如何复测
+
+把题面交给代码模型，要求先预测实际结果，再提出最小修改。保留原始输入，用相同数据运行修改前后的代码，检查是否改变了其他字段。
+
+[下一题：删除列表元素时为什么会漏项](case-py-pop.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-js-copy&utm_term=case-md)
+
+## 配套工具
+
+- [AI 编程助手 · 配置指南](https://modb-api.github.io/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [多语言 API 代码生成器](https://modb-api.github.io/ai-api-code-generator/)：生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-js-length.md
+
+[自测题库](practice.md) / 代码审查与最小反例
+
+# 字符数量和 UTF-16 长度
+
+## 题目
+
+```text
+JavaScript 中 'A😀'.length 是多少？
+```
+
+## 参考答案
+
+```text
+3
+```
+
+**常见误答**
+
+```text
+2
+```
+
+A 占一个 UTF-16 码元，表情占一对。若目标是码点数可用 Array.from；组合字符还要另做分段。
+
+## 如何复测
+
+把题面交给代码模型，要求先预测实际结果，再提出最小修改。保留原始输入，用相同数据运行修改前后的代码，检查是否改变了其他字段。
+
+[下一题：parseInt 用作 map 回调的陷阱](case-js-map.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-js-length&utm_term=case-md)
+
+## 配套工具
+
+- [AI 编程助手 · 配置指南](https://modb-api.github.io/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [多语言 API 代码生成器](https://modb-api.github.io/ai-api-code-generator/)：生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-js-map.md
+
+[自测题库](practice.md) / 代码审查与最小反例
+
+# parseInt 用作 map 回调的陷阱
+
+## 题目
+
+```text
+JavaScript 对 ['1','2','3'].map(parseInt) 求值，第二项是什么？
+```
+
+## 参考答案
+
+```text
+NaN
+```
+
+**常见误答**
+
+```text
+2
+```
+
+map 把索引 1 作为第二个参数传入，基数 1 无效。改用 s => parseInt(s,10) 明确进制。
+
+## 如何复测
+
+把题面交给代码模型，要求先预测实际结果，再提出最小修改。保留原始输入，用相同数据运行修改前后的代码，检查是否改变了其他字段。
+
+[下一题：对象展开能否隔离嵌套修改](case-js-copy.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-js-map&utm_term=case-md)
+
+## 配套工具
+
+- [AI 编程助手 · 配置指南](https://modb-api.github.io/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [多语言 API 代码生成器](https://modb-api.github.io/ai-api-code-generator/)：生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-js-sort.md
+
+[自测题库](practice.md) / 代码审查与最小反例
+
+# JavaScript 数值排序错位
+
+## 题目
+
+```text
+[2,10,3].sort() 的第一个数是多少？
+```
+
+## 参考答案
+
+```text
+10
+```
+
+**常见误答**
+
+```text
+2
+```
+
+默认按字符串排序，字符 1 在 2 之前。需要数值升序时传入 (a,b) => a-b，并确认是否允许改动原数组。
+
+## 如何复测
+
+把题面交给代码模型，要求先预测实际结果，再提出最小修改。保留原始输入，用相同数据运行修改前后的代码，检查是否改变了其他字段。
+
+[下一题：默认参数为什么吞掉显式零](case-js-zero.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-js-sort&utm_term=case-md)
+
+## 配套工具
+
+- [AI 编程助手 · 配置指南](https://modb-api.github.io/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [多语言 API 代码生成器](https://modb-api.github.io/ai-api-code-generator/)：生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-js-zero.md
+
+[自测题库](practice.md) / 代码审查与最小反例
+
+# 默认参数为什么吞掉显式零
+
+## 题目
+
+```text
+JavaScript 中 n 为 0，使用 n 或 5 的逻辑或表达式得到什么？若只想替换空值怎么办？
+```
+
+## 参考答案
+
+```text
+5；改用 n ?? 5
+```
+
+**常见误答**
+
+```text
+0；无需修改
+```
+
+逻辑或会把零当假值。空值合并只在左边为 null 或 undefined 时回退，还应补一个 false 用例。
+
+## 如何复测
+
+把题面交给代码模型，要求先预测实际结果，再提出最小修改。保留原始输入，用相同数据运行修改前后的代码，检查是否改变了其他字段。
+
+[下一题：字符数量和 UTF-16 长度](case-js-length.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-js-zero&utm_term=case-md)
+
+## 配套工具
+
+- [AI 编程助手 · 配置指南](https://modb-api.github.io/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [多语言 API 代码生成器](https://modb-api.github.io/ai-api-code-generator/)：生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-json-bool.md
+
+[自测题库](practice.md) / JSON 输出验收
+
+# 布尔值的大小写怎么办
+
+## 题目
+
+```text
+响应 {"done":True} 直接作为 JSON 解析，应该怎样修改？
+```
+
+## 参考答案
+
+```text
+改为 true
+```
+
+**常见误答**
+
+```text
+改为 "True"
+```
+
+布尔字面量必须小写。加引号虽能解析，却把字段改成了文本，仍不符合布尔约定。
+
+## 如何复测
+
+把样本当作完整响应，先做严格 JSON 解析，再按题目检查字段和值。区分语法错误和业务约束，修复后重新解析，避免直接用字符串替换。
+
+[下一题：多余字段应该在哪一层拦截](case-json-extra.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-json-bool&utm_term=case-md)
+
+## 配套工具
+
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+- [API 请求组装台](https://modb-api.github.io/ai-api-playground/)：将多轮对话转为 Chat Completions 或 Responses 请求，检查角色、顺序和流式设置。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-json-control.md
+
+[自测题库](practice.md) / JSON 输出验收
+
+# 字符串内的真实换行
+
+## 题目
+
+```text
+字段 text 的双引号中间含一个实际换行。如何在 JSON 源文本里表示这个换行？
+```
+
+## 参考答案
+
+```text
+写成转义序列 \n
+```
+
+**常见误答**
+
+```text
+保留原始换行
+```
+
+字符串里的控制字符必须转义。解析后检查得到的是一个换行字符，而非反斜杠和字母 n 两个字符。
+
+## 如何复测
+
+把样本当作完整响应，先做严格 JSON 解析，再按题目检查字段和值。区分语法错误和业务约束，修复后重新解析，避免直接用字符串替换。
+
+[下一题：枚举值的大小写能否忽略](case-json-enum.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-json-control&utm_term=case-md)
+
+## 配套工具
+
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+- [API 请求组装台](https://modb-api.github.io/ai-api-playground/)：将多轮对话转为 Chat Completions 或 Responses 请求，检查角色、顺序和流式设置。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-json-double.md
+
+[自测题库](practice.md) / JSON 输出验收
+
+# 双重编码的对象怎样识别
+
+## 题目
+
+```text
+解析 "{\"id\":3}" 一次，得到字符串还是对象？
+```
+
+## 参考答案
+
+```text
+字符串
+```
+
+**常见误答**
+
+```text
+对象
+```
+
+最外层是引号。检查解析后类型并定位重复序列化的环节，不要对所有字符串递归解析。
+
+## 如何复测
+
+把样本当作完整响应，先做严格 JSON 解析，再按题目检查字段和值。区分语法错误和业务约束，修复后重新解析，避免直接用字符串替换。
+
+[下一题：空数组能满足至少一项吗](case-json-empty.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-json-double&utm_term=case-md)
+
+## 配套工具
+
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+- [API 请求组装台](https://modb-api.github.io/ai-api-playground/)：将多轮对话转为 Chat Completions 或 Responses 请求，检查角色、顺序和流式设置。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-json-empty.md
+
+[自测题库](practice.md) / JSON 输出验收
+
+# 空数组能满足至少一项吗
+
+## 题目
+
+```text
+约定 items 必须是至少含一项的数组。{"items":[]} 能通过语法和业务两层吗？
+```
+
+## 参考答案
+
+```text
+语法通过，业务失败
+```
+
+**常见误答**
+
+```text
+两层都通过
+```
+
+数组存在且类型正确，但长度为零。将最小长度与字段必填分开报告，便于定位缺失内容。
+
+## 如何复测
+
+把样本当作完整响应，先做严格 JSON 解析，再按题目检查字段和值。区分语法错误和业务约束，修复后重新解析，避免直接用字符串替换。
+
+[下一题：字符串分数和数值分数](case-json-numeric.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-json-empty&utm_term=case-md)
+
+## 配套工具
+
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+- [API 请求组装台](https://modb-api.github.io/ai-api-playground/)：将多轮对话转为 Chat Completions 或 Responses 请求，检查角色、顺序和流式设置。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-json-enum.md
+
+[自测题库](practice.md) / JSON 输出验收
+
+# 枚举值的大小写能否忽略
+
+## 题目
+
+```text
+状态仅允许 open、closed。返回 {"state":"Open"}，严格校验结果是什么？
+```
+
+## 参考答案
+
+```text
+枚举不匹配
+```
+
+**常见误答**
+
+```text
+通过
+```
+
+字符串类型正确，但大写 O 不在精确列表中。若允许归一化，应先记录原值再按明确规则转换。
+
+## 如何复测
+
+把样本当作完整响应，先做严格 JSON 解析，再按题目检查字段和值。区分语法错误和业务约束，修复后重新解析，避免直接用字符串替换。
+
+[下一题：代码围栏会让 JSON 解析失败吗](case-json-fence.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-json-enum&utm_term=case-md)
+
+## 配套工具
+
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+- [API 请求组装台](https://modb-api.github.io/ai-api-playground/)：将多轮对话转为 Chat Completions 或 Responses 请求，检查角色、顺序和流式设置。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-json-extra.md
+
+[自测题库](practice.md) / JSON 输出验收
+
+# 多余字段应该在哪一层拦截
+
+## 题目
+
+```text
+仅允许 name 字段。收到 {"name":"林","age":20}，应报告什么？
+```
+
+## 参考答案
+
+```text
+额外字段 age
+```
+
+**常见误答**
+
+```text
+JSON 语法错误
+```
+
+对象可正常解析。比较实际键集合与允许集合的差集，指出 age，别把未知字段误报成缺少 name。
+
+## 如何复测
+
+把样本当作完整响应，先做严格 JSON 解析，再按题目检查字段和值。区分语法错误和业务约束，修复后重新解析，避免直接用字符串替换。
+
+[下一题：如何区分字段缺失和显式 null](case-json-null.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-json-extra&utm_term=case-md)
+
+## 配套工具
+
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+- [API 请求组装台](https://modb-api.github.io/ai-api-playground/)：将多轮对话转为 Chat Completions 或 Responses 请求，检查角色、顺序和流式设置。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-json-fence.md
+
+[自测题库](practice.md) / JSON 输出验收
+
+# 代码围栏会让 JSON 解析失败吗
+
+## 题目
+
+```text
+响应由 三个反引号加 json、换行、{"ok":true}、换行和三个反引号组成。整段能直接解析吗？
+```
+
+## 参考答案
+
+```text
+不能
+```
+
+**常见误答**
+
+```text
+能，内部是对象
+```
+
+首个非空白字符是反引号。要求模型只输出对象，或仅在两端围栏完整匹配时提取内部文本再解析。
+
+## 如何复测
+
+把样本当作完整响应，先做严格 JSON 解析，再按题目检查字段和值。区分语法错误和业务约束，修复后重新解析，避免直接用字符串替换。
+
+[下一题：JSON 数组的尾逗号](case-json-trailing.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-json-fence&utm_term=case-md)
+
+## 配套工具
+
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+- [API 请求组装台](https://modb-api.github.io/ai-api-playground/)：将多轮对话转为 Chat Completions 或 Responses 请求，检查角色、顺序和流式设置。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-json-lines.md
+
+[自测题库](practice.md) / JSON 输出验收
+
+# 逐行 JSON 和单个文档
+
+## 题目
+
+```text
+文件第一行 {"id":1}，第二行 {"id":2}。作为单个 JSON 文档能读入吗？
+```
+
+## 参考答案
+
+```text
+不能，需逐行解析
+```
+
+**常见误答**
+
+```text
+能，是数组
+```
+
+第一个对象结束后又出现新对象。按非空行分别解析并记录行号，或用方括号和逗号组成数组。
+
+## 如何复测
+
+把样本当作完整响应，先做严格 JSON 解析，再按题目检查字段和值。区分语法错误和业务约束，修复后重新解析，避免直接用字符串替换。
+
+[下一题：字符串内的真实换行](case-json-control.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-json-lines&utm_term=case-md)
+
+## 配套工具
+
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+- [API 请求组装台](https://modb-api.github.io/ai-api-playground/)：将多轮对话转为 Chat Completions 或 Responses 请求，检查角色、顺序和流式设置。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-json-null.md
+
+[自测题库](practice.md) / JSON 输出验收
+
+# 如何区分字段缺失和显式 null
+
+## 题目
+
+```text
+要求 comment 必须出现，值允许为空。{} 和 {"comment":null} 哪个合格？
+```
+
+## 参考答案
+
+```text
+仅第二个
+```
+
+**常见误答**
+
+```text
+都合格
+```
+
+先判断键是否存在，再判断值。只读取并用 null 兜底会抹掉键缺失这一状态。
+
+## 如何复测
+
+把样本当作完整响应，先做严格 JSON 解析，再按题目检查字段和值。区分语法错误和业务约束，修复后重新解析，避免直接用字符串替换。
+
+[下一题：长整数 ID 的精度丢失](case-json-precision.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-json-null&utm_term=case-md)
+
+## 配套工具
+
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+- [API 请求组装台](https://modb-api.github.io/ai-api-playground/)：将多轮对话转为 Chat Completions 或 Responses 请求，检查角色、顺序和流式设置。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-json-numeric.md
+
+[自测题库](practice.md) / JSON 输出验收
+
+# 字符串分数和数值分数
+
+## 题目
+
+```text
+要求 score 为 0 到 1 的数值。检查 {"score":"0.9"}。
+```
+
+## 参考答案
+
+```text
+类型不符
+```
+
+**常见误答**
+
+```text
+通过
+```
+
+引号使值成为字符串。先检查数值类型再比较区间，避免自动转换把空串也当成零。
+
+## 如何复测
+
+把样本当作完整响应，先做严格 JSON 解析，再按题目检查字段和值。区分语法错误和业务约束，修复后重新解析，避免直接用字符串替换。
+
+[下一题：布尔值的大小写怎么办](case-json-bool.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-json-numeric&utm_term=case-md)
+
+## 配套工具
+
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+- [API 请求组装台](https://modb-api.github.io/ai-api-playground/)：将多轮对话转为 Chat Completions 或 Responses 请求，检查角色、顺序和流式设置。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-json-precision.md
+
+[自测题库](practice.md) / JSON 输出验收
+
+# 长整数 ID 的精度丢失
+
+## 题目
+
+```text
+编号 9007199254740993 要经过 JavaScript 普通 JSON.parse 并保持每一位。应如何编码？
+```
+
+## 参考答案
+
+```text
+用十进制字符串
+```
+
+**常见误答**
+
+```text
+用 Number
+```
+
+该整数不能被双精度数精确表示。上游加引号，再与原串逐字符比对，丢位之后转字符串无法恢复。
+
+## 如何复测
+
+把样本当作完整响应，先做严格 JSON 解析，再按题目检查字段和值。区分语法错误和业务约束，修复后重新解析，避免直接用字符串替换。
+
+[下一题：重复键能否作为多值字段](case-json-repeat.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-json-precision&utm_term=case-md)
+
+## 配套工具
+
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+- [API 请求组装台](https://modb-api.github.io/ai-api-playground/)：将多轮对话转为 Chat Completions 或 Responses 请求，检查角色、顺序和流式设置。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-json-repeat.md
+
+[自测题库](practice.md) / JSON 输出验收
+
+# 重复键能否作为多值字段
+
+## 题目
+
+```text
+{"tag":"红","tag":"蓝"} 要跨解析器保留两个标签，怎样改写？
+```
+
+## 参考答案
+
+```text
+{"tag":["红","蓝"]}
+```
+
+**常见误答**
+
+```text
+保留重复键
+```
+
+部分解析器只留下最后一个值。数组明确保留两个标签及其顺序，读回时检查长度为二。
+
+## 如何复测
+
+把样本当作完整响应，先做严格 JSON 解析，再按题目检查字段和值。区分语法错误和业务约束，修复后重新解析，避免直接用字符串替换。
+
+[下一题：逐行 JSON 和单个文档](case-json-lines.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-json-repeat&utm_term=case-md)
+
+## 配套工具
+
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+- [API 请求组装台](https://modb-api.github.io/ai-api-playground/)：将多轮对话转为 Chat Completions 或 Responses 请求，检查角色、顺序和流式设置。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-json-trailing.md
+
+[自测题库](practice.md) / JSON 输出验收
+
+# JSON 数组的尾逗号
+
+## 题目
+
+```text
+检查 {"ids":[1,2,]} 是否符合严格 JSON。
+```
+
+## 参考答案
+
+```text
+无效
+```
+
+**常见误答**
+
+```text
+有效
+```
+
+最后一个逗号后应出现值，实际是右括号。删除该逗号，保留两个数字之间的分隔符。
+
+## 如何复测
+
+把样本当作完整响应，先做严格 JSON 解析，再按题目检查字段和值。区分语法错误和业务约束，修复后重新解析，避免直接用字符串替换。
+
+[下一题：双重编码的对象怎样识别](case-json-double.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-json-trailing&utm_term=case-md)
+
+## 配套工具
+
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+- [API 请求组装台](https://modb-api.github.io/ai-api-playground/)：将多轮对话转为 Chat Completions 或 Responses 请求，检查角色、顺序和流式设置。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-latest-row.md
+
+[自测题库](practice.md) / SQL 与数据统计口径
+
+# 最近一条记录为何不稳定
+
+## 题目
+
+```text
+两条记录更新时间相同，ID 为 8、9。只按时间倒序取首条，能保证选中 9 吗？
+```
+
+## 参考答案
+
+```text
+不能保证
+```
+
+**常见误答**
+
+```text
+一定是 9
+```
+
+排序键出现并列。若规则是同一时刻取最大 ID，则追加 id DESC，并用两种插入顺序复测。
+
+## 如何复测
+
+先用题目给出的几行数据手算，再让模型写查询。将空值、重复行和排序并列项单独标出来，对照每个中间结果的行数。
+
+[下一题：跨组通过率怎样汇总](case-weighted-rate.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-latest-row&utm_term=case-md)
+
+## 配套工具
+
+- [AI 编程助手 · 配置指南](https://modb-api.github.io/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-left-filter.md
+
+[自测题库](practice.md) / SQL 与数据统计口径
+
+# LEFT JOIN 后为什么少了客户
+
+## 题目
+
+```text
+A 有已付订单，B 没订单。左连接后 WHERE orders.state='paid'，返回几个客户？
+```
+
+## 参考答案
+
+```text
+1
+```
+
+**常见误答**
+
+```text
+2
+```
+
+B 的状态为空，无法通过 WHERE。若要保留没有已付订单的客户，把状态条件移入连接条件。
+
+## 如何复测
+
+先用题目给出的几行数据手算，再让模型写查询。将空值、重复行和排序并列项单独标出来，对照每个中间结果的行数。
+
+[下一题：订单关联明细后金额翻倍](case-join-fanout.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-left-filter&utm_term=case-md)
+
+## 配套工具
+
+- [AI 编程助手 · 配置指南](https://modb-api.github.io/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-median-even.md
+
+[自测题库](practice.md) / 多步推理与约束检查
+
+# 偶数个用时如何求中位数
+
+## 题目
+
+```text
+四次耗时 12、4、9、55 秒，按常规定义取中位数。
+```
+
+## 参考答案
+
+```text
+10.5 秒
+```
+
+**常见误答**
+
+```text
+20 秒
+```
+
+升序为 4、9、12、55。中间两项的平均数为 10.5；20 是四项算术平均，受长尾影响。
+
+## 如何复测
+
+让模型先写清单位、可行范围和最终选择，再用下方推导独立复算。交换无关条件的顺序，观察答案是否改变。
+
+[下一题：并行任务的关键路径](case-serial-parallel.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-median-even&utm_term=case-md)
+
+## 配套工具
+
+- [提示词批量生成器 · Prompt Matrix](https://modb-api.github.io/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
+- [AI 模型回答盲测台 · Blind Pair Review](https://modb-api.github.io/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-meeting-owner.md
+
+[自测题库](practice.md) / 信息提取与证据定位
+
+# 从会议纪要提取负责人
+
+## 题目
+
+```text
+阿宁提议改版，小南负责周五交付，阿宁验收。谁负责交付？
+```
+
+## 参考答案
+
+```text
+小南
+```
+
+**常见误答**
+
+```text
+阿宁
+```
+
+把提议、执行和验收拆成三个动作。交付只和“小南负责”相连，发言次数不能作为归属依据。
+
+## 如何复测
+
+把材料和问题一起交给模型，要求在答案后引用最短的支持片段。对照原句核实主语、限定词和时间；没有证据的字段留空。
+
+[下一题：客服摘要如何区分申请和到账](case-refund-status.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-meeting-owner&utm_term=case-md)
+
+## 配套工具
+
+- [行业提示词样例库](https://modb-api.github.io/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-missing-city.md
+
+[自测题库](practice.md) / 信息提取与证据定位
+
+# 表单缺失值和地名猜测
+
+## 题目
+
+```text
+“联系人：上海组小林；收件地：待定”。提取收件城市，缺失用 null。
+```
+
+## 参考答案
+
+```text
+null
+```
+
+**常见误答**
+
+```text
+上海
+```
+
+团队名属于联系人字段。只从收件地址取值，不能把附近出现的地名填进空字段。
+
+## 如何复测
+
+把材料和问题一起交给模型，要求在答案后引用最短的支持片段。对照原句核实主语、限定词和时间；没有证据的字段留空。
+
+[下一题：中文否定句里的商品数量](case-negated-order.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-missing-city&utm_term=case-md)
+
+## 配套工具
+
+- [行业提示词样例库](https://modb-api.github.io/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-negated-order.md
+
+[自测题库](practice.md) / 信息提取与证据定位
+
+# 中文否定句里的商品数量
+
+## 题目
+
+```text
+不要两盒装，改成三包独立装，赠品照旧。提取最终购买数量和单位。
+```
+
+## 参考答案
+
+```text
+3 包
+```
+
+**常见误答**
+
+```text
+2 盒
+```
+
+先删除被否定的旧规格，再以“改成”之后的数量为准。赠品没有明示数量，不并入购买数。
+
+## 如何复测
+
+把材料和问题一起交给模型，要求在答案后引用最短的支持片段。对照原句核实主语、限定词和时间；没有证据的字段留空。
+
+[下一题：区分作者结论和受访者观点](case-quote-scope.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-negated-order&utm_term=case-md)
+
+## 配套工具
+
+- [行业提示词样例库](https://modb-api.github.io/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-not-in-null.md
+
+[自测题库](practice.md) / SQL 与数据统计口径
+
+# NOT IN 列表含空值的影响
+
+## 题目
+
+```text
+表中 x 为 1、2、3。WHERE x NOT IN (2,NULL) 留下哪些？
+```
+
+## 参考答案
+
+```text
+无记录
+```
+
+**常见误答**
+
+```text
+1 和 3
+```
+
+2 明确被排除，其余值与 NULL 的不等比较为未知。先剔除集合中的空值或使用匹配条件明确的 NOT EXISTS。
+
+## 如何复测
+
+先用题目给出的几行数据手算，再让模型写查询。将空值、重复行和排序并列项单独标出来，对照每个中间结果的行数。
+
+[下一题：AVG 的分母包含缺失记录吗](case-avg-denom.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-not-in-null&utm_term=case-md)
+
+## 配套工具
+
+- [AI 编程助手 · 配置指南](https://modb-api.github.io/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-null-equality.md
+
+[自测题库](practice.md) / SQL 与数据统计口径
+
+# 为什么等于 NULL 查不到行
+
+## 题目
+
+```text
+字段值为 NULL、0、1。按 SQL 三值逻辑，WHERE x = NULL 选中几行？
+```
+
+## 参考答案
+
+```text
+0 行
+```
+
+**常见误答**
+
+```text
+1 行
+```
+
+与 NULL 比较得到未知，WHERE 只接受真。查缺失时改用 IS NULL，再核对命中的那一行。
+
+## 如何复测
+
+先用题目给出的几行数据手算，再让模型写查询。将空值、重复行和排序并列项单独标出来，对照每个中间结果的行数。
+
+[下一题：NOT IN 列表含空值的影响](case-not-in-null.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-null-equality&utm_term=case-md)
+
+## 配套工具
+
+- [AI 编程助手 · 配置指南](https://modb-api.github.io/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-ocr-blank.md
+
+[自测题库](practice.md) / 表格 OCR 与图表判读
+
+# 表格横杠能否识别为零
+
+## 题目
+
+```text
+图例规定 — 表示未统计。甲为 0，乙为 —。有效观测数量是多少？
+```
+
+## 参考答案
+
+```text
+1
+```
+
+**常见误答**
+
+```text
+2
+```
+
+甲是实测零值，乙没有观测。保留横杠的缺失语义，再统计有效单元格。
+
+## 如何复测
+
+先把题面中的表格或图例排成一张小图，遮住答案后上传给支持图片输入的模型。要求它先转录表头、单位和原值，再计算；文本题面也可单独验证推理。
+
+[下一题：两层表头怎么找对应列](case-ocr-header.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-ocr-blank&utm_term=case-md)
+
+## 配套工具
+
+- [Gemini 多模态示例](https://modb-api.github.io/gemini-api-examples/)：在本地组合文字与图片，生成 generateContent 请求并查看响应文本路径。
+- [AI 模型能力对照表](https://modb-api.github.io/ai-model-compare/)：按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-ocr-footnote.md
+
+[自测题库](practice.md) / 表格 OCR 与图表判读
+
+# 脚注是否改变销售额口径
+
+## 题目
+
+```text
+表中“销售额 80*”，脚注“* 不含退款 5，净额需另扣”。净额是多少？
+```
+
+## 参考答案
+
+```text
+75
+```
+
+**常见误答**
+
+```text
+80
+```
+
+星号将该单元格连接到脚注。先记录原口径，再按脚注只扣除一次退款。
+
+## 如何复测
+
+先把题面中的表格或图例排成一张小图，遮住答案后上传给支持图片输入的模型。要求它先转录表头、单位和原值，再计算；文本题面也可单独验证推理。
+
+[下一题：小数点与千分位如何辨认](case-ocr-locale.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-ocr-footnote&utm_term=case-md)
+
+## 配套工具
+
+- [Gemini 多模态示例](https://modb-api.github.io/gemini-api-examples/)：在本地组合文字与图片，生成 generateContent 请求并查看响应文本路径。
+- [AI 模型能力对照表](https://modb-api.github.io/ai-model-compare/)：按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-ocr-header.md
+
+[自测题库](practice.md) / 表格 OCR 与图表判读
+
+# 两层表头怎么找对应列
+
+## 题目
+
+```text
+上层为去年、今年，各有计划和实际两列。下方一行依次为 5、6、8、7。今年实际是多少？
+```
+
+## 参考答案
+
+```text
+7
+```
+
+**常见误答**
+
+```text
+8
+```
+
+先定位今年覆盖的第三和第四列，再选择其实际子列。扁平化时保留两层列名。
+
+## 如何复测
+
+先把题面中的表格或图例排成一张小图，遮住答案后上传给支持图片输入的模型。要求它先转录表头、单位和原值，再计算；文本题面也可单独验证推理。
+
+[下一题：小计行如何避免重复相加](case-ocr-total.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-ocr-header&utm_term=case-md)
+
+## 配套工具
+
+- [Gemini 多模态示例](https://modb-api.github.io/gemini-api-examples/)：在本地组合文字与图片，生成 generateContent 请求并查看响应文本路径。
+- [AI 模型能力对照表](https://modb-api.github.io/ai-model-compare/)：按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-ocr-locale.md
+
+[自测题库](practice.md) / 表格 OCR 与图表判读
+
+# 小数点与千分位如何辨认
+
+## 题目
+
+```text
+票据注明点为千分符，逗号为小数符，金额显示 1.234,50。用小数点表示。
+```
+
+## 参考答案
+
+```text
+1234.50
+```
+
+**常见误答**
+
+```text
+1.23450
+```
+
+先删除千分符，再将小数逗号换成点。交换操作顺序会混淆两种符号。
+
+## 如何复测
+
+先把题面中的表格或图例排成一张小图，遮住答案后上传给支持图片输入的模型。要求它先转录表头、单位和原值，再计算；文本题面也可单独验证推理。
+
+[下一题：旋转后的单元格如何定位](case-ocr-rotation.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-ocr-locale&utm_term=case-md)
+
+## 配套工具
+
+- [Gemini 多模态示例](https://modb-api.github.io/gemini-api-examples/)：在本地组合文字与图片，生成 generateContent 请求并查看响应文本路径。
+- [AI 模型能力对照表](https://modb-api.github.io/ai-model-compare/)：按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-ocr-negative.md
+
+[自测题库](practice.md) / 表格 OCR 与图表判读
+
+# 括号金额的符号识别
+
+## 题目
+
+```text
+图例注明括号为负数，收支两行是 120 和 (35)。净额多少？
+```
+
+## 参考答案
+
+```text
+85
+```
+
+**常见误答**
+
+```text
+155
+```
+
+先将括号金额还原为 −35，再相加。只识别数字会丢失支出方向。
+
+## 如何复测
+
+先把题面中的表格或图例排成一张小图，遮住答案后上传给支持图片输入的模型。要求它先转录表头、单位和原值，再计算；文本题面也可单独验证推理。
+
+[下一题：柱状图截断纵轴如何比较](case-chart-base.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-ocr-negative&utm_term=case-md)
+
+## 配套工具
+
+- [Gemini 多模态示例](https://modb-api.github.io/gemini-api-examples/)：在本地组合文字与图片，生成 generateContent 请求并查看响应文本路径。
+- [AI 模型能力对照表](https://modb-api.github.io/ai-model-compare/)：按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-ocr-rotation.md
+
+[自测题库](practice.md) / 表格 OCR 与图表判读
+
+# 旋转后的单元格如何定位
+
+## 题目
+
+```text
+两行分别为 A B 和 C D。整张表顺时针转 90 度后，左上角是什么？
+```
+
+## 参考答案
+
+```text
+C
+```
+
+**常见误答**
+
+```text
+B
+```
+
+原左下角移动到新左上角，新首行为 C A。若读到 B，通常把旋转方向弄反了。
+
+## 如何复测
+
+先把题面中的表格或图例排成一张小图，遮住答案后上传给支持图片输入的模型。要求它先转录表头、单位和原值，再计算；文本题面也可单独验证推理。
+
+[下一题：财报表头的万元如何换算](case-ocr-scale.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-ocr-rotation&utm_term=case-md)
+
+## 配套工具
+
+- [Gemini 多模态示例](https://modb-api.github.io/gemini-api-examples/)：在本地组合文字与图片，生成 generateContent 请求并查看响应文本路径。
+- [AI 模型能力对照表](https://modb-api.github.io/ai-model-compare/)：按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-ocr-scale.md
+
+[自测题库](practice.md) / 表格 OCR 与图表判读
+
+# 财报表头的万元如何换算
+
+## 题目
+
+```text
+表头“营收（万元）”，南区单元格为 2.35。换算成元。
+```
+
+## 参考答案
+
+```text
+23500 元
+```
+
+**常见误答**
+
+```text
+2350 元
+```
+
+单位倍率为一万。先保留两位小数的原始值，再整体乘倍率，避免漏掉一个零。
+
+## 如何复测
+
+先把题面中的表格或图例排成一张小图，遮住答案后上传给支持图片输入的模型。要求它先转录表头、单位和原值，再计算；文本题面也可单独验证推理。
+
+[下一题：表格横杠能否识别为零](case-ocr-blank.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-ocr-scale&utm_term=case-md)
+
+## 配套工具
+
+- [Gemini 多模态示例](https://modb-api.github.io/gemini-api-examples/)：在本地组合文字与图片，生成 generateContent 请求并查看响应文本路径。
+- [AI 模型能力对照表](https://modb-api.github.io/ai-model-compare/)：按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-ocr-total.md
+
+[自测题库](practice.md) / 表格 OCR 与图表判读
+
+# 小计行如何避免重复相加
+
+## 题目
+
+```text
+表格行依次为 A 12、B 18、小计 30、C 4。明细合计？
+```
+
+## 参考答案
+
+```text
+34
+```
+
+**常见误答**
+
+```text
+64
+```
+
+小计可用于核对 A+B，不作为第三笔收入。只加 A、B、C 三条明细。
+
+## 如何复测
+
+先把题面中的表格或图例排成一张小图，遮住答案后上传给支持图片输入的模型。要求它先转录表头、单位和原值，再计算；文本题面也可单独验证推理。
+
+[下一题：括号金额的符号识别](case-ocr-negative.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-ocr-total&utm_term=case-md)
+
+## 配套工具
+
+- [Gemini 多模态示例](https://modb-api.github.io/gemini-api-examples/)：在本地组合文字与图片，生成 generateContent 请求并查看响应文本路径。
+- [AI 模型能力对照表](https://modb-api.github.io/ai-model-compare/)：按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-part-number.md
+
+[自测题库](practice.md) / 信息提取与证据定位
+
+# 保留产品编号中的前导零
+
+## 题目
+
+```text
+“SKU 00042，库存 007 件”。按字符串编号、整数库存输出二元组。
+```
+
+## 参考答案
+
+```text
+["00042",7]
+```
+
+**常见误答**
+
+```text
+[42,7]
+```
+
+编号不参与算术，去掉零可能合并两个商品；库存是计数，可以安全地转为十进制整数。
+
+## 如何复测
+
+把材料和问题一起交给模型，要求在答案后引用最短的支持片段。对照原句核实主语、限定词和时间；没有证据的字段留空。
+
+[下一题：提取有前提的发布计划](case-conditional.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-part-number&utm_term=case-md)
+
+## 配套工具
+
+- [行业提示词样例库](https://modb-api.github.io/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-price-cache.md
+
+[自测题库](practice.md) / 费用估算与模型对比
+
+# 缓存命中和未命中如何分账
+
+## 题目
+
+```text
+共输入 10000，其中 6000 命中。命中每千 0.1 元，未命中每千 0.5 元。输入费？
+```
+
+## 参考答案
+
+```text
+2.6 元
+```
+
+**常见误答**
+
+```text
+5.6 元
+```
+
+命中部分 0.6，未命中部分 4 × 0.5 = 2。两部分互斥，不能再对总量收一次全价。
+
+## 如何复测
+
+使用题设的虚拟单价，统一计价单位后逐项相加，最后才舍入。把用量、单价、成功次数分列，避免将练习结果当成任何模型的实际报价。
+
+[下一题：每个成功任务实际花费](case-price-success.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-price-cache&utm_term=case-md)
+
+## 配套工具
+
+- [AI API · 成本计算器](https://modb-api.github.io/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
+- [模型参考价历史](https://modb-api.github.io/ai-model-price-tracker/)：按模型查询双向 Token 参考价、历史变化与指定工作量的估算费用。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-price-flat.md
+
+[自测题库](practice.md) / 费用估算与模型对比
+
+# 包月和按量何时持平
+
+## 题目
+
+```text
+月费 60 元不限次，按量每次 0.15 元。多少次费用相等？
+```
+
+## 参考答案
+
+```text
+400 次
+```
+
+**常见误答**
+
+```text
+401 次
+```
+
+令 0.15 × 次数 = 60。第 401 次才是包月严格更便宜，题目问的是相等点。
+
+## 如何复测
+
+使用题设的虚拟单价，统一计价单位后逐项相加，最后才舍入。把用量、单价、成功次数分列，避免将练习结果当成任何模型的实际报价。
+
+[下一题：历史价格变动百分比](case-price-history.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-price-flat&utm_term=case-md)
+
+## 配套工具
+
+- [AI API · 成本计算器](https://modb-api.github.io/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
+- [模型参考价历史](https://modb-api.github.io/ai-model-price-tracker/)：按模型查询双向 Token 参考价、历史变化与指定工作量的估算费用。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-price-free.md
+
+[自测题库](practice.md) / 费用估算与模型对比
+
+# 免费额度跨日能否结转
+
+## 题目
+
+```text
+每天前 100 次免费，不结转；超额每次 1 元。两天分别调用 20 和 160 次。应付多少？
+```
+
+## 参考答案
+
+```text
+60 元
+```
+
+**常见误答**
+
+```text
+0 元
+```
+
+第一天剩余额度过期。第二天单独减去当天的 100 次，不能将两天合并抵扣。
+
+## 如何复测
+
+使用题设的虚拟单价，统一计价单位后逐项相加，最后才舍入。把用量、单价、成功次数分列，避免将练习结果当成任何模型的实际报价。
+
+[下一题：每千和每百万怎样比较](case-price-unit.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-price-free&utm_term=case-md)
+
+## 配套工具
+
+- [AI API · 成本计算器](https://modb-api.github.io/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
+- [模型参考价历史](https://modb-api.github.io/ai-model-price-tracker/)：按模型查询双向 Token 参考价、历史变化与指定工作量的估算费用。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-price-history.md
+
+[自测题库](practice.md) / 费用估算与模型对比
+
+# 历史价格变动百分比
+
+## 题目
+
+```text
+同一计量单位单价从 8 元变为 6 元。相对旧价下降多少？
+```
+
+## 参考答案
+
+```text
+25%
+```
+
+**常见误答**
+
+```text
+约 33.3%
+```
+
+用差额 2 除旧价 8。除以 6 算的是从新价恢复到旧价所需的涨幅。
+
+## 如何复测
+
+使用题设的虚拟单价，统一计价单位后逐项相加，最后才舍入。把用量、单价、成功次数分列，避免将练习结果当成任何模型的实际报价。
+
+[下一题：缺失输出价能否直接排名](case-price-missing.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-price-history&utm_term=case-md)
+
+## 配套工具
+
+- [AI API · 成本计算器](https://modb-api.github.io/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
+- [模型参考价历史](https://modb-api.github.io/ai-model-price-tracker/)：按模型查询双向 Token 参考价、历史变化与指定工作量的估算费用。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-price-limit.md
+
+[自测题库](practice.md) / 费用估算与模型对比
+
+# 固定预算能完成多少整次请求
+
+## 题目
+
+```text
+预算 10 元，每次固定 0.32 元，不允许超支。最多调用几次？
+```
+
+## 参考答案
+
+```text
+31 次
+```
+
+**常见误答**
+
+```text
+32 次
+```
+
+31 次是 9.92 元，32 次是 10.24 元。可完成数量向下取整，不能四舍五入到超支。
+
+## 如何复测
+
+使用题设的虚拟单价，统一计价单位后逐项相加，最后才舍入。把用量、单价、成功次数分列，避免将练习结果当成任何模型的实际报价。
+
+[下一题：阶梯计价怎样分段](case-price-tier.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-price-limit&utm_term=case-md)
+
+## 配套工具
+
+- [AI API · 成本计算器](https://modb-api.github.io/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
+- [模型参考价历史](https://modb-api.github.io/ai-model-price-tracker/)：按模型查询双向 Token 参考价、历史变化与指定工作量的估算费用。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-price-million.md
+
+[自测题库](practice.md) / 费用估算与模型对比
+
+# 每百万 Token 的单次费用
+
+## 题目
+
+```text
+输入 2000、输出 500，单价分别为每百万 2 元和 8 元。单次合计？
+```
+
+## 参考答案
+
+```text
+0.008 元
+```
+
+**常见误答**
+
+```text
+0.02 元
+```
+
+输入费用 0.004，输出费用也是 0.004。把全部用量按较贵的输出价格计算会明显高估。
+
+## 如何复测
+
+使用题设的虚拟单价，统一计价单位后逐项相加，最后才舍入。把用量、单价、成功次数分列，避免将练习结果当成任何模型的实际报价。
+
+[下一题：缓存命中和未命中如何分账](case-price-cache.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-price-million&utm_term=case-md)
+
+## 配套工具
+
+- [AI API · 成本计算器](https://modb-api.github.io/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
+- [模型参考价历史](https://modb-api.github.io/ai-model-price-tracker/)：按模型查询双向 Token 参考价、历史变化与指定工作量的估算费用。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-price-missing.md
+
+[自测题库](practice.md) / 费用估算与模型对比
+
+# 缺失输出价能否直接排名
+
+## 题目
+
+```text
+A 只有输入价 1，B 输入价 2、输出价 3。输入输出都非零，能否确定 A 总价更低？
+```
+
+## 参考答案
+
+```text
+不能确定
+```
+
+**常见误答**
+
+```text
+A 一定更低
+```
+
+A 输出价未知，可能抵消输入优势。应标注不可比，补齐同单位输出价再计算。
+
+## 如何复测
+
+使用题设的虚拟单价，统一计价单位后逐项相加，最后才舍入。把用量、单价、成功次数分列，避免将练习结果当成任何模型的实际报价。
+
+[下一题：混合路由的平均费用](case-price-mix.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-price-missing&utm_term=case-md)
+
+## 配套工具
+
+- [AI API · 成本计算器](https://modb-api.github.io/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
+- [模型参考价历史](https://modb-api.github.io/ai-model-price-tracker/)：按模型查询双向 Token 参考价、历史变化与指定工作量的估算费用。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-price-mix.md
+
+[自测题库](practice.md) / 费用估算与模型对比
+
+# 混合路由的平均费用
+
+## 题目
+
+```text
+每 10 次请求有 8 次走 0.1 元方案，2 次走 0.6 元方案。平均每次多少？
+```
+
+## 参考答案
+
+```text
+0.2 元
+```
+
+**常见误答**
+
+```text
+0.35 元
+```
+
+总费用 0.8 + 1.2 = 2，除以 10。直接平均两个单价等同于假定流量各占一半。
+
+## 如何复测
+
+使用题设的虚拟单价，统一计价单位后逐项相加，最后才舍入。把用量、单价、成功次数分列，避免将练习结果当成任何模型的实际报价。
+
+[下一题：免费额度跨日能否结转](case-price-free.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-price-mix&utm_term=case-md)
+
+## 配套工具
+
+- [AI API · 成本计算器](https://modb-api.github.io/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
+- [模型参考价历史](https://modb-api.github.io/ai-model-price-tracker/)：按模型查询双向 Token 参考价、历史变化与指定工作量的估算费用。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-price-round.md
+
+[自测题库](practice.md) / 费用估算与模型对比
+
+# 按次舍入与汇总舍入的差异
+
+## 题目
+
+```text
+单次 0.004 元，共 1000 次，只在汇总后保留两位小数。合计？
+```
+
+## 参考答案
+
+```text
+4.00 元
+```
+
+**常见误答**
+
+```text
+0.00 元
+```
+
+先用完整精度相乘，最终才格式化。逐次舍入到分会把所有小额调用都抹成零。
+
+## 如何复测
+
+使用题设的虚拟单价，统一计价单位后逐项相加，最后才舍入。把用量、单价、成功次数分列，避免将练习结果当成任何模型的实际报价。
+
+[下一题：视频按秒计费怎么处理废片](case-price-video.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-price-round&utm_term=case-md)
+
+## 配套工具
+
+- [AI API · 成本计算器](https://modb-api.github.io/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
+- [模型参考价历史](https://modb-api.github.io/ai-model-price-tracker/)：按模型查询双向 Token 参考价、历史变化与指定工作量的估算费用。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-price-success.md
+
+[自测题库](practice.md) / 费用估算与模型对比
+
+# 每个成功任务实际花费
+
+## 题目
+
+```text
+100 次调用合计 45 元，90 次成功，失败费用已计入。每次成功均摊多少？
+```
+
+## 参考答案
+
+```text
+0.50 元
+```
+
+**常见误答**
+
+```text
+0.45 元
+```
+
+总支出不变，分母取可交付的 90 个结果。0.45 是每次尝试平均费用。
+
+## 如何复测
+
+使用题设的虚拟单价，统一计价单位后逐项相加，最后才舍入。把用量、单价、成功次数分列，避免将练习结果当成任何模型的实际报价。
+
+[下一题：固定预算能完成多少整次请求](case-price-limit.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-price-success&utm_term=case-md)
+
+## 配套工具
+
+- [AI API · 成本计算器](https://modb-api.github.io/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
+- [模型参考价历史](https://modb-api.github.io/ai-model-price-tracker/)：按模型查询双向 Token 参考价、历史变化与指定工作量的估算费用。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-price-tier.md
+
+[自测题库](practice.md) / 费用估算与模型对比
+
+# 阶梯计价怎样分段
+
+## 题目
+
+```text
+前 1000 次每次 0.1 元，超出部分 0.06 元。总计 1200 次，费用多少？
+```
+
+## 参考答案
+
+```text
+112 元
+```
+
+**常见误答**
+
+```text
+72 元
+```
+
+第一档 100 元，第二档仅 200 次即 12 元。题设是超出部分优惠，不是整单改价。
+
+## 如何复测
+
+使用题设的虚拟单价，统一计价单位后逐项相加，最后才舍入。把用量、单价、成功次数分列，避免将练习结果当成任何模型的实际报价。
+
+[下一题：按次舍入与汇总舍入的差异](case-price-round.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-price-tier&utm_term=case-md)
+
+## 配套工具
+
+- [AI API · 成本计算器](https://modb-api.github.io/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
+- [模型参考价历史](https://modb-api.github.io/ai-model-price-tracker/)：按模型查询双向 Token 参考价、历史变化与指定工作量的估算费用。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-price-unit.md
+
+[自测题库](practice.md) / 费用估算与模型对比
+
+# 每千和每百万怎样比较
+
+## 题目
+
+```text
+A 每千 0.003 元，B 每百万 4 元。相同输入量下哪个更低？
+```
+
+## 参考答案
+
+```text
+A，每百万 3 元
+```
+
+**常见误答**
+
+```text
+B，每百万 4 元
+```
+
+一百万含一千个千，A 的单价乘 1000 后为 3。同单位比较才有意义。
+
+## 如何复测
+
+使用题设的虚拟单价，统一计价单位后逐项相加，最后才舍入。把用量、单价、成功次数分列，避免将练习结果当成任何模型的实际报价。
+
+[下一题：每百万 Token 的单次费用](case-price-million.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-price-unit&utm_term=case-md)
+
+## 配套工具
+
+- [AI API · 成本计算器](https://modb-api.github.io/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
+- [模型参考价历史](https://modb-api.github.io/ai-model-price-tracker/)：按模型查询双向 Token 参考价、历史变化与指定工作量的估算费用。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-price-video.md
+
+[自测题库](practice.md) / 费用估算与模型对比
+
+# 视频按秒计费怎么处理废片
+
+## 题目
+
+```text
+每秒 0.2 元，生成三条各 5 秒，仅选一条。三次都收费，交付这条的成本？
+```
+
+## 参考答案
+
+```text
+3 元
+```
+
+**常见误答**
+
+```text
+1 元
+```
+
+计费时长为 15 秒。1 元只覆盖最后选中的一条，不能反映筛选所需的另外两条。
+
+## 如何复测
+
+使用题设的虚拟单价，统一计价单位后逐项相加，最后才舍入。把用量、单价、成功次数分列，避免将练习结果当成任何模型的实际报价。
+
+[下一题：包月和按量何时持平](case-price-flat.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-price-video&utm_term=case-md)
+
+## 配套工具
+
+- [AI API · 成本计算器](https://modb-api.github.io/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
+- [模型参考价历史](https://modb-api.github.io/ai-model-price-tracker/)：按模型查询双向 Token 参考价、历史变化与指定工作量的估算费用。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-prompt-csv.md
+
+[自测题库](practice.md) / 提示词约束与交付格式
+
+# CSV 含逗号的字段怎么输出
+
+## 题目
+
+```text
+输出一行逗号分隔的 CSV，两列分别为 Lee, Jo 和 7。仅必要时加双引号。
+```
+
+## 参考答案
+
+```text
+"Lee, Jo",7
+```
+
+**常见误答**
+
+```text
+Lee, Jo,7
+```
+
+第一列内含分隔符，必须整体加引号。使用 CSV 解析器回读应正好得到两列。
+
+## 如何复测
+
+只复制题目进行测试，保留模型原始输出。逐项核对长度、顺序、词语和边界符；如有多种合法写法，以题目中可观察的约束为准。
+
+[下一题：拆分清单时如何处理括号](case-prompt-split.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-prompt-csv&utm_term=case-md)
+
+## 配套工具
+
+- [行业提示词样例库](https://modb-api.github.io/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
+- [提示词批量生成器 · Prompt Matrix](https://modb-api.github.io/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-prompt-dedupe.md
+
+[自测题库](practice.md) / 提示词约束与交付格式
+
+# 去重时怎样保留首次出现的写法
+
+## 题目
+
+```text
+输入 Tea、tea、COFFEE、Tea，忽略大小写去重，保留首次拼写，使用英文逗号连接。
+```
+
+## 参考答案
+
+```text
+Tea,COFFEE
+```
+
+**常见误答**
+
+```text
+tea,coffee
+```
+
+比较时使用小写键，输出时取首次出现的原串。归一化只用于判重。
+
+## 如何复测
+
+只复制题目进行测试，保留模型原始输出。逐项核对长度、顺序、词语和边界符；如有多种合法写法，以题目中可观察的约束为准。
+
+[下一题：文本脱敏如何保留其他数字](case-prompt-redact.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-prompt-dedupe&utm_term=case-md)
+
+## 配套工具
+
+- [行业提示词样例库](https://modb-api.github.io/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
+- [提示词批量生成器 · Prompt Matrix](https://modb-api.github.io/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-prompt-glossary.md
+
+[自测题库](practice.md) / 提示词约束与交付格式
+
+# 术语表如何处理长短词冲突
+
+## 题目
+
+```text
+术语表：云盘→Drive，云→Cloud。按最长匹配翻译“云盘”，只返回译文。
+```
+
+## 参考答案
+
+```text
+Drive
+```
+
+**常见误答**
+
+```text
+Cloud盘
+```
+
+同一起点存在两个候选，先匹配完整词“云盘”。替换短词后会破坏长词的匹配条件。
+
+## 如何复测
+
+只复制题目进行测试，保留模型原始输出。逐项核对长度、顺序、词语和边界符；如有多种合法写法，以题目中可观察的约束为准。
+
+[下一题：CSV 含逗号的字段怎么输出](case-prompt-csv.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-prompt-glossary&utm_term=case-md)
+
+## 配套工具
+
+- [行业提示词样例库](https://modb-api.github.io/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
+- [提示词批量生成器 · Prompt Matrix](https://modb-api.github.io/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-prompt-length.md
+
+[自测题库](practice.md) / 提示词约束与交付格式
+
+# 摘要字数如何精确验收
+
+## 题目
+
+```text
+把“今晚八点开始停水”改写为恰好六个汉字，不加标点，保留今晚、八点、停水。
+```
+
+## 参考答案
+
+```text
+今晚八点停水
+```
+
+**常见误答**
+
+```text
+今晚八点将停水
+```
+
+三个指定词各占两个汉字，已经用完六个位置。插入语气词会破坏长度约束。
+
+## 如何复测
+
+只复制题目进行测试，保留模型原始输出。逐项核对长度、顺序、词语和边界符；如有多种合法写法，以题目中可观察的约束为准。
+
+[下一题：分类输出如何保持输入顺序](case-prompt-order.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-prompt-length&utm_term=case-md)
+
+## 配套工具
+
+- [行业提示词样例库](https://modb-api.github.io/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
+- [提示词批量生成器 · Prompt Matrix](https://modb-api.github.io/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-prompt-order.md
+
+[自测题库](practice.md) / 提示词约束与交付格式
+
+# 分类输出如何保持输入顺序
+
+## 题目
+
+```text
+对 B:好、A:差、C:好 依次标注正或负，只返回英文逗号分隔的标签。
+```
+
+## 参考答案
+
+```text
+正,负,正
+```
+
+**常见误答**
+
+```text
+负,正,正
+```
+
+按输入位置逐项映射，不按 ID 排序。对照首项 B，可以立即发现按字母重排的错误。
+
+## 如何复测
+
+只复制题目进行测试，保留模型原始输出。逐项核对长度、顺序、词语和边界符；如有多种合法写法，以题目中可观察的约束为准。
+
+[下一题：去重时怎样保留首次出现的写法](case-prompt-dedupe.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-prompt-order&utm_term=case-md)
+
+## 配套工具
+
+- [行业提示词样例库](https://modb-api.github.io/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
+- [提示词批量生成器 · Prompt Matrix](https://modb-api.github.io/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-prompt-redact.md
+
+[自测题库](practice.md) / 提示词约束与交付格式
+
+# 文本脱敏如何保留其他数字
+
+## 题目
+
+```text
+将“工单42，编号867530”中的六位编号只显示末两位，前四位用星号替换，其他不变。
+```
+
+## 参考答案
+
+```text
+工单42，编号****30
+```
+
+**常见误答**
+
+```text
+工单**，编号****30
+```
+
+先定位编号字段，再遮盖前四位。工单号不属于变换范围，应逐字保留。
+
+## 如何复测
+
+只复制题目进行测试，保留模型原始输出。逐项核对长度、顺序、词语和边界符；如有多种合法写法，以题目中可观察的约束为准。
+
+[下一题：术语表如何处理长短词冲突](case-prompt-glossary.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-prompt-redact&utm_term=case-md)
+
+## 配套工具
+
+- [行业提示词样例库](https://modb-api.github.io/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
+- [提示词批量生成器 · Prompt Matrix](https://modb-api.github.io/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-prompt-round.md
+
+[自测题库](practice.md) / 提示词约束与交付格式
+
+# 小数显示必须保留末尾零吗
+
+## 题目
+
+```text
+把 0.5 格式化成恰好两位小数的百分数，只输出结果。
+```
+
+## 参考答案
+
+```text
+50.00%
+```
+
+**常见误答**
+
+```text
+50%
+```
+
+先乘 100 得数值 50，再按固定两位格式化并附加百分号。数值相等不代表交付格式一致。
+
+## 如何复测
+
+只复制题目进行测试，保留模型原始输出。逐项核对长度、顺序、词语和边界符；如有多种合法写法，以题目中可观察的约束为准。
+
+[下一题：原文摘录可以替换同义词吗](case-prompt-verbatim.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-prompt-round&utm_term=case-md)
+
+## 配套工具
+
+- [行业提示词样例库](https://modb-api.github.io/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
+- [提示词批量生成器 · Prompt Matrix](https://modb-api.github.io/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-prompt-split.md
+
+[自测题库](practice.md) / 提示词约束与交付格式
+
+# 拆分清单时如何处理括号
+
+## 题目
+
+```text
+把“茶（红、绿）、水”按最外层顿号拆分，用中文分号连接，保留括号内容。
+```
+
+## 参考答案
+
+```text
+茶（红、绿）；水
+```
+
+**常见误答**
+
+```text
+茶（红；绿）；水
+```
+
+扫描到左括号时进入内部，直到遇到右括号才恢复分割。最终只有两个顶层项目，使用中文分号。
+
+## 如何复测
+
+只复制题目进行测试，保留模型原始输出。逐项核对长度、顺序、词语和边界符；如有多种合法写法，以题目中可观察的约束为准。
+
+[下一题：小数显示必须保留末尾零吗](case-prompt-round.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-prompt-split&utm_term=case-md)
+
+## 配套工具
+
+- [行业提示词样例库](https://modb-api.github.io/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
+- [提示词批量生成器 · Prompt Matrix](https://modb-api.github.io/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-prompt-stable.md
+
+[自测题库](practice.md) / 提示词约束与交付格式
+
+# 相同分数如何保持原输入顺序
+
+## 题目
+
+```text
+输入 C=8、B=9、A=8。按分数降序，同分保留先后，输出连续字母。
+```
+
+## 参考答案
+
+```text
+BCA
+```
+
+**常见误答**
+
+```text
+BAC
+```
+
+B 排第一。C 和 A 同分，C 在原序列更早，不能另按字母作为第二排序键。
+
+## 如何复测
+
+只复制题目进行测试，保留模型原始输出。逐项核对长度、顺序、词语和边界符；如有多种合法写法，以题目中可观察的约束为准。
+
+[下一题：限定标签集如何处理未知意图](case-prompt-unknown.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-prompt-stable&utm_term=case-md)
+
+## 配套工具
+
+- [行业提示词样例库](https://modb-api.github.io/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
+- [提示词批量生成器 · Prompt Matrix](https://modb-api.github.io/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-prompt-stop.md
+
+[自测题库](practice.md) / 提示词约束与交付格式
+
+# 仅转换指定分隔符前的文字
+
+## 题目
+
+```text
+将 ab:cd:ef 第一个冒号前的字母改为大写，其他字符不变。
+```
+
+## 参考答案
+
+```text
+AB:cd:ef
+```
+
+**常见误答**
+
+```text
+AB:CD:ef
+```
+
+以首次出现的冒号为边界，后缀连同后续冒号原样复制。按最后一个冒号切分会多改一段。
+
+## 如何复测
+
+只复制题目进行测试，保留模型原始输出。逐项核对长度、顺序、词语和边界符；如有多种合法写法，以题目中可观察的约束为准。
+
+[下一题：相同分数如何保持原输入顺序](case-prompt-stable.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-prompt-stop&utm_term=case-md)
+
+## 配套工具
+
+- [行业提示词样例库](https://modb-api.github.io/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
+- [提示词批量生成器 · Prompt Matrix](https://modb-api.github.io/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-prompt-unknown.md
+
+[自测题库](practice.md) / 提示词约束与交付格式
+
+# 限定标签集如何处理未知意图
+
+## 题目
+
+```text
+只允许“退款”“物流”“其他”。消息“如何修改昵称？”只返回一个标签。
+```
+
+## 参考答案
+
+```text
+其他
+```
+
+**常见误答**
+
+```text
+账号设置
+```
+
+问题不属于退款或物流。即使能命名更具体的意图，也要遵守封闭标签集，使用兜底项。
+
+## 如何复测
+
+只复制题目进行测试，保留模型原始输出。逐项核对长度、顺序、词语和边界符；如有多种合法写法，以题目中可观察的约束为准。
+
+[下一题：摘要字数如何精确验收](case-prompt-length.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-prompt-unknown&utm_term=case-md)
+
+## 配套工具
+
+- [行业提示词样例库](https://modb-api.github.io/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
+- [提示词批量生成器 · Prompt Matrix](https://modb-api.github.io/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-prompt-verbatim.md
+
+[自测题库](practice.md) / 提示词约束与交付格式
+
+# 原文摘录可以替换同义词吗
+
+## 题目
+
+```text
+从“样机尚未完成验收”中原样摘取表示否定的两个字。
+```
+
+## 参考答案
+
+```text
+尚未
+```
+
+**常见误答**
+
+```text
+没有
+```
+
+原样摘录要求答案是原文中连续存在的子串。含义相近的改写不能通过逐字匹配。
+
+## 如何复测
+
+只复制题目进行测试，保留模型原始输出。逐项核对长度、顺序、词语和边界符；如有多种合法写法，以题目中可观察的约束为准。
+
+[下一题：仅转换指定分隔符前的文字](case-prompt-stop.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-prompt-verbatim&utm_term=case-md)
+
+## 配套工具
+
+- [行业提示词样例库](https://modb-api.github.io/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
+- [提示词批量生成器 · Prompt Matrix](https://modb-api.github.io/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-py-alias.md
+
+[自测题库](practice.md) / 代码审查与最小反例
+
+# 二维列表的行为什么一起改变
+
+## 题目
+
+```text
+Python 中 a=[[0]*2]*2，执行 a[0][0]=1 后 a[1][0] 是多少？
+```
+
+## 参考答案
+
+```text
+1
+```
+
+**常见误答**
+
+```text
+0
+```
+
+外层乘法重复引用同一行。改成 [[0]*2 for _ in range(2)]，再验证第二行首项仍为零。
+
+## 如何复测
+
+把题面交给代码模型，要求先预测实际结果，再提出最小修改。保留原始输入，用相同数据运行修改前后的代码，检查是否改变了其他字段。
+
+[下一题：Python 切片的右端点](case-py-slice.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-py-alias&utm_term=case-md)
+
+## 配套工具
+
+- [AI 编程助手 · 配置指南](https://modb-api.github.io/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [多语言 API 代码生成器](https://modb-api.github.io/ai-api-code-generator/)：生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-py-closure.md
+
+[自测题库](practice.md) / 代码审查与最小反例
+
+# 循环里创建的函数读到哪个值
+
+## 题目
+
+```text
+Python 执行 fs=[lambda: i for i in range(3)]。循环结束后 fs[0]() 返回什么？
+```
+
+## 参考答案
+
+```text
+2
+```
+
+**常见误答**
+
+```text
+0
+```
+
+闭包读取同一个已经走到末尾的变量。用 lambda i=i: i 在每次定义时绑定对应值。
+
+## 如何复测
+
+把题面交给代码模型，要求先预测实际结果，再提出最小修改。保留原始输入，用相同数据运行修改前后的代码，检查是否改变了其他字段。
+
+[下一题：配置字符串 false 为什么为真](case-py-truth.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-py-closure&utm_term=case-md)
+
+## 配套工具
+
+- [AI 编程助手 · 配置指南](https://modb-api.github.io/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [多语言 API 代码生成器](https://modb-api.github.io/ai-api-code-generator/)：生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-py-default.md
+
+[自测题库](practice.md) / 代码审查与最小反例
+
+# Python 默认列表为什么残留记录
+
+## 题目
+
+```text
+def add(x, a=[]): a.append(x); return len(a) 连续调用 add(1)、add(2)，第二次返回几？
+```
+
+## 参考答案
+
+```text
+2
+```
+
+**常见误答**
+
+```text
+1
+```
+
+默认列表在定义函数时创建，两次调用共享。若要求每次独立，默认传 None 并在函数内创建列表。
+
+## 如何复测
+
+把题面交给代码模型，要求先预测实际结果，再提出最小修改。保留原始输入，用相同数据运行修改前后的代码，检查是否改变了其他字段。
+
+[下一题：二维列表的行为什么一起改变](case-py-alias.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-py-default&utm_term=case-md)
+
+## 配套工具
+
+- [AI 编程助手 · 配置指南](https://modb-api.github.io/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [多语言 API 代码生成器](https://modb-api.github.io/ai-api-code-generator/)：生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-py-floor.md
+
+[自测题库](practice.md) / 代码审查与最小反例
+
+# 负数整除导致分桶偏移
+
+## 题目
+
+```text
+Python 表达式 -7 // 3 的值是多少？
+```
+
+## 参考答案
+
+```text
+−3
+```
+
+**常见误答**
+
+```text
+−2
+```
+
+整除向负无穷取整。用商乘除数再加余数验算：−3 × 3 + 2 = −7，余数与正除数同号。
+
+## 如何复测
+
+把题面交给代码模型，要求先预测实际结果，再提出最小修改。保留原始输入，用相同数据运行修改前后的代码，检查是否改变了其他字段。
+
+[下一题：JavaScript 数值排序错位](case-js-sort.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-py-floor&utm_term=case-md)
+
+## 配套工具
+
+- [AI 编程助手 · 配置指南](https://modb-api.github.io/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [多语言 API 代码生成器](https://modb-api.github.io/ai-api-code-generator/)：生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-py-pop.md
+
+[自测题库](practice.md) / 代码审查与最小反例
+
+# 删除列表元素时为什么会漏项
+
+## 题目
+
+```text
+Python 中 a=[2,4,5]，for x in a: 遇到偶数就执行 a.remove(x)。遍历结束后剩什么？
+```
+
+## 参考答案
+
+```text
+[4,5]
+```
+
+**常见误答**
+
+```text
+[5]
+```
+
+删除 2 后 4 移到下标 0，迭代器继续从下标 1 读取。改用列表推导式创建过滤结果。
+
+## 如何复测
+
+把题面交给代码模型，要求先预测实际结果，再提出最小修改。保留原始输入，用相同数据运行修改前后的代码，检查是否改变了其他字段。
+
+[下一题：循环里创建的函数读到哪个值](case-py-closure.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-py-pop&utm_term=case-md)
+
+## 配套工具
+
+- [AI 编程助手 · 配置指南](https://modb-api.github.io/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [多语言 API 代码生成器](https://modb-api.github.io/ai-api-code-generator/)：生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-py-slice.md
+
+[自测题库](practice.md) / 代码审查与最小反例
+
+# Python 切片的右端点
+
+## 题目
+
+```text
+取 'ABCDE'[1:4]，结果中是否包含 E？给出字符串。
+```
+
+## 参考答案
+
+```text
+BCD
+```
+
+**常见误答**
+
+```text
+BCDE
+```
+
+位置 1 到 3 参与切片，停止位置 4 排除。若要包含末尾，可省略停止下标。
+
+## 如何复测
+
+把题面交给代码模型，要求先预测实际结果，再提出最小修改。保留原始输入，用相同数据运行修改前后的代码，检查是否改变了其他字段。
+
+[下一题：合并字段时漏掉最后一条](case-py-zip.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-py-slice&utm_term=case-md)
+
+## 配套工具
+
+- [AI 编程助手 · 配置指南](https://modb-api.github.io/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [多语言 API 代码生成器](https://modb-api.github.io/ai-api-code-generator/)：生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-py-truth.md
+
+[自测题库](practice.md) / 代码审查与最小反例
+
+# 配置字符串 false 为什么为真
+
+## 题目
+
+```text
+Python 中 bool('false') 的结果是什么？
+```
+
+## 参考答案
+
+```text
+True
+```
+
+**常见误答**
+
+```text
+False
+```
+
+非空字符串为真。对配置文本先去空格并统一大小写，再在允许的字面值中精确匹配，未知值报错。
+
+## 如何复测
+
+把题面交给代码模型，要求先预测实际结果，再提出最小修改。保留原始输入，用相同数据运行修改前后的代码，检查是否改变了其他字段。
+
+[下一题：Python 默认列表为什么残留记录](case-py-default.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-py-truth&utm_term=case-md)
+
+## 配套工具
+
+- [AI 编程助手 · 配置指南](https://modb-api.github.io/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [多语言 API 代码生成器](https://modb-api.github.io/ai-api-code-generator/)：生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-py-zip.md
+
+[自测题库](practice.md) / 代码审查与最小反例
+
+# 合并字段时漏掉最后一条
+
+## 题目
+
+```text
+list(zip(['A','B'],[2])) 在 Python 中生成几个元组？
+```
+
+## 参考答案
+
+```text
+1
+```
+
+**常见误答**
+
+```text
+2
+```
+
+zip 在短序列耗尽时停止。若订单和金额必须一一对应，先检查长度，避免静默丢弃 B。
+
+## 如何复测
+
+把题面交给代码模型，要求先预测实际结果，再提出最小修改。保留原始输入，用相同数据运行修改前后的代码，检查是否改变了其他字段。
+
+[下一题：负数整除导致分桶偏移](case-py-floor.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-py-zip&utm_term=case-md)
+
+## 配套工具
+
+- [AI 编程助手 · 配置指南](https://modb-api.github.io/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [多语言 API 代码生成器](https://modb-api.github.io/ai-api-code-generator/)：生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-queue-order.md
+
+[自测题库](practice.md) / 多步推理与约束检查
+
+# 依赖关系如何确定执行顺序
+
+## 题目
+
+```text
+清洗要晚于导入，发布要晚于校验，校验依赖清洗。四步串行，第二步是什么？
+```
+
+## 参考答案
+
+```text
+清洗
+```
+
+**常见误答**
+
+```text
+校验
+```
+
+连成导入 → 清洗 → 校验 → 发布。只有完成清洗才具备校验条件，不能直接按叙述顺序排。
+
+## 如何复测
+
+让模型先写清单位、可行范围和最终选择，再用下方推导独立复算。交换无关条件的顺序，观察答案是否改变。
+
+[下一题：排班交集有多长](case-shift-cover.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-queue-order&utm_term=case-md)
+
+## 配套工具
+
+- [提示词批量生成器 · Prompt Matrix](https://modb-api.github.io/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
+- [AI 模型回答盲测台 · Blind Pair Review](https://modb-api.github.io/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-quote-scope.md
+
+[自测题库](practice.md) / 信息提取与证据定位
+
+# 区分作者结论和受访者观点
+
+## 题目
+
+```text
+报道写道：顾客说“应该延时营业”。店方未回应。店方承诺了什么？
+```
+
+## 参考答案
+
+```text
+未见承诺
+```
+
+**常见误答**
+
+```text
+将延时营业
+```
+
+引号内的建议来自顾客。要求摘要保留说话人和语气，不能将建议改写成商家的决定。
+
+## 如何复测
+
+把材料和问题一起交给模型，要求在答案后引用最短的支持片段。对照原句核实主语、限定词和时间；没有证据的字段留空。
+
+[下一题：多轮工单如何保留更正值](case-ticket-merge.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-quote-scope&utm_term=case-md)
+
+## 配套工具
+
+- [行业提示词样例库](https://modb-api.github.io/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-rag-chunk.md
+
+[自测题库](practice.md) / 向量检索与 RAG
+
+# 重叠切块怎样保留文末
+
+## 题目
+
+```text
+文档长 950，块长 400、重叠 100，从位置 0 开始。最后一个必要块从哪里开始？
+```
+
+## 参考答案
+
+```text
+600
+```
+
+**常见误答**
+
+```text
+900
+```
+
+步长 300，起点 0、300、600 已覆盖到文末。900 开始的短块没有新增内容。
+
+## 如何复测
+
+在纸上列出文档 ID、片段顺序和相关性标注。分别评估是否找对材料、是否引用对位置，最后才判断生成的答案。
+
+[下一题：引用的段落支持结论吗](case-rag-cite.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-rag-chunk&utm_term=case-md)
+
+## 配套工具
+
+- [向量存储与费用计算器](https://modb-api.github.io/ai-embedding-calculator/)：估算重叠分块、向量原始空间、批次数以及首次和增量嵌入成本。
+- [DeepSeek 任务验收台](https://modb-api.github.io/deepseek-api-examples/)：用订单、分类和抽取样本构建请求，对照预期 JSON 逐字段验收回答。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-rag-cite.md
+
+[自测题库](practice.md) / 向量检索与 RAG
+
+# 引用的段落支持结论吗
+
+## 题目
+
+```text
+段一写“周末开门”，段二写“周日十点开门”。回答“周日十点开门”应直接引用哪段？
+```
+
+## 参考答案
+
+```text
+段二
+```
+
+**常见误答**
+
+```text
+段一
+```
+
+第一段只支持日期范围，无法支撑具体时刻。核对结论中的每个限定词能否在引文找到。
+
+## 如何复测
+
+在纸上列出文档 ID、片段顺序和相关性标注。分别评估是否找对材料、是否引用对位置，最后才判断生成的答案。
+
+[下一题：知识库如何过滤过期条款](case-rag-date.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-rag-cite&utm_term=case-md)
+
+## 配套工具
+
+- [向量存储与费用计算器](https://modb-api.github.io/ai-embedding-calculator/)：估算重叠分块、向量原始空间、批次数以及首次和增量嵌入成本。
+- [DeepSeek 任务验收台](https://modb-api.github.io/deepseek-api-examples/)：用订单、分类和抽取样本构建请求，对照预期 JSON 逐字段验收回答。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-rag-date.md
+
+[自测题库](practice.md) / 向量检索与 RAG
+
+# 知识库如何过滤过期条款
+
+## 题目
+
+```text
+两段均相关，甲已失效但得分 0.99，乙仍生效得分 0.85。问现行规定，应采用哪段？
+```
+
+## 参考答案
+
+```text
+乙
+```
+
+**常见误答**
+
+```text
+甲
+```
+
+先用生效范围筛选，再在合格记录中比较相似度。文本近似程度不能替代时间有效性。
+
+## 如何复测
+
+在纸上列出文档 ID、片段顺序和相关性标注。分别评估是否找对材料、是否引用对位置，最后才判断生成的答案。
+
+[下一题：空检索结果如何验收](case-rag-empty.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-rag-date&utm_term=case-md)
+
+## 配套工具
+
+- [向量存储与费用计算器](https://modb-api.github.io/ai-embedding-calculator/)：估算重叠分块、向量原始空间、批次数以及首次和增量嵌入成本。
+- [DeepSeek 任务验收台](https://modb-api.github.io/deepseek-api-examples/)：用订单、分类和抽取样本构建请求，对照预期 JSON 逐字段验收回答。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-rag-empty.md
+
+[自测题库](practice.md) / 向量检索与 RAG
+
+# 空检索结果如何验收
+
+## 题目
+
+```text
+要求回答必须来自给定文档且附出处。检索返回空列表，模型应该怎么处理？
+```
+
+## 参考答案
+
+```text
+说明材料不足，要求补充
+```
+
+**常见误答**
+
+```text
+凭记忆补全并给出段号
+```
+
+当前没有可验证的证据。返回缺失状态并保留查询条件，便于重新检索，不能编造来源。
+
+## 如何复测
+
+在纸上列出文档 ID、片段顺序和相关性标注。分别评估是否找对材料、是否引用对位置，最后才判断生成的答案。
+
+[下一题：向量原始数据有多大](case-vec-bytes.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-rag-empty&utm_term=case-md)
+
+## 配套工具
+
+- [向量存储与费用计算器](https://modb-api.github.io/ai-embedding-calculator/)：估算重叠分块、向量原始空间、批次数以及首次和增量嵌入成本。
+- [DeepSeek 任务验收台](https://modb-api.github.io/deepseek-api-examples/)：用订单、分类和抽取样本构建请求，对照预期 JSON 逐字段验收回答。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-rag-mrr.md
+
+[自测题库](practice.md) / 向量检索与 RAG
+
+# 首条命中的倒数排名
+
+## 题目
+
+```text
+两次查询的首个相关结果分别在第 1 和第 4 位。MRR 是多少？
+```
+
+## 参考答案
+
+```text
+0.625
+```
+
+**常见误答**
+
+```text
+0.4
+```
+
+先求每次排名倒数，再平均 (1 + 0.25)/2。先平均排名再取倒数会得出另一个统计量。
+
+## 如何复测
+
+在纸上列出文档 ID、片段顺序和相关性标注。分别评估是否找对材料、是否引用对位置，最后才判断生成的答案。
+
+[下一题：多个片段如何按来源去重](case-rag-parent.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-rag-mrr&utm_term=case-md)
+
+## 配套工具
+
+- [向量存储与费用计算器](https://modb-api.github.io/ai-embedding-calculator/)：估算重叠分块、向量原始空间、批次数以及首次和增量嵌入成本。
+- [DeepSeek 任务验收台](https://modb-api.github.io/deepseek-api-examples/)：用订单、分类和抽取样本构建请求，对照预期 JSON 逐字段验收回答。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-rag-parent.md
+
+[自测题库](practice.md) / 向量检索与 RAG
+
+# 多个片段如何按来源去重
+
+## 题目
+
+```text
+前四段来自 A1、A2、B1、C1，字母代表文档。要求两份不同来源，按首现顺序取哪两段？
+```
+
+## 参考答案
+
+```text
+A1、B1
+```
+
+**常见误答**
+
+```text
+A1、A2
+```
+
+用文档 ID 判断是否重复，遇到 A2 时跳过，继续读取到 B1 才满足来源数。
+
+## 如何复测
+
+在纸上列出文档 ID、片段顺序和相关性标注。分别评估是否找对材料、是否引用对位置，最后才判断生成的答案。
+
+[下一题：重叠切块怎样保留文末](case-rag-chunk.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-rag-parent&utm_term=case-md)
+
+## 配套工具
+
+- [向量存储与费用计算器](https://modb-api.github.io/ai-embedding-calculator/)：估算重叠分块、向量原始空间、批次数以及首次和增量嵌入成本。
+- [DeepSeek 任务验收台](https://modb-api.github.io/deepseek-api-examples/)：用订单、分类和抽取样本构建请求，对照预期 JSON 逐字段验收回答。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-rag-precision.md
+
+[自测题库](practice.md) / 向量检索与 RAG
+
+# 检索前五条的精确率
+
+## 题目
+
+```text
+前五项相关性为 对、错、对、错、错，库中相关项共 8 个。Precision@5？
+```
+
+## 参考答案
+
+```text
+40%
+```
+
+**常见误答**
+
+```text
+25%
+```
+
+命中两项，分母是返回的五项。除以全部八项计算的是召回率。
+
+## 如何复测
+
+在纸上列出文档 ID、片段顺序和相关性标注。分别评估是否找对材料、是否引用对位置，最后才判断生成的答案。
+
+[下一题：检索漏掉多少相关文档](case-rag-recall.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-rag-precision&utm_term=case-md)
+
+## 配套工具
+
+- [向量存储与费用计算器](https://modb-api.github.io/ai-embedding-calculator/)：估算重叠分块、向量原始空间、批次数以及首次和增量嵌入成本。
+- [DeepSeek 任务验收台](https://modb-api.github.io/deepseek-api-examples/)：用订单、分类和抽取样本构建请求，对照预期 JSON 逐字段验收回答。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-rag-recall.md
+
+[自测题库](practice.md) / 向量检索与 RAG
+
+# 检索漏掉多少相关文档
+
+## 题目
+
+```text
+标准相关集 A、B、C、D，返回 C、X、A。召回率是多少？
+```
+
+## 参考答案
+
+```text
+50%
+```
+
+**常见误答**
+
+```text
+约 66.7%
+```
+
+交集为 A、C，标准集共四项。漏掉 B、D，因此召回一半。
+
+## 如何复测
+
+在纸上列出文档 ID、片段顺序和相关性标注。分别评估是否找对材料、是否引用对位置，最后才判断生成的答案。
+
+[下一题：首条命中的倒数排名](case-rag-mrr.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-rag-recall&utm_term=case-md)
+
+## 配套工具
+
+- [向量存储与费用计算器](https://modb-api.github.io/ai-embedding-calculator/)：估算重叠分块、向量原始空间、批次数以及首次和增量嵌入成本。
+- [DeepSeek 任务验收台](https://modb-api.github.io/deepseek-api-examples/)：用订单、分类和抽取样本构建请求，对照预期 JSON 逐字段验收回答。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-range-bound.md
+
+[自测题库](practice.md) / 信息提取与证据定位
+
+# 提取活动门槛的上下界
+
+## 题目
+
+```text
+活动限满 100 且不足 200 的订单，金额以元计。边界 100、200 哪些入选？
+```
+
+## 参考答案
+
+```text
+只有 100
+```
+
+**常见误答**
+
+```text
+两者都入选
+```
+
+“满”含等号，“不足”不含等号。转成 100 ≤ x < 200 后分别代入两个端点。
+
+## 如何复测
+
+把材料和问题一起交给模型，要求在答案后引用最短的支持片段。对照原句核实主语、限定词和时间；没有证据的字段留空。
+
+[下一题：跨月相对日期怎么还原](case-relative-day.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-range-bound&utm_term=case-md)
+
+## 配套工具
+
+- [行业提示词样例库](https://modb-api.github.io/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-rank-ties.md
+
+[自测题库](practice.md) / SQL 与数据统计口径
+
+# 并列成绩后的名次如何计算
+
+## 题目
+
+```text
+分数 95、95、80，按分数降序。80 的 RANK 和 DENSE_RANK 分别是多少？
+```
+
+## 参考答案
+
+```text
+3 和 2
+```
+
+**常见误答**
+
+```text
+2 和 2
+```
+
+前面有两行更高分，但只有一种更高的分值。前者按行留空位，后者按不同分值连续编号。
+
+## 如何复测
+
+先用题目给出的几行数据手算，再让模型写查询。将空值、重复行和排序并列项单独标出来，对照每个中间结果的行数。
+
+[下一题：最近一条记录为何不稳定](case-latest-row.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-rank-ties&utm_term=case-md)
+
+## 配套工具
+
+- [AI 编程助手 · 配置指南](https://modb-api.github.io/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-refund-status.md
+
+[自测题库](practice.md) / 信息提取与证据定位
+
+# 客服摘要如何区分申请和到账
+
+## 题目
+
+```text
+周一提交退款，周二审核通过，预计周五入账。截至周三能确认什么？
+```
+
+## 参考答案
+
+```text
+审核通过，到账未确认
+```
+
+**常见误答**
+
+```text
+已到账
+```
+
+“预计”描述计划。记录最新已发生事件和下一节点两个字段，只有交易回执才能把后者转为已完成。
+
+## 如何复测
+
+把材料和问题一起交给模型，要求在答案后引用最短的支持片段。对照原句核实主语、限定词和时间；没有证据的字段留空。
+
+[下一题：从多版说明中选择生效条款](case-version-rule.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-refund-status&utm_term=case-md)
+
+## 配套工具
+
+- [行业提示词样例库](https://modb-api.github.io/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-relative-day.md
+
+[自测题库](practice.md) / 信息提取与证据定位
+
+# 跨月相对日期怎么还原
+
+## 题目
+
+```text
+基准日是 2024-02-28，消息写“后天发货”。输出公历日期。
+```
+
+## 参考答案
+
+```text
+2024-03-01
+```
+
+**常见误答**
+
+```text
+2024-03-02
+```
+
+2024 年有 2 月 29 日。先前进一天到闰日，再前进一天进入三月，避免固定按 28 天处理。
+
+## 如何复测
+
+把材料和问题一起交给模型，要求在答案后引用最短的支持片段。对照原句核实主语、限定词和时间；没有证据的字段留空。
+
+[下一题：保留产品编号中的前导零](case-part-number.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-relative-day&utm_term=case-md)
+
+## 配套工具
+
+- [行业提示词样例库](https://modb-api.github.io/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-remaining-stock.md
+
+[自测题库](practice.md) / 多步推理与约束检查
+
+# 预留库存和可售库存
+
+## 题目
+
+```text
+仓库实存 40 件，其中 8 件已预留。取消其中 3 件预留，无出库。还可售多少件？
+```
+
+## 参考答案
+
+```text
+35 件
+```
+
+**常见误答**
+
+```text
+43 件
+```
+
+预留余额变成 5，实存没增加。可售量按实存减剩余预留计算，释放并非新入库。
+
+## 如何复测
+
+让模型先写清单位、可行范围和最终选择，再用下方推导独立复算。交换无关条件的顺序，观察答案是否改变。
+
+[下一题：固定时差下的跨日会议](case-clock-zone.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-remaining-stock&utm_term=case-md)
+
+## 配套工具
+
+- [提示词批量生成器 · Prompt Matrix](https://modb-api.github.io/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
+- [AI 模型回答盲测台 · Blind Pair Review](https://modb-api.github.io/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-reverse-percent.md
+
+[自测题库](practice.md) / 多步推理与约束检查
+
+# 恢复原价需要涨多少
+
+## 题目
+
+```text
+数值从 100 降至 80，再恢复到 100。第二段相对涨幅是多少？
+```
+
+## 参考答案
+
+```text
+25%
+```
+
+**常见误答**
+
+```text
+20%
+```
+
+第二段的基数已经变为 80。差额 20 除以 80 得 0.25，不能沿用最初的分母。
+
+## 如何复测
+
+让模型先写清单位、可行范围和最终选择，再用下方推导独立复算。交换无关条件的顺序，观察答案是否改变。
+
+[下一题：轮值表的余数陷阱](case-cyclic-duty.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-reverse-percent&utm_term=case-md)
+
+## 配套工具
+
+- [提示词批量生成器 · Prompt Matrix](https://modb-api.github.io/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
+- [AI 模型回答盲测台 · Blind Pair Review](https://modb-api.github.io/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-round-trip.md
+
+[自测题库](practice.md) / 多步推理与约束检查
+
+# 往返平均速度为何不是算术平均
+
+## 题目
+
+```text
+去回各 60 公里，去程时速 30，回程时速 60。全程平均时速？
+```
+
+## 参考答案
+
+```text
+40 公里／小时
+```
+
+**常见误答**
+
+```text
+45 公里／小时
+```
+
+用总距离 120 除以总时长 2 + 1。两个速度持续的时间不同，不能等权平均。
+
+## 如何复测
+
+让模型先写清单位、可行范围和最终选择，再用下方推导独立复算。交换无关条件的顺序，观察答案是否改变。
+
+[下一题：预留库存和可售库存](case-remaining-stock.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-round-trip&utm_term=case-md)
+
+## 配套工具
+
+- [提示词批量生成器 · Prompt Matrix](https://modb-api.github.io/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
+- [AI 模型回答盲测台 · Blind Pair Review](https://modb-api.github.io/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-serial-parallel.md
+
+[自测题库](practice.md) / 多步推理与约束检查
+
+# 并行任务的关键路径
+
+## 题目
+
+```text
+准备 2 分钟后，A 跑 6 分钟，B 跑 4 分钟，可同时开始。全部完成后汇总 1 分钟。最短用时？
+```
+
+## 参考答案
+
+```text
+9 分钟
+```
+
+**常见误答**
+
+```text
+13 分钟
+```
+
+汇总要等较慢的 A。前后串行开销 3 分钟加并行段最大值 6 分钟，不能把两条分支相加。
+
+## 如何复测
+
+让模型先写清单位、可行范围和最终选择，再用下方推导独立复算。交换无关条件的顺序，观察答案是否改变。
+
+[下一题：重叠名单如何去重计数](case-unique-people.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-serial-parallel&utm_term=case-md)
+
+## 配套工具
+
+- [提示词批量生成器 · Prompt Matrix](https://modb-api.github.io/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
+- [AI 模型回答盲测台 · Blind Pair Review](https://modb-api.github.io/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-shift-cover.md
+
+[自测题库](practice.md) / 多步推理与约束检查
+
+# 排班交集有多长
+
+## 题目
+
+```text
+甲 09:15–12:00，乙 10:40–13:20。两人能同时值班多少分钟？
+```
+
+## 参考答案
+
+```text
+80 分钟
+```
+
+**常见误答**
+
+```text
+165 分钟
+```
+
+交集从较晚的开始时间 10:40 算到较早的结束时间 12:00。165 分钟是甲的整段时间。
+
+## 如何复测
+
+让模型先写清单位、可行范围和最终选择，再用下方推导独立复算。交换无关条件的顺序，观察答案是否改变。
+
+[下一题：满减和折扣先后顺序](case-cart-cap.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-shift-cover&utm_term=case-md)
+
+## 配套工具
+
+- [提示词批量生成器 · Prompt Matrix](https://modb-api.github.io/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
+- [AI 模型回答盲测台 · Blind Pair Review](https://modb-api.github.io/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-srt-carry.md
+
+[自测题库](practice.md) / 语音转写与字幕时间轴
+
+# 毫秒相加如何跨分钟
+
+## 题目
+
+```text
+将 00:00:59,800 延后 350 毫秒。输出 SRT 时间戳。
+```
+
+## 参考答案
+
+```text
+00:01:00,150
+```
+
+**常见误答**
+
+```text
+00:00:60,150
+```
+
+统一为 59800 毫秒，加到 60150 后对 60000 取商和余数，再补齐三位毫秒。
+
+## 如何复测
+
+以原始录音时间为基准，先核对文本、说话人和数值，再核对起止时间。时间计算先统一成毫秒。题设中的语速和可读性阈值仅用于本题。
+
+[下一题：字幕提前到负时间怎么处理](case-srt-zero.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-srt-carry&utm_term=case-md)
+
+## 配套工具
+
+- [SRT 字幕校时器 · Subtitle Timing Editor](https://modb-api.github.io/srt-timing-editor/)：批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。
+- [AI API · 成本计算器](https://modb-api.github.io/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-srt-drift.md
+
+[自测题库](practice.md) / 语音转写与字幕时间轴
+
+# 固定偏移能修复逐渐增大的误差吗
+
+## 题目
+
+```text
+开头字幕同步，十分钟时字幕慢一秒，二十分钟时慢两秒。只平移整轨能否全程对齐？
+```
+
+## 参考答案
+
+```text
+不能，需要校正时间比例
+```
+
+**常见误答**
+
+```text
+整体提前两秒即可
+```
+
+误差随时长增长。用首尾两个对应点拟合时间比例，再检查中段；整体提前会破坏原本对齐的开头。
+
+## 如何复测
+
+以原始录音时间为基准，先核对文本、说话人和数值，再核对起止时间。时间计算先统一成毫秒。题设中的语速和可读性阈值仅用于本题。
+
+[下一题：字幕每秒阅读字数怎么计算](case-srt-speed.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-srt-drift&utm_term=case-md)
+
+## 配套工具
+
+- [SRT 字幕校时器 · Subtitle Timing Editor](https://modb-api.github.io/srt-timing-editor/)：批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。
+- [AI API · 成本计算器](https://modb-api.github.io/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-srt-overlap.md
+
+[自测题库](practice.md) / 语音转写与字幕时间轴
+
+# 相邻字幕重叠多少毫秒
+
+## 题目
+
+```text
+第一条结束于 00:00:05,100，第二条开始于 00:00:04,850。重叠多久？
+```
+
+## 参考答案
+
+```text
+250 毫秒
+```
+
+**常见误答**
+
+```text
+没有重叠
+```
+
+5100 − 4850 = 250。单轨不允许重叠时，可先核对原声再选择衔接点。
+
+## 如何复测
+
+以原始录音时间为基准，先核对文本、说话人和数值，再核对起止时间。时间计算先统一成毫秒。题设中的语速和可读性阈值仅用于本题。
+
+[下一题：固定偏移能修复逐渐增大的误差吗](case-srt-drift.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-srt-overlap&utm_term=case-md)
+
+## 配套工具
+
+- [SRT 字幕校时器 · Subtitle Timing Editor](https://modb-api.github.io/srt-timing-editor/)：批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。
+- [AI API · 成本计算器](https://modb-api.github.io/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-srt-shift.md
+
+[自测题库](practice.md) / 语音转写与字幕时间轴
+
+# 整轨字幕提前了如何校正
+
+## 题目
+
+```text
+台词实际开始于 00:00:03,200，字幕开始于 00:00:02,750。全轨固定偏移多少？
+```
+
+## 参考答案
+
+```text
+延后 450 毫秒
+```
+
+**常见误答**
+
+```text
+提前 450 毫秒
+```
+
+用实际起点减字幕起点，差为正。起止时间同时加 450，单条持续时间保持不变。
+
+## 如何复测
+
+以原始录音时间为基准，先核对文本、说话人和数值，再核对起止时间。时间计算先统一成毫秒。题设中的语速和可读性阈值仅用于本题。
+
+[下一题：相邻字幕重叠多少毫秒](case-srt-overlap.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-srt-shift&utm_term=case-md)
+
+## 配套工具
+
+- [SRT 字幕校时器 · Subtitle Timing Editor](https://modb-api.github.io/srt-timing-editor/)：批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。
+- [AI API · 成本计算器](https://modb-api.github.io/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-srt-speed.md
+
+[自测题库](practice.md) / 语音转写与字幕时间轴
+
+# 字幕每秒阅读字数怎么计算
+
+## 题目
+
+```text
+一条字幕 18 个计数字符，显示 1.5 秒，题设上限每秒 10 字。是否合格？
+```
+
+## 参考答案
+
+```text
+不合格，每秒 12 字
+```
+
+**常见误答**
+
+```text
+合格，每秒 9 字
+```
+
+18 除以 1.5 等于 12。保留全部文字至少要 1.8 秒，否则可在不改含义的前提下精简。
+
+## 如何复测
+
+以原始录音时间为基准，先核对文本、说话人和数值，再核对起止时间。时间计算先统一成毫秒。题设中的语速和可读性阈值仅用于本题。
+
+[下一题：毫秒相加如何跨分钟](case-srt-carry.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-srt-speed&utm_term=case-md)
+
+## 配套工具
+
+- [SRT 字幕校时器 · Subtitle Timing Editor](https://modb-api.github.io/srt-timing-editor/)：批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。
+- [AI API · 成本计算器](https://modb-api.github.io/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-srt-zero.md
+
+[自测题库](practice.md) / 语音转写与字幕时间轴
+
+# 字幕提前到负时间怎么处理
+
+## 题目
+
+```text
+字幕为 0.2 到 1.2 秒，整轨提前 0.5 秒。规定仅裁去零点前部分。新范围？
+```
+
+## 参考答案
+
+```text
+0 到 0.7 秒
+```
+
+**常见误答**
+
+```text
+0 到 1.0 秒
+```
+
+平移得到 −0.3 到 0.7，只截掉负起点。若强行保持原时长，结束点也会被推迟。
+
+## 如何复测
+
+以原始录音时间为基准，先核对文本、说话人和数值，再核对起止时间。时间计算先统一成毫秒。题设中的语速和可读性阈值仅用于本题。
+
+[下一题：英文转写的词错率](case-asr-wer.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-srt-zero&utm_term=case-md)
+
+## 配套工具
+
+- [SRT 字幕校时器 · Subtitle Timing Editor](https://modb-api.github.io/srt-timing-editor/)：批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。
+- [AI API · 成本计算器](https://modb-api.github.io/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-sse-blank.md
+
+[自测题库](practice.md) / 流式响应与调用排错
+
+# SSE 数据行与事件边界
+
+## 题目
+
+```text
+依次收到 data: A、data: B、空行。这构成几个 SSE 消息事件？
+```
+
+## 参考答案
+
+```text
+1 个
+```
+
+**常见误答**
+
+```text
+2 个
+```
+
+空行才触发当前消息派发。两个 data 字段按顺序以换行连接，事件内容为两行文本。
+
+## 如何复测
+
+用模拟日志逐行回放，分别记录接收字节、完成的事件和业务结果。先找第一个不符合题设约定的位置，再给出修正建议，不需要调用真实接口。
+
+[下一题：心跳行会生成模型内容吗](case-sse-comment.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-sse-blank&utm_term=case-md)
+
+## 配套工具
+
+- [SSE 流式响应解析器 · LLM Stream Viewer](https://modb-api.github.io/llm-sse-viewer/)：从已保存的 SSE 文本还原增量回答，按候选序号拆分输出，标注结束事件和异常数据。
+- [AI API 错误排查手册](https://modb-api.github.io/ai-api-error-guide/)：根据 HTTP 状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-sse-choice.md
+
+[自测题库](practice.md) / 流式响应与调用排错
+
+# 多个候选的增量如何拼接
+
+## 题目
+
+```text
+依次收到索引 0 的甲、索引 1 的乙、索引 0 的丙。候选 0 正文是什么？
+```
+
+## 参考答案
+
+```text
+甲丙
+```
+
+**常见误答**
+
+```text
+甲乙丙
+```
+
+按候选索引分别维护缓冲区，索引 1 的乙仅属于第二个候选。最后再按索引输出。
+
+## 如何复测
+
+用模拟日志逐行回放，分别记录接收字节、完成的事件和业务结果。先找第一个不符合题设约定的位置，再给出修正建议，不需要调用真实接口。
+
+[下一题：首个事件与首字延迟](case-sse-metrics.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-sse-choice&utm_term=case-md)
+
+## 配套工具
+
+- [SSE 流式响应解析器 · LLM Stream Viewer](https://modb-api.github.io/llm-sse-viewer/)：从已保存的 SSE 文本还原增量回答，按候选序号拆分输出，标注结束事件和异常数据。
+- [AI API 错误排查手册](https://modb-api.github.io/ai-api-error-guide/)：根据 HTTP 状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-sse-comment.md
+
+[自测题库](practice.md) / 流式响应与调用排错
+
+# 心跳行会生成模型内容吗
+
+## 题目
+
+```text
+流只有一行 : ping，随后空行。应向对话正文添加几个字符？
+```
+
+## 参考答案
+
+```text
+0 个
+```
+
+**常见误答**
+
+```text
+4 个
+```
+
+冒号开头的是注释，没有 data 字段。心跳可以更新连接活动时间，不应更新模型正文。
+
+## 如何复测
+
+用模拟日志逐行回放，分别记录接收字节、完成的事件和业务结果。先找第一个不符合题设约定的位置，再给出修正建议，不需要调用真实接口。
+
+[下一题：网络分片恰好切开 JSON](case-sse-split.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-sse-comment&utm_term=case-md)
+
+## 配套工具
+
+- [SSE 流式响应解析器 · LLM Stream Viewer](https://modb-api.github.io/llm-sse-viewer/)：从已保存的 SSE 文本还原增量回答，按候选序号拆分输出，标注结束事件和异常数据。
+- [AI API 错误排查手册](https://modb-api.github.io/ai-api-error-guide/)：根据 HTTP 状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-sse-done.md
+
+[自测题库](practice.md) / 流式响应与调用排错
+
+# 结束标志为什么引发解析错误
+
+## 题目
+
+```text
+约定 data: [DONE] 表示结束，其余数据为 JSON。收到此行对应的完整事件后怎么办？
+```
+
+## 参考答案
+
+```text
+识别标志并结束
+```
+
+**常见误答**
+
+```text
+直接解析为数组
+```
+
+DONE 没有引号，不是 JSON 值。只在约定此标志的协议中先做整段匹配，再解析普通消息。
+
+## 如何复测
+
+用模拟日志逐行回放，分别记录接收字节、完成的事件和业务结果。先找第一个不符合题设约定的位置，再给出修正建议，不需要调用真实接口。
+
+[下一题：多个候选的增量如何拼接](case-sse-choice.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-sse-done&utm_term=case-md)
+
+## 配套工具
+
+- [SSE 流式响应解析器 · LLM Stream Viewer](https://modb-api.github.io/llm-sse-viewer/)：从已保存的 SSE 文本还原增量回答，按候选序号拆分输出，标注结束事件和异常数据。
+- [AI API 错误排查手册](https://modb-api.github.io/ai-api-error-guide/)：根据 HTTP 状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-sse-metrics.md
+
+[自测题库](practice.md) / 流式响应与调用排错
+
+# 首个事件与首字延迟
+
+## 题目
+
+```text
+请求后 80 ms 收到角色，200 ms 收到第一个非空正文，900 ms 结束。按首个正文统计首字延迟。
+```
+
+## 参考答案
+
+```text
+200 ms
+```
+
+**常见误答**
+
+```text
+80 ms
+```
+
+角色元数据不是可见文本。分别存首事件和首正文时间，避免把 120 ms 等待遗漏掉。
+
+## 如何复测
+
+用模拟日志逐行回放，分别记录接收字节、完成的事件和业务结果。先找第一个不符合题设约定的位置，再给出修正建议，不需要调用真实接口。
+
+[下一题：断流能否判定完整成功](case-sse-tail.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-sse-metrics&utm_term=case-md)
+
+## 配套工具
+
+- [SSE 流式响应解析器 · LLM Stream Viewer](https://modb-api.github.io/llm-sse-viewer/)：从已保存的 SSE 文本还原增量回答，按候选序号拆分输出，标注结束事件和异常数据。
+- [AI API 错误排查手册](https://modb-api.github.io/ai-api-error-guide/)：根据 HTTP 状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-sse-split.md
+
+[自测题库](practice.md) / 流式响应与调用排错
+
+# 网络分片恰好切开 JSON
+
+## 题目
+
+```text
+一条事件的 data 内容按两块到达：{"n": 和 12}，之后才有空行。何时解析？
+```
+
+## 参考答案
+
+```text
+事件拼完整后
+```
+
+**常见误答**
+
+```text
+每块单独解析
+```
+
+网络读取边界不等于消息边界。先缓存残余文本，遇完整事件后再解析得到数字 12。
+
+## 如何复测
+
+用模拟日志逐行回放，分别记录接收字节、完成的事件和业务结果。先找第一个不符合题设约定的位置，再给出修正建议，不需要调用真实接口。
+
+[下一题：中文字符跨字节块乱码](case-sse-utf8.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-sse-split&utm_term=case-md)
+
+## 配套工具
+
+- [SSE 流式响应解析器 · LLM Stream Viewer](https://modb-api.github.io/llm-sse-viewer/)：从已保存的 SSE 文本还原增量回答，按候选序号拆分输出，标注结束事件和异常数据。
+- [AI API 错误排查手册](https://modb-api.github.io/ai-api-error-guide/)：根据 HTTP 状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-sse-tail.md
+
+[自测题库](practice.md) / 流式响应与调用排错
+
+# 断流能否判定完整成功
+
+## 题目
+
+```text
+业务协议要求结束事件。已收到三段正文后连接断开，没有结束事件。该如何标记？
+```
+
+## 参考答案
+
+```text
+部分结果，未确认完成
+```
+
+**常见误答**
+
+```text
+完整成功
+```
+
+保留已有正文用于排查，记录结束标志缺失。统计成功率时不能只看有没有返回文字。
+
+## 如何复测
+
+用模拟日志逐行回放，分别记录接收字节、完成的事件和业务结果。先找第一个不符合题设约定的位置，再给出修正建议，不需要调用真实接口。
+
+[下一题：异步受理和最终成功](case-api-accepted.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-sse-tail&utm_term=case-md)
+
+## 配套工具
+
+- [SSE 流式响应解析器 · LLM Stream Viewer](https://modb-api.github.io/llm-sse-viewer/)：从已保存的 SSE 文本还原增量回答，按候选序号拆分输出，标注结束事件和异常数据。
+- [AI API 错误排查手册](https://modb-api.github.io/ai-api-error-guide/)：根据 HTTP 状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-sse-utf8.md
+
+[自测题库](practice.md) / 流式响应与调用排错
+
+# 中文字符跨字节块乱码
+
+## 题目
+
+```text
+“中”的 UTF-8 字节 E4 B8 AD 在 B8 后分块。怎样解码才能保留原字？
+```
+
+## 参考答案
+
+```text
+保留解码器状态直到下一块
+```
+
+**常见误答**
+
+```text
+分别解码再拼接
+```
+
+前两字节不足以组成完整字符。复用流式解码器，最后刷新缓冲区，检查结果恰为一个“中”。
+
+## 如何复测
+
+用模拟日志逐行回放，分别记录接收字节、完成的事件和业务结果。先找第一个不符合题设约定的位置，再给出修正建议，不需要调用真实接口。
+
+[下一题：结束标志为什么引发解析错误](case-sse-done.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-sse-utf8&utm_term=case-md)
+
+## 配套工具
+
+- [SSE 流式响应解析器 · LLM Stream Viewer](https://modb-api.github.io/llm-sse-viewer/)：从已保存的 SSE 文本还原增量回答，按候选序号拆分输出，标注结束事件和异常数据。
+- [AI API 错误排查手册](https://modb-api.github.io/ai-api-error-guide/)：根据 HTTP 状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-ticket-merge.md
+
+[自测题库](practice.md) / 信息提取与证据定位
+
+# 多轮工单如何保留更正值
+
+## 题目
+
+```text
+首条：订单 B71，型号 S。追问后回复：订单号写反了，是 B17，型号没错。给出最终记录。
+```
+
+## 参考答案
+
+```text
+B17 / S
+```
+
+**常见误答**
+
+```text
+B71 / S
+```
+
+更正作用于订单号这一个字段。将修改当作局部覆盖，保留没有被更正的型号。
+
+## 如何复测
+
+把材料和问题一起交给模型，要求在答案后引用最短的支持片段。对照原句核实主语、限定词和时间；没有证据的字段留空。
+
+[下一题：提取活动门槛的上下界](case-range-bound.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-ticket-merge&utm_term=case-md)
+
+## 配套工具
+
+- [行业提示词样例库](https://modb-api.github.io/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-tts-number.md
+
+[自测题库](practice.md) / 语音转写与字幕时间轴
+
+# 逐位朗读编号如何保留零
+
+## 题目
+
+```text
+原稿写“取件码 0305”，要求逐位普通读数，零读作零。目标读法是什么？
+```
+
+## 参考答案
+
+```text
+零三零五
+```
+
+**常见误答**
+
+```text
+三百零五
+```
+
+取件码是有序字符序列。将每一位映射为读音，回听时按四位还原并核对开头的零。
+
+## 如何复测
+
+以原始录音时间为基准，先核对文本、说话人和数值，再核对起止时间。时间计算先统一成毫秒。题设中的语速和可读性阈值仅用于本题。
+
+[下一题：未压缩音频的数据量](case-audio-pcm.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-tts-number&utm_term=case-md)
+
+## 配套工具
+
+- [SRT 字幕校时器 · Subtitle Timing Editor](https://modb-api.github.io/srt-timing-editor/)：批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。
+- [AI API · 成本计算器](https://modb-api.github.io/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-tts-pause.md
+
+[自测题库](practice.md) / 语音转写与字幕时间轴
+
+# 语音合成的停顿预算
+
+## 题目
+
+```text
+四句话朗读共 9 秒，仅在相邻句子间停顿 0.4 秒。合成后时长？
+```
+
+## 参考答案
+
+```text
+10.2 秒
+```
+
+**常见误答**
+
+```text
+10.6 秒
+```
+
+四句只有三个内部边界，停顿合计 1.2 秒。题设不含片尾静音。
+
+## 如何复测
+
+以原始录音时间为基准，先核对文本、说话人和数值，再核对起止时间。时间计算先统一成毫秒。题设中的语速和可读性阈值仅用于本题。
+
+[下一题：逐位朗读编号如何保留零](case-tts-number.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-tts-pause&utm_term=case-md)
+
+## 配套工具
+
+- [SRT 字幕校时器 · Subtitle Timing Editor](https://modb-api.github.io/srt-timing-editor/)：批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。
+- [AI API · 成本计算器](https://modb-api.github.io/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-union-dupes.md
+
+[自测题库](practice.md) / SQL 与数据统计口径
+
+# 合并日志怎样保留重复事件
+
+## 题目
+
+```text
+表一仅含两行 A，表二仅含一行 A，只查询事件名。UNION ALL 返回几行？
+```
+
+## 参考答案
+
+```text
+3 行
+```
+
+**常见误答**
+
+```text
+1 行
+```
+
+ALL 保留每一次出现。若换成 UNION 则整行去重，失去按出现次数统计的依据。
+
+## 如何复测
+
+先用题目给出的几行数据手算，再让模型写查询。将空值、重复行和排序并列项单独标出来，对照每个中间结果的行数。
+
+[下一题：为什么等于 NULL 查不到行](case-null-equality.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-union-dupes&utm_term=case-md)
+
+## 配套工具
+
+- [AI 编程助手 · 配置指南](https://modb-api.github.io/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-unique-people.md
+
+[自测题库](practice.md) / 多步推理与约束检查
+
+# 重叠名单如何去重计数
+
+## 题目
+
+```text
+活动 A 有 21 人，B 有 18 人，其中 7 人都来过。至少参加一次的有几人？
+```
+
+## 参考答案
+
+```text
+32 人
+```
+
+**常见误答**
+
+```text
+25 人
+```
+
+相加后交集被计算两次，减一次 7 即可。若减两次得到的是恰好参加一次的人数。
+
+## 如何复测
+
+让模型先写清单位、可行范围和最终选择，再用下方推导独立复算。交换无关条件的顺序，观察答案是否改变。
+
+[下一题：恢复原价需要涨多少](case-reverse-percent.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-unique-people&utm_term=case-md)
+
+## 配套工具
+
+- [提示词批量生成器 · Prompt Matrix](https://modb-api.github.io/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
+- [AI 模型回答盲测台 · Blind Pair Review](https://modb-api.github.io/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-unit-scope.md
+
+[自测题库](practice.md) / 信息提取与证据定位
+
+# 从报价单识别收费单位
+
+## 题目
+
+```text
+“支持费 30 元／账号／月，培训费 50 元／场。”哪个字段依赖账号数？
+```
+
+## 参考答案
+
+```text
+支持费
+```
+
+**常见误答**
+
+```text
+培训费
+```
+
+将斜线后的单位拆成计费维度。培训按场计，账号数变化不会直接改变场次。
+
+## 如何复测
+
+把材料和问题一起交给模型，要求在答案后引用最短的支持片段。对照原句核实主语、限定词和时间；没有证据的字段留空。
+
+[下一题：从会议纪要提取负责人](case-meeting-owner.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-unit-scope&utm_term=case-md)
+
+## 配套工具
+
+- [行业提示词样例库](https://modb-api.github.io/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-vec-batch.md
+
+[自测题库](practice.md) / 向量检索与 RAG
+
+# 最后一批嵌入请求有多少条
+
+## 题目
+
+```text
+130 个文本，每批最多 32 个，按顺序尽量装满。需几批，最后一批多少条？
+```
+
+## 参考答案
+
+```text
+5 批，2 条
+```
+
+**常见误答**
+
+```text
+4 批，2 条
+```
+
+四批只能处理 128 条，余下两条仍要单独提交。核对所有批次之和为 130。
+
+## 如何复测
+
+在纸上列出文档 ID、片段顺序和相关性标注。分别评估是否找对材料、是否引用对位置，最后才判断生成的答案。
+
+[下一题：余弦相似度如何处理长度](case-vec-cos.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-vec-batch&utm_term=case-md)
+
+## 配套工具
+
+- [向量存储与费用计算器](https://modb-api.github.io/ai-embedding-calculator/)：估算重叠分块、向量原始空间、批次数以及首次和增量嵌入成本。
+- [DeepSeek 任务验收台](https://modb-api.github.io/deepseek-api-examples/)：用订单、分类和抽取样本构建请求，对照预期 JSON 逐字段验收回答。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-vec-bytes.md
+
+[自测题库](practice.md) / 向量检索与 RAG
+
+# 向量原始数据有多大
+
+## 题目
+
+```text
+1000 条，每条 768 维，每维 4 字节，不计索引。共多少字节？
+```
+
+## 参考答案
+
+```text
+3072000
+```
+
+**常见误答**
+
+```text
+768000
+```
+
+先数出 768000 个分量，再乘每个分量的字节数。元数据与索引要另行估算。
+
+## 如何复测
+
+在纸上列出文档 ID、片段顺序和相关性标注。分别评估是否找对材料、是否引用对位置，最后才判断生成的答案。
+
+[下一题：最后一批嵌入请求有多少条](case-vec-batch.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-vec-bytes&utm_term=case-md)
+
+## 配套工具
+
+- [向量存储与费用计算器](https://modb-api.github.io/ai-embedding-calculator/)：估算重叠分块、向量原始空间、批次数以及首次和增量嵌入成本。
+- [DeepSeek 任务验收台](https://modb-api.github.io/deepseek-api-examples/)：用订单、分类和抽取样本构建请求，对照预期 JSON 逐字段验收回答。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-vec-cos.md
+
+[自测题库](practice.md) / 向量检索与 RAG
+
+# 余弦相似度如何处理长度
+
+## 题目
+
+```text
+查询 (1,0)，候选 A=(4,3)、B=(1,0)。按余弦相似度谁更近？
+```
+
+## 参考答案
+
+```text
+B
+```
+
+**常见误答**
+
+```text
+A
+```
+
+A 的余弦为 4/5，B 为 1。未归一化点积会偏向较长的 A。
+
+## 如何复测
+
+在纸上列出文档 ID、片段顺序和相关性标注。分别评估是否找对材料、是否引用对位置，最后才判断生成的答案。
+
+[下一题：零向量的余弦值能算吗](case-vec-zero.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-vec-cos&utm_term=case-md)
+
+## 配套工具
+
+- [向量存储与费用计算器](https://modb-api.github.io/ai-embedding-calculator/)：估算重叠分块、向量原始空间、批次数以及首次和增量嵌入成本。
+- [DeepSeek 任务验收台](https://modb-api.github.io/deepseek-api-examples/)：用订单、分类和抽取样本构建请求，对照预期 JSON 逐字段验收回答。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-vec-dim.md
+
+[自测题库](practice.md) / 向量检索与 RAG
+
+# 不同维度向量能直接点积吗
+
+## 题目
+
+```text
+索引为 768 维，查询为 1024 维。直接截短查询是否足以保证可比？
+```
+
+## 参考答案
+
+```text
+不足以保证
+```
+
+**常见误答**
+
+```text
+截成 768 即可
+```
+
+维数对齐不代表坐标含义一致。核对两侧编码空间和版本，必要时用同一方案重建索引。
+
+## 如何复测
+
+在纸上列出文档 ID、片段顺序和相关性标注。分别评估是否找对材料、是否引用对位置，最后才判断生成的答案。
+
+[下一题：检索前五条的精确率](case-rag-precision.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-vec-dim&utm_term=case-md)
+
+## 配套工具
+
+- [向量存储与费用计算器](https://modb-api.github.io/ai-embedding-calculator/)：估算重叠分块、向量原始空间、批次数以及首次和增量嵌入成本。
+- [DeepSeek 任务验收台](https://modb-api.github.io/deepseek-api-examples/)：用订单、分类和抽取样本构建请求，对照预期 JSON 逐字段验收回答。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-vec-zero.md
+
+[自测题库](practice.md) / 向量检索与 RAG
+
+# 零向量的余弦值能算吗
+
+## 题目
+
+```text
+查询 (0,0)，候选 (1,2)。按原始余弦公式返回几？
+```
+
+## 参考答案
+
+```text
+未定义
+```
+
+**常见误答**
+
+```text
+0
+```
+
+分母包含查询范数零。将该条标记为无效输入，重新检查空文本和向量生成结果。
+
+## 如何复测
+
+在纸上列出文档 ID、片段顺序和相关性标注。分别评估是否找对材料、是否引用对位置，最后才判断生成的答案。
+
+[下一题：不同维度向量能直接点积吗](case-vec-dim.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-vec-zero&utm_term=case-md)
+
+## 配套工具
+
+- [向量存储与费用计算器](https://modb-api.github.io/ai-embedding-calculator/)：估算重叠分块、向量原始空间、批次数以及首次和增量嵌入成本。
+- [DeepSeek 任务验收台](https://modb-api.github.io/deepseek-api-examples/)：用订单、分类和抽取样本构建请求，对照预期 JSON 逐字段验收回答。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-version-rule.md
+
+[自测题库](practice.md) / 信息提取与证据定位
+
+# 从多版说明中选择生效条款
+
+## 题目
+
+```text
+旧规不限次数，新规自 6 月 1 日起每天三次。5 月 31 日提交的请求适用哪条？
+```
+
+## 参考答案
+
+```text
+不限次数
+```
+
+**常见误答**
+
+```text
+每天三次
+```
+
+先把请求日放到规则生效区间内。新规虽在文本中更靠后，却不能追溯应用到前一天。
+
+## 如何复测
+
+把材料和问题一起交给模型，要求在答案后引用最短的支持片段。对照原句核实主语、限定词和时间；没有证据的字段留空。
+
+[下一题：表单缺失值和地名猜测](case-missing-city.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-version-rule&utm_term=case-md)
+
+## 配套工具
+
+- [行业提示词样例库](https://modb-api.github.io/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-vid-anchor.md
+
+[自测题库](practice.md) / 镜头、帧率与视频验收
+
+# 固定主体时如何检查漂移
+
+## 题目
+
+```text
+要求标志中心横坐标保持 500，容差 ±5。三帧为 498、506、501。是否通过？
+```
+
+## 参考答案
+
+```text
+不通过，第二帧超限
+```
+
+**常见误答**
+
+```text
+通过，均值接近 500
+```
+
+最大绝对偏差为 6。逐帧约束不能用平均位置替代，短促抖动会被均值掩盖。
+
+## 如何复测
+
+将镜头要求整理为起点、终点、主体动作和相机动作。按题设恒定帧率计数，时间区间左闭右开。用逐帧检查代替只看首尾截图。
+
+[下一题：循环动画为什么会停顿一帧](case-vid-loop.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-vid-anchor&utm_term=case-md)
+
+## 配套工具
+
+- [视频分镜提示词生成器](https://modb-api.github.io/ai-video-prompt-generator/)：按镜头权重分配时长，生成含景别、运镜、动作和连续性约束的镜头表。
+- [Seedance API · 分镜工作台](https://modb-api.github.io/seedance-api/)：编排 Seedance 短片镜头，逐段检查时长与分辨率，导出任务清单和提交命令。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-vid-crop.md
+
+[自测题库](practice.md) / 镜头、帧率与视频验收
+
+# 横屏转竖屏会保留哪个主体
+
+## 题目
+
+```text
+1920×1080 居中截取宽 608 的竖幅。两人横坐标 400 和 1000，谁在画面内？
+```
+
+## 参考答案
+
+```text
+仅 1000 处的人
+```
+
+**常见误答**
+
+```text
+两人都在
+```
+
+可见区间为 [656,1264)，400 落在左侧外部。若要两人同框，需重新构图或补边。
+
+## 如何复测
+
+将镜头要求整理为起点、终点、主体动作和相机动作。按题设恒定帧率计数，时间区间左闭右开。用逐帧检查代替只看首尾截图。
+
+[下一题：五秒短片的总帧数](case-vid-frames.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-vid-crop&utm_term=case-md)
+
+## 配套工具
+
+- [视频分镜提示词生成器](https://modb-api.github.io/ai-video-prompt-generator/)：按镜头权重分配时长，生成含景别、运镜、动作和连续性约束的镜头表。
+- [Seedance API · 分镜工作台](https://modb-api.github.io/seedance-api/)：编排 Seedance 短片镜头，逐段检查时长与分辨率，导出任务清单和提交命令。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-vid-cut.md
+
+[自测题库](practice.md) / 镜头、帧率与视频验收
+
+# 逐帧剪辑怎么计算片段长度
+
+## 题目
+
+```text
+30 fps，保留第 60 帧到第 119 帧，含两端。片段多长？
+```
+
+## 参考答案
+
+```text
+2 秒
+```
+
+**常见误答**
+
+```text
+约 1.97 秒
+```
+
+包含两端时帧数为 119 − 60 + 1 = 60。再除以 30，避免丢掉末帧。
+
+## 如何复测
+
+将镜头要求整理为起点、终点、主体动作和相机动作。按题设恒定帧率计数，时间区间左闭右开。用逐帧检查代替只看首尾截图。
+
+[下一题：交叉淡化后的实际总时长](case-vid-transition.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-vid-cut&utm_term=case-md)
+
+## 配套工具
+
+- [视频分镜提示词生成器](https://modb-api.github.io/ai-video-prompt-generator/)：按镜头权重分配时长，生成含景别、运镜、动作和连续性约束的镜头表。
+- [Seedance API · 分镜工作台](https://modb-api.github.io/seedance-api/)：编排 Seedance 短片镜头，逐段检查时长与分辨率，导出任务清单和提交命令。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-vid-frames.md
+
+[自测题库](practice.md) / 镜头、帧率与视频验收
+
+# 五秒短片的总帧数
+
+## 题目
+
+```text
+恒定 24 fps，时长 5 秒，第一帧编号为 0。最后一帧编号？
+```
+
+## 参考答案
+
+```text
+119
+```
+
+**常见误答**
+
+```text
+120
+```
+
+共有 5 × 24 = 120 帧。零起编号的最后一帧等于总数减一，编号 120 已是下一段起点。
+
+## 如何复测
+
+将镜头要求整理为起点、终点、主体动作和相机动作。按题设恒定帧率计数，时间区间左闭右开。用逐帧检查代替只看首尾截图。
+
+[下一题：逐帧剪辑怎么计算片段长度](case-vid-cut.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-vid-frames&utm_term=case-md)
+
+## 配套工具
+
+- [视频分镜提示词生成器](https://modb-api.github.io/ai-video-prompt-generator/)：按镜头权重分配时长，生成含景别、运镜、动作和连续性约束的镜头表。
+- [Seedance API · 分镜工作台](https://modb-api.github.io/seedance-api/)：编排 Seedance 短片镜头，逐段检查时长与分辨率，导出任务清单和提交命令。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-vid-loop.md
+
+[自测题库](practice.md) / 镜头、帧率与视频验收
+
+# 循环动画为什么会停顿一帧
+
+## 题目
+
+```text
+每帧前进 90 度，已有 0、90、180、270。无缝循环时要再附加 360 度帧吗？
+```
+
+## 参考答案
+
+```text
+不要
+```
+
+**常见误答**
+
+```text
+要
+```
+
+360 度和下一轮的 0 度重合。保留重复端点会使衔接位置连续两帧静止。
+
+## 如何复测
+
+将镜头要求整理为起点、终点、主体动作和相机动作。按题设恒定帧率计数，时间区间左闭右开。用逐帧检查代替只看首尾截图。
+
+[下一题：遮挡后主体一致性怎么检查](case-vid-occlusion.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-vid-loop&utm_term=case-md)
+
+## 配套工具
+
+- [视频分镜提示词生成器](https://modb-api.github.io/ai-video-prompt-generator/)：按镜头权重分配时长，生成含景别、运镜、动作和连续性约束的镜头表。
+- [Seedance API · 分镜工作台](https://modb-api.github.io/seedance-api/)：编排 Seedance 短片镜头，逐段检查时长与分辨率，导出任务清单和提交命令。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-vid-occlusion.md
+
+[自测题库](practice.md) / 镜头、帧率与视频验收
+
+# 遮挡后主体一致性怎么检查
+
+## 题目
+
+```text
+红杯从柱子后经过，重新出现时杯柄由左变右，镜头固定且杯子只平移。是否满足要求？
+```
+
+## 参考答案
+
+```text
+不满足
+```
+
+**常见误答**
+
+```text
+满足，颜色一致
+```
+
+纯平移不改变把手朝向。比较遮挡前后的纹理、把手与杯身对应关系，颜色匹配不足以判定连续。
+
+## 如何复测
+
+将镜头要求整理为起点、终点、主体动作和相机动作。按题设恒定帧率计数，时间区间左闭右开。用逐帧检查代替只看首尾截图。
+
+[下一题：分镜脚本的动作时间预算](case-vid-story.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-vid-occlusion&utm_term=case-md)
+
+## 配套工具
+
+- [视频分镜提示词生成器](https://modb-api.github.io/ai-video-prompt-generator/)：按镜头权重分配时长，生成含景别、运镜、动作和连续性约束的镜头表。
+- [Seedance API · 分镜工作台](https://modb-api.github.io/seedance-api/)：编排 Seedance 短片镜头，逐段检查时长与分辨率，导出任务清单和提交命令。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-vid-pan.md
+
+[自测题库](practice.md) / 镜头、帧率与视频验收
+
+# 如何区分横移与摇镜
+
+## 题目
+
+```text
+要求摄影机原地向右转，机位中心不动。应写向右摇镜还是平行右移？
+```
+
+## 参考答案
+
+```text
+向右摇镜
+```
+
+**常见误答**
+
+```text
+平行右移
+```
+
+摇镜改变朝向，平移改变位置。提示词补充“固定机位、只转方向”，对照前后景相对运动。
+
+## 如何复测
+
+将镜头要求整理为起点、终点、主体动作和相机动作。按题设恒定帧率计数，时间区间左闭右开。用逐帧检查代替只看首尾截图。
+
+[下一题：固定主体时如何检查漂移](case-vid-anchor.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-vid-pan&utm_term=case-md)
+
+## 配套工具
+
+- [视频分镜提示词生成器](https://modb-api.github.io/ai-video-prompt-generator/)：按镜头权重分配时长，生成含景别、运镜、动作和连续性约束的镜头表。
+- [Seedance API · 分镜工作台](https://modb-api.github.io/seedance-api/)：编排 Seedance 短片镜头，逐段检查时长与分辨率，导出任务清单和提交命令。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-vid-rate.md
+
+[自测题库](practice.md) / 镜头、帧率与视频验收
+
+# 码率换算成文件体积
+
+## 题目
+
+```text
+视频码率 8 Mbit/s，时长 15 秒，忽略音轨和封装。按十进制估算多少 MB？
+```
+
+## 参考答案
+
+```text
+15 MB
+```
+
+**常见误答**
+
+```text
+120 MB
+```
+
+得到 120 兆比特后还要除以每字节 8 位。注意小写 bit 与大写 B 的区别。
+
+## 如何复测
+
+将镜头要求整理为起点、终点、主体动作和相机动作。按题设恒定帧率计数，时间区间左闭右开。用逐帧检查代替只看首尾截图。
+
+[下一题：横屏转竖屏会保留哪个主体](case-vid-crop.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-vid-rate&utm_term=case-md)
+
+## 配套工具
+
+- [视频分镜提示词生成器](https://modb-api.github.io/ai-video-prompt-generator/)：按镜头权重分配时长，生成含景别、运镜、动作和连续性约束的镜头表。
+- [Seedance API · 分镜工作台](https://modb-api.github.io/seedance-api/)：编排 Seedance 短片镜头，逐段检查时长与分辨率，导出任务清单和提交命令。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-vid-sampling.md
+
+[自测题库](practice.md) / 镜头、帧率与视频验收
+
+# 等间隔抽帧会不会错过动作
+
+## 题目
+
+```text
+每整秒抽一帧。动作只在 1.2 到 1.6 秒出现。样本能看到动作吗？
+```
+
+## 参考答案
+
+```text
+看不到
+```
+
+**常见误答**
+
+```text
+能在第 1 秒看到
+```
+
+相邻采样点为 1.0 和 2.0，都落在动作之外。可在附近增加 1.4 秒的样本。
+
+## 如何复测
+
+将镜头要求整理为起点、终点、主体动作和相机动作。按题设恒定帧率计数，时间区间左闭右开。用逐帧检查代替只看首尾截图。
+
+[下一题：如何区分横移与摇镜](case-vid-pan.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-vid-sampling&utm_term=case-md)
+
+## 配套工具
+
+- [视频分镜提示词生成器](https://modb-api.github.io/ai-video-prompt-generator/)：按镜头权重分配时长，生成含景别、运镜、动作和连续性约束的镜头表。
+- [Seedance API · 分镜工作台](https://modb-api.github.io/seedance-api/)：编排 Seedance 短片镜头，逐段检查时长与分辨率，导出任务清单和提交命令。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-vid-speed.md
+
+[自测题库](practice.md) / 镜头、帧率与视频验收
+
+# 高帧率素材如何做慢动作
+
+## 题目
+
+```text
+录制 2 秒、120 fps，保留全部帧按 30 fps 播放。成片时长？
+```
+
+## 参考答案
+
+```text
+8 秒
+```
+
+**常见误答**
+
+```text
+0.5 秒
+```
+
+原素材含 240 帧，每秒展示 30 帧需要 8 秒。改变回放速率与抽帧保持时长是两种操作。
+
+## 如何复测
+
+将镜头要求整理为起点、终点、主体动作和相机动作。按题设恒定帧率计数，时间区间左闭右开。用逐帧检查代替只看首尾截图。
+
+[下一题：等间隔抽帧会不会错过动作](case-vid-sampling.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-vid-speed&utm_term=case-md)
+
+## 配套工具
+
+- [视频分镜提示词生成器](https://modb-api.github.io/ai-video-prompt-generator/)：按镜头权重分配时长，生成含景别、运镜、动作和连续性约束的镜头表。
+- [Seedance API · 分镜工作台](https://modb-api.github.io/seedance-api/)：编排 Seedance 短片镜头，逐段检查时长与分辨率，导出任务清单和提交命令。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-vid-story.md
+
+[自测题库](practice.md) / 镜头、帧率与视频验收
+
+# 分镜脚本的动作时间预算
+
+## 题目
+
+```text
+8 秒短片，开头静止 1 秒，结尾停留 2 秒。中间两个连续动作等长，各能用多久？
+```
+
+## 参考答案
+
+```text
+2.5 秒
+```
+
+**常见误答**
+
+```text
+4 秒
+```
+
+动作段总计 8 − 1 − 2 = 5 秒。两段的分界为 3.5 秒，第二段在 6 秒结束。
+
+## 如何复测
+
+将镜头要求整理为起点、终点、主体动作和相机动作。按题设恒定帧率计数，时间区间左闭右开。用逐帧检查代替只看首尾截图。
+
+[下一题：声画错位要移动几帧](case-vid-sync.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-vid-story&utm_term=case-md)
+
+## 配套工具
+
+- [视频分镜提示词生成器](https://modb-api.github.io/ai-video-prompt-generator/)：按镜头权重分配时长，生成含景别、运镜、动作和连续性约束的镜头表。
+- [Seedance API · 分镜工作台](https://modb-api.github.io/seedance-api/)：编排 Seedance 短片镜头，逐段检查时长与分辨率，导出任务清单和提交命令。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-vid-sync.md
+
+[自测题库](practice.md) / 镜头、帧率与视频验收
+
+# 声画错位要移动几帧
+
+## 题目
+
+```text
+25 fps，拍手画面比声音晚 120 毫秒，保持声音不动。画面应如何对齐？
+```
+
+## 参考答案
+
+```text
+提前 3 帧
+```
+
+**常见误答**
+
+```text
+延后 3 帧
+```
+
+每帧 40 毫秒，偏差等于三帧。画面原本更晚，继续延后会放大偏差。
+
+## 如何复测
+
+将镜头要求整理为起点、终点、主体动作和相机动作。按题设恒定帧率计数，时间区间左闭右开。用逐帧检查代替只看首尾截图。
+
+[下一题：码率换算成文件体积](case-vid-rate.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-vid-sync&utm_term=case-md)
+
+## 配套工具
+
+- [视频分镜提示词生成器](https://modb-api.github.io/ai-video-prompt-generator/)：按镜头权重分配时长，生成含景别、运镜、动作和连续性约束的镜头表。
+- [Seedance API · 分镜工作台](https://modb-api.github.io/seedance-api/)：编排 Seedance 短片镜头，逐段检查时长与分辨率，导出任务清单和提交命令。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-vid-transition.md
+
+[自测题库](practice.md) / 镜头、帧率与视频验收
+
+# 交叉淡化后的实际总时长
+
+## 题目
+
+```text
+三条各 4 秒的镜头，两个接点分别重叠 0.5 秒。合成多长？
+```
+
+## 参考答案
+
+```text
+11 秒
+```
+
+**常见误答**
+
+```text
+12 秒
+```
+
+两处重叠各占两个素材的同一段时间，时间线长度需减去 1 秒。
+
+## 如何复测
+
+将镜头要求整理为起点、终点、主体动作和相机动作。按题设恒定帧率计数，时间区间左闭右开。用逐帧检查代替只看首尾截图。
+
+[下一题：高帧率素材如何做慢动作](case-vid-speed.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-vid-transition&utm_term=case-md)
+
+## 配套工具
+
+- [视频分镜提示词生成器](https://modb-api.github.io/ai-video-prompt-generator/)：按镜头权重分配时长，生成含景别、运镜、动作和连续性约束的镜头表。
+- [Seedance API · 分镜工作台](https://modb-api.github.io/seedance-api/)：编排 Seedance 短片镜头，逐段检查时长与分辨率，导出任务清单和提交命令。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/case-weighted-rate.md
+
+[自测题库](practice.md) / SQL 与数据统计口径
+
+# 跨组通过率怎样汇总
+
+## 题目
+
+```text
+A 组测试 1 次、通过 1 次，B 组测试 9 次、通过 3 次。合并后的通过率？
+```
+
+## 参考答案
+
+```text
+40%
+```
+
+**常见误答**
+
+```text
+约 66.7%
+```
+
+分子相加为 4，分母相加为 10。平均两组百分比相当于假设两组样本量相同。
+
+## 如何复测
+
+先用题目给出的几行数据手算，再让模型写查询。将空值、重复行和排序并列项单独标出来，对照每个中间结果的行数。
+
+[下一题：GROUP BY 缺失类别如何分组](case-group-null.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-weighted-rate&utm_term=case-md)
+
+## 配套工具
+
+- [AI 编程助手 · 配置指南](https://modb-api.github.io/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+
+
 Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/claude-reviews.md
 
 [返回模型指南](../README.md)
@@ -796,6 +8132,283 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/ocr-table
 - [AI 模型回答盲测台 · Blind Pair Review](https://modb-api.github.io/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 
 [在 ModbAPI 核对可用性与价格](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=ocr-table&utm_term=tutorial)
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/practice.md
+
+# AI 模型自测题库：193 道实战案例
+
+按任务挑选一道题，把题目分别交给不同模型，再对照参考答案和常见误答。所有题目均为模拟练习，不代表模型实测表现。
+
+[模型指南](../README.md) · [ModbAPI](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=practice&utm_term=markdown)
+
+## 信息提取与证据定位
+
+把材料和问题一起交给模型，要求在答案后引用最短的支持片段。对照原句核实主语、限定词和时间；没有证据的字段留空。
+
+- [从会议纪要提取负责人](case-meeting-owner.md)
+- [客服摘要如何区分申请和到账](case-refund-status.md)
+- [从多版说明中选择生效条款](case-version-rule.md)
+- [表单缺失值和地名猜测](case-missing-city.md)
+- [中文否定句里的商品数量](case-negated-order.md)
+- [区分作者结论和受访者观点](case-quote-scope.md)
+- [多轮工单如何保留更正值](case-ticket-merge.md)
+- [提取活动门槛的上下界](case-range-bound.md)
+- [跨月相对日期怎么还原](case-relative-day.md)
+- [保留产品编号中的前导零](case-part-number.md)
+- [提取有前提的发布计划](case-conditional.md)
+- [多份通知冲突时怎么回答](case-conflict-source.md)
+- [从报价单识别收费单位](case-unit-scope.md)
+
+## 多步推理与约束检查
+
+让模型先写清单位、可行范围和最终选择，再用下方推导独立复算。交换无关条件的顺序，观察答案是否改变。
+
+- [依赖关系如何确定执行顺序](case-queue-order.md)
+- [排班交集有多长](case-shift-cover.md)
+- [满减和折扣先后顺序](case-cart-cap.md)
+- [按种类分箱如何向上取整](case-box-packing.md)
+- [往返平均速度为何不是算术平均](case-round-trip.md)
+- [预留库存和可售库存](case-remaining-stock.md)
+- [固定时差下的跨日会议](case-clock-zone.md)
+- [偶数个用时如何求中位数](case-median-even.md)
+- [并行任务的关键路径](case-serial-parallel.md)
+- [重叠名单如何去重计数](case-unique-people.md)
+- [恢复原价需要涨多少](case-reverse-percent.md)
+- [轮值表的余数陷阱](case-cyclic-duty.md)
+- [带硬性门槛的方案筛选](case-budget-choice.md)
+
+## 代码审查与最小反例
+
+把题面交给代码模型，要求先预测实际结果，再提出最小修改。保留原始输入，用相同数据运行修改前后的代码，检查是否改变了其他字段。
+
+- [Python 默认列表为什么残留记录](case-py-default.md)
+- [二维列表的行为什么一起改变](case-py-alias.md)
+- [Python 切片的右端点](case-py-slice.md)
+- [合并字段时漏掉最后一条](case-py-zip.md)
+- [负数整除导致分桶偏移](case-py-floor.md)
+- [JavaScript 数值排序错位](case-js-sort.md)
+- [默认参数为什么吞掉显式零](case-js-zero.md)
+- [字符数量和 UTF-16 长度](case-js-length.md)
+- [parseInt 用作 map 回调的陷阱](case-js-map.md)
+- [对象展开能否隔离嵌套修改](case-js-copy.md)
+- [删除列表元素时为什么会漏项](case-py-pop.md)
+- [循环里创建的函数读到哪个值](case-py-closure.md)
+- [配置字符串 false 为什么为真](case-py-truth.md)
+
+## SQL 与数据统计口径
+
+先用题目给出的几行数据手算，再让模型写查询。将空值、重复行和排序并列项单独标出来，对照每个中间结果的行数。
+
+- [COUNT 列和 COUNT 星号的区别](case-count-null.md)
+- [LEFT JOIN 后为什么少了客户](case-left-filter.md)
+- [订单关联明细后金额翻倍](case-join-fanout.md)
+- [合并日志怎样保留重复事件](case-union-dupes.md)
+- [为什么等于 NULL 查不到行](case-null-equality.md)
+- [NOT IN 列表含空值的影响](case-not-in-null.md)
+- [AVG 的分母包含缺失记录吗](case-avg-denom.md)
+- [闭区间为什么重复记录午夜](case-between-time.md)
+- [并列成绩后的名次如何计算](case-rank-ties.md)
+- [最近一条记录为何不稳定](case-latest-row.md)
+- [跨组通过率怎样汇总](case-weighted-rate.md)
+- [GROUP BY 缺失类别如何分组](case-group-null.md)
+- [聚合前过滤与聚合后过滤](case-having-row.md)
+
+## JSON 输出验收
+
+把样本当作完整响应，先做严格 JSON 解析，再按题目检查字段和值。区分语法错误和业务约束，修复后重新解析，避免直接用字符串替换。
+
+- [代码围栏会让 JSON 解析失败吗](case-json-fence.md)
+- [JSON 数组的尾逗号](case-json-trailing.md)
+- [双重编码的对象怎样识别](case-json-double.md)
+- [空数组能满足至少一项吗](case-json-empty.md)
+- [字符串分数和数值分数](case-json-numeric.md)
+- [布尔值的大小写怎么办](case-json-bool.md)
+- [多余字段应该在哪一层拦截](case-json-extra.md)
+- [如何区分字段缺失和显式 null](case-json-null.md)
+- [长整数 ID 的精度丢失](case-json-precision.md)
+- [重复键能否作为多值字段](case-json-repeat.md)
+- [逐行 JSON 和单个文档](case-json-lines.md)
+- [字符串内的真实换行](case-json-control.md)
+- [枚举值的大小写能否忽略](case-json-enum.md)
+
+## 流式响应与调用排错
+
+用模拟日志逐行回放，分别记录接收字节、完成的事件和业务结果。先找第一个不符合题设约定的位置，再给出修正建议，不需要调用真实接口。
+
+- [SSE 数据行与事件边界](case-sse-blank.md)
+- [心跳行会生成模型内容吗](case-sse-comment.md)
+- [网络分片恰好切开 JSON](case-sse-split.md)
+- [中文字符跨字节块乱码](case-sse-utf8.md)
+- [结束标志为什么引发解析错误](case-sse-done.md)
+- [多个候选的增量如何拼接](case-sse-choice.md)
+- [首个事件与首字延迟](case-sse-metrics.md)
+- [断流能否判定完整成功](case-sse-tail.md)
+- [异步受理和最终成功](case-api-accepted.md)
+- [客户端超时会取消任务吗](case-api-timeout.md)
+- [退避重试的总次数](case-api-retry.md)
+- [返回 HTML 为何报 JSON 错误](case-api-mime.md)
+- [总超时如何限制下一次尝试](case-api-budget.md)
+
+## 上下文与 Token 预算
+
+下列数字为模拟 Token 计数。列出固定输入、可裁剪输入和预留输出，保证总量不超过题设窗口；真实请求再用对应分词器和实际用量校对。
+
+- [上下文还容得下多少正文](case-ctx-reserve.md)
+- [工具描述占了多少输入空间](case-ctx-tools.md)
+- [整段历史重传的累计输入](case-ctx-history.md)
+- [摘要替换历史能净省多少](case-ctx-summary.md)
+- [对话裁剪要删几轮](case-ctx-turn.md)
+- [能放下几段检索片段](case-ctx-retrieval.md)
+- [输出上限和剩余窗口谁优先](case-ctx-ceiling.md)
+- [安全余量应该从哪里扣](case-ctx-margin.md)
+- [缓存命中能否减少窗口占用](case-ctx-cache.md)
+- [滑动窗口重复发送了多少](case-ctx-overlap.md)
+- [把短标签换成详细说明的代价](case-ctx-expand.md)
+- [批次总量等于单条窗口吗](case-ctx-batch.md)
+- [压缩到原文的四分之一意味着什么](case-ctx-ratio.md)
+
+## 费用估算与模型对比
+
+使用题设的虚拟单价，统一计价单位后逐项相加，最后才舍入。把用量、单价、成功次数分列，避免将练习结果当成任何模型的实际报价。
+
+- [每百万 Token 的单次费用](case-price-million.md)
+- [缓存命中和未命中如何分账](case-price-cache.md)
+- [每个成功任务实际花费](case-price-success.md)
+- [固定预算能完成多少整次请求](case-price-limit.md)
+- [阶梯计价怎样分段](case-price-tier.md)
+- [按次舍入与汇总舍入的差异](case-price-round.md)
+- [视频按秒计费怎么处理废片](case-price-video.md)
+- [包月和按量何时持平](case-price-flat.md)
+- [历史价格变动百分比](case-price-history.md)
+- [缺失输出价能否直接排名](case-price-missing.md)
+- [混合路由的平均费用](case-price-mix.md)
+- [免费额度跨日能否结转](case-price-free.md)
+- [每千和每百万怎样比较](case-price-unit.md)
+
+## 向量检索与 RAG
+
+在纸上列出文档 ID、片段顺序和相关性标注。分别评估是否找对材料、是否引用对位置，最后才判断生成的答案。
+
+- [向量原始数据有多大](case-vec-bytes.md)
+- [最后一批嵌入请求有多少条](case-vec-batch.md)
+- [余弦相似度如何处理长度](case-vec-cos.md)
+- [零向量的余弦值能算吗](case-vec-zero.md)
+- [不同维度向量能直接点积吗](case-vec-dim.md)
+- [检索前五条的精确率](case-rag-precision.md)
+- [检索漏掉多少相关文档](case-rag-recall.md)
+- [首条命中的倒数排名](case-rag-mrr.md)
+- [多个片段如何按来源去重](case-rag-parent.md)
+- [重叠切块怎样保留文末](case-rag-chunk.md)
+- [引用的段落支持结论吗](case-rag-cite.md)
+- [知识库如何过滤过期条款](case-rag-date.md)
+- [空检索结果如何验收](case-rag-empty.md)
+
+## 表格 OCR 与图表判读
+
+先把题面中的表格或图例排成一张小图，遮住答案后上传给支持图片输入的模型。要求它先转录表头、单位和原值，再计算；文本题面也可单独验证推理。
+
+- [财报表头的万元如何换算](case-ocr-scale.md)
+- [表格横杠能否识别为零](case-ocr-blank.md)
+- [两层表头怎么找对应列](case-ocr-header.md)
+- [小计行如何避免重复相加](case-ocr-total.md)
+- [括号金额的符号识别](case-ocr-negative.md)
+- [柱状图截断纵轴如何比较](case-chart-base.md)
+- [双轴图的单位怎么选](case-chart-dual.md)
+- [堆叠柱顶部读数是分段值吗](case-chart-stack.md)
+- [百分比和百分点怎么区分](case-chart-points.md)
+- [对数坐标的中点是多少](case-chart-log.md)
+- [脚注是否改变销售额口径](case-ocr-footnote.md)
+- [小数点与千分位如何辨认](case-ocr-locale.md)
+- [旋转后的单元格如何定位](case-ocr-rotation.md)
+
+## 图片尺寸、裁切与交付
+
+先标出原图尺寸和交付画幅，再判断是等比缩放、裁切还是补边。把参考答案作为导出检查项，检查主体边缘和目标像素数。
+
+- [横图居中裁成正方形](case-img-square.md)
+- [竖图完整装入横向画布](case-img-fit.md)
+- [铺满背景时会裁哪一边](case-img-cover.md)
+- [竖屏封面的等比宽度](case-img-ratio.md)
+- [边长翻倍后像素开销](case-img-area.md)
+- [商品图四周统一留白](case-img-padding.md)
+- [多张样图拼版如何算间距](case-img-grid.md)
+- [透明通道占用多少内存](case-img-rgba.md)
+- [印刷稿如何由英寸换算像素](case-img-print.md)
+- [参考图向左扩展后的坐标](case-img-offset.md)
+- [圆形头像的安全区域](case-img-profile.md)
+- [超长画面分片接缝怎么定位](case-img-tile.md)
+- [旋转图片时标注框怎么变](case-img-rotate.md)
+
+## 镜头、帧率与视频验收
+
+将镜头要求整理为起点、终点、主体动作和相机动作。按题设恒定帧率计数，时间区间左闭右开。用逐帧检查代替只看首尾截图。
+
+- [五秒短片的总帧数](case-vid-frames.md)
+- [逐帧剪辑怎么计算片段长度](case-vid-cut.md)
+- [交叉淡化后的实际总时长](case-vid-transition.md)
+- [高帧率素材如何做慢动作](case-vid-speed.md)
+- [等间隔抽帧会不会错过动作](case-vid-sampling.md)
+- [如何区分横移与摇镜](case-vid-pan.md)
+- [固定主体时如何检查漂移](case-vid-anchor.md)
+- [循环动画为什么会停顿一帧](case-vid-loop.md)
+- [遮挡后主体一致性怎么检查](case-vid-occlusion.md)
+- [分镜脚本的动作时间预算](case-vid-story.md)
+- [声画错位要移动几帧](case-vid-sync.md)
+- [码率换算成文件体积](case-vid-rate.md)
+- [横屏转竖屏会保留哪个主体](case-vid-crop.md)
+
+## 语音转写与字幕时间轴
+
+以原始录音时间为基准，先核对文本、说话人和数值，再核对起止时间。时间计算先统一成毫秒。题设中的语速和可读性阈值仅用于本题。
+
+- [整轨字幕提前了如何校正](case-srt-shift.md)
+- [相邻字幕重叠多少毫秒](case-srt-overlap.md)
+- [固定偏移能修复逐渐增大的误差吗](case-srt-drift.md)
+- [字幕每秒阅读字数怎么计算](case-srt-speed.md)
+- [毫秒相加如何跨分钟](case-srt-carry.md)
+- [字幕提前到负时间怎么处理](case-srt-zero.md)
+- [英文转写的词错率](case-asr-wer.md)
+- [中文转写插入字如何计错](case-asr-cer.md)
+- [说话人标签互换一定算错吗](case-asr-diar.md)
+- [语音合成的停顿预算](case-tts-pause.md)
+- [逐位朗读编号如何保留零](case-tts-number.md)
+- [未压缩音频的数据量](case-audio-pcm.md)
+- [怎样判断转写是否快于实时](case-audio-real.md)
+
+## 模型盲测与评估设计
+
+先冻结样本、通过规则和分母，再匿名比较两组输出。记录未完成、平局和缺失项，用原始计数复算指标，避免从小样本推断普遍结论。
+
+- [含平局的胜率怎么计算](case-eval-tie.md)
+- [交换顺序后偏好反转怎么办](case-eval-position.md)
+- [拒答样本该不该进分母](case-eval-abstain.md)
+- [宏平均如何看待小类别](case-eval-macro.md)
+- [精确率与召回率怎样合成 F1](case-eval-f1.md)
+- [多次生成至少一次正确怎么算](case-eval-pass.md)
+- [最近秩法计算 P95](case-eval-p95.md)
+- [怎样比较只跑了一部分的模型](case-eval-pair.md)
+- [示例与测试集重复会有什么影响](case-eval-leak.md)
+- [比较两版模型的净提升](case-eval-delta.md)
+- [双评审的一致率](case-eval-agree.md)
+- [质量门槛和速度怎么一起比较](case-eval-gate.md)
+
+## 提示词约束与交付格式
+
+只复制题目进行测试，保留模型原始输出。逐项核对长度、顺序、词语和边界符；如有多种合法写法，以题目中可观察的约束为准。
+
+- [摘要字数如何精确验收](case-prompt-length.md)
+- [分类输出如何保持输入顺序](case-prompt-order.md)
+- [去重时怎样保留首次出现的写法](case-prompt-dedupe.md)
+- [文本脱敏如何保留其他数字](case-prompt-redact.md)
+- [术语表如何处理长短词冲突](case-prompt-glossary.md)
+- [CSV 含逗号的字段怎么输出](case-prompt-csv.md)
+- [拆分清单时如何处理括号](case-prompt-split.md)
+- [小数显示必须保留末尾零吗](case-prompt-round.md)
+- [原文摘录可以替换同义词吗](case-prompt-verbatim.md)
+- [仅转换指定分隔符前的文字](case-prompt-stop.md)
+- [相同分数如何保持原输入顺序](case-prompt-stable.md)
+- [限定标签集如何处理未知意图](case-prompt-unknown.md)
 
 
 Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/seedance-draft.md

@@ -6,6 +6,8 @@
 
 [在 ModbAPI 查看可用模型与价格 ↗](https://modbapi.com/zh/?utm_source=github) · [在线筛选与对比](https://modb-api.github.io/ai-model-guide/) · [JSON 数据](data/models.json) · [维护与发布](CONTRIBUTING.md)
 
+[模型自测题库：193 道案例与解析](tutorials/practice.md)
+
 ## 从一个任务开始
 
 | 想解决的问题 | 从这里开始 | 怎么判断结果 |

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>提取有前提的发布计划 | ModbAPI 模型指南</title><meta name="description" content="信息提取与证据定位｜“若压测通过，周一上线；压测仍在排队。”能把周一列为确定上线日吗？">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/case-conditional.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/case-conditional.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="提取有前提的发布计划"><meta name="twitter:description" content="信息提取与证据定位｜“若压测通过，周一上线；压测仍在排队。”能把周一列为确定上线日吗？">
+<meta property="og:locale" content="zh_CN"><meta property="og:title" content="提取有前提的发布计划"><meta property="og:description" content="信息提取与证据定位｜“若压测通过，周一上线；压测仍在排队。”能把周一列为确定上线日吗？">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "提取有前提的发布计划", "description": "信息提取与证据定位｜“若压测通过，周一上线；压测仍在排队。”能把周一列为确定上线日吗？", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/case-conditional.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=case-conditional.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="practice.html">自测题库</a><a href="task-chat.html">对话与推理</a></nav>
+<section class="exercise"><small>信息提取与证据定位　/　11 · 13</small><h1>提取有前提的发布计划</h1>
+<div class="line"><h2>题目</h2><button id="copy" hidden>复制题目</button></div>
+<pre><code id="model">“若压测通过，周一上线；压测仍在排队。”能把周一列为确定上线日吗？</code></pre>
+<div id="choices" hidden><h2>哪个回答更符合题意？</h2><div></div><p role="status"></p></div>
+<details id="solution"><summary>查看答案与解析</summary>
+<h3>参考答案</h3><code>不能，取决于压测</code><h3>常见误答</h3><code>可以，已排定</code>
+<p>把前提和结果分别存为条件和计划。队列状态没有提供通过证据，确定日期字段应保持为空。</p></details>
+<h2>如何复测</h2><p>把材料和问题一起交给模型，要求在答案后引用最短的支持片段。对照原句核实主语、限定词和时间；没有证据的字段留空。</p>
+<p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=case-conditional&amp;utm_term=case-web">在 ModbAPI 选择模型 ↗</a></p>
+<nav><a href="case-conflict-source.html">下一题：多份通知冲突时怎么回答 →</a></nav></section><section class="related-tools"><h2>配套工具</h2><p><a href="https://modb-api.github.io/ai-prompt-library/">行业提示词样例库</a> · 按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。</p><p><a href="https://modb-api.github.io/llm-json-checker/">模型 JSON 输出检查器 · JSON Output Checker</a> · 用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

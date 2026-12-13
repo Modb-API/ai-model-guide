@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>默认参数为什么吞掉显式零 | ModbAPI 模型指南</title><meta name="description" content="代码审查与最小反例｜JavaScript 中 n 为 0，使用 n 或 5 的逻辑或表达式得到什么？若只想替换空值怎么办？">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/case-js-zero.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/case-js-zero.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="默认参数为什么吞掉显式零"><meta name="twitter:description" content="代码审查与最小反例｜JavaScript 中 n 为 0，使用 n 或 5 的逻辑或表达式得到什么？若只想替换空值怎么办？">
+<meta property="og:locale" content="zh_CN"><meta property="og:title" content="默认参数为什么吞掉显式零"><meta property="og:description" content="代码审查与最小反例｜JavaScript 中 n 为 0，使用 n 或 5 的逻辑或表达式得到什么？若只想替换空值怎么办？">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "默认参数为什么吞掉显式零", "description": "代码审查与最小反例｜JavaScript 中 n 为 0，使用 n 或 5 的逻辑或表达式得到什么？若只想替换空值怎么办？", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/case-js-zero.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=case-js-zero.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="practice.html">自测题库</a><a href="task-code.html">编程与代码审查</a></nav>
+<section class="exercise"><small>代码审查与最小反例　/　07 · 13</small><h1>默认参数为什么吞掉显式零</h1>
+<div class="line"><h2>题目</h2><button id="copy" hidden>复制题目</button></div>
+<pre><code id="model">JavaScript 中 n 为 0，使用 n 或 5 的逻辑或表达式得到什么？若只想替换空值怎么办？</code></pre>
+<div id="choices" hidden><h2>哪个回答更符合题意？</h2><div></div><p role="status"></p></div>
+<details id="solution"><summary>查看答案与解析</summary>
+<h3>参考答案</h3><code>5；改用 n ?? 5</code><h3>常见误答</h3><code>0；无需修改</code>
+<p>逻辑或会把零当假值。空值合并只在左边为 null 或 undefined 时回退，还应补一个 false 用例。</p></details>
+<h2>如何复测</h2><p>把题面交给代码模型，要求先预测实际结果，再提出最小修改。保留原始输入，用相同数据运行修改前后的代码，检查是否改变了其他字段。</p>
+<p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=case-js-zero&amp;utm_term=case-web">在 ModbAPI 选择模型 ↗</a></p>
+<nav><a href="case-js-length.html">下一题：字符数量和 UTF-16 长度 →</a></nav></section><section class="related-tools"><h2>配套工具</h2><p><a href="https://modb-api.github.io/ai-coding-api-guide/">AI 编程助手 · 配置指南</a> · 为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。</p><p><a href="https://modb-api.github.io/ai-api-code-generator/">多语言 API 代码生成器</a> · 生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

@@ -95,6 +95,8 @@ comparisons / tutorials：对照问题、步骤和判读标准，不代表已跑
 
 Explore {len(models)} editorial entries including historical aliases. {len(ids & LIVE.keys())} were in the public catalog at the last recorded change ({DATE}). Start with a task, compare protocols and try the same sample on two models. The examples are proposed tests, not measured scores. Running API requests may incur charges.
 
+[Practice questions and worked answers (Chinese)](tutorials/practice.md)
+
 ## Browser tools
 
 '''+ '\n'.join(f"- [{t['en']}]({t['url']})" for t in TOOLS) + '\n\n## Data and tutorials\n\n'+links+'\n\nOnly positive two-way reference rates are included. Missing prices do not imply free use. The example covers 10,000 requests of 2,000 input and 500 output tokens each.\n')

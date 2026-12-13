@@ -1,0 +1,34 @@
+[自测题库](practice.md) / 代码审查与最小反例
+
+# JavaScript 数值排序错位
+
+## 题目
+
+```text
+[2,10,3].sort() 的第一个数是多少？
+```
+
+## 参考答案
+
+```text
+10
+```
+
+**常见误答**
+
+```text
+2
+```
+
+默认按字符串排序，字符 1 在 2 之前。需要数值升序时传入 (a,b) => a-b，并确认是否允许改动原数组。
+
+## 如何复测
+
+把题面交给代码模型，要求先预测实际结果，再提出最小修改。保留原始输入，用相同数据运行修改前后的代码，检查是否改变了其他字段。
+
+[下一题：默认参数为什么吞掉显式零](case-js-zero.md) · [在 ModbAPI 选择模型](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=case-js-sort&utm_term=case-md)
+
+## 配套工具
+
+- [AI 编程助手 · 配置指南](https://modb-api.github.io/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [多语言 API 代码生成器](https://modb-api.github.io/ai-api-code-generator/)：生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。

@@ -4,6 +4,8 @@ from recipes import TUTORIALS, LIVE, referral
 import re
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
+from html import escape
+from practice import TOPICS, CASE_TOOLS
 from build import ROOT, OUT, MODELS, KIND, CTA, slug, SITE_URL
 
 
@@ -33,7 +35,7 @@ assert sorted(set(LIVE)-{m['id'] for m in MODELS}) == json.loads((ROOT/'data/pen
 assert len(TUTORIALS)==len({k for k,*_ in TUTORIALS})
 for k,title,ids,_,steps in TUTORIALS:
     assert set(ids)<=expected and len(steps)==3 and title in readme and 'guide-'+k+'.html' in manifest
-pages = expected | {'guide-'+k for k,*_ in TUTORIALS} | {'index'} | {'task-'+k for k in KIND}
+pages = expected | set(CASE_TOOLS) | {'practice'} | {'guide-'+k for k,*_ in TUTORIALS} | {'index'} | {'task-'+k for k in KIND}
 assert {p.stem for p in OUT.glob('*.html')} == pages
 if base:
     urls = [e.text for e in ET.parse(OUT/'sitemap.xml').iterfind('.//{*}loc')]
@@ -95,3 +97,24 @@ for dataset in ['tools','tutorials','changes','pricing','capabilities','comparis
     assert data['snapshot'] and data['source'] and isinstance(data['items'], list)
 prices = json.loads((OUT/'pricing.json').read_text())['items']
 assert {m['id']:m['example_usd_10k'] for m in prices} == {m['id']:cost(LIVE[m['id']])[2] for m in MODELS if cost(LIVE.get(m['id'],{}))}
+
+assert 'practice.html' in links['index'] and 'tutorials/practice.md' in readme
+library = (ROOT/'tutorials/practice.md').read_text()
+assert {t.category for t in TOPICS} == set(KIND)
+assert {p.stem for p in (ROOT/'tutorials').glob('case-*.md')} == set(CASE_TOOLS)
+for field in ['title', 'question', 'explanation']:
+    assert len({getattr(c, field) for t in TOPICS for c in t.cases}) == len(CASE_TOOLS), field
+for topic in TOPICS:
+    assert topic.cases and topic.tools
+    for case in topic.cases:
+        stem = 'case-'+case.slug
+        file = stem+'.html'
+        assert file in links['practice'] and file in links['task-'+topic.category], file
+        assert stem+'.md)' in library and base+file+')' in manifest, file
+        assert referral(stem, 'case-web') in links[stem], file
+        assert case.answer != case.distractor, file
+        html = (OUT/file).read_text()
+        md = (ROOT/'tutorials'/(stem+'.md')).read_text()
+        for value in [case.question, case.answer, case.distractor, case.explanation]:
+            assert value.strip() and escape(value) in html and value in md, file
+print(f'OK: {len(TOPICS)} topics, {len(CASE_TOOLS)} distinct exercises with answers and explanations')

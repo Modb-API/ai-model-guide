@@ -63,3 +63,51 @@ if (copy && navigator.clipboard) {
     } catch { copy.textContent = '请手动复制' }
   }
 }
+
+const caseSearch = $('#case-search')
+if (caseSearch) {
+  const query = caseSearch.querySelector('input')
+  const topic = caseSearch.querySelector('select')
+  const groups = [...document.querySelectorAll('.topics section')]
+  const filterCases = () => {
+    const needle = query.value.trim().toLowerCase()
+    let count = 0
+    for (const group of groups) {
+      const name = group.querySelector('h2').textContent
+      const before = count
+      for (const row of group.querySelectorAll('li')) {
+        const text = [name, row.textContent, row.dataset.question].join(' ').toLowerCase()
+        row.hidden = (topic.value && name !== topic.value) || !text.includes(needle)
+        if (!row.hidden) count++
+      }
+      group.hidden = count === before
+    }
+    caseSearch.querySelector('[role=status]').textContent = count ? `${count} 道题` : '没有匹配的题目，请换个关键词'
+  }
+  caseSearch.hidden = false
+  query.oninput = topic.onchange = filterCases
+  caseSearch.querySelector('button').onclick = () => {
+    query.value = topic.value = ''
+    filterCases()
+    query.focus()
+  }
+  filterCases()
+}
+const choices = $('#choices')
+if (choices) {
+  const solution = $('#solution')
+  const answers = [...solution.querySelectorAll('code')]
+  const correct = answers[0]
+  if (Math.random() < 0.5) answers.reverse()
+  for (const answer of answers) {
+    const option = document.createElement('button')
+    option.type = 'button'
+    option.textContent = answer.textContent
+    option.onclick = () => {
+      choices.querySelector('[role=status]').textContent = answer === correct ? '答对了。' : '这项不符合题意，请对照下面的解析。'
+      solution.open = true
+    }
+    choices.querySelector('div').appendChild(option)
+  }
+  choices.hidden = false
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>表格横杠能否识别为零 | ModbAPI 模型指南</title><meta name="description" content="表格 OCR 与图表判读｜图例规定 — 表示未统计。甲为 0，乙为 —。有效观测数量是多少？">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/case-ocr-blank.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/case-ocr-blank.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="表格横杠能否识别为零"><meta name="twitter:description" content="表格 OCR 与图表判读｜图例规定 — 表示未统计。甲为 0，乙为 —。有效观测数量是多少？">
+<meta property="og:locale" content="zh_CN"><meta property="og:title" content="表格横杠能否识别为零"><meta property="og:description" content="表格 OCR 与图表判读｜图例规定 — 表示未统计。甲为 0，乙为 —。有效观测数量是多少？">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "表格横杠能否识别为零", "description": "表格 OCR 与图表判读｜图例规定 — 表示未统计。甲为 0，乙为 —。有效观测数量是多少？", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/case-ocr-blank.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=case-ocr-blank.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="practice.html">自测题库</a><a href="task-vision.html">图文与视频理解</a></nav>
+<section class="exercise"><small>表格 OCR 与图表判读　/　02 · 13</small><h1>表格横杠能否识别为零</h1>
+<div class="line"><h2>题目</h2><button id="copy" hidden>复制题目</button></div>
+<pre><code id="model">图例规定 — 表示未统计。甲为 0，乙为 —。有效观测数量是多少？</code></pre>
+<div id="choices" hidden><h2>哪个回答更符合题意？</h2><div></div><p role="status"></p></div>
+<details id="solution"><summary>查看答案与解析</summary>
+<h3>参考答案</h3><code>1</code><h3>常见误答</h3><code>2</code>
+<p>甲是实测零值，乙没有观测。保留横杠的缺失语义，再统计有效单元格。</p></details>
+<h2>如何复测</h2><p>先把题面中的表格或图例排成一张小图，遮住答案后上传给支持图片输入的模型。要求它先转录表头、单位和原值，再计算；文本题面也可单独验证推理。</p>
+<p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=case-ocr-blank&amp;utm_term=case-web">在 ModbAPI 选择模型 ↗</a></p>
+<nav><a href="case-ocr-header.html">下一题：两层表头怎么找对应列 →</a></nav></section><section class="related-tools"><h2>配套工具</h2><p><a href="https://modb-api.github.io/gemini-api-examples/">Gemini 多模态示例</a> · 在本地组合文字与图片，生成 generateContent 请求并查看响应文本路径。</p><p><a href="https://modb-api.github.io/ai-model-compare/">AI 模型能力对照表</a> · 按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>
