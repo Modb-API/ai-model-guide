@@ -2579,6 +2579,142 @@
       "paths": [
         "/v1/images/generations"
       ]
+    },
+    {
+      "id": "claude-fable-5-2",
+      "series": "Claude",
+      "category": "chat",
+      "topic": "多版本条款比对",
+      "summary": "可用 Messages 或 Chat Completions 接入。迁移 Fable 路由时，可先用同一份带修订记录的文本对照两版结果。",
+      "trial": "旧约定为周三前提交，新约定改为周五，附件仍写周三。请列出冲突并标注出处，不自行认定有效日期。",
+      "paths": [
+        "/v1/messages",
+        "/v1/chat/completions"
+      ]
+    },
+    {
+      "id": "claude-opus-4-5",
+      "series": "Claude",
+      "category": "chat",
+      "topic": "固定版本与别名核对",
+      "summary": "目录同时列出短 ID 和带日期的 Opus 4.5 标识。需要复现历史结果时，分别记录请求名和响应返回的模型名。",
+      "trial": "按时间线整理三条工单：09:01 新建、09:04 撤销、09:03 接单。用两种 ID 各跑一次，检查排序和最终状态。",
+      "paths": [
+        "/v1/messages",
+        "/v1/chat/completions"
+      ]
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "series": "Claude",
+      "category": "code",
+      "topic": "变更说明审校",
+      "summary": "在接入 Sonnet 的项目中，可以用同一份变更清单测试不同版本对兼容性影响的归纳，避免把文本流畅度当作正确性。",
+      "trial": "接口新增可选字段 color，并将必填字段 count 改为 quantity。写两条发布说明，明确指出旧客户端需要修改的地方。",
+      "paths": [
+        "/v1/messages",
+        "/v1/chat/completions"
+      ]
+    },
+    {
+      "id": "gemini-4-carbon-high",
+      "series": "Gemini",
+      "category": "chat",
+      "topic": "高档位路由对照",
+      "summary": "目录将 High 列为独立调用名。适合与 Medium 对照多步约束的遗漏率，档位名本身不能证明推理质量。",
+      "trial": "甲不能周一，乙只能周二，丙周二请假。三人必须同日参会，解释为何没有可行排期。",
+      "paths": [
+        "/v1/chat/completions"
+      ]
+    },
+    {
+      "id": "gemini-4-carbon-low",
+      "series": "Gemini",
+      "category": "chat",
+      "topic": "短文本提取基线",
+      "summary": "用 Carbon Low 做字段提取的基线时，先固定输出格式，再检查短请求的实际耗时，避免与长回复混测。",
+      "trial": "只返回订单号和件数：订单 AB-07 共三件，分两箱，明天到达。检查是否误把箱数当件数。",
+      "paths": [
+        "/v1/chat/completions"
+      ]
+    },
+    {
+      "id": "gemini-4-carbon-medium",
+      "series": "Gemini",
+      "category": "chat",
+      "topic": "跨行数据核对",
+      "summary": "Carbon Medium 在目录中使用独立标识。可在批量对账任务中与 Low、High 共享同一份输入和评分表。",
+      "trial": "入库 17 件，退回供应商 2 件，售出 4 件，盘点 10 件。给出账面余额及差额方向。",
+      "paths": [
+        "/v1/chat/completions"
+      ]
+    },
+    {
+      "id": "glm-5.4",
+      "series": "GLM",
+      "category": "chat",
+      "topic": "中文工单分流",
+      "summary": "目录提供兼容对话路由。中文工单可先检查多意图与否定表达，再决定是否接入自动分派。",
+      "trial": "把“不要退款，请补发漏寄的配件，顺便更正地址”分成两个待办，禁止创建退款单。",
+      "paths": [
+        "/v1/chat/completions"
+      ]
+    },
+    {
+      "id": "gpt-5.6-terra",
+      "series": "GPT",
+      "category": "chat",
+      "topic": "长列表去重",
+      "summary": "目录列出 Terra 对话标识。用保序去重和空值处理验证迁移脚本，比只观察回答长短更容易定位差异。",
+      "trial": "将 A01、a01、A1、空值、B02 按忽略大小写去重，保留首次拼写，不删除前导零。",
+      "paths": [
+        "/v1/chat/completions"
+      ]
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "series": "GPT",
+      "category": "code",
+      "topic": "兼容接口迁移",
+      "summary": "该目录项列出 Chat Completions。在从其他客户端迁移时应先验证对话路径，不直接沿用 Responses 请求体。",
+      "trial": "把输入“你好”转换成最小 messages 数组，只返回 JSON。检查 role 与 content，确认不包含 input 字段。",
+      "paths": [
+        "/v1/chat/completions"
+      ]
+    },
+    {
+      "id": "gpt-image-2.6-flare",
+      "series": "GPT Image",
+      "category": "image",
+      "topic": "细小文字与留白",
+      "summary": "Flare 是独立图片路由。对照 Sunburst 生成海报时，应固定文字内容与留白比例，分别记录拼写和布局偏差。",
+      "trial": "横版深蓝海报，左上角白字 RIVER 07，右半边完全留白，左下角一只白色纸船。",
+      "paths": [
+        "/v1/images/generations"
+      ]
+    },
+    {
+      "id": "gpt-image-2.6-sunburst",
+      "series": "GPT Image",
+      "category": "image",
+      "topic": "产品材质对照",
+      "summary": "Sunburst 可通过图片生成协议试用。把相同需求交给不同路线，检查高光过曝、材质混淆和主体数量。",
+      "trial": "米色台面上并排放一只磨砂玻璃杯与一只透明玻璃杯，背景有一道斜向窗影，无文字。",
+      "paths": [
+        "/v1/images/generations"
+      ]
+    },
+    {
+      "id": "grok-4.7-build-fast",
+      "series": "Grok",
+      "category": "code",
+      "topic": "小步代码修改",
+      "summary": "目录列出对话和 Responses 两种协议。可用一条带边界条件的修复请求检查输出是否便于直接评审。",
+      "trial": "函数 first(xs) 直接返回 xs[0]，要求空列表返回 None。输出最小 Python 补丁与两个测试，保留首项为 0 的行为。",
+      "paths": [
+        "/v1/chat/completions",
+        "/v1/responses"
+      ]
     }
   ]
 }

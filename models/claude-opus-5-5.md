@@ -4,7 +4,7 @@
 
 Claude Opus 5.5 可用于长流程编程和系统级修改，适合分析跨包依赖与迁移风险。
 
-[在 ModbAPI 核对 claude-opus-5-5 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github)
+[在 ModbAPI 核对 claude-opus-5-5 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=claude-opus-5-5&utm_term=markdown) · [查看当前模型详情](https://modbapi.com/zh/pricing/claude-opus-5-5?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=claude-opus-5-5&utm_term=markdown)
 
 ## 怎么试用？
 
@@ -23,6 +23,35 @@ Claude Opus 5.5 可用于长流程编程和系统级修改，适合分析跨包�
 接口路径：
 
 - `/v1/messages`
+
+## 如何接入和核算费用？
+
+2026-12-13 公开目录列出：anthropic、openai
+
+在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
+
+```sh
+curl -fsS https://api.modbapi.com/v1/chat/completions \
+  -H "Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}" \
+  -H "Content-Type: application/json" \
+  --data-raw '{
+  "model": "claude-opus-5-5",
+  "messages": [
+    {
+      "role": "user",
+      "content": "为下面的任务列出三条可核验的验收标准，不要假设已获得附件：拆分共用模块并列出旧入口的兼容计划，核查是否引入循环依赖和重复实现。"
+    }
+  ]
+}'
+```
+
+此例只发送文本。检查 choices[0].message.content 是否包含三项可核验标准，再另行提供试用题需要的素材。
+
+参考价：输入 $4、输出 $20 / 百万 Token。按每次 2000 输入、500 输出计算，一万次约 $180。 [预算与实测方法](../BENCHMARK.md)
+
+**验收建议**：补全、审查与跨文件重构需要不同的验证方式。用同一份代码和测试集，比较通过的用例、意外改动和需要人工返工的地方。
+
+
 
 **相关条目**：[claude-opus-4-8](claude-opus-4-8.md) · [claude-sonnet-4-5-20250929](claude-sonnet-4-5-20250929.md) · [claude-sonnet-5](claude-sonnet-5.md)
 

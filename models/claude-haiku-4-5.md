@@ -4,7 +4,7 @@
 
 Claude Haiku 4.5 的短横线写法可用作日常对话标识，需与带日期的版本区分记录。
 
-[在 ModbAPI 核对 claude-haiku-4-5 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github)
+[在 ModbAPI 核对 claude-haiku-4-5 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=claude-haiku-4-5&utm_term=markdown) · [查看当前模型详情](https://modbapi.com/zh/pricing/claude-haiku-4-5?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=claude-haiku-4-5&utm_term=markdown)
 
 ## 怎么试用？
 
@@ -24,7 +24,36 @@ Claude Haiku 4.5 的短横线写法可用作日常对话标识，需与带日期
 
 - `/v1/messages`
 
-**相关条目**：[claude-haiku-4-5-20251001](claude-haiku-4-5-20251001.md) · [claude-haiku-4.5](claude-haiku-4.5.md) · [claude-haiku-5-5](claude-haiku-5-5.md)
+## 如何接入和核算费用？
+
+2026-12-13 公开目录列出：anthropic、openai
+
+在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
+
+```sh
+curl -fsS https://api.modbapi.com/v1/chat/completions \
+  -H "Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}" \
+  -H "Content-Type: application/json" \
+  --data-raw '{
+  "model": "claude-haiku-4-5",
+  "messages": [
+    {
+      "role": "user",
+      "content": "为下面的任务列出三条可核验的验收标准，不要假设已获得附件：分别用短名称和日期名称判断售后问题类型，比较返回标签是否属于约定集合。"
+    }
+  ]
+}'
+```
+
+此例只发送文本。检查 choices[0].message.content 是否包含三项可核验标准，再另行提供试用题需要的素材。
+
+没有可核算的双向 Token 参考价。先核对分组和计量单位，再估算预算；缺失值不表示免费。 [预算与实测方法](../BENCHMARK.md)
+
+**验收建议**：先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。
+
+
+
+**相关条目**：[claude-haiku-4-5-20251001](claude-haiku-4-5-20251001.md) · [claude-haiku-5-5](claude-haiku-5-5.md) · [claude-opus-4-5-20251101](claude-opus-4-5-20251101.md)
 
 [目录数据](../data/models.json) · 2026-12-13
 

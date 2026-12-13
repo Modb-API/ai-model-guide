@@ -1,25 +1,35 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>gemini-3-flash-preview API：多媒体预览验证 | ModbAPI 模型指南</title><meta name="description" content="Gemini 3 Flash Preview 可用于尝试图像、音频和视频理解任务，适合提前检查输入兼容性。">
-
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/gemini-3-flash-preview.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/gemini-3-flash-preview.html">
 <meta property="og:title" content="gemini-3-flash-preview API：多媒体预览验证"><meta property="og:description" content="Gemini 3 Flash Preview 可用于尝试图像、音频和视频理解任务，适合提前检查输入兼容性。">
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "gemini-3-flash-preview API：多媒体预览验证", "description": "Gemini 3 Flash Preview 可用于尝试图像、音频和视频理解任务，适合提前检查输入兼容性。", "inLanguage": "zh-CN"}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "gemini-3-flash-preview API：多媒体预览验证", "description": "Gemini 3 Flash Preview 可用于尝试图像、音频和视频理解任务，适合提前检查输入兼容性。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/gemini-3-flash-preview.html"}</script></head>
 <body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
-<a class="action" href="https://modbapi.com/zh/?utm_source=github">访问 ModbAPI ↗</a></header>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=gemini-3-flash-preview&amp;utm_term=header">访问 ModbAPI ↗</a></header>
 <main>
 <nav><a href="index.html">全部模型</a> / <a href="task-vision.html">图文与视频理解</a> / Gemini</nav>
 <section class="detail"><div><small>多媒体预览验证</small><h1>gemini-3-flash-preview</h1><p>Gemini 3 Flash Preview 可用于尝试图像、音频和视频理解任务，适合提前检查输入兼容性。</p>
-<a class="action" href="https://modbapi.com/zh/?utm_source=github">在 ModbAPI 查看可用性与价格 ↗</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=gemini-3-flash-preview&amp;utm_term=web">在 ModbAPI 查看可用性与价格 ↗</a><p><a href="https://modbapi.com/zh/pricing/gemini-3-flash-preview?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=gemini-3-flash-preview&amp;utm_term=web">查看当前模型详情 ↗</a></p>
 <h2>怎么试用 gemini-3-flash-preview？</h2><blockquote>给一段含画外音的演示，分开总结画面内容与口述内容，核对两者冲突处。</blockquote></div>
 <aside><h2>API 接入信息</h2><div class="line"><code id="model">gemini-3-flash-preview</code><button id="copy" hidden>复制 ID</button></div>
 <dl><dt>任务</dt><dd>图文与视频理解</dd><dt>输入</dt><dd>文本、图片、音频、视频</dd><dt>输出</dt><dd>文本</dd></dl><h3>目录接口路径</h3><code>/v1beta/models/gemini-3-flash-preview:generateContent</code><p>调用前请核对实际路由和参数。</p></aside></section>
-<h2>相关条目</h2><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;多模态对话&quot;, &quot;选型说明&quot;: &quot;Gemini 3 Flash 是无预览后缀的接入标识，可用于围绕图片进行多轮追问。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3-flash:generateContent&quot;}" data-id="gemini-3-flash" data-cat="vision" data-series="Gemini">
-<small>Gemini　/　图文与视频理解</small>
-<h3><a href="gemini-3-flash.html">gemini-3-flash</a></h3><b>多模态对话</b>
-<p>Gemini 3 Flash 是无预览后缀的接入标识，可用于围绕图片进行多轮追问。</p><div class="line"><a href="gemini-3-flash.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="gemini-3-flash" aria-pressed="false" aria-label="对比 gemini-3-flash">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;复杂材料预览&quot;, &quot;选型说明&quot;: &quot;Gemini 3 Pro Preview 适合试验跨材料推理，需与名称中包含 Image 的图像生成路由区分。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3-pro-preview:generateContent&quot;}" data-id="gemini-3-pro-preview" data-cat="vision" data-series="Gemini">
+<h2>如何接入 gemini-3-flash-preview？</h2><p>2026-12-13 公开目录列出：gemini、openai</p>
+<p>在本机设置 MODB_API_KEY。执行生成请求可能计费。示例使用兼容接口，不要直接替换为上游路径。</p>
+<pre><code>curl -fsS https://api.modbapi.com/v1/chat/completions \
+  -H &quot;Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  --data-raw &#x27;{
+  &quot;model&quot;: &quot;gemini-3-flash-preview&quot;,
+  &quot;messages&quot;: [
+    {
+      &quot;role&quot;: &quot;user&quot;,
+      &quot;content&quot;: &quot;为下面的任务列出三条可核验的验收标准，不要假设已获得附件：给一段含画外音的演示，分开总结画面内容与口述内容，核对两者冲突处。&quot;
+    }
+  ]
+}&#x27;</code></pre><p>此例只发送文本。检查 choices[0].message.content 是否包含三项可核验标准，再另行提供试用题需要的素材。</p><h2>如何估算费用和验收？</h2><p>没有可核算的双向 Token 参考价。先核对分组和计量单位，再估算预算；缺失值不表示免费。</p><p>输入图片或视频，目标是得到文字答案。用一份人工标注的材料，检查细节、时间点与引用位置；需要输出新图片时请查看图像生成。</p>
+<h2>相关条目</h2><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;复杂材料预览&quot;, &quot;选型说明&quot;: &quot;Gemini 3 Pro Preview 适合试验跨材料推理，需与名称中包含 Image 的图像生成路由区分。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3-pro-preview:generateContent&quot;}" data-id="gemini-3-pro-preview" data-cat="vision" data-series="Gemini">
 <small>Gemini　/　图文与视频理解</small>
 <h3><a href="gemini-3-pro-preview.html">gemini-3-pro-preview</a></h3><b>复杂材料预览</b>
 <p>Gemini 3 Pro Preview 适合试验跨材料推理，需与名称中包含 Image 的图像生成路由区分。</p><div class="line"><a href="gemini-3-pro-preview.html">查看试用题与接口 →</a>
@@ -27,4 +37,8 @@
 <small>Gemini　/　图文与视频理解</small>
 <h3><a href="gemini-3.1-pro-preview.html">gemini-3.1-pro-preview</a></h3><b>多模态研究预览</b>
 <p>Gemini 3.1 Pro Preview 适合试验复杂材料中的图文互证。预览标识应单独记录验证时间。</p><div class="line"><a href="gemini-3.1-pro-preview.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="gemini-3.1-pro-preview" aria-pressed="false" aria-label="对比 gemini-3.1-pro-preview">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>
+<button hidden type="button" data-pick="gemini-3.1-pro-preview" aria-pressed="false" aria-label="对比 gemini-3.1-pro-preview">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;课程视频摘要&quot;, &quot;选型说明&quot;: &quot;Gemini 3.5 Flash 可用于多模态内容理解，适合把长课件拆成便于回看的小节。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3.5-flash:generateContent&quot;}" data-id="gemini-3.5-flash" data-cat="vision" data-series="Gemini">
+<small>Gemini　/　图文与视频理解</small>
+<h3><a href="gemini-3.5-flash.html">gemini-3.5-flash</a></h3><b>课程视频摘要</b>
+<p>Gemini 3.5 Flash 可用于多模态内容理解，适合把长课件拆成便于回看的小节。</p><div class="line"><a href="gemini-3.5-flash.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3.5-flash" aria-pressed="false" aria-label="对比 gemini-3.5-flash">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

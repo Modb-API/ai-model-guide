@@ -1,30 +1,34 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>gpt-image-2 API：商品主图换景 | ModbAPI 模型指南</title><meta name="description" content="GPT Image 2 可从文案起稿，也可沿用参考图编辑。目录列出五种构图比例，适合为同一件商品准备横竖两套画面。">
-
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/gpt-image-2.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/gpt-image-2.html">
 <meta property="og:title" content="gpt-image-2 API：商品主图换景"><meta property="og:description" content="GPT Image 2 可从文案起稿，也可沿用参考图编辑。目录列出五种构图比例，适合为同一件商品准备横竖两套画面。">
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "gpt-image-2 API：商品主图换景", "description": "GPT Image 2 可从文案起稿，也可沿用参考图编辑。目录列出五种构图比例，适合为同一件商品准备横竖两套画面。", "inLanguage": "zh-CN"}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "gpt-image-2 API：商品主图换景", "description": "GPT Image 2 可从文案起稿，也可沿用参考图编辑。目录列出五种构图比例，适合为同一件商品准备横竖两套画面。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/gpt-image-2.html"}</script></head>
 <body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
-<a class="action" href="https://modbapi.com/zh/?utm_source=github">访问 ModbAPI ↗</a></header>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=gpt-image-2&amp;utm_term=header">访问 ModbAPI ↗</a></header>
 <main>
 <nav><a href="index.html">全部模型</a> / <a href="task-image.html">图像生成与编辑</a> / GPT</nav>
 <section class="detail"><div><small>商品主图换景</small><h1>gpt-image-2</h1><p>GPT Image 2 可从文案起稿，也可沿用参考图编辑。目录列出五种构图比例，适合为同一件商品准备横竖两套画面。</p>
-<a class="action" href="https://modbapi.com/zh/?utm_source=github">在 ModbAPI 查看可用性与价格 ↗</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=gpt-image-2&amp;utm_term=web">在 ModbAPI 查看可用性与价格 ↗</a><p>历史记录</p>
 <h2>怎么试用 gpt-image-2？</h2><blockquote>把白底咖啡杯移到雨天窗边，保持杯柄朝右、杯身花纹不变。对照原图检查轮廓与反光。</blockquote></div>
 <aside><h2>API 接入信息</h2><div class="line"><code id="model">gpt-image-2</code><button id="copy" hidden>复制 ID</button></div>
 <dl><dt>任务</dt><dd>图像生成与编辑</dd><dt>输入</dt><dd>文本</dd><dt>输出</dt><dd>文本、图片</dd><dt>分辨率</dt><dd>1k</dd><dt>画幅</dt><dd>1:1、16:9、9:16、4:3、3:4</dd><dt>附件上限</dt><dd>5 个</dd></dl><h3>目录接口路径</h3><code>/v1/images/generations</code><p>调用前请核对实际路由和参数。</p></aside></section>
-<h2>相关条目</h2><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本&quot;, &quot;输出&quot;: &quot;文本、图片&quot;, &quot;分辨率&quot;: &quot;1k&quot;, &quot;画幅&quot;: &quot;1:1、16:9、9:16、4:3、3:4&quot;, &quot;附件上限&quot;: &quot;1 个&quot;, &quot;试用方向&quot;: &quot;参考图复用&quot;, &quot;选型说明&quot;: &quot;GPT Image 2.5 的配置列出单张参考图及五种画幅，适合从一张主图延伸多个尺寸。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="gpt-image-2.5" data-cat="image" data-series="GPT">
+<h2>如何接入 gpt-image-2？</h2><p>2026-12-13 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。</p>
+<p>在本机设置 MODB_API_KEY。执行生成请求可能计费。示例使用兼容接口，不要直接替换为上游路径。</p>
+<pre><code>curl -fsS https://api.modbapi.com/v1/models \
+  -H &quot;Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}&quot;</code></pre><p>只检查当前令牌能看到的模型列表。查找完整 ID：gpt-image-2。列表查询不能验证具体任务，确认专用接口后再提交。</p><h2>如何估算费用和验收？</h2><p>没有可核算的双向 Token 参考价。先核对分组和计量单位，再估算预算；缺失值不表示免费。</p><p>文生图看构图和文字，参考图编辑还要检查没被要求修改的区域。先确定画幅和参考图数量，再用同一张原图比较。</p>
+<h2>相关条目</h2><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;图片&quot;, &quot;试用方向&quot;: &quot;图像编辑别名&quot;, &quot;选型说明&quot;: &quot;GPT Image 2.6 是渠道别名，适合文生图和参考图修改。需要复现实验时还应记录实际映射版本。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="gpt-image-2.6" data-cat="image" data-series="GPT">
 <small>GPT　/　图像生成与编辑</small>
-<h3><a href="gpt-image-2.5.html">gpt-image-2.5</a></h3><b>参考图复用</b>
-<p>GPT Image 2.5 的配置列出单张参考图及五种画幅，适合从一张主图延伸多个尺寸。</p><div class="line"><a href="gpt-image-2.5.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="gpt-image-2.5" aria-pressed="false" aria-label="对比 gpt-image-2.5">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本&quot;, &quot;输出&quot;: &quot;文本、图片&quot;, &quot;附件上限&quot;: &quot;4 个&quot;, &quot;试用方向&quot;: &quot;广告构图探索&quot;, &quot;选型说明&quot;: &quot;GPT Image 2.5 Flare 是图像生成与编辑标识，可围绕同一产品快速试验多个视觉方向。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="gpt-image-2.5-flare" data-cat="image" data-series="GPT">
-<small>GPT　/　图像生成与编辑</small>
-<h3><a href="gpt-image-2.5-flare.html">gpt-image-2.5-flare</a></h3><b>广告构图探索</b>
-<p>GPT Image 2.5 Flare 是图像生成与编辑标识，可围绕同一产品快速试验多个视觉方向。</p><div class="line"><a href="gpt-image-2.5-flare.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="gpt-image-2.5-flare" aria-pressed="false" aria-label="对比 gpt-image-2.5-flare">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本&quot;, &quot;输出&quot;: &quot;文本、图片&quot;, &quot;附件上限&quot;: &quot;4 个&quot;, &quot;试用方向&quot;: &quot;精细材质表现&quot;, &quot;选型说明&quot;: &quot;GPT Image 2.5 Sunburst 可用于强调细节的视觉创作，适合先在小范围试验不同表面材质。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="gpt-image-2.5-sunburst" data-cat="image" data-series="GPT">
-<small>GPT　/　图像生成与编辑</small>
-<h3><a href="gpt-image-2.5-sunburst.html">gpt-image-2.5-sunburst</a></h3><b>精细材质表现</b>
-<p>GPT Image 2.5 Sunburst 可用于强调细节的视觉创作，适合先在小范围试验不同表面材质。</p><div class="line"><a href="gpt-image-2.5-sunburst.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="gpt-image-2.5-sunburst" aria-pressed="false" aria-label="对比 gpt-image-2.5-sunburst">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>
+<h3><a href="gpt-image-2.6.html">gpt-image-2.6</a></h3><b>图像编辑别名</b>
+<p>GPT Image 2.6 是渠道别名，适合文生图和参考图修改。需要复现实验时还应记录实际映射版本。</p><div class="line"><a href="gpt-image-2.6.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-image-2.6" aria-pressed="false" aria-label="对比 gpt-image-2.6">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;试用方向&quot;: &quot;细小文字与留白&quot;, &quot;选型说明&quot;: &quot;Flare 是独立图片路由。对照 Sunburst 生成海报时，应固定文字内容与留白比例，分别记录拼写和布局偏差。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="gpt-image-2.6-flare" data-cat="image" data-series="GPT Image">
+<small>GPT Image　/　图像生成与编辑</small>
+<h3><a href="gpt-image-2.6-flare.html">gpt-image-2.6-flare</a></h3><b>细小文字与留白</b>
+<p>Flare 是独立图片路由。对照 Sunburst 生成海报时，应固定文字内容与留白比例，分别记录拼写和布局偏差。</p><div class="line"><a href="gpt-image-2.6-flare.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-image-2.6-flare" aria-pressed="false" aria-label="对比 gpt-image-2.6-flare">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;试用方向&quot;: &quot;产品材质对照&quot;, &quot;选型说明&quot;: &quot;Sunburst 可通过图片生成协议试用。把相同需求交给不同路线，检查高光过曝、材质混淆和主体数量。&quot;, &quot;接口&quot;: &quot;/v1/images/generations&quot;}" data-id="gpt-image-2.6-sunburst" data-cat="image" data-series="GPT Image">
+<small>GPT Image　/　图像生成与编辑</small>
+<h3><a href="gpt-image-2.6-sunburst.html">gpt-image-2.6-sunburst</a></h3><b>产品材质对照</b>
+<p>Sunburst 可通过图片生成协议试用。把相同需求交给不同路线，检查高光过曝、材质混淆和主体数量。</p><div class="line"><a href="gpt-image-2.6-sunburst.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-image-2.6-sunburst" aria-pressed="false" aria-label="对比 gpt-image-2.6-sunburst">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

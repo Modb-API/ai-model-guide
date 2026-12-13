@@ -4,7 +4,7 @@
 
 Grok Imagine Image 可用文字生成图片，也可在已有图片上编辑，配置列出多种长宽比。
 
-[在 ModbAPI 核对 grok-imagine-image 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github)
+[在 ModbAPI 核对 grok-imagine-image 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=grok-imagine-image&utm_term=markdown) · [查看当前模型详情](https://modbapi.com/zh/pricing/grok-imagine-image?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=grok-imagine-image&utm_term=markdown)
 
 ## 怎么试用？
 
@@ -27,7 +27,32 @@ Grok Imagine Image 可用文字生成图片，也可在已有图片上编辑，�
 
 - `/v1/images/generations`
 
-**相关条目**：[grok-imagine-image-2.0](grok-imagine-image-2.0.md) · [grok-imagine-image-quality](grok-imagine-image-quality.md) · [gemini-2.5-flash-image](gemini-2.5-flash-image.md)
+## 如何接入和核算费用？
+
+2026-12-13 公开目录列出：image-generation、openai、openai-response
+
+在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
+
+```sh
+curl -fsS https://api.modbapi.com/v1/images/generations \
+  -H "Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}" \
+  -H "Content-Type: application/json" \
+  --data-raw '{
+  "model": "grok-imagine-image",
+  "prompt": "生成一幅关于「参考图换背景」的极简插画，主体居中，背景纯白，无文字。",
+  "n": 1
+}'
+```
+
+此例只验证文生图。检查 data 中的图片地址或编码内容。参考图编辑需另行确认上传方式。
+
+没有可核算的双向 Token 参考价。先核对分组和计量单位，再估算预算；缺失值不表示免费。 [预算与实测方法](../BENCHMARK.md)
+
+**验收建议**：文生图看构图和文字，参考图编辑还要检查没被要求修改的区域。先确定画幅和参考图数量，再用同一张原图比较。
+
+[Grok Imagine 两种图片路由如何测试主体一致性？](../tutorials/grok-still.md)
+
+**相关条目**：[grok-imagine-image-2.0](grok-imagine-image-2.0.md) · [grok-imagine-image-quality](grok-imagine-image-quality.md) · [gemini-3-pro-image](gemini-3-pro-image.md)
 
 [目录数据](../data/models.json) · 2026-12-13 · [快照附带的参考资料](https://docs.grok.com/developers/models/grok-imagine-image)
 

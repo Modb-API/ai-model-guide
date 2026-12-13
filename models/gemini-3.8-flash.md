@@ -4,7 +4,7 @@
 
 Gemini 3.8 Flash 是同系列多个推理档位的对照入口，适合先测日常任务再比较不同后缀。
 
-[在 ModbAPI 核对 gemini-3.8-flash 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github)
+[在 ModbAPI 核对 gemini-3.8-flash 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=gemini-3.8-flash&utm_term=markdown) · [查看当前模型详情](https://modbapi.com/zh/pricing/gemini-3-8-flash?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=gemini-3.8-flash&utm_term=markdown)
 
 ## 怎么试用？
 
@@ -24,7 +24,36 @@ Gemini 3.8 Flash 是同系列多个推理档位的对照入口，适合先测日
 
 - `/v1beta/models/gemini-3.8-flash:generateContent`
 
-**相关条目**：[gemini-3.8-flash-high](gemini-3.8-flash-high.md) · [gemini-3.8-flash-low](gemini-3.8-flash-low.md) · [gemini-3.8-flash-medium](gemini-3.8-flash-medium.md)
+## 如何接入和核算费用？
+
+2026-12-13 公开目录列出：gemini、openai
+
+在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
+
+```sh
+curl -fsS https://api.modbapi.com/v1/chat/completions \
+  -H "Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}" \
+  -H "Content-Type: application/json" \
+  --data-raw '{
+  "model": "gemini-3.8-flash",
+  "messages": [
+    {
+      "role": "user",
+      "content": "为下面的任务列出三条可核验的验收标准，不要假设已获得附件：给出产品截图和反馈，按影响排序三个问题，记录准确率、耗时和输出长度。"
+    }
+  ]
+}'
+```
+
+此例只发送文本。检查 choices[0].message.content 是否包含三项可核验标准，再另行提供试用题需要的素材。
+
+没有可核算的双向 Token 参考价。先核对分组和计量单位，再估算预算；缺失值不表示免费。 [预算与实测方法](../BENCHMARK.md)
+
+**验收建议**：先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。
+
+
+
+**相关条目**：[gemini-3.8-flash-tiered](gemini-3.8-flash-tiered.md) · [gemini-3.6-flash](gemini-3.6-flash.md) · [gemini-4-argon](gemini-4-argon.md)
 
 [目录数据](../data/models.json) · 2026-12-13
 

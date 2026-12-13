@@ -1,30 +1,40 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>gemini-nano-banana-2.1 API：多轮参考图编辑 | ModbAPI 模型指南</title><meta name="description" content="Gemini Nano Banana 2.1 是图像编辑路由，目录中的 nano-banana-2.1 指向同一接口路径。">
-
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/gemini-nano-banana-2.1.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/gemini-nano-banana-2.1.html">
 <meta property="og:title" content="gemini-nano-banana-2.1 API：多轮参考图编辑"><meta property="og:description" content="Gemini Nano Banana 2.1 是图像编辑路由，目录中的 nano-banana-2.1 指向同一接口路径。">
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "gemini-nano-banana-2.1 API：多轮参考图编辑", "description": "Gemini Nano Banana 2.1 是图像编辑路由，目录中的 nano-banana-2.1 指向同一接口路径。", "inLanguage": "zh-CN"}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "gemini-nano-banana-2.1 API：多轮参考图编辑", "description": "Gemini Nano Banana 2.1 是图像编辑路由，目录中的 nano-banana-2.1 指向同一接口路径。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/gemini-nano-banana-2.1.html"}</script></head>
 <body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
-<a class="action" href="https://modbapi.com/zh/?utm_source=github">访问 ModbAPI ↗</a></header>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=gemini-nano-banana-2.1&amp;utm_term=header">访问 ModbAPI ↗</a></header>
 <main>
 <nav><a href="index.html">全部模型</a> / <a href="task-image.html">图像生成与编辑</a> / Gemini</nav>
 <section class="detail"><div><small>多轮参考图编辑</small><h1>gemini-nano-banana-2.1</h1><p>Gemini Nano Banana 2.1 是图像编辑路由，目录中的 nano-banana-2.1 指向同一接口路径。</p>
-<a class="action" href="https://modbapi.com/zh/?utm_source=github">在 ModbAPI 查看可用性与价格 ↗</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=gemini-nano-banana-2.1&amp;utm_term=web">在 ModbAPI 查看可用性与价格 ↗</a><p><a href="https://modbapi.com/zh/pricing/gemini-nano-banana-2-1?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=gemini-nano-banana-2.1&amp;utm_term=web">查看当前模型详情 ↗</a></p>
 <h2>怎么试用 gemini-nano-banana-2.1？</h2><blockquote>将一辆红色单车移到海边，再修改天空颜色，检查车轮结构和车身涂装是否保留。</blockquote></div>
 <aside><h2>API 接入信息</h2><div class="line"><code id="model">gemini-nano-banana-2.1</code><button id="copy" hidden>复制 ID</button></div>
 <dl><dt>任务</dt><dd>图像生成与编辑</dd><dt>输入</dt><dd>文本、图片</dd><dt>输出</dt><dd>图片</dd></dl><h3>目录接口路径</h3><code>/v1beta/models/gemini-nano-banana-2.1:generateContent</code><p>调用前请核对实际路由和参数。</p></aside></section>
+<h2>如何接入 gemini-nano-banana-2.1？</h2><p>2026-12-13 公开目录列出：gemini、openai、image-generation</p>
+<p>在本机设置 MODB_API_KEY。执行生成请求可能计费。示例使用兼容接口，不要直接替换为上游路径。</p>
+<pre><code>curl -fsS https://api.modbapi.com/v1/images/generations \
+  -H &quot;Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  --data-raw &#x27;{
+  &quot;model&quot;: &quot;gemini-nano-banana-2.1&quot;,
+  &quot;prompt&quot;: &quot;生成一幅关于「多轮参考图编辑」的极简插画，主体居中，背景纯白，无文字。&quot;,
+  &quot;n&quot;: 1
+}&#x27;</code></pre><p>此例只验证文生图。检查 data 中的图片地址或编码内容。参考图编辑需另行确认上传方式。</p><h2>如何估算费用和验收？</h2><p>没有可核算的双向 Token 参考价。先核对分组和计量单位，再估算预算；缺失值不表示免费。</p><p>文生图看构图和文字，参考图编辑还要检查没被要求修改的区域。先确定画幅和参考图数量，再用同一张原图比较。</p>
 <h2>相关条目</h2><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本、图片&quot;, &quot;试用方向&quot;: &quot;Nano Banana 2.1 别名&quot;, &quot;选型说明&quot;: &quot;Nano Banana 2.1 对应 Gemini Nano Banana 2.1 图像路径，适合围绕参考素材连续修改角色细节。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-nano-banana-2.1:generateContent&quot;}" data-id="nano-banana-2.1" data-cat="image" data-series="Nano Banana">
 <small>Nano Banana　/　图像生成与编辑</small>
 <h3><a href="nano-banana-2.1.html">nano-banana-2.1</a></h3><b>Nano Banana 2.1 别名</b>
 <p>Nano Banana 2.1 对应 Gemini Nano Banana 2.1 图像路径，适合围绕参考素材连续修改角色细节。</p><div class="line"><a href="nano-banana-2.1.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="nano-banana-2.1" aria-pressed="false" aria-label="对比 nano-banana-2.1">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;图片&quot;, &quot;试用方向&quot;: &quot;局部改色&quot;, &quot;选型说明&quot;: &quot;Gemini 2.5 Flash Image 适合围绕一张参考图做局部编辑，如调整材质或颜色。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-2.5-flash-image:generateContent&quot;}" data-id="gemini-2.5-flash-image" data-cat="image" data-series="Gemini">
+<button hidden type="button" data-pick="nano-banana-2.1" aria-pressed="false" aria-label="对比 nano-banana-2.1">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;图片&quot;, &quot;试用方向&quot;: &quot;系列插画&quot;, &quot;选型说明&quot;: &quot;Gemini 3.1 Flash Image 支持图像生成与编辑，适合同一主题的多轮迭代。目录中的 Nano Banana 2 也指向这一路径。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3.1-flash-image:generateContent&quot;}" data-id="gemini-3.1-flash-image" data-cat="image" data-series="Gemini">
 <small>Gemini　/　图像生成与编辑</small>
-<h3><a href="gemini-2.5-flash-image.html">gemini-2.5-flash-image</a></h3><b>局部改色</b>
-<p>Gemini 2.5 Flash Image 适合围绕一张参考图做局部编辑，如调整材质或颜色。</p><div class="line"><a href="gemini-2.5-flash-image.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="gemini-2.5-flash-image" aria-pressed="false" aria-label="对比 gemini-2.5-flash-image">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;图片&quot;, &quot;试用方向&quot;: &quot;预览版编辑对照&quot;, &quot;选型说明&quot;: &quot;Gemini 2.5 Flash Image Preview 可用来与同系列无后缀标识比较局部修改效果。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-2.5-flash-image-preview:generateContent&quot;}" data-id="gemini-2.5-flash-image-preview" data-cat="image" data-series="Gemini">
+<h3><a href="gemini-3.1-flash-image.html">gemini-3.1-flash-image</a></h3><b>系列插画</b>
+<p>Gemini 3.1 Flash Image 支持图像生成与编辑，适合同一主题的多轮迭代。目录中的 Nano Banana 2 也指向这一路径。</p><div class="line"><a href="gemini-3.1-flash-image.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3.1-flash-image" aria-pressed="false" aria-label="对比 gemini-3.1-flash-image">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图像生成与编辑&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;图片&quot;, &quot;试用方向&quot;: &quot;连续编辑测试&quot;, &quot;选型说明&quot;: &quot;Gemini 3.1 Flash Image Preview 是预览标识。连续编辑时可重点测试第二次修改是否覆盖第一次的结果。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3.1-flash-image-preview:generateContent&quot;}" data-id="gemini-3.1-flash-image-preview" data-cat="image" data-series="Gemini">
 <small>Gemini　/　图像生成与编辑</small>
-<h3><a href="gemini-2.5-flash-image-preview.html">gemini-2.5-flash-image-preview</a></h3><b>预览版编辑对照</b>
-<p>Gemini 2.5 Flash Image Preview 可用来与同系列无后缀标识比较局部修改效果。</p><div class="line"><a href="gemini-2.5-flash-image-preview.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="gemini-2.5-flash-image-preview" aria-pressed="false" aria-label="对比 gemini-2.5-flash-image-preview">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>
+<h3><a href="gemini-3.1-flash-image-preview.html">gemini-3.1-flash-image-preview</a></h3><b>连续编辑测试</b>
+<p>Gemini 3.1 Flash Image Preview 是预览标识。连续编辑时可重点测试第二次修改是否覆盖第一次的结果。</p><div class="line"><a href="gemini-3.1-flash-image-preview.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3.1-flash-image-preview" aria-pressed="false" aria-label="对比 gemini-3.1-flash-image-preview">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

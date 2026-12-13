@@ -4,7 +4,7 @@
 
 Seedance 2.0 可结合多种参考素材进行短片创作。目录给出的可选时长为 4 至 15 秒。
 
-[在 ModbAPI 核对 seedance2.0 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github)
+[在 ModbAPI 核对 seedance2.0 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=seedance2.0&utm_term=markdown) · [查看当前模型详情](https://modbapi.com/zh/pricing/seedance2-0?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=seedance2.0&utm_term=markdown)
 
 ## 怎么试用？
 
@@ -26,6 +26,35 @@ Seedance 2.0 可结合多种参考素材进行短片创作。目录给出的可�
 接口路径：
 
 - `/api/v3/contents/generations/tasks`
+
+## 如何接入和核算费用？
+
+2026-12-13 公开目录列出：openai、volcengine、openai-video
+
+在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
+
+```sh
+curl -fsS https://api.modbapi.com/v1/videos \
+  -H "Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}" \
+  -H "Content-Type: application/json" \
+  --data-raw '{
+  "model": "seedance2.0",
+  "prompt": "固定机位，一只蓝色纸船缓慢向右漂过桥洞，水面泛起涟漪。",
+  "duration": 5,
+  "metadata": {
+    "ratio": "16:9",
+    "resolution": "720p"
+  }
+}'
+```
+
+保存任务 id，使用 GET /v1/videos/{id} 查询进度。提交成功不代表渲染完成。
+
+没有可核算的双向 Token 参考价。先核对分组和计量单位，再估算预算；缺失值不表示免费。 [预算与实测方法](../BENCHMARK.md)
+
+**验收建议**：先用短片验证主体与运动轨迹，再决定是否延长。比较时保持时长、分辨率和素材一致，并区分原生输出与放大输出。
+
+[Seedance 2.0 与 2.5：20 秒短片怎么拆？](../tutorials/seedance-length.md)
 
 **相关条目**：[seedance2.0fast](seedance2.0fast.md) · [seedance2.0mini](seedance2.0mini.md) · [seedance2.5](seedance2.5.md)
 

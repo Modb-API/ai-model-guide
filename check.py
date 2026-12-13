@@ -1,5 +1,6 @@
 """Check the two public reading paths and publication URLs before deployment."""
 import json
+from recipes import TUTORIALS, LIVE, referral
 import re
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -28,7 +29,11 @@ base = SITE_URL.read_text().strip() if SITE_URL.exists() else ''
 assert (OUT/'.nojekyll').is_file()
 expected = {slug(m) for m in MODELS}
 assert {p.stem for p in (ROOT/'models').glob('*.md')} == expected
-pages = expected | {'index'} | {'task-'+k for k in KIND}
+assert set(LIVE) <= {m['id'] for m in MODELS}
+assert len(TUTORIALS)==len({k for k,*_ in TUTORIALS})
+for k,title,ids,_,steps in TUTORIALS:
+    assert set(ids)<=expected and len(steps)==3 and title in readme and 'guide-'+k+'.html' in manifest
+pages = expected | {'guide-'+k for k,*_ in TUTORIALS} | {'index'} | {'task-'+k for k in KIND}
 assert {p.stem for p in OUT.glob('*.html')} == pages
 if base:
     urls = [e.text for e in ET.parse(OUT/'sitemap.xml').iterfind('.//{*}loc')]
@@ -38,7 +43,7 @@ else:
     assert not (OUT/'sitemap.xml').exists()
     assert 'Sitemap:' not in (OUT/'robots.txt').read_text()
 assert len({m['trial'] for m in MODELS}) == len(MODELS)
-for p in [ROOT/'README.md', *(ROOT/'models').glob('*.md')]:
+for p in [ROOT/'README.md', *(ROOT/'tutorials').glob('*.md'), *(ROOT/'models').glob('*.md')]:
     text = p.read_text()
     assert CTA in text, p
     for path in re.findall(r'\]\(([^)#]+)', text):
@@ -58,7 +63,7 @@ for stem in pages:
         assert not parser.canonical and 'localhost' not in source, file
     doc = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',source)[1])
     assert doc.get('url')==(address if base else None) and doc['description'], file
-    assert CTA in parser.targets, file
+    assert any(t.startswith(CTA) for t in parser.targets), file
     links[stem] = parser.targets
     for target in parser.targets:
         if not target.startswith('https://'):
@@ -67,6 +72,11 @@ for m in MODELS:
     stem=slug(m)
     assert any(f'models/{stem}.md)' in row and CTA in row and m['summary'] in row for row in readme.splitlines()), stem
     assert f"`{m['id']}`" in (ROOT/'models'/(stem+'.md')).read_text(), stem
+    assert referral(m['id'],'web') in links[stem]
+    assert referral(m['id'],'markdown') in (ROOT/'models'/(stem+'.md')).read_text()
+    assert referral(m['id'],'readme') in readme
+    if m['id'] in LIVE:
+        assert referral(m['id'],'web',True) in links[stem]
     assert stem+'.html' in links['index'] and stem+'.html' in links['task-'+m['category']], stem
     assert base+stem+'.html)' in manifest, stem
 print(f'OK: {len(MODELS)} model links and referrals, {len(pages)} static pages, Markdown, structured data and internal links')

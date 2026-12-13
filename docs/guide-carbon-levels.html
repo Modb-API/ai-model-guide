@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gemini Carbon Low、Medium、High 怎么选？ | ModbAPI 模型指南</title><meta name="description" content="档位是调用标识，不是已经测得的质量等级。先把任务拆成简单提取和多步推断两组。">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/guide-carbon-levels.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/guide-carbon-levels.html">
+<meta property="og:title" content="Gemini Carbon Low、Medium、High 怎么选？"><meta property="og:description" content="档位是调用标识，不是已经测得的质量等级。先把任务拆成简单提取和多步推断两组。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Gemini Carbon Low、Medium、High 怎么选？", "description": "档位是调用标识，不是已经测得的质量等级。先把任务拆成简单提取和多步推断两组。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/guide-carbon-levels.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=guide-carbon-levels.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="index.html">全部模型</a></nav><h1>Gemini Carbon Low、Medium、High 怎么选？</h1><p>档位是调用标识，不是已经测得的质量等级。先把任务拆成简单提取和多步推断两组。</p><h2>准备样本</h2><p>第一组从订单中提取件数与箱数，第二组根据退货和补发计算实际库存。为每道题准备标准 JSON。</p><h2>执行对照</h2><p>用三条路由分别作答，先校验 JSON，再比字段值。把格式错误、算术错误和缺字段分开记录。</p><h2>判读结果</h2><p>若简单题结果接近，按该组延迟和成本选型。复杂题单独决策，避免大量简单题掩盖推理错误。</p><p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=carbon-levels&amp;utm_term=tutorial-web">在 ModbAPI 核对可用性与价格 ↗</a></p><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;高档位路由对照&quot;, &quot;选型说明&quot;: &quot;目录将 High 列为独立调用名。适合与 Medium 对照多步约束的遗漏率，档位名本身不能证明推理质量。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="gemini-4-carbon-high" data-cat="chat" data-series="Gemini">
+<small>Gemini　/　对话与推理</small>
+<h3><a href="gemini-4-carbon-high.html">gemini-4-carbon-high</a></h3><b>高档位路由对照</b>
+<p>目录将 High 列为独立调用名。适合与 Medium 对照多步约束的遗漏率，档位名本身不能证明推理质量。</p><div class="line"><a href="gemini-4-carbon-high.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-4-carbon-high" aria-pressed="false" aria-label="对比 gemini-4-carbon-high">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;短文本提取基线&quot;, &quot;选型说明&quot;: &quot;用 Carbon Low 做字段提取的基线时，先固定输出格式，再检查短请求的实际耗时，避免与长回复混测。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="gemini-4-carbon-low" data-cat="chat" data-series="Gemini">
+<small>Gemini　/　对话与推理</small>
+<h3><a href="gemini-4-carbon-low.html">gemini-4-carbon-low</a></h3><b>短文本提取基线</b>
+<p>用 Carbon Low 做字段提取的基线时，先固定输出格式，再检查短请求的实际耗时，避免与长回复混测。</p><div class="line"><a href="gemini-4-carbon-low.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-4-carbon-low" aria-pressed="false" aria-label="对比 gemini-4-carbon-low">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;跨行数据核对&quot;, &quot;选型说明&quot;: &quot;Carbon Medium 在目录中使用独立标识。可在批量对账任务中与 Low、High 共享同一份输入和评分表。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="gemini-4-carbon-medium" data-cat="chat" data-series="Gemini">
+<small>Gemini　/　对话与推理</small>
+<h3><a href="gemini-4-carbon-medium.html">gemini-4-carbon-medium</a></h3><b>跨行数据核对</b>
+<p>Carbon Medium 在目录中使用独立标识。可在批量对账任务中与 Low、High 共享同一份输入和评分表。</p><div class="line"><a href="gemini-4-carbon-medium.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-4-carbon-medium" aria-pressed="false" aria-label="对比 gemini-4-carbon-medium">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

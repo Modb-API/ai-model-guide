@@ -4,7 +4,7 @@
 
 Gemini 3 Flash Preview 可用于尝试图像、音频和视频理解任务，适合提前检查输入兼容性。
 
-[在 ModbAPI 核对 gemini-3-flash-preview 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github)
+[在 ModbAPI 核对 gemini-3-flash-preview 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=gemini-3-flash-preview&utm_term=markdown) · [查看当前模型详情](https://modbapi.com/zh/pricing/gemini-3-flash-preview?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=gemini-3-flash-preview&utm_term=markdown)
 
 ## 怎么试用？
 
@@ -24,7 +24,36 @@ Gemini 3 Flash Preview 可用于尝试图像、音频和视频理解任务，适
 
 - `/v1beta/models/gemini-3-flash-preview:generateContent`
 
-**相关条目**：[gemini-3-flash](gemini-3-flash.md) · [gemini-3-pro-preview](gemini-3-pro-preview.md) · [gemini-3.1-pro-preview](gemini-3.1-pro-preview.md)
+## 如何接入和核算费用？
+
+2026-12-13 公开目录列出：gemini、openai
+
+在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
+
+```sh
+curl -fsS https://api.modbapi.com/v1/chat/completions \
+  -H "Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}" \
+  -H "Content-Type: application/json" \
+  --data-raw '{
+  "model": "gemini-3-flash-preview",
+  "messages": [
+    {
+      "role": "user",
+      "content": "为下面的任务列出三条可核验的验收标准，不要假设已获得附件：给一段含画外音的演示，分开总结画面内容与口述内容，核对两者冲突处。"
+    }
+  ]
+}'
+```
+
+此例只发送文本。检查 choices[0].message.content 是否包含三项可核验标准，再另行提供试用题需要的素材。
+
+没有可核算的双向 Token 参考价。先核对分组和计量单位，再估算预算；缺失值不表示免费。 [预算与实测方法](../BENCHMARK.md)
+
+**验收建议**：输入图片或视频，目标是得到文字答案。用一份人工标注的材料，检查细节、时间点与引用位置；需要输出新图片时请查看图像生成。
+
+
+
+**相关条目**：[gemini-3-pro-preview](gemini-3-pro-preview.md) · [gemini-3.1-pro-preview](gemini-3.1-pro-preview.md) · [gemini-3.5-flash](gemini-3.5-flash.md)
 
 [目录数据](../data/models.json) · 2026-12-13
 

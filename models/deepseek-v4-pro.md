@@ -4,7 +4,7 @@
 
 DeepSeek V4 Pro 偏向复杂推理和长文档分析，可将分散的限制整理成可验证的方案。
 
-[在 ModbAPI 核对 deepseek-v4-pro 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github)
+[在 ModbAPI 核对 deepseek-v4-pro 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=deepseek-v4-pro&utm_term=markdown) · [查看当前模型详情](https://modbapi.com/zh/pricing/deepseek-v4-pro?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=deepseek-v4-pro&utm_term=markdown)
 
 ## 怎么试用？
 
@@ -22,7 +22,36 @@ DeepSeek V4 Pro 偏向复杂推理和长文档分析，可将分散的限制整�
 
 快照未注明路径，请先确认接入协议。
 
-**相关条目**：[deepseek-v4-pro-0813](deepseek-v4-pro-0813.md) · [deepseek-v4-flash](deepseek-v4-flash.md) · [deepseek-v4-flash-0731](deepseek-v4-flash-0731.md)
+## 如何接入和核算费用？
+
+2026-12-13 公开目录列出：openai、openai-response、openai-response-compact、anthropic、gemini、openai-alpha-search
+
+在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
+
+```sh
+curl -fsS https://api.modbapi.com/v1/chat/completions \
+  -H "Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}" \
+  -H "Content-Type: application/json" \
+  --data-raw '{
+  "model": "deepseek-v4-pro",
+  "messages": [
+    {
+      "role": "user",
+      "content": "为下面的任务列出三条可核验的验收标准，不要假设已获得附件：给出预算、工期及人员休假表，排出发布计划，逐项核算是否存在资源冲突。"
+    }
+  ]
+}'
+```
+
+此例只发送文本。检查 choices[0].message.content 是否包含三项可核验标准，再另行提供试用题需要的素材。
+
+没有可核算的双向 Token 参考价。先核对分组和计量单位，再估算预算；缺失值不表示免费。 [预算与实测方法](../BENCHMARK.md)
+
+**验收建议**：先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。
+
+
+
+**相关条目**：[deepseek-v4.1-flash](deepseek-v4.1-flash.md) · [doubao-seed-2-1-pro-260628](doubao-seed-2-1-pro-260628.md) · [kimi-k3.1-pro-highspeed](kimi-k3.1-pro-highspeed.md)
 
 [目录数据](../data/models.json) · 2026-12-13
 

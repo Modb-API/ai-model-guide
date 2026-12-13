@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seedance 2.0 与 2.5：20 秒短片怎么拆？ | ModbAPI 模型指南</title><meta name="description" content="目录标注 2.0 单段最长 15 秒，2.5 可到 30 秒。20 秒成片可对照单段与剪辑方案。">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/guide-seedance-length.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/guide-seedance-length.html">
+<meta property="og:title" content="Seedance 2.0 与 2.5：20 秒短片怎么拆？"><meta property="og:description" content="目录标注 2.0 单段最长 15 秒，2.5 可到 30 秒。20 秒成片可对照单段与剪辑方案。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Seedance 2.0 与 2.5：20 秒短片怎么拆？", "description": "目录标注 2.0 单段最长 15 秒，2.5 可到 30 秒。20 秒成片可对照单段与剪辑方案。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/guide-seedance-length.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=guide-seedance-length.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="index.html">全部模型</a></nav><h1>Seedance 2.0 与 2.5：20 秒短片怎么拆？</h1><p>目录标注 2.0 单段最长 15 秒，2.5 可到 30 秒。20 秒成片可对照单段与剪辑方案。</p><h2>准备样本</h2><p>把脚本分为 8 秒全景、6 秒特写、6 秒收尾。每段重复角色服装、道具颜色和运动方向。</p><h2>执行对照</h2><p>在 2.5 上将同一脚本改成连续 20 秒请求。分别记录完成时间、废片秒数、剪辑用时和重做范围。</p><h2>判读结果</h2><p>如果衔接处道具频繁变形，优先试单段。如果经常只修改结尾，计算单独重做 6 秒的总成本。</p><p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=seedance-length&amp;utm_term=tutorial-web">在 ModbAPI 核对可用性与价格 ↗</a></p><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;视频生成&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;视频、音频&quot;, &quot;分辨率&quot;: &quot;480p、720p、1080p&quot;, &quot;画幅&quot;: &quot;16:9、9:16、1:1、4:3、3:4&quot;, &quot;时长&quot;: &quot;4–15 秒&quot;, &quot;试用方向&quot;: &quot;音画同步短片&quot;, &quot;选型说明&quot;: &quot;Seedance 2.0 可结合多种参考素材进行短片创作。目录给出的可选时长为 4 至 15 秒。&quot;, &quot;接口&quot;: &quot;/api/v3/contents/generations/tasks&quot;}" data-id="seedance2.0" data-cat="video" data-series="Seedance">
+<small>Seedance　/　视频生成</small>
+<h3><a href="seedance2.0.html">seedance2.0</a></h3><b>音画同步短片</b>
+<p>Seedance 2.0 可结合多种参考素材进行短片创作。目录给出的可选时长为 4 至 15 秒。</p><div class="line"><a href="seedance2.0.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="seedance2.0" aria-pressed="false" aria-label="对比 seedance2.0">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;视频生成&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;视频&quot;, &quot;分辨率&quot;: &quot;480p、720p、1080p&quot;, &quot;画幅&quot;: &quot;16:9、9:16、1:1、4:3、3:4&quot;, &quot;时长&quot;: &quot;4–30 秒&quot;, &quot;试用方向&quot;: &quot;长镜头叙事&quot;, &quot;选型说明&quot;: &quot;Seedance 2.5 的目录时长上限为 30 秒，适合尝试较长的连续运动或多段动作。&quot;, &quot;接口&quot;: &quot;/api/v3/contents/generations/tasks&quot;}" data-id="seedance2.5" data-cat="video" data-series="Seedance">
+<small>Seedance　/　视频生成</small>
+<h3><a href="seedance2.5.html">seedance2.5</a></h3><b>长镜头叙事</b>
+<p>Seedance 2.5 的目录时长上限为 30 秒，适合尝试较长的连续运动或多段动作。</p><div class="line"><a href="seedance2.5.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="seedance2.5" aria-pressed="false" aria-label="对比 seedance2.5">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

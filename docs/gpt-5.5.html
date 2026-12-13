@@ -1,30 +1,34 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>gpt-5.5 API：产品需求评审 | ModbAPI 模型指南</title><meta name="description" content="GPT 5.5 适合把产品约束、代码影响和测试建议放在一次评审中分析。">
-
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/gpt-5.5.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/gpt-5.5.html">
 <meta property="og:title" content="gpt-5.5 API：产品需求评审"><meta property="og:description" content="GPT 5.5 适合把产品约束、代码影响和测试建议放在一次评审中分析。">
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "gpt-5.5 API：产品需求评审", "description": "GPT 5.5 适合把产品约束、代码影响和测试建议放在一次评审中分析。", "inLanguage": "zh-CN"}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "gpt-5.5 API：产品需求评审", "description": "GPT 5.5 适合把产品约束、代码影响和测试建议放在一次评审中分析。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/gpt-5.5.html"}</script></head>
 <body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
-<a class="action" href="https://modbapi.com/zh/?utm_source=github">访问 ModbAPI ↗</a></header>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=gpt-5.5&amp;utm_term=header">访问 ModbAPI ↗</a></header>
 <main>
 <nav><a href="index.html">全部模型</a> / <a href="task-chat.html">对话与推理</a> / GPT</nav>
 <section class="detail"><div><small>产品需求评审</small><h1>gpt-5.5</h1><p>GPT 5.5 适合把产品约束、代码影响和测试建议放在一次评审中分析。</p>
-<a class="action" href="https://modbapi.com/zh/?utm_source=github">在 ModbAPI 查看可用性与价格 ↗</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=gpt-5.5&amp;utm_term=web">在 ModbAPI 查看可用性与价格 ↗</a><p>历史记录</p>
 <h2>怎么试用 gpt-5.5？</h2><blockquote>给出会员续期规则，找出自动续期与手动续期重叠时的歧义，要求提供一组能区分两种解释的日期。</blockquote></div>
 <aside><h2>API 接入信息</h2><div class="line"><code id="model">gpt-5.5</code><button id="copy" hidden>复制 ID</button></div>
 <dl><dt>任务</dt><dd>对话与推理</dd></dl><h3>目录接口路径</h3><code>/v1/chat/completions</code><p>调用前请核对实际路由和参数。</p></aside></section>
-<h2>相关条目</h2><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;数据分析脚本&quot;, &quot;选型说明&quot;: &quot;GPT 5.4 可将自然语言规则转换成分析代码，适合同时需要解释和实现的任务。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="gpt-5.4" data-cat="chat" data-series="GPT">
+<h2>如何接入 gpt-5.5？</h2><p>2026-12-13 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。</p>
+<p>在本机设置 MODB_API_KEY。执行生成请求可能计费。示例使用兼容接口，不要直接替换为上游路径。</p>
+<pre><code>curl -fsS https://api.modbapi.com/v1/models \
+  -H &quot;Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}&quot;</code></pre><p>只检查当前令牌能看到的模型列表。查找完整 ID：gpt-5.5。列表查询不能验证具体任务，确认专用接口后再提交。</p><h2>如何估算费用和验收？</h2><p>没有可核算的双向 Token 参考价。先核对分组和计量单位，再估算预算；缺失值不表示免费。</p><p>先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。</p>
+<h2>相关条目</h2><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;推理与校验&quot;, &quot;选型说明&quot;: &quot;GPT 5.6 Sol 可用于需要交叉验证的专业分析，尤其适合比较多个候选解的约束条件。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="gpt-5.6-sol" data-cat="chat" data-series="GPT">
 <small>GPT　/　对话与推理</small>
-<h3><a href="gpt-5.4.html">gpt-5.4</a></h3><b>数据分析脚本</b>
-<p>GPT 5.4 可将自然语言规则转换成分析代码，适合同时需要解释和实现的任务。</p><div class="line"><a href="gpt-5.4.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="gpt-5.4" aria-pressed="false" aria-label="对比 gpt-5.4">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;短文本抽取&quot;, &quot;选型说明&quot;: &quot;GPT 5.4 Mini 面向日常高频任务，可将非结构化消息转换成紧凑的字段集合。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="gpt-5.4-mini" data-cat="chat" data-series="GPT">
+<h3><a href="gpt-5.6-sol.html">gpt-5.6-sol</a></h3><b>推理与校验</b>
+<p>GPT 5.6 Sol 可用于需要交叉验证的专业分析，尤其适合比较多个候选解的约束条件。</p><div class="line"><a href="gpt-5.6-sol.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-5.6-sol" aria-pressed="false" aria-label="对比 gpt-5.6-sol">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;长列表去重&quot;, &quot;选型说明&quot;: &quot;目录列出 Terra 对话标识。用保序去重和空值处理验证迁移脚本，比只观察回答长短更容易定位差异。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="gpt-5.6-terra" data-cat="chat" data-series="GPT">
 <small>GPT　/　对话与推理</small>
-<h3><a href="gpt-5.4-mini.html">gpt-5.4-mini</a></h3><b>短文本抽取</b>
-<p>GPT 5.4 Mini 面向日常高频任务，可将非结构化消息转换成紧凑的字段集合。</p><div class="line"><a href="gpt-5.4-mini.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="gpt-5.4-mini" aria-pressed="false" aria-label="对比 gpt-5.4-mini">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;标签规范化&quot;, &quot;选型说明&quot;: &quot;GPT 5.4 OpenAI Compact 是适合做短输入批处理的目录标识，适用于将同义标签映射到统一词表。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="gpt-5.4-openai-compact" data-cat="chat" data-series="GPT">
+<h3><a href="gpt-5.6-terra.html">gpt-5.6-terra</a></h3><b>长列表去重</b>
+<p>目录列出 Terra 对话标识。用保序去重和空值处理验证迁移脚本，比只观察回答长短更容易定位差异。</p><div class="line"><a href="gpt-5.6-terra.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-5.6-terra" aria-pressed="false" aria-label="对比 gpt-5.6-terra">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;日常工作助理&quot;, &quot;选型说明&quot;: &quot;GPT 6 Sol 可处理对话、代码与文档，适合在一次交互中把会议记录转成工作安排。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="gpt-6-sol" data-cat="chat" data-series="GPT">
 <small>GPT　/　对话与推理</small>
-<h3><a href="gpt-5.4-openai-compact.html">gpt-5.4-openai-compact</a></h3><b>标签规范化</b>
-<p>GPT 5.4 OpenAI Compact 是适合做短输入批处理的目录标识，适用于将同义标签映射到统一词表。</p><div class="line"><a href="gpt-5.4-openai-compact.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="gpt-5.4-openai-compact" aria-pressed="false" aria-label="对比 gpt-5.4-openai-compact">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>
+<h3><a href="gpt-6-sol.html">gpt-6-sol</a></h3><b>日常工作助理</b>
+<p>GPT 6 Sol 可处理对话、代码与文档，适合在一次交互中把会议记录转成工作安排。</p><div class="line"><a href="gpt-6-sol.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-6-sol" aria-pressed="false" aria-label="对比 gpt-6-sol">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

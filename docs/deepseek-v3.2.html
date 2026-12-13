@@ -1,30 +1,34 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>deepseek-v3.2 API：多语言技术说明 | ModbAPI 模型指南</title><meta name="description" content="DeepSeek V3.2 适合将代码逻辑转成多语言说明，也可用来交叉检查示例与文档。">
-
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/deepseek-v3.2.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/deepseek-v3.2.html">
 <meta property="og:title" content="deepseek-v3.2 API：多语言技术说明"><meta property="og:description" content="DeepSeek V3.2 适合将代码逻辑转成多语言说明，也可用来交叉检查示例与文档。">
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "deepseek-v3.2 API：多语言技术说明", "description": "DeepSeek V3.2 适合将代码逻辑转成多语言说明，也可用来交叉检查示例与文档。", "inLanguage": "zh-CN"}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "deepseek-v3.2 API：多语言技术说明", "description": "DeepSeek V3.2 适合将代码逻辑转成多语言说明，也可用来交叉检查示例与文档。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/deepseek-v3.2.html"}</script></head>
 <body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
-<a class="action" href="https://modbapi.com/zh/?utm_source=github">访问 ModbAPI ↗</a></header>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=deepseek-v3.2&amp;utm_term=header">访问 ModbAPI ↗</a></header>
 <main>
 <nav><a href="index.html">全部模型</a> / <a href="task-chat.html">对话与推理</a> / DeepSeek</nav>
 <section class="detail"><div><small>多语言技术说明</small><h1>deepseek-v3.2</h1><p>DeepSeek V3.2 适合将代码逻辑转成多语言说明，也可用来交叉检查示例与文档。</p>
-<a class="action" href="https://modbapi.com/zh/?utm_source=github">在 ModbAPI 查看可用性与价格 ↗</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=deepseek-v3.2&amp;utm_term=web">在 ModbAPI 查看可用性与价格 ↗</a><p>历史记录</p>
 <h2>怎么试用 deepseek-v3.2？</h2><blockquote>为同一个分页函数写中英文说明，检查两版对空列表、页码起点和返回值的描述是否一致。</blockquote></div>
 <aside><h2>API 接入信息</h2><div class="line"><code id="model">deepseek-v3.2</code><button id="copy" hidden>复制 ID</button></div>
 <dl><dt>任务</dt><dd>对话与推理</dd></dl><h3>目录接口路径</h3>快照未注明路径，请先确认接入协议。<p>调用前请核对实际路由和参数。</p></aside></section>
-<h2>相关条目</h2><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;客服工单分流&quot;, &quot;选型说明&quot;: &quot;DeepSeek V4 Flash 面向大量短请求。对于固定标签的工单分类，先验证边界样本，再考虑批量使用。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="deepseek-v4-flash" data-cat="chat" data-series="DeepSeek">
-<small>DeepSeek　/　对话与推理</small>
-<h3><a href="deepseek-v4-flash.html">deepseek-v4-flash</a></h3><b>客服工单分流</b>
-<p>DeepSeek V4 Flash 面向大量短请求。对于固定标签的工单分类，先验证边界样本，再考虑批量使用。</p><div class="line"><a href="deepseek-v4-flash.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="deepseek-v4-flash" aria-pressed="false" aria-label="对比 deepseek-v4-flash">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;检索结果摘要&quot;, &quot;选型说明&quot;: &quot;DeepSeek V4 Flash 0731 可用于批量处理检索片段。保留版本后缀便于追踪线上摘要差异。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="deepseek-v4-flash-0731" data-cat="chat" data-series="DeepSeek">
-<small>DeepSeek　/　对话与推理</small>
-<h3><a href="deepseek-v4-flash-0731.html">deepseek-v4-flash-0731</a></h3><b>检索结果摘要</b>
-<p>DeepSeek V4 Flash 0731 可用于批量处理检索片段。保留版本后缀便于追踪线上摘要差异。</p><div class="line"><a href="deepseek-v4-flash-0731.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="deepseek-v4-flash-0731" aria-pressed="false" aria-label="对比 deepseek-v4-flash-0731">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;多条件规划&quot;, &quot;选型说明&quot;: &quot;DeepSeek V4 Pro 偏向复杂推理和长文档分析，可将分散的限制整理成可验证的方案。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="deepseek-v4-pro" data-cat="chat" data-series="DeepSeek">
+<h2>如何接入 deepseek-v3.2？</h2><p>2026-12-13 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。</p>
+<p>在本机设置 MODB_API_KEY。执行生成请求可能计费。示例使用兼容接口，不要直接替换为上游路径。</p>
+<pre><code>curl -fsS https://api.modbapi.com/v1/models \
+  -H &quot;Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}&quot;</code></pre><p>只检查当前令牌能看到的模型列表。查找完整 ID：deepseek-v3.2。列表查询不能验证具体任务，确认专用接口后再提交。</p><h2>如何估算费用和验收？</h2><p>没有可核算的双向 Token 参考价。先核对分组和计量单位，再估算预算；缺失值不表示免费。</p><p>先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。</p>
+<h2>相关条目</h2><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;多条件规划&quot;, &quot;选型说明&quot;: &quot;DeepSeek V4 Pro 偏向复杂推理和长文档分析，可将分散的限制整理成可验证的方案。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="deepseek-v4-pro" data-cat="chat" data-series="DeepSeek">
 <small>DeepSeek　/　对话与推理</small>
 <h3><a href="deepseek-v4-pro.html">deepseek-v4-pro</a></h3><b>多条件规划</b>
 <p>DeepSeek V4 Pro 偏向复杂推理和长文档分析，可将分散的限制整理成可验证的方案。</p><div class="line"><a href="deepseek-v4-pro.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="deepseek-v4-pro" aria-pressed="false" aria-label="对比 deepseek-v4-pro">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>
+<button hidden type="button" data-pick="deepseek-v4-pro" aria-pressed="false" aria-label="对比 deepseek-v4-pro">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;系列别名对照&quot;, &quot;选型说明&quot;: &quot;DeepSeek V4.1 Flash 是系列标识，目录还列出 deepseek-flash 和带 1017 后缀的版本。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions / /v1/responses / /v1/messages&quot;}" data-id="deepseek-v4.1-flash" data-cat="chat" data-series="DeepSeek">
+<small>DeepSeek　/　对话与推理</small>
+<h3><a href="deepseek-v4.1-flash.html">deepseek-v4.1-flash</a></h3><b>系列别名对照</b>
+<p>DeepSeek V4.1 Flash 是系列标识，目录还列出 deepseek-flash 和带 1017 后缀的版本。</p><div class="line"><a href="deepseek-v4.1-flash.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="deepseek-v4.1-flash" aria-pressed="false" aria-label="对比 deepseek-v4.1-flash">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;带日期的豆包路由&quot;, &quot;选型说明&quot;: &quot;豆包 Seed 2.1 Pro 的短横线标识包含版本后缀 260628，适合在配置中明确记录所用名称。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="doubao-seed-2-1-pro-260628" data-cat="chat" data-series="Doubao">
+<small>Doubao　/　对话与推理</small>
+<h3><a href="doubao-seed-2-1-pro-260628.html">doubao-seed-2-1-pro-260628</a></h3><b>带日期的豆包路由</b>
+<p>豆包 Seed 2.1 Pro 的短横线标识包含版本后缀 260628，适合在配置中明确记录所用名称。</p><div class="line"><a href="doubao-seed-2-1-pro-260628.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="doubao-seed-2-1-pro-260628" aria-pressed="false" aria-label="对比 doubao-seed-2-1-pro-260628">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek OCR 和视觉问答：表格抽取怎么验收？ | ModbAPI 模型指南</title><meta name="description" content="识别所有字符和回答单个问题是两类任务。表格抽取先看行列关系，再看文本。">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/guide-ocr-table.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/guide-ocr-table.html">
+<meta property="og:title" content="DeepSeek OCR 和视觉问答：表格抽取怎么验收？"><meta property="og:description" content="识别所有字符和回答单个问题是两类任务。表格抽取先看行列关系，再看文本。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "DeepSeek OCR 和视觉问答：表格抽取怎么验收？", "description": "识别所有字符和回答单个问题是两类任务。表格抽取先看行列关系，再看文本。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/guide-ocr-table.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=guide-ocr-table.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="index.html">全部模型</a></nav><h1>DeepSeek OCR 和视觉问答：表格抽取怎么验收？</h1><p>识别所有字符和回答单个问题是两类任务。表格抽取先看行列关系，再看文本。</p><h2>准备样本</h2><p>制作一张三行四列的样表，包含前导零编号、空单元格、千分位和小数。保留原 CSV。</p><h2>执行对照</h2><p>分别要求逐行转录和回答指定行金额。比对列数、空格位置、编号和金额，特别检查是否发生跨行合并。</p><h2>判读结果</h2><p>批量导入按完全正确的行数评分。只做问答则按目标字段评分，不能用一次答对替代整表校验。</p><p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=ocr-table&amp;utm_term=tutorial-web">在 ModbAPI 核对可用性与价格 ↗</a></p><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;搜索与文档识别&quot;, &quot;试用方向&quot;: &quot;版面文字识别&quot;, &quot;选型说明&quot;: &quot;DeepSeek OCR 可从文档或图片中提取文字与布局信息，适合扫描资料入库前的内容还原。&quot;, &quot;接口&quot;: &quot;/v1/tools/ocr&quot;}" data-id="deepseek-ocr" data-cat="tools" data-series="DeepSeek">
+<small>DeepSeek　/　搜索与文档识别</small>
+<h3><a href="deepseek-ocr.html">deepseek-ocr</a></h3><b>版面文字识别</b>
+<p>DeepSeek OCR 可从文档或图片中提取文字与布局信息，适合扫描资料入库前的内容还原。</p><div class="line"><a href="deepseek-ocr.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="deepseek-ocr" aria-pressed="false" aria-label="对比 deepseek-ocr">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;课程视频摘要&quot;, &quot;选型说明&quot;: &quot;Gemini 3.5 Flash 可用于多模态内容理解，适合把长课件拆成便于回看的小节。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3.5-flash:generateContent&quot;}" data-id="gemini-3.5-flash" data-cat="vision" data-series="Gemini">
+<small>Gemini　/　图文与视频理解</small>
+<h3><a href="gemini-3.5-flash.html">gemini-3.5-flash</a></h3><b>课程视频摘要</b>
+<p>Gemini 3.5 Flash 可用于多模态内容理解，适合把长课件拆成便于回看的小节。</p><div class="line"><a href="gemini-3.5-flash.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3.5-flash" aria-pressed="false" aria-label="对比 gemini-3.5-flash">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

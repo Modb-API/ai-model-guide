@@ -4,7 +4,7 @@
 
 Kimi K3.1 Pro 可联合分析长文档与图片或视频，适合从研究材料提炼可验证的实现步骤。
 
-[在 ModbAPI 核对 kimi-k3.1-pro 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github)
+[在 ModbAPI 核对 kimi-k3.1-pro 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=kimi-k3.1-pro&utm_term=markdown) · [查看当前模型详情](https://modbapi.com/zh/pricing/kimi-k3-1-pro?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=kimi-k3.1-pro&utm_term=markdown)
 
 ## 怎么试用？
 
@@ -24,7 +24,36 @@ Kimi K3.1 Pro 可联合分析长文档与图片或视频，适合从研究材料
 
 - `/v1/chat/completions`
 
-**相关条目**：[gemini-3.1-pro-preview](gemini-3.1-pro-preview.md) · [deepseek-v4.1-flash-1017](deepseek-v4.1-flash-1017.md) · [gemini-2.5-pro](gemini-2.5-pro.md)
+## 如何接入和核算费用？
+
+2026-12-13 公开目录列出：openai、openai-response、openai-response-compact、anthropic、gemini、openai-alpha-search
+
+在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
+
+```sh
+curl -fsS https://api.modbapi.com/v1/chat/completions \
+  -H "Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}" \
+  -H "Content-Type: application/json" \
+  --data-raw '{
+  "model": "kimi-k3.1-pro",
+  "messages": [
+    {
+      "role": "user",
+      "content": "为下面的任务列出三条可核验的验收标准，不要假设已获得附件：根据实验图表与方法说明还原数据处理流程，逐项标注哪些步骤缺少参数。"
+    }
+  ]
+}'
+```
+
+此例只发送文本。检查 choices[0].message.content 是否包含三项可核验标准，再另行提供试用题需要的素材。
+
+没有可核算的双向 Token 参考价。先核对分组和计量单位，再估算预算；缺失值不表示免费。 [预算与实测方法](../BENCHMARK.md)
+
+**验收建议**：输入图片或视频，目标是得到文字答案。用一份人工标注的材料，检查细节、时间点与引用位置；需要输出新图片时请查看图像生成。
+
+[Gemini Flash 与 Kimi：图表问答如何识别误读？](../tutorials/vision-chart.md)
+
+**相关条目**：[gemini-3.1-pro-preview](gemini-3.1-pro-preview.md) · [deepseek-v4.1-flash-1017](deepseek-v4.1-flash-1017.md) · [gemini-3-pro-preview](gemini-3-pro-preview.md)
 
 [目录数据](../data/models.json) · 2026-12-13 · [快照附带的参考资料](https://platform.kimi.com/docs/pricing/chat)
 

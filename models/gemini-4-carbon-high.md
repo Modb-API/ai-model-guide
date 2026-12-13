@@ -1,0 +1,58 @@
+[模型指南](../README.md) / [对话与推理](../README.md#chat)
+
+# gemini-4-carbon-high：高档位路由对照
+
+目录将 High 列为独立调用名。适合与 Medium 对照多步约束的遗漏率，档位名本身不能证明推理质量。
+
+[在 ModbAPI 核对 gemini-4-carbon-high 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=gemini-4-carbon-high&utm_term=markdown) · [查看当前模型详情](https://modbapi.com/zh/pricing/gemini-4-carbon-high?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=gemini-4-carbon-high&utm_term=markdown)
+
+## 怎么试用？
+
+甲不能周一，乙只能周二，丙周二请假。三人必须同日参会，解释为何没有可行排期。
+
+## API 接入信息
+
+模型 ID：`gemini-4-carbon-high`
+
+| 目录字段 | 记录值 |
+| --- | --- |
+| 任务 | 对话与推理 |
+
+接口路径：
+
+- `/v1/chat/completions`
+
+## 如何接入和核算费用？
+
+2026-12-13 公开目录列出：openai
+
+在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
+
+```sh
+curl -fsS https://api.modbapi.com/v1/chat/completions \
+  -H "Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}" \
+  -H "Content-Type: application/json" \
+  --data-raw '{
+  "model": "gemini-4-carbon-high",
+  "messages": [
+    {
+      "role": "user",
+      "content": "为下面的任务列出三条可核验的验收标准，不要假设已获得附件：甲不能周一，乙只能周二，丙周二请假。三人必须同日参会，解释为何没有可行排期。"
+    }
+  ]
+}'
+```
+
+此例只发送文本。检查 choices[0].message.content 是否包含三项可核验标准，再另行提供试用题需要的素材。
+
+没有可核算的双向 Token 参考价。先核对分组和计量单位，再估算预算；缺失值不表示免费。 [预算与实测方法](../BENCHMARK.md)
+
+**验收建议**：先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。
+
+[Gemini Carbon Low、Medium、High 怎么选？](../tutorials/carbon-levels.md)
+
+**相关条目**：[gemini-4-carbon](gemini-4-carbon.md) · [gemini-4-hydrogen-high](gemini-4-hydrogen-high.md) · [gemini-4-hydrogen-tiered-high](gemini-4-hydrogen-tiered-high.md)
+
+[目录数据](../data/models.json) · 2026-12-13
+
+资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。

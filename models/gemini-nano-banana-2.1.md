@@ -4,7 +4,7 @@
 
 Gemini Nano Banana 2.1 是图像编辑路由，目录中的 nano-banana-2.1 指向同一接口路径。
 
-[在 ModbAPI 核对 gemini-nano-banana-2.1 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github)
+[在 ModbAPI 核对 gemini-nano-banana-2.1 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=gemini-nano-banana-2.1&utm_term=markdown) · [查看当前模型详情](https://modbapi.com/zh/pricing/gemini-nano-banana-2-1?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=gemini-nano-banana-2.1&utm_term=markdown)
 
 ## 怎么试用？
 
@@ -24,7 +24,32 @@ Gemini Nano Banana 2.1 是图像编辑路由，目录中的 nano-banana-2.1 指�
 
 - `/v1beta/models/gemini-nano-banana-2.1:generateContent`
 
-**相关条目**：[nano-banana-2.1](nano-banana-2.1.md) · [gemini-2.5-flash-image](gemini-2.5-flash-image.md) · [gemini-2.5-flash-image-preview](gemini-2.5-flash-image-preview.md)
+## 如何接入和核算费用？
+
+2026-12-13 公开目录列出：gemini、openai、image-generation
+
+在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
+
+```sh
+curl -fsS https://api.modbapi.com/v1/images/generations \
+  -H "Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}" \
+  -H "Content-Type: application/json" \
+  --data-raw '{
+  "model": "gemini-nano-banana-2.1",
+  "prompt": "生成一幅关于「多轮参考图编辑」的极简插画，主体居中，背景纯白，无文字。",
+  "n": 1
+}'
+```
+
+此例只验证文生图。检查 data 中的图片地址或编码内容。参考图编辑需另行确认上传方式。
+
+没有可核算的双向 Token 参考价。先核对分组和计量单位，再估算预算；缺失值不表示免费。 [预算与实测方法](../BENCHMARK.md)
+
+**验收建议**：文生图看构图和文字，参考图编辑还要检查没被要求修改的区域。先确定画幅和参考图数量，再用同一张原图比较。
+
+
+
+**相关条目**：[nano-banana-2.1](nano-banana-2.1.md) · [gemini-3.1-flash-image](gemini-3.1-flash-image.md) · [gemini-3.1-flash-image-preview](gemini-3.1-flash-image-preview.md)
 
 [目录数据](../data/models.json) · 2026-12-13
 

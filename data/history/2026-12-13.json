@@ -1,0 +1,1049 @@
+[
+  {
+    "model_name": "claude-fable-5",
+    "supported_endpoint_types": [
+      "anthropic",
+      "openai"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "claude-fable-5-1",
+    "supported_endpoint_types": [
+      "anthropic",
+      "openai"
+    ],
+    "official_input_price_usd": 10,
+    "official_output_price_usd": 50,
+    "quota_type": 0
+  },
+  {
+    "model_name": "claude-fable-5-2",
+    "supported_endpoint_types": [
+      "anthropic",
+      "openai"
+    ],
+    "quota_type": 0
+  },
+  {
+    "model_name": "claude-haiku-4-5",
+    "supported_endpoint_types": [
+      "anthropic",
+      "openai"
+    ],
+    "quota_type": 0
+  },
+  {
+    "model_name": "claude-haiku-4-5-20251001",
+    "supported_endpoint_types": [
+      "anthropic",
+      "openai"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "claude-haiku-5-5",
+    "supported_endpoint_types": [
+      "anthropic",
+      "openai"
+    ],
+    "quota_type": 0
+  },
+  {
+    "model_name": "claude-opus-4-5",
+    "supported_endpoint_types": [
+      "anthropic",
+      "openai"
+    ],
+    "quota_type": 0
+  },
+  {
+    "model_name": "claude-opus-4-5-20251101",
+    "supported_endpoint_types": [
+      "anthropic",
+      "openai"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "claude-opus-4-6",
+    "supported_endpoint_types": [
+      "anthropic",
+      "openai"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "claude-opus-4-7",
+    "supported_endpoint_types": [
+      "anthropic",
+      "openai"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "claude-opus-4-8",
+    "supported_endpoint_types": [
+      "anthropic",
+      "openai"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "claude-opus-5",
+    "supported_endpoint_types": [
+      "anthropic",
+      "openai"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "claude-opus-5-5",
+    "supported_endpoint_types": [
+      "anthropic",
+      "openai"
+    ],
+    "official_input_price_usd": 4,
+    "official_output_price_usd": 20,
+    "quota_type": 0
+  },
+  {
+    "model_name": "claude-sonnet-4-5-20250929",
+    "supported_endpoint_types": [
+      "anthropic",
+      "openai"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "claude-sonnet-4-6",
+    "supported_endpoint_types": [
+      "anthropic",
+      "openai"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "claude-sonnet-5",
+    "supported_endpoint_types": [
+      "anthropic",
+      "openai"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "claude-sonnet-5-5",
+    "supported_endpoint_types": [
+      "anthropic",
+      "openai"
+    ],
+    "quota_type": 0
+  },
+  {
+    "model_name": "codex-auto-review",
+    "supported_endpoint_types": [
+      "openai"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "deepseek-asr",
+    "supported_endpoint_types": [
+      "openai",
+      "openai-response",
+      "openai-response-compact",
+      "anthropic",
+      "gemini",
+      "openai-alpha-search",
+      "deepseek-asr"
+    ],
+    "quota_type": 1
+  },
+  {
+    "model_name": "deepseek-fetch",
+    "supported_endpoint_types": [
+      "openai",
+      "openai-response",
+      "openai-response-compact",
+      "anthropic",
+      "gemini",
+      "openai-alpha-search",
+      "deepseek-fetch"
+    ],
+    "quota_type": 1
+  },
+  {
+    "model_name": "deepseek-flash",
+    "supported_endpoint_types": [
+      "openai",
+      "openai-response",
+      "openai-response-compact",
+      "anthropic",
+      "gemini",
+      "openai-alpha-search"
+    ],
+    "quota_type": 0
+  },
+  {
+    "model_name": "deepseek-ocr",
+    "supported_endpoint_types": [
+      "openai",
+      "openai-response",
+      "openai-response-compact",
+      "anthropic",
+      "gemini",
+      "openai-alpha-search",
+      "deepseek-ocr"
+    ],
+    "quota_type": 1
+  },
+  {
+    "model_name": "deepseek-search",
+    "supported_endpoint_types": [
+      "openai",
+      "openai-response",
+      "openai-response-compact",
+      "anthropic",
+      "gemini",
+      "openai-alpha-search",
+      "deepseek-search"
+    ],
+    "quota_type": 1
+  },
+  {
+    "model_name": "deepseek-tts",
+    "supported_endpoint_types": [
+      "openai",
+      "openai-response",
+      "openai-response-compact",
+      "anthropic",
+      "gemini",
+      "openai-alpha-search",
+      "deepseek-tts"
+    ],
+    "quota_type": 1
+  },
+  {
+    "model_name": "deepseek-v4-pro",
+    "supported_endpoint_types": [
+      "openai",
+      "openai-response",
+      "openai-response-compact",
+      "anthropic",
+      "gemini",
+      "openai-alpha-search"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "deepseek-v4.1-flash",
+    "supported_endpoint_types": [
+      "openai",
+      "openai-response",
+      "openai-response-compact",
+      "anthropic",
+      "gemini",
+      "openai-alpha-search"
+    ],
+    "quota_type": 0
+  },
+  {
+    "model_name": "deepseek-v4.1-flash-1017",
+    "supported_endpoint_types": [
+      "openai",
+      "openai-response",
+      "openai-response-compact",
+      "anthropic",
+      "gemini",
+      "openai-alpha-search"
+    ],
+    "quota_type": 0
+  },
+  {
+    "model_name": "doubao-seed-2-1-pro-260628",
+    "supported_endpoint_types": [
+      "openai",
+      "openai-response",
+      "openai-response-compact",
+      "anthropic",
+      "gemini",
+      "openai-alpha-search",
+      "doubao"
+    ],
+    "quota_type": 0
+  },
+  {
+    "model_name": "gemini-3-flash-preview",
+    "supported_endpoint_types": [
+      "gemini",
+      "openai"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "gemini-3-pro-image",
+    "supported_endpoint_types": [
+      "gemini",
+      "openai",
+      "image-generation"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "model_type": "image",
+    "quota_type": 1
+  },
+  {
+    "model_name": "gemini-3-pro-image-preview",
+    "supported_endpoint_types": [
+      "gemini",
+      "openai",
+      "image-generation"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "model_type": "image",
+    "quota_type": 1
+  },
+  {
+    "model_name": "gemini-3-pro-preview",
+    "supported_endpoint_types": [
+      "gemini",
+      "openai"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "gemini-3.1-flash-image",
+    "supported_endpoint_types": [
+      "gemini",
+      "openai",
+      "image-generation"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "model_type": "image",
+    "quota_type": 1
+  },
+  {
+    "model_name": "gemini-3.1-flash-image-preview",
+    "supported_endpoint_types": [
+      "gemini",
+      "openai",
+      "image-generation"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "model_type": "image",
+    "quota_type": 1
+  },
+  {
+    "model_name": "gemini-3.1-pro-preview",
+    "supported_endpoint_types": [
+      "gemini",
+      "openai"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "gemini-3.5-flash",
+    "supported_endpoint_types": [
+      "gemini",
+      "openai"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "gemini-3.6-flash",
+    "supported_endpoint_types": [
+      "gemini",
+      "openai"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "gemini-3.7-flash",
+    "supported_endpoint_types": [
+      "gemini",
+      "openai"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "gemini-3.8-flash",
+    "supported_endpoint_types": [
+      "gemini",
+      "openai"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "gemini-3.8-flash-tiered",
+    "supported_endpoint_types": [
+      "openai",
+      "gemini"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "gemini-4-argon",
+    "supported_endpoint_types": [
+      "gemini",
+      "openai"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "gemini-4-carbon",
+    "supported_endpoint_types": [
+      "gemini",
+      "openai"
+    ],
+    "quota_type": 0
+  },
+  {
+    "model_name": "gemini-4-carbon-high",
+    "supported_endpoint_types": [
+      "openai"
+    ],
+    "quota_type": 0
+  },
+  {
+    "model_name": "gemini-4-carbon-low",
+    "supported_endpoint_types": [
+      "openai"
+    ],
+    "quota_type": 0
+  },
+  {
+    "model_name": "gemini-4-carbon-medium",
+    "supported_endpoint_types": [
+      "openai"
+    ],
+    "quota_type": 0
+  },
+  {
+    "model_name": "gemini-4-hydrogen",
+    "supported_endpoint_types": [
+      "gemini",
+      "openai"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "gemini-4-hydrogen-high",
+    "supported_endpoint_types": [
+      "openai",
+      "gemini"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "gemini-4-hydrogen-low",
+    "supported_endpoint_types": [
+      "openai",
+      "gemini"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "gemini-4-hydrogen-medium",
+    "supported_endpoint_types": [
+      "openai",
+      "gemini"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "gemini-4-hydrogen-sonar",
+    "supported_endpoint_types": [
+      "openai",
+      "gemini"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "gemini-4-hydrogen-tiered-high",
+    "supported_endpoint_types": [
+      "openai",
+      "gemini"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "gemini-4-hydrogen-tiered-xhigh",
+    "supported_endpoint_types": [
+      "openai",
+      "gemini"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "gemini-4-hydrogen-xhigh",
+    "supported_endpoint_types": [
+      "openai",
+      "gemini"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "gemini-4-neon",
+    "supported_endpoint_types": [
+      "gemini",
+      "openai"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "gemini-4-neon-high",
+    "supported_endpoint_types": [
+      "openai",
+      "gemini"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "gemini-4-neon-low",
+    "supported_endpoint_types": [
+      "openai",
+      "gemini"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "gemini-4-neon-medium",
+    "supported_endpoint_types": [
+      "openai",
+      "gemini"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "gemini-4-neon-xhigh",
+    "supported_endpoint_types": [
+      "openai",
+      "gemini"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "gemini-nano-banana-2.1",
+    "supported_endpoint_types": [
+      "gemini",
+      "openai",
+      "image-generation"
+    ],
+    "model_type": "image",
+    "quota_type": 1
+  },
+  {
+    "model_name": "glm-5.2",
+    "supported_endpoint_types": [
+      "openai"
+    ],
+    "official_input_price_usd": 8,
+    "official_output_price_usd": 28,
+    "quota_type": 0
+  },
+  {
+    "model_name": "glm-5.3",
+    "supported_endpoint_types": [
+      "openai",
+      "openai-response",
+      "openai-response-compact",
+      "anthropic",
+      "gemini",
+      "openai-alpha-search"
+    ],
+    "official_input_price_usd": 8,
+    "official_output_price_usd": 28,
+    "quota_type": 0
+  },
+  {
+    "model_name": "glm-5.3-flash",
+    "supported_endpoint_types": [
+      "openai",
+      "openai-response",
+      "openai-response-compact",
+      "anthropic",
+      "gemini",
+      "openai-alpha-search"
+    ],
+    "quota_type": 0
+  },
+  {
+    "model_name": "glm-5.4",
+    "supported_endpoint_types": [
+      "openai"
+    ],
+    "quota_type": 0
+  },
+  {
+    "model_name": "gpt-5.6-sol",
+    "supported_endpoint_types": [
+      "openai"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "gpt-5.6-terra",
+    "supported_endpoint_types": [
+      "openai"
+    ],
+    "quota_type": 0
+  },
+  {
+    "model_name": "gpt-6-astra",
+    "supported_endpoint_types": [
+      "openai"
+    ],
+    "official_input_price_usd": 10,
+    "official_output_price_usd": 50,
+    "quota_type": 0
+  },
+  {
+    "model_name": "gpt-6-sol",
+    "supported_endpoint_types": [
+      "openai"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "gpt-6.1-sol",
+    "supported_endpoint_types": [
+      "openai"
+    ],
+    "quota_type": 0
+  },
+  {
+    "model_name": "gpt-6.1-terra",
+    "supported_endpoint_types": [
+      "openai"
+    ],
+    "quota_type": 0
+  },
+  {
+    "model_name": "gpt-6.2-astra",
+    "supported_endpoint_types": [
+      "openai",
+      "openai-response"
+    ],
+    "official_input_price_usd": 8,
+    "official_output_price_usd": 40,
+    "quota_type": 0
+  },
+  {
+    "model_name": "gpt-6.2-sol",
+    "supported_endpoint_types": [
+      "openai",
+      "openai-response"
+    ],
+    "official_input_price_usd": 2,
+    "official_output_price_usd": 10,
+    "quota_type": 0
+  },
+  {
+    "model_name": "gpt-6.3-astra",
+    "supported_endpoint_types": [
+      "openai",
+      "openai-response"
+    ],
+    "official_input_price_usd": 8,
+    "official_output_price_usd": 40,
+    "model_type": "chat",
+    "quota_type": 0
+  },
+  {
+    "model_name": "gpt-image-2.6",
+    "supported_endpoint_types": [
+      "image-generation",
+      "openai"
+    ],
+    "model_type": "image",
+    "quota_type": 1
+  },
+  {
+    "model_name": "gpt-image-2.6-flare",
+    "supported_endpoint_types": [
+      "image-generation",
+      "openai",
+      "openai-response",
+      "openai-response-compact",
+      "anthropic",
+      "gemini",
+      "openai-alpha-search"
+    ],
+    "quota_type": 1
+  },
+  {
+    "model_name": "gpt-image-2.6-sunburst",
+    "supported_endpoint_types": [
+      "image-generation",
+      "openai",
+      "openai-response",
+      "openai-response-compact",
+      "anthropic",
+      "gemini",
+      "openai-alpha-search"
+    ],
+    "quota_type": 1
+  },
+  {
+    "model_name": "grok-4.5",
+    "supported_endpoint_types": [
+      "openai",
+      "openai-response"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "grok-4.6",
+    "supported_endpoint_types": [
+      "openai",
+      "openai-response"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "grok-4.7",
+    "supported_endpoint_types": [
+      "openai",
+      "openai-response"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "grok-4.7-build-fast",
+    "supported_endpoint_types": [
+      "openai",
+      "openai-response"
+    ],
+    "quota_type": 0
+  },
+  {
+    "model_name": "grok-imagine-image",
+    "supported_endpoint_types": [
+      "image-generation",
+      "openai",
+      "openai-response"
+    ],
+    "model_type": "image",
+    "quota_type": 1
+  },
+  {
+    "model_name": "grok-imagine-image-2.0",
+    "supported_endpoint_types": [
+      "image-generation",
+      "openai",
+      "openai-response"
+    ],
+    "model_type": "image",
+    "quota_type": 1
+  },
+  {
+    "model_name": "grok-imagine-image-quality",
+    "supported_endpoint_types": [
+      "image-generation",
+      "openai",
+      "openai-response"
+    ],
+    "model_type": "image",
+    "quota_type": 1
+  },
+  {
+    "model_name": "grok-imagine-video",
+    "supported_endpoint_types": [
+      "openai-video",
+      "openai"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "model_type": "video",
+    "quota_type": 1
+  },
+  {
+    "model_name": "grok-imagine-video-1.5",
+    "supported_endpoint_types": [
+      "openai-video",
+      "openai"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "model_type": "video",
+    "quota_type": 1
+  },
+  {
+    "model_name": "grok-imagine-video-1.5-lite",
+    "supported_endpoint_types": [
+      "openai-video",
+      "openai"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "model_type": "video",
+    "quota_type": 1
+  },
+  {
+    "model_name": "kimi-k2.6",
+    "supported_endpoint_types": [
+      "openai",
+      "openai-response",
+      "openai-response-compact",
+      "anthropic",
+      "gemini",
+      "openai-alpha-search"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "kimi-k2.7-code",
+    "supported_endpoint_types": [
+      "openai",
+      "openai-response",
+      "openai-response-compact",
+      "anthropic",
+      "gemini",
+      "openai-alpha-search"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "kimi-k2.7-code-highspeed",
+    "supported_endpoint_types": [
+      "openai",
+      "openai-response",
+      "openai-response-compact",
+      "anthropic",
+      "gemini",
+      "openai-alpha-search"
+    ],
+    "quota_type": 0
+  },
+  {
+    "model_name": "kimi-k3",
+    "supported_endpoint_types": [
+      "openai",
+      "openai-response",
+      "openai-response-compact",
+      "anthropic",
+      "gemini",
+      "openai-alpha-search"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "quota_type": 0
+  },
+  {
+    "model_name": "kimi-k3.1-pro",
+    "supported_endpoint_types": [
+      "openai",
+      "openai-response",
+      "openai-response-compact",
+      "anthropic",
+      "gemini",
+      "openai-alpha-search"
+    ],
+    "quota_type": 0
+  },
+  {
+    "model_name": "kimi-k3.1-pro-highspeed",
+    "supported_endpoint_types": [
+      "openai",
+      "openai-response",
+      "openai-response-compact",
+      "anthropic",
+      "gemini",
+      "openai-alpha-search"
+    ],
+    "quota_type": 0
+  },
+  {
+    "model_name": "minimax-m3",
+    "supported_endpoint_types": [
+      "openai",
+      "openai-response",
+      "openai-response-compact",
+      "anthropic",
+      "gemini",
+      "openai-alpha-search"
+    ],
+    "official_input_price_usd": 0.3,
+    "official_output_price_usd": 1.2,
+    "model_type": "chat",
+    "quota_type": 0
+  },
+  {
+    "model_name": "minimax-m4",
+    "supported_endpoint_types": [
+      "openai",
+      "openai-response",
+      "openai-response-compact",
+      "anthropic",
+      "gemini",
+      "openai-alpha-search"
+    ],
+    "official_input_price_usd": 0.8,
+    "official_output_price_usd": 3.1,
+    "model_type": "chat",
+    "quota_type": 0
+  },
+  {
+    "model_name": "nano-banana-2",
+    "supported_endpoint_types": [
+      "gemini",
+      "openai",
+      "image-generation"
+    ],
+    "model_type": "image",
+    "quota_type": 1
+  },
+  {
+    "model_name": "nano-banana-2.1",
+    "supported_endpoint_types": [
+      "gemini",
+      "openai",
+      "image-generation"
+    ],
+    "model_type": "image",
+    "quota_type": 1
+  },
+  {
+    "model_name": "nano-banana-pro",
+    "supported_endpoint_types": [
+      "gemini",
+      "openai",
+      "image-generation"
+    ],
+    "model_type": "image",
+    "quota_type": 1
+  },
+  {
+    "model_name": "seedance2.0",
+    "supported_endpoint_types": [
+      "openai",
+      "volcengine",
+      "openai-video"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "model_type": "video",
+    "quota_type": 1
+  },
+  {
+    "model_name": "seedance2.0fast",
+    "supported_endpoint_types": [
+      "openai",
+      "volcengine",
+      "openai-video"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "model_type": "video",
+    "quota_type": 1
+  },
+  {
+    "model_name": "seedance2.0mini",
+    "supported_endpoint_types": [
+      "openai",
+      "volcengine",
+      "openai-video"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "model_type": "video",
+    "quota_type": 1
+  },
+  {
+    "model_name": "seedance2.5",
+    "supported_endpoint_types": [
+      "openai",
+      "volcengine",
+      "openai-video"
+    ],
+    "official_input_price_usd": 0,
+    "official_output_price_usd": 0,
+    "model_type": "video",
+    "quota_type": 1
+  }
+]

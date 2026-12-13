@@ -4,7 +4,7 @@
 
 Seedance 2.0 Mini 面向轻量视频创作，适合用一组短片筛选最终分镜。
 
-[在 ModbAPI 核对 seedance2.0mini 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github)
+[在 ModbAPI 核对 seedance2.0mini 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=seedance2.0mini&utm_term=markdown) · [查看当前模型详情](https://modbapi.com/zh/pricing/seedance2-0mini?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=seedance2.0mini&utm_term=markdown)
 
 ## 怎么试用？
 
@@ -25,6 +25,35 @@ Seedance 2.0 Mini 面向轻量视频创作，适合用一组短片筛选最终�
 接口路径：
 
 - `/api/v3/contents/generations/tasks`
+
+## 如何接入和核算费用？
+
+2026-12-13 公开目录列出：openai、volcengine、openai-video
+
+在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
+
+```sh
+curl -fsS https://api.modbapi.com/v1/videos \
+  -H "Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}" \
+  -H "Content-Type: application/json" \
+  --data-raw '{
+  "model": "seedance2.0mini",
+  "prompt": "固定机位，一只蓝色纸船缓慢向右漂过桥洞，水面泛起涟漪。",
+  "duration": 5,
+  "metadata": {
+    "ratio": "16:9",
+    "resolution": "720p"
+  }
+}'
+```
+
+保存任务 id，使用 GET /v1/videos/{id} 查询进度。提交成功不代表渲染完成。
+
+没有可核算的双向 Token 参考价。先核对分组和计量单位，再估算预算；缺失值不表示免费。 [预算与实测方法](../BENCHMARK.md)
+
+**验收建议**：先用短片验证主体与运动轨迹，再决定是否延长。比较时保持时长、分辨率和素材一致，并区分原生输出与放大输出。
+
+[Seedance Fast 和 Mini：如何打样？](../tutorials/seedance-draft.md)
 
 **相关条目**：[seedance2.0](seedance2.0.md) · [seedance2.0fast](seedance2.0fast.md) · [seedance2.5](seedance2.5.md)
 

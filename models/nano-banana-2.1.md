@@ -4,7 +4,7 @@
 
 Nano Banana 2.1 对应 Gemini Nano Banana 2.1 图像路径，适合围绕参考素材连续修改角色细节。
 
-[在 ModbAPI 核对 nano-banana-2.1 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github)
+[在 ModbAPI 核对 nano-banana-2.1 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=nano-banana-2.1&utm_term=markdown) · [查看当前模型详情](https://modbapi.com/zh/pricing/nano-banana-2-1?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=nano-banana-2.1&utm_term=markdown)
 
 ## 怎么试用？
 
@@ -23,6 +23,31 @@ Nano Banana 2.1 对应 Gemini Nano Banana 2.1 图像路径，适合围绕参考�
 接口路径：
 
 - `/v1beta/models/gemini-nano-banana-2.1:generateContent`
+
+## 如何接入和核算费用？
+
+2026-12-13 公开目录列出：gemini、openai、image-generation
+
+在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
+
+```sh
+curl -fsS https://api.modbapi.com/v1/images/generations \
+  -H "Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}" \
+  -H "Content-Type: application/json" \
+  --data-raw '{
+  "model": "nano-banana-2.1",
+  "prompt": "生成一幅关于「Nano Banana 2.1 别名」的极简插画，主体居中，背景纯白，无文字。",
+  "n": 1
+}'
+```
+
+此例只验证文生图。检查 data 中的图片地址或编码内容。参考图编辑需另行确认上传方式。
+
+没有可核算的双向 Token 参考价。先核对分组和计量单位，再估算预算；缺失值不表示免费。 [预算与实测方法](../BENCHMARK.md)
+
+**验收建议**：文生图看构图和文字，参考图编辑还要检查没被要求修改的区域。先确定画幅和参考图数量，再用同一张原图比较。
+
+
 
 **相关条目**：[gemini-nano-banana-2.1](gemini-nano-banana-2.1.md) · [nano-banana-2](nano-banana-2.md) · [nano-banana-pro](nano-banana-pro.md)
 

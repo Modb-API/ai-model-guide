@@ -1,30 +1,34 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>qwen3.7-max API：复杂问答 | ModbAPI 模型指南</title><meta name="description" content="Qwen 3.7 Max 可用于需要联合多条规则才能回答的知识库问题。">
-
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/qwen3.7-max.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/qwen3.7-max.html">
 <meta property="og:title" content="qwen3.7-max API：复杂问答"><meta property="og:description" content="Qwen 3.7 Max 可用于需要联合多条规则才能回答的知识库问题。">
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "qwen3.7-max API：复杂问答", "description": "Qwen 3.7 Max 可用于需要联合多条规则才能回答的知识库问题。", "inLanguage": "zh-CN"}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "qwen3.7-max API：复杂问答", "description": "Qwen 3.7 Max 可用于需要联合多条规则才能回答的知识库问题。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/qwen3.7-max.html"}</script></head>
 <body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
-<a class="action" href="https://modbapi.com/zh/?utm_source=github">访问 ModbAPI ↗</a></header>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=qwen3.7-max&amp;utm_term=header">访问 ModbAPI ↗</a></header>
 <main>
 <nav><a href="index.html">全部模型</a> / <a href="task-chat.html">对话与推理</a> / Qwen</nav>
 <section class="detail"><div><small>复杂问答</small><h1>qwen3.7-max</h1><p>Qwen 3.7 Max 可用于需要联合多条规则才能回答的知识库问题。</p>
-<a class="action" href="https://modbapi.com/zh/?utm_source=github">在 ModbAPI 查看可用性与价格 ↗</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=qwen3.7-max&amp;utm_term=web">在 ModbAPI 查看可用性与价格 ↗</a><p>历史记录</p>
 <h2>怎么试用 qwen3.7-max？</h2><blockquote>给出三种会员等级及互斥优惠，计算指定订单的可用折扣并引用对应规则。</blockquote></div>
 <aside><h2>API 接入信息</h2><div class="line"><code id="model">qwen3.7-max</code><button id="copy" hidden>复制 ID</button></div>
 <dl><dt>任务</dt><dd>对话与推理</dd></dl><h3>目录接口路径</h3><code>/v1/chat/completions</code><p>调用前请核对实际路由和参数。</p></aside></section>
-<h2>相关条目</h2><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;办公自动化&quot;, &quot;选型说明&quot;: &quot;Qwen 3.8 Max 面向编程与办公任务，适合把表格处理规则转成可复用脚本。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="qwen3.8-max" data-cat="chat" data-series="Qwen">
-<small>Qwen　/　对话与推理</small>
-<h3><a href="qwen3.8-max.html">qwen3.8-max</a></h3><b>办公自动化</b>
-<p>Qwen 3.8 Max 面向编程与办公任务，适合把表格处理规则转成可复用脚本。</p><div class="line"><a href="qwen3.8-max.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="qwen3.8-max" aria-pressed="false" aria-label="对比 qwen3.8-max">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;Max 命名兼容&quot;, &quot;选型说明&quot;: &quot;Qwen 3.8 Max 的下划线标识与短横线标识分别收录，适合检查客户端是否保留完整名称。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="qwen3.8_max" data-cat="chat" data-series="Qwen">
-<small>Qwen　/　对话与推理</small>
-<h3><a href="qwen3.8_max.html">qwen3.8_max</a></h3><b>Max 命名兼容</b>
-<p>Qwen 3.8 Max 的下划线标识与短横线标识分别收录，适合检查客户端是否保留完整名称。</p><div class="line"><a href="qwen3.8_max.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="qwen3.8_max" aria-pressed="false" aria-label="对比 qwen3.8_max">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;通用文本基线&quot;, &quot;选型说明&quot;: &quot;Qwen3.5 是简写标识。目录说明提及 122B-A10B，复现实验时还需确认实际路由版本。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="qwen3.5" data-cat="chat" data-series="Qwen">
-<small>Qwen　/　对话与推理</small>
-<h3><a href="qwen3.5.html">Qwen3.5</a></h3><b>通用文本基线</b>
-<p>Qwen3.5 是简写标识。目录说明提及 122B-A10B，复现实验时还需确认实际路由版本。</p><div class="line"><a href="qwen3.5.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="qwen3.5" aria-pressed="false" aria-label="对比 Qwen3.5">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>
+<h2>如何接入 qwen3.7-max？</h2><p>2026-12-13 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。</p>
+<p>在本机设置 MODB_API_KEY。执行生成请求可能计费。示例使用兼容接口，不要直接替换为上游路径。</p>
+<pre><code>curl -fsS https://api.modbapi.com/v1/models \
+  -H &quot;Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}&quot;</code></pre><p>只检查当前令牌能看到的模型列表。查找完整 ID：qwen3.7-max。列表查询不能验证具体任务，确认专用接口后再提交。</p><h2>如何估算费用和验收？</h2><p>没有可核算的双向 Token 参考价。先核对分组和计量单位，再估算预算；缺失值不表示免费。</p><p>先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。</p>
+<h2>相关条目</h2><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;架构决策记录&quot;, &quot;选型说明&quot;: &quot;Claude Opus 4.7 侧重复杂推理，可把设计讨论整理成有依据的技术决策记录。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-opus-4-7" data-cat="chat" data-series="Claude">
+<small>Claude　/　对话与推理</small>
+<h3><a href="claude-opus-4-7.html">claude-opus-4-7</a></h3><b>架构决策记录</b>
+<p>Claude Opus 4.7 侧重复杂推理，可把设计讨论整理成有依据的技术决策记录。</p><div class="line"><a href="claude-opus-4-7.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-opus-4-7" aria-pressed="false" aria-label="对比 claude-opus-4-7">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;代理任务拆解&quot;, &quot;选型说明&quot;: &quot;Grok 4.7 可用于将复杂目标拆成有依赖关系的工具调用计划。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="grok-4.7" data-cat="chat" data-series="Grok">
+<small>Grok　/　对话与推理</small>
+<h3><a href="grok-4.7.html">grok-4.7</a></h3><b>代理任务拆解</b>
+<p>Grok 4.7 可用于将复杂目标拆成有依赖关系的工具调用计划。</p><div class="line"><a href="grok-4.7.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="grok-4.7" aria-pressed="false" aria-label="对比 grok-4.7">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;试用方向&quot;: &quot;报告改写&quot;, &quot;选型说明&quot;: &quot;Claude Fable 5 可将长材料重组为面向不同读者的叙述，适合从同一份材料衍生多个版本。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-fable-5" data-cat="chat" data-series="Claude">
+<small>Claude　/　对话与推理</small>
+<h3><a href="claude-fable-5.html">claude-fable-5</a></h3><b>报告改写</b>
+<p>Claude Fable 5 可将长材料重组为面向不同读者的叙述，适合从同一份材料衍生多个版本。</p><div class="line"><a href="claude-fable-5.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-fable-5" aria-pressed="false" aria-label="对比 claude-fable-5">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

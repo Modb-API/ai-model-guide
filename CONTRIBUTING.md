@@ -31,3 +31,9 @@ python3 check.py
 ```
 
 删除模型时一并移除旧 Markdown 和 HTML，检查首页精选链接。将更新后的数据、`README.md`、`models/` 和 `docs/` 一起提交。请只提交公开资料。
+
+## 增量维护
+
+首次与公开目录对照时补入 12 个额外 ID，得到 153 个模型与服务记录，其中 100 个在本次公开目录，53 个只保留历史信息。公开列表来自 https://modbapi.com/edge-api/pricing ，不含任何用户或分组私有数据。
+
+下一次更新时，将公开数据数组按日期保存到 `data/history/YYYY-MM-DD.json`，只保留 `model_name`、`model_type`、`quota_type`、`supported_endpoint_types`、`official_input_price_usd`、`official_output_price_usd`。不要覆盖旧日期。为新增项写独立试用题，更新 `data/models.json`，修改 `data/tutorials.txt`（每行：标识、标题、模型标识列表、导语、准备、执行、判读，以竖线分隔），运行构建和检查。价格变化只对比相邻快照都有有效报价的同一 ID。详情见 [评估方法](BENCHMARK.md)。

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPT 兼容接口：Chat Completions 与 Responses 怎么迁移？ | ModbAPI 模型指南</title><meta name="description" content="两种协议的文本输入和返回结构不同。仅替换 URL 容易得到参数错误。">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/guide-gpt-protocols.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/guide-gpt-protocols.html">
+<meta property="og:title" content="GPT 兼容接口：Chat Completions 与 Responses 怎么迁移？"><meta property="og:description" content="两种协议的文本输入和返回结构不同。仅替换 URL 容易得到参数错误。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "GPT 兼容接口：Chat Completions 与 Responses 怎么迁移？", "description": "两种协议的文本输入和返回结构不同。仅替换 URL 容易得到参数错误。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/guide-gpt-protocols.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=guide-gpt-protocols.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="index.html">全部模型</a></nav><h1>GPT 兼容接口：Chat Completions 与 Responses 怎么迁移？</h1><p>两种协议的文本输入和返回结构不同。仅替换 URL 容易得到参数错误。</p><h2>准备样本</h2><p>对同一模型先向 /v1/chat/completions 传 messages 数组，内容为“只回复蓝色”。读取 choices 中的消息。</p><h2>执行对照</h2><p>再向 /v1/responses 传 model 和字符串 input。按 output 中的内容类型查找文本，避免假设第一项一定是消息。</p><h2>判读结果</h2><p>两条非流式路径都通过后再迁移流式事件。保留独立解析器，分别覆盖空输出、工具调用和服务端错误。</p><p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=gpt-protocols&amp;utm_term=tutorial-web">在 ModbAPI 核对可用性与价格 ↗</a></p><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;图文办公流程&quot;, &quot;选型说明&quot;: &quot;GPT 6.2 Sol 可处理文本和图片，目录同时列出 Chat Completions 与 Responses 两种接口。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions / /v1/responses&quot;}" data-id="gpt-6.2-sol" data-cat="vision" data-series="GPT">
+<small>GPT　/　图文与视频理解</small>
+<h3><a href="gpt-6.2-sol.html">gpt-6.2-sol</a></h3><b>图文办公流程</b>
+<p>GPT 6.2 Sol 可处理文本和图片，目录同时列出 Chat Completions 与 Responses 两种接口。</p><div class="line"><a href="gpt-6.2-sol.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-6.2-sol" aria-pressed="false" aria-label="对比 gpt-6.2-sol">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;输入&quot;: &quot;文本、图片、音频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;代码与视觉验收&quot;, &quot;选型说明&quot;: &quot;GPT 6.3 Astra 面向复杂编程和视觉设计，可结合界面截图与代码逐步检查实施结果。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions / /v1/responses&quot;}" data-id="gpt-6.3-astra" data-cat="code" data-series="GPT">
+<small>GPT　/　编程与代码审查</small>
+<h3><a href="gpt-6.3-astra.html">gpt-6.3-astra</a></h3><b>代码与视觉验收</b>
+<p>GPT 6.3 Astra 面向复杂编程和视觉设计，可结合界面截图与代码逐步检查实施结果。</p><div class="line"><a href="gpt-6.3-astra.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-6.3-astra" aria-pressed="false" aria-label="对比 gpt-6.3-astra">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

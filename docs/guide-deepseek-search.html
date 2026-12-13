@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek Search 与 Fetch：从搜索结果到原文核验 | ModbAPI 模型指南</title><meta name="description" content="搜索结果用于发现候选来源，正文用于确认结论。摘要可能省略例外条件。">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/guide-deepseek-search.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/guide-deepseek-search.html">
+<meta property="og:title" content="DeepSeek Search 与 Fetch：从搜索结果到原文核验"><meta property="og:description" content="搜索结果用于发现候选来源，正文用于确认结论。摘要可能省略例外条件。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "DeepSeek Search 与 Fetch：从搜索结果到原文核验", "description": "搜索结果用于发现候选来源，正文用于确认结论。摘要可能省略例外条件。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/guide-deepseek-search.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=guide-deepseek-search.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="index.html">全部模型</a></nav><h1>DeepSeek Search 与 Fetch：从搜索结果到原文核验</h1><p>搜索结果用于发现候选来源，正文用于确认结论。摘要可能省略例外条件。</p><h2>准备样本</h2><p>选一个有发布日期和修订日期的公开公告，用完整标题和发布机构搜索，保留原始链接。</p><h2>执行对照</h2><p>用 Fetch 读取发布方页面，定位日期、适用范围和例外条款。页面缺失或只返回导航时，记录无法核实。</p><h2>判读结果</h2><p>将结论与原文段落逐条关联。若新版公告覆盖旧版，展示两者日期，避免把旧摘要当作现行规则。</p><p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=deepseek-search&amp;utm_term=tutorial-web">在 ModbAPI 核对可用性与价格 ↗</a></p><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;搜索与文档识别&quot;, &quot;试用方向&quot;: &quot;网页正文提取&quot;, &quot;选型说明&quot;: &quot;DeepSeek Fetch 接受已知网页地址，返回标题和 Markdown 正文。它适合获取指定页面，并不负责发现链接。&quot;, &quot;接口&quot;: &quot;/v1/tools/fetch&quot;}" data-id="deepseek-fetch" data-cat="tools" data-series="DeepSeek">
+<small>DeepSeek　/　搜索与文档识别</small>
+<h3><a href="deepseek-fetch.html">deepseek-fetch</a></h3><b>网页正文提取</b>
+<p>DeepSeek Fetch 接受已知网页地址，返回标题和 Markdown 正文。它适合获取指定页面，并不负责发现链接。</p><div class="line"><a href="deepseek-fetch.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="deepseek-fetch" aria-pressed="false" aria-label="对比 deepseek-fetch">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;搜索与文档识别&quot;, &quot;试用方向&quot;: &quot;网页检索&quot;, &quot;选型说明&quot;: &quot;DeepSeek Search 根据检索词返回候选网页及摘要，适合先找出处，再按链接提取原文。&quot;, &quot;接口&quot;: &quot;/v1/tools/search&quot;}" data-id="deepseek-search" data-cat="tools" data-series="DeepSeek">
+<small>DeepSeek　/　搜索与文档识别</small>
+<h3><a href="deepseek-search.html">deepseek-search</a></h3><b>网页检索</b>
+<p>DeepSeek Search 根据检索词返回候选网页及摘要，适合先找出处，再按链接提取原文。</p><div class="line"><a href="deepseek-search.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="deepseek-search" aria-pressed="false" aria-label="对比 deepseek-search">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

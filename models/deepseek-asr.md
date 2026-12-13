@@ -4,7 +4,7 @@
 
 DeepSeek ASR 用于将录音转成文字。目录提及 PCM WAV 与 Ogg Opus，接入时应核对音频编码。
 
-[在 ModbAPI 核对 deepseek-asr 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github)
+[在 ModbAPI 核对 deepseek-asr 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=deepseek-asr&utm_term=markdown) · [查看当前模型详情](https://modbapi.com/zh/pricing/deepseek-asr?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=deepseek-asr&utm_term=markdown)
 
 ## 怎么试用？
 
@@ -22,7 +22,26 @@ DeepSeek ASR 用于将录音转成文字。目录提及 PCM WAV 与 Ogg Opus，�
 
 - `/v1/tools/asr`
 
-**相关条目**：[deepseek-tts](deepseek-tts.md) · [gemini-3.1-flash-tts-preview](gemini-3.1-flash-tts-preview.md) · [qwen3-tts-flash](qwen3-tts-flash.md)
+## 如何接入和核算费用？
+
+2026-12-13 公开目录列出：openai、openai-response、openai-response-compact、anthropic、gemini、openai-alpha-search、deepseek-asr
+
+在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
+
+```sh
+curl -fsS https://api.modbapi.com/v1/models \
+  -H "Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}"
+```
+
+只检查当前令牌能看到的模型列表。查找完整 ID：deepseek-asr。列表查询不能验证具体任务，确认专用接口后再提交。
+
+没有可核算的双向 Token 参考价。先核对分组和计量单位，再估算预算；缺失值不表示免费。 [预算与实测方法](../BENCHMARK.md)
+
+**验收建议**：需要把文稿读出来选 TTS，需要把录音变成文字选 ASR。用含数字、专有名词和自然停顿的样本，分别检查读音或转写错误。
+
+[DeepSeek ASR 与 TTS：怎样验证数字读音？](../tutorials/asr-tts.md)
+
+**相关条目**：[deepseek-tts](deepseek-tts.md) · [deepseek-fetch](deepseek-fetch.md) · [deepseek-flash](deepseek-flash.md)
 
 [目录数据](../data/models.json) · 2026-12-13 · [快照附带的参考资料](https://api-docs.deepseek.com/zh-cn/guides/asr)
 

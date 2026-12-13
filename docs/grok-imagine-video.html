@@ -1,20 +1,34 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>grok-imagine-video API：视频编辑与续写 | ModbAPI 模型指南</title><meta name="description" content="Grok Imagine Video 的目录配置上限为 720p，并列出参考图、编辑与视频续写用途。">
-
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/grok-imagine-video.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/grok-imagine-video.html">
 <meta property="og:title" content="grok-imagine-video API：视频编辑与续写"><meta property="og:description" content="Grok Imagine Video 的目录配置上限为 720p，并列出参考图、编辑与视频续写用途。">
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "grok-imagine-video API：视频编辑与续写", "description": "Grok Imagine Video 的目录配置上限为 720p，并列出参考图、编辑与视频续写用途。", "inLanguage": "zh-CN"}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "grok-imagine-video API：视频编辑与续写", "description": "Grok Imagine Video 的目录配置上限为 720p，并列出参考图、编辑与视频续写用途。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/grok-imagine-video.html"}</script></head>
 <body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
-<a class="action" href="https://modbapi.com/zh/?utm_source=github">访问 ModbAPI ↗</a></header>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=grok-imagine-video&amp;utm_term=header">访问 ModbAPI ↗</a></header>
 <main>
 <nav><a href="index.html">全部模型</a> / <a href="task-video.html">视频生成</a> / Grok</nav>
 <section class="detail"><div><small>视频编辑与续写</small><h1>grok-imagine-video</h1><p>Grok Imagine Video 的目录配置上限为 720p，并列出参考图、编辑与视频续写用途。</p>
-<a class="action" href="https://modbapi.com/zh/?utm_source=github">在 ModbAPI 查看可用性与价格 ↗</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=grok-imagine-video&amp;utm_term=web">在 ModbAPI 查看可用性与价格 ↗</a><p><a href="https://modbapi.com/zh/pricing/grok-imagine-video?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=grok-imagine-video&amp;utm_term=web">查看当前模型详情 ↗</a></p>
 <h2>怎么试用 grok-imagine-video？</h2><blockquote>续写镜头中小船靠岸的动作，逐帧检查接缝处船速、水波方向与光照变化。</blockquote><a href="https://docs.grok.com/developers/models/grok-imagine-video">快照附带的参考资料 ↗</a></div>
 <aside><h2>API 接入信息</h2><div class="line"><code id="model">grok-imagine-video</code><button id="copy" hidden>复制 ID</button></div>
 <dl><dt>任务</dt><dd>视频生成</dd><dt>输入</dt><dd>文本、图片、视频</dd><dt>输出</dt><dd>视频</dd><dt>分辨率</dt><dd>480p、720p</dd><dt>画幅</dt><dd>16:9、9:16、1:1、4:3、3:4、3:2、2:3、21:9、5:2</dd><dt>时长</dt><dd>1–15 秒</dd><dt>附件上限</dt><dd>7 个</dd></dl><h3>目录接口路径</h3><code>/v1/videos</code><p>调用前请核对实际路由和参数。</p></aside></section>
+<h2>如何接入 grok-imagine-video？</h2><p>2026-12-13 公开目录列出：openai-video、openai</p>
+<p>在本机设置 MODB_API_KEY。执行生成请求可能计费。示例使用兼容接口，不要直接替换为上游路径。</p>
+<pre><code>curl -fsS https://api.modbapi.com/v1/videos \
+  -H &quot;Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  --data-raw &#x27;{
+  &quot;model&quot;: &quot;grok-imagine-video&quot;,
+  &quot;prompt&quot;: &quot;固定机位，一只蓝色纸船缓慢向右漂过桥洞，水面泛起涟漪。&quot;,
+  &quot;duration&quot;: 5,
+  &quot;metadata&quot;: {
+    &quot;ratio&quot;: &quot;16:9&quot;,
+    &quot;resolution&quot;: &quot;720p&quot;
+  }
+}&#x27;</code></pre><p>保存任务 id，使用 GET /v1/videos/{id} 查询进度。提交成功不代表渲染完成。</p><h2>如何估算费用和验收？</h2><p>没有可核算的双向 Token 参考价。先核对分组和计量单位，再估算预算；缺失值不表示免费。</p><p>先用短片验证主体与运动轨迹，再决定是否延长。比较时保持时长、分辨率和素材一致，并区分原生输出与放大输出。</p><p><a href="guide-video-tasks.html">视频任务提交后怎样避免重复计费？</a></p>
 <h2>相关条目</h2><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;视频生成&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;视频&quot;, &quot;分辨率&quot;: &quot;480p、720p、1080p&quot;, &quot;画幅&quot;: &quot;16:9、9:16、1:1、4:3、3:4、3:2、2:3、21:9、5:2&quot;, &quot;时长&quot;: &quot;1–15 秒&quot;, &quot;试用方向&quot;: &quot;高清图生视频&quot;, &quot;选型说明&quot;: &quot;Grok Imagine Video 1.5 的目录说明标注原生 1080p，可结合参考素材测试运动细节。&quot;, &quot;接口&quot;: &quot;/v1/videos&quot;}" data-id="grok-imagine-video-1.5" data-cat="video" data-series="Grok">
 <small>Grok　/　视频生成</small>
 <h3><a href="grok-imagine-video-1.5.html">grok-imagine-video-1.5</a></h3><b>高清图生视频</b>
@@ -23,8 +37,8 @@
 <small>Grok　/　视频生成</small>
 <h3><a href="grok-imagine-video-1.5-lite.html">grok-imagine-video-1.5-lite</a></h3><b>单图视频预演</b>
 <p>Grok Imagine Video 1.5 Lite 支持单图起稿。目录说明其 1080p 来自 720p 放大，适合与原生输出对照。</p><div class="line"><a href="grok-imagine-video-1.5-lite.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="grok-imagine-video-1.5-lite" aria-pressed="false" aria-label="对比 grok-imagine-video-1.5-lite">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;视频生成&quot;, &quot;输入&quot;: &quot;视频&quot;, &quot;输出&quot;: &quot;视频&quot;, &quot;分辨率&quot;: &quot;480p、720p、1080p&quot;, &quot;画幅&quot;: &quot;16:9、9:16、1:1、4:3、3:4&quot;, &quot;时长&quot;: &quot;4–30 秒&quot;, &quot;试用方向&quot;: &quot;长镜头版本测试&quot;, &quot;选型说明&quot;: &quot;豆包 Seedance 2.5 的日期标识列出最长 30 秒的时长选项。它与短名称的接口记录不同，接入前要确认路由。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="doubao-seedance-2-5-260628" data-cat="video" data-series="Seedance">
+<button hidden type="button" data-pick="grok-imagine-video-1.5-lite" aria-pressed="false" aria-label="对比 grok-imagine-video-1.5-lite">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;视频生成&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;视频、音频&quot;, &quot;分辨率&quot;: &quot;480p、720p、1080p&quot;, &quot;画幅&quot;: &quot;16:9、9:16、1:1、4:3、3:4&quot;, &quot;时长&quot;: &quot;4–15 秒&quot;, &quot;试用方向&quot;: &quot;音画同步短片&quot;, &quot;选型说明&quot;: &quot;Seedance 2.0 可结合多种参考素材进行短片创作。目录给出的可选时长为 4 至 15 秒。&quot;, &quot;接口&quot;: &quot;/api/v3/contents/generations/tasks&quot;}" data-id="seedance2.0" data-cat="video" data-series="Seedance">
 <small>Seedance　/　视频生成</small>
-<h3><a href="doubao-seedance-2-5-260628.html">doubao-seedance-2-5-260628</a></h3><b>长镜头版本测试</b>
-<p>豆包 Seedance 2.5 的日期标识列出最长 30 秒的时长选项。它与短名称的接口记录不同，接入前要确认路由。</p><div class="line"><a href="doubao-seedance-2-5-260628.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="doubao-seedance-2-5-260628" aria-pressed="false" aria-label="对比 doubao-seedance-2-5-260628">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>
+<h3><a href="seedance2.0.html">seedance2.0</a></h3><b>音画同步短片</b>
+<p>Seedance 2.0 可结合多种参考素材进行短片创作。目录给出的可选时长为 4 至 15 秒。</p><div class="line"><a href="seedance2.0.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="seedance2.0" aria-pressed="false" aria-label="对比 seedance2.0">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

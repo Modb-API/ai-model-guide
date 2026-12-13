@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek ASR 与 TTS：怎样验证数字读音？ | ModbAPI 模型指南</title><meta name="description" content="合成和转写可以串联做回归，但两个系统可能恰好抵消彼此的错误，需要人工对照。">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/guide-asr-tts.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/guide-asr-tts.html">
+<meta property="og:title" content="DeepSeek ASR 与 TTS：怎样验证数字读音？"><meta property="og:description" content="合成和转写可以串联做回归，但两个系统可能恰好抵消彼此的错误，需要人工对照。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "DeepSeek ASR 与 TTS：怎样验证数字读音？", "description": "合成和转写可以串联做回归，但两个系统可能恰好抵消彼此的错误，需要人工对照。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/guide-asr-tts.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=guide-asr-tts.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="index.html">全部模型</a></nav><h1>DeepSeek ASR 与 TTS：怎样验证数字读音？</h1><p>合成和转写可以串联做回归，但两个系统可能恰好抵消彼此的错误，需要人工对照。</p><h2>准备样本</h2><p>准备“订单 007，12 月 3 日下午 2 点，金额 30.05 元”。标明编号逐位读、金额按货币读。</p><h2>执行对照</h2><p>先人工听合成音，记录读音偏差。再转写合成音和一份人读录音，统一全半角后比对。</p><h2>判读结果</h2><p>如果两份转写都丢前导零，检查转写与归一化；若仅合成音出错，回听编号位置定位问题。</p><p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=asr-tts&amp;utm_term=tutorial-web">在 ModbAPI 核对可用性与价格 ↗</a></p><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;语音合成与转写&quot;, &quot;试用方向&quot;: &quot;录音转文字&quot;, &quot;选型说明&quot;: &quot;DeepSeek ASR 用于将录音转成文字。目录提及 PCM WAV 与 Ogg Opus，接入时应核对音频编码。&quot;, &quot;接口&quot;: &quot;/v1/tools/asr&quot;}" data-id="deepseek-asr" data-cat="audio" data-series="DeepSeek">
+<small>DeepSeek　/　语音合成与转写</small>
+<h3><a href="deepseek-asr.html">deepseek-asr</a></h3><b>录音转文字</b>
+<p>DeepSeek ASR 用于将录音转成文字。目录提及 PCM WAV 与 Ogg Opus，接入时应核对音频编码。</p><div class="line"><a href="deepseek-asr.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="deepseek-asr" aria-pressed="false" aria-label="对比 deepseek-asr">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;语音合成与转写&quot;, &quot;输入&quot;: &quot;文本&quot;, &quot;输出&quot;: &quot;音频&quot;, &quot;试用方向&quot;: &quot;多语种语音合成&quot;, &quot;选型说明&quot;: &quot;DeepSeek TTS 把文字转换为音频，适合普通话、粤语与英语播报。与 ASR 的输入输出方向相反。&quot;, &quot;接口&quot;: &quot;/v1/tools/tts&quot;}" data-id="deepseek-tts" data-cat="audio" data-series="DeepSeek">
+<small>DeepSeek　/　语音合成与转写</small>
+<h3><a href="deepseek-tts.html">deepseek-tts</a></h3><b>多语种语音合成</b>
+<p>DeepSeek TTS 把文字转换为音频，适合普通话、粤语与英语播报。与 ASR 的输入输出方向相反。</p><div class="line"><a href="deepseek-tts.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="deepseek-tts" aria-pressed="false" aria-label="对比 deepseek-tts">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

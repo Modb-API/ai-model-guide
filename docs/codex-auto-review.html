@@ -1,25 +1,25 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>codex-auto-review API：变更审查 | ModbAPI 模型指南</title><meta name="description" content="Codex Auto Review 是代码审查用途的标识。适合围绕已有变更检查行为回归，输出可复现的问题。">
-
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/codex-auto-review.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/codex-auto-review.html">
 <meta property="og:title" content="codex-auto-review API：变更审查"><meta property="og:description" content="Codex Auto Review 是代码审查用途的标识。适合围绕已有变更检查行为回归，输出可复现的问题。">
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "codex-auto-review API：变更审查", "description": "Codex Auto Review 是代码审查用途的标识。适合围绕已有变更检查行为回归，输出可复现的问题。", "inLanguage": "zh-CN"}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "codex-auto-review API：变更审查", "description": "Codex Auto Review 是代码审查用途的标识。适合围绕已有变更检查行为回归，输出可复现的问题。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/codex-auto-review.html"}</script></head>
 <body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
-<a class="action" href="https://modbapi.com/zh/?utm_source=github">访问 ModbAPI ↗</a></header>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=codex-auto-review&amp;utm_term=header">访问 ModbAPI ↗</a></header>
 <main>
 <nav><a href="index.html">全部模型</a> / <a href="task-code.html">编程与代码审查</a> / Codex</nav>
 <section class="detail"><div><small>变更审查</small><h1>codex-auto-review</h1><p>Codex Auto Review 是代码审查用途的标识。适合围绕已有变更检查行为回归，输出可复现的问题。</p>
-<a class="action" href="https://modbapi.com/zh/?utm_source=github">在 ModbAPI 查看可用性与价格 ↗</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=codex-auto-review&amp;utm_term=web">在 ModbAPI 查看可用性与价格 ↗</a><p><a href="https://modbapi.com/zh/pricing/codex-auto-review?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=codex-auto-review&amp;utm_term=web">查看当前模型详情 ↗</a></p>
 <h2>怎么试用 codex-auto-review？</h2><blockquote>审查一段把小于改成小于等于的差异，只报告会改变行为的输入，要求给出最小测试样例。</blockquote></div>
 <aside><h2>API 接入信息</h2><div class="line"><code id="model">codex-auto-review</code><button id="copy" hidden>复制 ID</button></div>
 <dl><dt>任务</dt><dd>编程与代码审查</dd></dl><h3>目录接口路径</h3>快照未注明路径，请先确认接入协议。<p>调用前请核对实际路由和参数。</p></aside></section>
-<h2>相关条目</h2><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;编辑器短迭代&quot;, &quot;选型说明&quot;: &quot;GPT 5.3 Codex Spark 面向频繁的小步编程交互，适合补全短函数或局部修改。&quot;, &quot;接口&quot;: &quot;未注明&quot;}" data-id="gpt-5.3-codex-spark" data-cat="code" data-series="GPT">
-<small>GPT　/　编程与代码审查</small>
-<h3><a href="gpt-5.3-codex-spark.html">gpt-5.3-codex-spark</a></h3><b>编辑器短迭代</b>
-<p>GPT 5.3 Codex Spark 面向频繁的小步编程交互，适合补全短函数或局部修改。</p><div class="line"><a href="gpt-5.3-codex-spark.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="gpt-5.3-codex-spark" aria-pressed="false" aria-label="对比 gpt-5.3-codex-spark">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;多阶段重构&quot;, &quot;选型说明&quot;: &quot;Claude Opus 4.8 适合将复杂代码变更拆成可独立验收的小步骤。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-opus-4-8" data-cat="code" data-series="Claude">
+<h2>如何接入 codex-auto-review？</h2><p>2026-12-13 公开目录列出：openai</p>
+<p>在本机设置 MODB_API_KEY。执行生成请求可能计费。示例使用兼容接口，不要直接替换为上游路径。</p>
+<pre><code>curl -fsS https://api.modbapi.com/v1/models \
+  -H &quot;Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}&quot;</code></pre><p>只检查当前令牌能看到的模型列表。查找完整 ID：codex-auto-review。列表查询不能验证具体任务，确认专用接口后再提交。</p><h2>如何估算费用和验收？</h2><p>没有可核算的双向 Token 参考价。先核对分组和计量单位，再估算预算；缺失值不表示免费。</p><p>补全、审查与跨文件重构需要不同的验证方式。用同一份代码和测试集，比较通过的用例、意外改动和需要人工返工的地方。</p><p><a href="guide-code-review.html">Codex Auto Review 和 Kimi Code：如何验收审查意见？</a></p>
+<h2>相关条目</h2><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;多阶段重构&quot;, &quot;选型说明&quot;: &quot;Claude Opus 4.8 适合将复杂代码变更拆成可独立验收的小步骤。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-opus-4-8" data-cat="code" data-series="Claude">
 <small>Claude　/　编程与代码审查</small>
 <h3><a href="claude-opus-4-8.html">claude-opus-4-8</a></h3><b>多阶段重构</b>
 <p>Claude Opus 4.8 适合将复杂代码变更拆成可独立验收的小步骤。</p><div class="line"><a href="claude-opus-4-8.html">查看试用题与接口 →</a>
@@ -27,4 +27,8 @@
 <small>Claude　/　编程与代码审查</small>
 <h3><a href="claude-opus-5-5.html">claude-opus-5-5</a></h3><b>大型工程重构</b>
 <p>Claude Opus 5.5 可用于长流程编程和系统级修改，适合分析跨包依赖与迁移风险。</p><div class="line"><a href="claude-opus-5-5.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="claude-opus-5-5" aria-pressed="false" aria-label="对比 claude-opus-5-5">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>
+<button hidden type="button" data-pick="claude-opus-5-5" aria-pressed="false" aria-label="对比 claude-opus-5-5">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;文档与代码同步&quot;, &quot;选型说明&quot;: &quot;Claude Sonnet 4.5 的日期标识适合对照代码修改更新文档示例。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-sonnet-4-5-20250929" data-cat="code" data-series="Claude">
+<small>Claude　/　编程与代码审查</small>
+<h3><a href="claude-sonnet-4-5-20250929.html">claude-sonnet-4-5-20250929</a></h3><b>文档与代码同步</b>
+<p>Claude Sonnet 4.5 的日期标识适合对照代码修改更新文档示例。</p><div class="line"><a href="claude-sonnet-4-5-20250929.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-sonnet-4-5-20250929" aria-pressed="false" aria-label="对比 claude-sonnet-4-5-20250929">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

@@ -1,5 +1,6 @@
 """Generate the GitHub handbook and a self-contained Pages site. Python 3.9+."""
 import argparse
+from recipes import TUTORIALS, LIVE, recipe, referral, export_tables
 import json
 import re
 import shutil
@@ -51,7 +52,7 @@ def related(m):
         shared = len(tokens.intersection(re.split('[-_.]', slug(x))))
         return (bool(m['paths'] and m['paths']==x['paths'] and ':generateContent' in m['paths'][0]),
                 x['category']==m['category'], x['series']==m['series'], shared)
-    return sorted((x for x in MODELS if x!=m), key=rank, reverse=True)[:3]
+    return sorted((x for x in MODELS if x!=m and x['id'] in LIVE), key=rank, reverse=True)[:3]
 
 
 def put(file, text):
@@ -83,25 +84,35 @@ def markdown(base):
 '''
     if base:
         intro = intro.replace('[JSON 数据]', f'[在线筛选与对比]({base}) · [JSON 数据]')
-    intro += '## 按任务查找模型\n\n'
+    intro += f"公开目录列出 {len(LIVE)} 项，另有 {len(MODELS)-len(LIVE)} 条历史记录。\n\n[能力与协议表](docs/capabilities.csv) · [价格记录](docs/prices.csv) · [如何记录延迟、质量与费用](BENCHMARK.md)\n\n## 实战教程与选型对比\n\n"
+    for key, title, ids, lead, steps in TUTORIALS:
+        intro += f'- [{title}](tutorials/{key}.md)\n'
+        guide = f'[返回模型指南](../README.md)\n\n# {title}\n\n{lead}\n\n'
+        guide += '\n\n'.join(f'## {heading}\n\n{step}' for heading,step in zip(['准备样本','执行对照','判读结果'], steps))
+        guide += '\n\n'+' · '.join(f'[{mid}](../models/{mid}.md)' for mid in ids)
+        put(ROOT/'tutorials'/(key+'.md'), guide+f'\n\n[在 ModbAPI 核对可用性与价格]({referral(key,"tutorial")})')
+    intro += '\n## 按任务查找模型\n\n'
     intro += ' · '.join(f'[{t}](#{k})' for k,(t,_) in KIND.items())+'\n'
     for key,(label,tip) in KIND.items():
         entries = [m for m in MODELS if m['category']==key]
         intro += f'\n<a name="{key}"></a>\n\n## {label}（{len(entries)}）\n\n{tip}\n\n| 模型 ID | 模型简介与适用场景 | 接入 |\n| --- | --- | --- |\n'
         for m in entries:
             name = m['id']
-            intro += f'| [`{name}`](models/{slug(m)}.md) | **{m["topic"]}**：{m["summary"]} | [ModbAPI ↗]({CTA}) |\n'
+            intro += f'| [`{name}`](models/{slug(m)}.md) | **{m["topic"]}**：{m["summary"]} | [ModbAPI ↗]({referral(name,"readme")}) |\n'
             rows = '\n'.join(f'| {k} | {v} |' for k,v in specs(m).items())
             paths = '\n'.join(f'- `{p}`' for p in m['paths']) or '快照未注明路径，请先确认接入协议。'
             links = ' · '.join(f'[{x["id"]}]({slug(x)}.md)' for x in related(m))
             ref = f' · [快照附带的参考资料]({m["reference"]})' if m.get('reference') else ''
+            status, rate, cmd, inspect = recipe(m)
+            guides = ' · '.join(f'[{title}](../tutorials/{gid}.md)' for gid,title,ids,_,_ in TUTORIALS if name in ids)
+            detail = f'[查看当前模型详情]({referral(name,"markdown",True)})' if name in LIVE else '历史记录'
             put(ROOT/'models'/f'{slug(m)}.md',f'''[模型指南](../README.md) / [{label}](../README.md#{key})
 
 # {name}：{m['topic']}
 
 {m['summary']}
 
-[在 ModbAPI 核对 {name} 的可用性与价格 ↗]({CTA})
+[在 ModbAPI 核对 {name} 的可用性与价格 ↗]({referral(name,"markdown")}) · {detail}
 
 ## 怎么试用？
 
@@ -118,6 +129,24 @@ def markdown(base):
 接口路径：
 
 {paths}
+
+## 如何接入和核算费用？
+
+{status}
+
+在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
+
+```sh
+{cmd}
+```
+
+{inspect}
+
+{rate} [预算与实测方法](../BENCHMARK.md)
+
+**验收建议**：{tip}
+
+{guides}
 
 **相关条目**：{links}
 
@@ -143,6 +172,8 @@ def cards(items):
 
 def website(base):
     pages=[]
+    export_tables(MODELS, OUT)
+    guides = ''.join(f'<li><a href="guide-{k}.html">{esc(title)}</a></li>' for k,title,*_ in TUTORIALS)
     def page(file,title,desc,body,kind='CollectionPage'):
         url=base+file if base else (file or 'index.html')
         pages.append(url)
@@ -162,7 +193,7 @@ def website(base):
 <link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
 <script type="application/ld+json">{structured}</script></head>
 <body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
-<a class="action" href="{CTA}">访问 ModbAPI ↗</a></header>
+<a class="action" href="{esc(referral(next((m['id'] for m in MODELS if slug(m)+'.html'==file),file or 'index'),'header'))}">访问 ModbAPI ↗</a></header>
 <main>{body}</main><footer>ModbAPI　/　目录快照 {DATE}　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>{NOTICE}</p></footer></body></html>''')
 
     tabs = ''.join(f'<a href="task-{k}.html">{t}</a>' for k,(t,_) in KIND.items())
@@ -176,10 +207,21 @@ def website(base):
         page('task-'+key+'.html' if key else '', heading+' · API 与试用示例',tip,f'''
 <section class="hero"><small>AI MODEL GUIDE　 /　 {DATE}</small><h1>{heading}</h1><p>{tip}</p></section>
 <nav aria-label="按任务查看"><a {current} href="index.html">全部</a>{nav}</nav>
+<details><summary>实战教程与选型对比 · {len(TUTORIALS)} 篇</summary><ul>{guides}</ul></details>
+<p><a href="capabilities.csv">能力与协议表</a> · <a href="prices.csv">参考价历史</a> · <a href="https://github.com/Modb-API/ai-model-guide/blob/main/BENCHMARK.md">如何记录延迟、质量与费用</a></p>
 <div id="filters" hidden><input type="search" placeholder="搜索模型 ID、系列或任务" aria-label="搜索模型"><select aria-label="按系列筛选"><option value="">全部系列</option>{series}</select><button id="clear">重置</button></div>
 <section id="compare" hidden><div class="line"><h2>模型对比</h2><button id="cancel">清空对比</button></div><div class="scroll"></div></section>
 <h2 id="count" aria-live="polite">{len(items)} 个条目</h2>{cards(items)}''')
     index=['# ModbAPI AI 模型指南',f'\n> {DATE} · {NOTICE}\n',f'[ModbAPI 接入入口]({CTA})',f'[模型数据]({base}models.json)']
+    index.append('\n## 实战教程\n')
+    for gid,title,ids,lead,steps in TUTORIALS:
+        file='guide-'+gid+'.html'
+        index.append(f'- [{title}]({base}{file}): {lead}')
+        body=f'<nav><a href="index.html">全部模型</a></nav><h1>{esc(title)}</h1><p>{esc(lead)}</p>'
+        for heading,step in zip(['准备样本','执行对照','判读结果'], steps):
+            body+=f'<h2>{heading}</h2><p>{esc(step)}</p>'
+        body+=f'<p><a href="{esc(referral(gid,"tutorial-web"))}">在 ModbAPI 核对可用性与价格 ↗</a></p>'
+        page(file,title,lead,body+cards([m for m in MODELS if slug(m) in ids]),'TechArticle')
     for cat,(label,_) in KIND.items():
         index.append(f'\n## [{label}]({base}task-{cat}.html)\n')
         for m in MODELS:
@@ -190,13 +232,19 @@ def website(base):
             fields=''.join(f'<dt>{k}</dt><dd>{esc(v)}</dd>' for k,v in specs(m).items())
             paths=''.join(f'<code>{esc(p)}</code>' for p in m['paths']) or '快照未注明路径，请先确认接入协议。'
             ref=f'<a href="{esc(m["reference"])}">快照附带的参考资料 ↗</a>' if m.get('reference') else ''
+            status, rate, cmd, inspect = recipe(m)
+            detail = f'<a href="{esc(referral(m["id"],"web",True))}">查看当前模型详情 ↗</a>' if m['id'] in LIVE else '历史记录'
+            further = ''.join(f'<p><a href="guide-{gid}.html">{esc(title)}</a></p>' for gid,title,ids,_,_ in TUTORIALS if slug(m) in ids)
             page(file, f'{m["id"]} API：{m["topic"]}',m['summary'],f'''
 <nav><a href="index.html">全部模型</a> / <a href="task-{cat}.html">{label}</a> / {esc(m['series'])}</nav>
 <section class="detail"><div><small>{esc(m['topic'])}</small><h1>{name}</h1><p>{esc(m['summary'])}</p>
-<a class="action" href="{CTA}">在 ModbAPI 查看可用性与价格 ↗</a>
+<a class="action" href="{esc(referral(m['id'],'web'))}">在 ModbAPI 查看可用性与价格 ↗</a><p>{detail}</p>
 <h2>怎么试用 {name}？</h2><blockquote>{esc(m['trial'])}</blockquote>{ref}</div>
 <aside><h2>API 接入信息</h2><div class="line"><code id="model">{name}</code><button id="copy" hidden>复制 ID</button></div>
 <dl>{fields}</dl><h3>目录接口路径</h3>{paths}<p>调用前请核对实际路由和参数。</p></aside></section>
+<h2>如何接入 {name}？</h2><p>{esc(status)}</p>
+<p>在本机设置 MODB_API_KEY。执行生成请求可能计费。示例使用兼容接口，不要直接替换为上游路径。</p>
+<pre><code>{esc(cmd)}</code></pre><p>{esc(inspect)}</p><h2>如何估算费用和验收？</h2><p>{esc(rate)}</p><p>{esc(KIND[cat][1])}</p>{further}
 <h2>相关条目</h2>{cards(related(m))}''','TechArticle')
     put(OUT/'llms.txt','\n'.join(index))
     (OUT/'.nojekyll').touch()

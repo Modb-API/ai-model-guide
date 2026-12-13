@@ -4,7 +4,7 @@
 
 DeepSeek Search 根据检索词返回候选网页及摘要，适合先找出处，再按链接提取原文。
 
-[在 ModbAPI 核对 deepseek-search 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github)
+[在 ModbAPI 核对 deepseek-search 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=deepseek-search&utm_term=markdown) · [查看当前模型详情](https://modbapi.com/zh/pricing/deepseek-search?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=deepseek-search&utm_term=markdown)
 
 ## 怎么试用？
 
@@ -21,6 +21,25 @@ DeepSeek Search 根据检索词返回候选网页及摘要，适合先找出处�
 接口路径：
 
 - `/v1/tools/search`
+
+## 如何接入和核算费用？
+
+2026-12-13 公开目录列出：openai、openai-response、openai-response-compact、anthropic、gemini、openai-alpha-search、deepseek-search
+
+在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
+
+```sh
+curl -fsS https://api.modbapi.com/v1/models \
+  -H "Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}"
+```
+
+只检查当前令牌能看到的模型列表。查找完整 ID：deepseek-search。列表查询不能验证具体任务，确认专用接口后再提交。
+
+没有可核算的双向 Token 参考价。先核对分组和计量单位，再估算预算；缺失值不表示免费。 [预算与实测方法](../BENCHMARK.md)
+
+**验收建议**：只有关键词时用 Search 找候选网页，有确切网址时用 Fetch 读取正文，扫描件或图片则用 OCR。保留原始链接或页码，方便回查。
+
+[DeepSeek Search 与 Fetch：从搜索结果到原文核验](../tutorials/deepseek-search.md)
 
 **相关条目**：[deepseek-fetch](deepseek-fetch.md) · [deepseek-ocr](deepseek-ocr.md) · [deepseek-asr](deepseek-asr.md)
 

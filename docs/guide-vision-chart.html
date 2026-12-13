@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gemini Flash 与 Kimi：图表问答如何识别误读？ | ModbAPI 模型指南</title><meta name="description" content="图表问题容易把单位、图例和坐标轴混为一谈。给出一个可人工计算的基准图。">
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/guide-vision-chart.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/guide-vision-chart.html">
+<meta property="og:title" content="Gemini Flash 与 Kimi：图表问答如何识别误读？"><meta property="og:description" content="图表问题容易把单位、图例和坐标轴混为一谈。给出一个可人工计算的基准图。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Gemini Flash 与 Kimi：图表问答如何识别误读？", "description": "图表问题容易把单位、图例和坐标轴混为一谈。给出一个可人工计算的基准图。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/guide-vision-chart.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=guide-vision-chart.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main><nav><a href="index.html">全部模型</a></nav><h1>Gemini Flash 与 Kimi：图表问答如何识别误读？</h1><p>图表问题容易把单位、图例和坐标轴混为一谈。给出一个可人工计算的基准图。</p><h2>准备样本</h2><p>画两条折线，纵轴标“千件”，三月蓝线为 12、橙线为 9。另做一版交换图例颜色但不交换数值。</p><h2>执行对照</h2><p>分别询问蓝线读数、差值换算为件数、各系列名称。要求指出单位来源，分两次独立会话提交。</p><h2>判读结果</h2><p>第一张差值应为 3000 件。若颜色交换后仍回答相同系列名，检查是否依赖了默认配色而没有读取图例。</p><p><a href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=vision-chart&amp;utm_term=tutorial-web">在 ModbAPI 核对可用性与价格 ↗</a></p><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;操作演示转文档&quot;, &quot;选型说明&quot;: &quot;Gemini 3.7 Flash 可将演示内容整理成操作指南，适合测试画面与文字的对应关系。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3.7-flash:generateContent&quot;}" data-id="gemini-3.7-flash" data-cat="vision" data-series="Gemini">
+<small>Gemini　/　图文与视频理解</small>
+<h3><a href="gemini-3.7-flash.html">gemini-3.7-flash</a></h3><b>操作演示转文档</b>
+<p>Gemini 3.7 Flash 可将演示内容整理成操作指南，适合测试画面与文字的对应关系。</p><div class="line"><a href="gemini-3.7-flash.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-3.7-flash" aria-pressed="false" aria-label="对比 gemini-3.7-flash">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;输入&quot;: &quot;文本、图片、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;图文研究与代码&quot;, &quot;选型说明&quot;: &quot;Kimi K3.1 Pro 可联合分析长文档与图片或视频，适合从研究材料提炼可验证的实现步骤。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="kimi-k3.1-pro" data-cat="vision" data-series="Kimi">
+<small>Kimi　/　图文与视频理解</small>
+<h3><a href="kimi-k3.1-pro.html">kimi-k3.1-pro</a></h3><b>图文研究与代码</b>
+<p>Kimi K3.1 Pro 可联合分析长文档与图片或视频，适合从研究材料提炼可验证的实现步骤。</p><div class="line"><a href="kimi-k3.1-pro.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="kimi-k3.1-pro" aria-pressed="false" aria-label="对比 kimi-k3.1-pro">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

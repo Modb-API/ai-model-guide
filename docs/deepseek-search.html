@@ -1,20 +1,24 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>deepseek-search API：网页检索 | ModbAPI 模型指南</title><meta name="description" content="DeepSeek Search 根据检索词返回候选网页及摘要，适合先找出处，再按链接提取原文。">
-
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/deepseek-search.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/deepseek-search.html">
 <meta property="og:title" content="deepseek-search API：网页检索"><meta property="og:description" content="DeepSeek Search 根据检索词返回候选网页及摘要，适合先找出处，再按链接提取原文。">
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "deepseek-search API：网页检索", "description": "DeepSeek Search 根据检索词返回候选网页及摘要，适合先找出处，再按链接提取原文。", "inLanguage": "zh-CN"}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "deepseek-search API：网页检索", "description": "DeepSeek Search 根据检索词返回候选网页及摘要，适合先找出处，再按链接提取原文。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/deepseek-search.html"}</script></head>
 <body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
-<a class="action" href="https://modbapi.com/zh/?utm_source=github">访问 ModbAPI ↗</a></header>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=deepseek-search&amp;utm_term=header">访问 ModbAPI ↗</a></header>
 <main>
 <nav><a href="index.html">全部模型</a> / <a href="task-tools.html">搜索与文档识别</a> / DeepSeek</nav>
 <section class="detail"><div><small>网页检索</small><h1>deepseek-search</h1><p>DeepSeek Search 根据检索词返回候选网页及摘要，适合先找出处，再按链接提取原文。</p>
-<a class="action" href="https://modbapi.com/zh/?utm_source=github">在 ModbAPI 查看可用性与价格 ↗</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=deepseek-search&amp;utm_term=web">在 ModbAPI 查看可用性与价格 ↗</a><p><a href="https://modbapi.com/zh/pricing/deepseek-search?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=deepseek-search&amp;utm_term=web">查看当前模型详情 ↗</a></p>
 <h2>怎么试用 deepseek-search？</h2><blockquote>查找一份公开标准的发布页，核对结果的域名、发布日期和标题，再打开原文验证摘要。</blockquote><a href="https://api-docs.deepseek.com/zh-cn/guides/search">快照附带的参考资料 ↗</a></div>
 <aside><h2>API 接入信息</h2><div class="line"><code id="model">deepseek-search</code><button id="copy" hidden>复制 ID</button></div>
 <dl><dt>任务</dt><dd>搜索与文档识别</dd></dl><h3>目录接口路径</h3><code>/v1/tools/search</code><p>调用前请核对实际路由和参数。</p></aside></section>
+<h2>如何接入 deepseek-search？</h2><p>2026-12-13 公开目录列出：openai、openai-response、openai-response-compact、anthropic、gemini、openai-alpha-search、deepseek-search</p>
+<p>在本机设置 MODB_API_KEY。执行生成请求可能计费。示例使用兼容接口，不要直接替换为上游路径。</p>
+<pre><code>curl -fsS https://api.modbapi.com/v1/models \
+  -H &quot;Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}&quot;</code></pre><p>只检查当前令牌能看到的模型列表。查找完整 ID：deepseek-search。列表查询不能验证具体任务，确认专用接口后再提交。</p><h2>如何估算费用和验收？</h2><p>没有可核算的双向 Token 参考价。先核对分组和计量单位，再估算预算；缺失值不表示免费。</p><p>只有关键词时用 Search 找候选网页，有确切网址时用 Fetch 读取正文，扫描件或图片则用 OCR。保留原始链接或页码，方便回查。</p><p><a href="guide-deepseek-search.html">DeepSeek Search 与 Fetch：从搜索结果到原文核验</a></p>
 <h2>相关条目</h2><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;搜索与文档识别&quot;, &quot;试用方向&quot;: &quot;网页正文提取&quot;, &quot;选型说明&quot;: &quot;DeepSeek Fetch 接受已知网页地址，返回标题和 Markdown 正文。它适合获取指定页面，并不负责发现链接。&quot;, &quot;接口&quot;: &quot;/v1/tools/fetch&quot;}" data-id="deepseek-fetch" data-cat="tools" data-series="DeepSeek">
 <small>DeepSeek　/　搜索与文档识别</small>
 <h3><a href="deepseek-fetch.html">deepseek-fetch</a></h3><b>网页正文提取</b>

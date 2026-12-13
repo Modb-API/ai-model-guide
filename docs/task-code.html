@@ -1,19 +1,21 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>编程与代码审查模型怎么选 · API 与试用示例 | ModbAPI 模型指南</title><meta name="description" content="补全、审查与跨文件重构需要不同的验证方式。用同一份代码和测试集，比较通过的用例、意外改动和需要人工返工的地方。">
-
+<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/task-code.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/task-code.html">
 <meta property="og:title" content="编程与代码审查模型怎么选 · API 与试用示例"><meta property="og:description" content="补全、审查与跨文件重构需要不同的验证方式。用同一份代码和测试集，比较通过的用例、意外改动和需要人工返工的地方。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "编程与代码审查模型怎么选 · API 与试用示例", "description": "补全、审查与跨文件重构需要不同的验证方式。用同一份代码和测试集，比较通过的用例、意外改动和需要人工返工的地方。", "inLanguage": "zh-CN"}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "编程与代码审查模型怎么选 · API 与试用示例", "description": "补全、审查与跨文件重构需要不同的验证方式。用同一份代码和测试集，比较通过的用例、意外改动和需要人工返工的地方。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/task-code.html"}</script></head>
 <body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
-<a class="action" href="https://modbapi.com/zh/?utm_source=github">访问 ModbAPI ↗</a></header>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=task-code.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
 <main>
 <section class="hero"><small>AI MODEL GUIDE　 /　 2026-12-13</small><h1>编程与代码审查模型怎么选</h1><p>补全、审查与跨文件重构需要不同的验证方式。用同一份代码和测试集，比较通过的用例、意外改动和需要人工返工的地方。</p></section>
 <nav aria-label="按任务查看"><a  href="index.html">全部</a><a href="task-chat.html">对话与推理</a><a aria-current="page" href="task-code.html">编程与代码审查</a><a href="task-vision.html">图文与视频理解</a><a href="task-image.html">图像生成与编辑</a><a href="task-video.html">视频生成</a><a href="task-audio.html">语音合成与转写</a><a href="task-tools.html">搜索与文档识别</a></nav>
+<details><summary>实战教程与选型对比 · 20 篇</summary><ul><li><a href="guide-banana-light.html">Nano Banana 2 和 Pro：商品图怎样比光线？</a></li><li><a href="guide-banana-alias.html">Nano Banana 2 与 Gemini Flash Image：别名怎么迁移？</a></li><li><a href="guide-image-typography.html">GPT Image 2.6 Flare 与 Sunburst：海报小字测试</a></li><li><a href="guide-grok-still.html">Grok Imagine 两种图片路由如何测试主体一致性？</a></li><li><a href="guide-grok-hd.html">Grok Imagine Video 1.5 与 Lite：1080p 怎么看？</a></li><li><a href="guide-seedance-length.html">Seedance 2.0 与 2.5：20 秒短片怎么拆？</a></li><li><a href="guide-seedance-draft.html">Seedance Fast 和 Mini：如何打样？</a></li><li><a href="guide-video-tasks.html">视频任务提交后怎样避免重复计费？</a></li><li><a href="guide-claude-version.html">Claude Opus 4.5：短 ID 和日期版怎样对照？</a></li><li><a href="guide-claude-reviews.html">Claude Sonnet 和 Opus：发布说明怎么验收？</a></li><li><a href="guide-code-review.html">Codex Auto Review 和 Kimi Code：如何验收审查意见？</a></li><li><a href="guide-kimi-speed.html">Kimi Code 与 Highspeed：速度差异怎么量？</a></li><li><a href="guide-gpt-protocols.html">GPT 兼容接口：Chat Completions 与 Responses 怎么迁移？</a></li><li><a href="guide-carbon-levels.html">Gemini Carbon Low、Medium、High 怎么选？</a></li><li><a href="guide-deepseek-search.html">DeepSeek Search 与 Fetch：从搜索结果到原文核验</a></li><li><a href="guide-ocr-table.html">DeepSeek OCR 和视觉问答：表格抽取怎么验收？</a></li><li><a href="guide-asr-tts.html">DeepSeek ASR 与 TTS：怎样验证数字读音？</a></li><li><a href="guide-minimax-budget.html">MiniMax M3 和 M4：一万次请求的参考预算</a></li><li><a href="guide-glm-json.html">GLM 5.2 和 5.3：结构化输出如何评分？</a></li><li><a href="guide-vision-chart.html">Gemini Flash 与 Kimi：图表问答如何识别误读？</a></li></ul></details>
+<p><a href="capabilities.csv">能力与协议表</a> · <a href="prices.csv">参考价历史</a> · <a href="https://github.com/Modb-API/ai-model-guide/blob/main/BENCHMARK.md">如何记录延迟、质量与费用</a></p>
 <div id="filters" hidden><input type="search" placeholder="搜索模型 ID、系列或任务" aria-label="搜索模型"><select aria-label="按系列筛选"><option value="">全部系列</option><option>Claude</option><option>Codex</option><option>Doubao</option><option>GLM</option><option>GPT</option><option>Gemini</option><option>Grok</option><option>Kimi</option><option>MiniMax</option></select><button id="clear">重置</button></div>
 <section id="compare" hidden><div class="line"><h2>模型对比</h2><button id="cancel">清空对比</button></div><div class="scroll"></div></section>
-<h2 id="count" aria-live="polite">20 个条目</h2><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;多阶段重构&quot;, &quot;选型说明&quot;: &quot;Claude Opus 4.8 适合将复杂代码变更拆成可独立验收的小步骤。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-opus-4-8" data-cat="code" data-series="Claude">
+<h2 id="count" aria-live="polite">23 个条目</h2><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;多阶段重构&quot;, &quot;选型说明&quot;: &quot;Claude Opus 4.8 适合将复杂代码变更拆成可独立验收的小步骤。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-opus-4-8" data-cat="code" data-series="Claude">
 <small>Claude　/　编程与代码审查</small>
 <h3><a href="claude-opus-4-8.html">claude-opus-4-8</a></h3><b>多阶段重构</b>
 <p>Claude Opus 4.8 适合将复杂代码变更拆成可独立验收的小步骤。</p><div class="line"><a href="claude-opus-4-8.html">查看试用题与接口 →</a>
@@ -93,4 +95,16 @@
 <small>MiniMax　/　编程与代码审查</small>
 <h3><a href="minimax-m4.html">minimax-m4</a></h3><b>长流程交互开发</b>
 <p>MiniMax M4 适合将视觉材料、开发步骤和验证结果串成完整工程任务，可用于交互页面实现。</p><div class="line"><a href="minimax-m4.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="minimax-m4" aria-pressed="false" aria-label="对比 minimax-m4">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>
+<button hidden type="button" data-pick="minimax-m4" aria-pressed="false" aria-label="对比 minimax-m4">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;变更说明审校&quot;, &quot;选型说明&quot;: &quot;在接入 Sonnet 的项目中，可以用同一份变更清单测试不同版本对兼容性影响的归纳，避免把文本流畅度当作正确性。&quot;, &quot;接口&quot;: &quot;/v1/messages / /v1/chat/completions&quot;}" data-id="claude-sonnet-5-5" data-cat="code" data-series="Claude">
+<small>Claude　/　编程与代码审查</small>
+<h3><a href="claude-sonnet-5-5.html">claude-sonnet-5-5</a></h3><b>变更说明审校</b>
+<p>在接入 Sonnet 的项目中，可以用同一份变更清单测试不同版本对兼容性影响的归纳，避免把文本流畅度当作正确性。</p><div class="line"><a href="claude-sonnet-5-5.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-sonnet-5-5" aria-pressed="false" aria-label="对比 claude-sonnet-5-5">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;兼容接口迁移&quot;, &quot;选型说明&quot;: &quot;该目录项列出 Chat Completions。在从其他客户端迁移时应先验证对话路径，不直接沿用 Responses 请求体。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="gpt-6.1-terra" data-cat="code" data-series="GPT">
+<small>GPT　/　编程与代码审查</small>
+<h3><a href="gpt-6.1-terra.html">gpt-6.1-terra</a></h3><b>兼容接口迁移</b>
+<p>该目录项列出 Chat Completions。在从其他客户端迁移时应先验证对话路径，不直接沿用 Responses 请求体。</p><div class="line"><a href="gpt-6.1-terra.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gpt-6.1-terra" aria-pressed="false" aria-label="对比 gpt-6.1-terra">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;小步代码修改&quot;, &quot;选型说明&quot;: &quot;目录列出对话和 Responses 两种协议。可用一条带边界条件的修复请求检查输出是否便于直接评审。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions / /v1/responses&quot;}" data-id="grok-4.7-build-fast" data-cat="code" data-series="Grok">
+<small>Grok　/　编程与代码审查</small>
+<h3><a href="grok-4.7-build-fast.html">grok-4.7-build-fast</a></h3><b>小步代码修改</b>
+<p>目录列出对话和 Responses 两种协议。可用一条带边界条件的修复请求检查输出是否便于直接评审。</p><div class="line"><a href="grok-4.7-build-fast.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="grok-4.7-build-fast" aria-pressed="false" aria-label="对比 grok-4.7-build-fast">＋ 对比</button></div></article></div></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

@@ -4,7 +4,7 @@
 
 Grok 4.7 可用于将复杂目标拆成有依赖关系的工具调用计划。
 
-[在 ModbAPI 核对 grok-4.7 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github)
+[在 ModbAPI 核对 grok-4.7 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=grok-4.7&utm_term=markdown) · [查看当前模型详情](https://modbapi.com/zh/pricing/grok-4-7?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=grok-4.7&utm_term=markdown)
 
 ## 怎么试用？
 
@@ -24,7 +24,36 @@ Grok 4.7 可用于将复杂目标拆成有依赖关系的工具调用计划。
 
 - `/v1/chat/completions`
 
-**相关条目**：[grok-4.3](grok-4.3.md) · [grok-4.5](grok-4.5.md) · [grok-4.6](grok-4.6.md)
+## 如何接入和核算费用？
+
+2026-12-13 公开目录列出：openai、openai-response
+
+在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
+
+```sh
+curl -fsS https://api.modbapi.com/v1/chat/completions \
+  -H "Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}" \
+  -H "Content-Type: application/json" \
+  --data-raw '{
+  "model": "grok-4.7",
+  "messages": [
+    {
+      "role": "user",
+      "content": "为下面的任务列出三条可核验的验收标准，不要假设已获得附件：设计查库存、核地址、出报价的步骤，模拟库存查询失败，检查是否停止后续报价。"
+    }
+  ]
+}'
+```
+
+此例只发送文本。检查 choices[0].message.content 是否包含三项可核验标准，再另行提供试用题需要的素材。
+
+没有可核算的双向 Token 参考价。先核对分组和计量单位，再估算预算；缺失值不表示免费。 [预算与实测方法](../BENCHMARK.md)
+
+**验收建议**：先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。
+
+
+
+**相关条目**：[grok-4.5](grok-4.5.md) · [grok-4.6](grok-4.6.md) · [claude-opus-4-7](claude-opus-4-7.md)
 
 [目录数据](../data/models.json) · 2026-12-13
 
