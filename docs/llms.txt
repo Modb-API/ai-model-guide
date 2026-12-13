@@ -3,520 +3,539 @@
 > 2026-12-13 · 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
 [ModbAPI 接入入口](https://modbapi.com/zh/?utm_source=github)
-[模型数据](https://modb-api.github.io/ai-model-guide/models.json)
+[模型数据](https://guide.modbapi.com/models.json)
 
 ## 实战教程
 
-- [Nano Banana 2 和 Pro：商品图怎样比光线？](https://modb-api.github.io/ai-model-guide/guide-banana-light.html): 顶光会改变瓶盖反光，构图变化也会影响判断。先在同一光线下比较模型，再单独调整光线。
-- [Nano Banana 2 与 Gemini Flash Image：别名怎么迁移？](https://modb-api.github.io/ai-model-guide/guide-banana-alias.html): 模型名和接口路径是两个变量。目录中别名指向的原生路径，不一定等于兼容客户端的 model 参数。
-- [GPT Image 2.6 Flare 与 Sunburst：海报小字测试](https://modb-api.github.io/ai-model-guide/guide-image-typography.html): 海报排版要分别评估文字准确性和可裁切空间。仅看缩略图容易漏掉字形错误。
-- [Grok Imagine 两种图片路由如何测试主体一致性？](https://modb-api.github.io/ai-model-guide/guide-grok-still.html): 相似的产品图不代表主体细节正确。先把描述拆成可以逐项核对的约束。
-- [Grok Imagine Video 1.5 与 Lite：1080p 怎么看？](https://modb-api.github.io/ai-model-guide/guide-grok-hd.html): 目录将 1.5 的原生高清和 Lite 的放大输出分开标注。像素尺寸相同并不意味着细节相同。
-- [Seedance 2.0 与 2.5：20 秒短片怎么拆？](https://modb-api.github.io/ai-model-guide/guide-seedance-length.html): 目录标注 2.0 单段最长 15 秒，2.5 可到 30 秒。20 秒成片可对照单段与剪辑方案。
-- [Seedance Fast 和 Mini：如何打样？](https://modb-api.github.io/ai-model-guide/guide-seedance-draft.html): 打样阶段先判断运镜是否可用。把分辨率设为两者都列出的 720p，避免把规格不同误判为质量不同。
-- [视频任务提交后怎样避免重复计费？](https://modb-api.github.io/ai-model-guide/guide-video-tasks.html): 生成任务可能在客户端断线后继续执行。网络超时不能用来判断服务端没有接收请求。
-- [Claude Opus 4.5：短 ID 和日期版怎样对照？](https://modb-api.github.io/ai-model-guide/guide-claude-version.html): 同一系列可能同时出现短名和日期标识。需要复盘时，仅记录客户端展示名不够。
-- [Claude Sonnet 和 Opus：发布说明怎么验收？](https://modb-api.github.io/ai-model-guide/guide-claude-reviews.html): 面向用户的发布说明需要区分破坏性变更和可选增强。过度解释会掩盖关键迁移步骤。
-- [Codex Auto Review 和 Kimi Code：如何验收审查意见？](https://modb-api.github.io/ai-model-guide/guide-code-review.html): 审查意见的价值取决于能否定位真实回归。准备只有一个已知错误的小改动，比比较评论数量更有效。
-- [Kimi Code 与 Highspeed：速度差异怎么量？](https://modb-api.github.io/ai-model-guide/guide-kimi-speed.html): 编程助手的首字等待和完整补丁耗时可能相差很大。记录两个时刻才能判断体验。
-- [GPT 兼容接口：Chat Completions 与 Responses 怎么迁移？](https://modb-api.github.io/ai-model-guide/guide-gpt-protocols.html): 两种协议的文本输入和返回结构不同。仅替换 URL 容易得到参数错误。
-- [Gemini Carbon Low、Medium、High 怎么选？](https://modb-api.github.io/ai-model-guide/guide-carbon-levels.html): 档位是调用标识，不是已经测得的质量等级。先把任务拆成简单提取和多步推断两组。
-- [DeepSeek Search 与 Fetch：从搜索结果到原文核验](https://modb-api.github.io/ai-model-guide/guide-deepseek-search.html): 搜索结果用于发现候选来源，正文用于确认结论。摘要可能省略例外条件。
-- [DeepSeek OCR 和视觉问答：表格抽取怎么验收？](https://modb-api.github.io/ai-model-guide/guide-ocr-table.html): 识别所有字符和回答单个问题是两类任务。表格抽取先看行列关系，再看文本。
-- [DeepSeek ASR 与 TTS：怎样验证数字读音？](https://modb-api.github.io/ai-model-guide/guide-asr-tts.html): 合成和转写可以串联做回归，但两个系统可能恰好抵消彼此的错误，需要人工对照。
-- [MiniMax M3 和 M4：一万次请求的参考预算](https://modb-api.github.io/ai-model-guide/guide-minimax-budget.html): 用相同输入输出量比较参考价，才能区分单价变化和回答变长带来的成本。
-- [GLM 5.2 和 5.3：结构化输出如何评分？](https://modb-api.github.io/ai-model-guide/guide-glm-json.html): JSON 可解析只是第一关。字段类型或空值含义错误同样可能导致入库失败。
-- [Gemini Flash 与 Kimi：图表问答如何识别误读？](https://modb-api.github.io/ai-model-guide/guide-vision-chart.html): 图表问题容易把单位、图例和坐标轴混为一谈。给出一个可人工计算的基准图。
-- [会议纪要怎样提取负责人和截止时间？](https://modb-api.github.io/ai-model-guide/guide-meeting-actions.html): 一句提议被写成承诺，跟进表就会多出一个不存在的任务。用带行号的对话把决定、提议和撤销分开。
-- [订单变更抽取：空值、清除和零怎样区分？](https://modb-api.github.io/ai-model-guide/guide-order-patch.html): 局部更新最怕把没提到的字段一起擦掉。给模型一张旧单和一句口头修改，检查真正落到表里的差异。
-- [一条评论里有褒有贬，怎样按方面打标签？](https://modb-api.github.io/ai-model-guide/guide-review-aspects.html): 用同一句话检查分类器能否把情绪绑定到具体对象，避免整条好评掩盖包装问题。
-- [把带逗号和引号的地址导出为 CSV](https://modb-api.github.io/ai-model-guide/guide-csv-address.html): 表格看起来对齐，导入后却多一列。用两行特殊字符定位是模型漏转义还是读取方法错了。
-- [产品文案本地化：保住占位符和术语](https://modb-api.github.io/ai-model-guide/guide-terms-localization.html): 翻译可以调整语序，插值变量一旦改名就会直接露给读者。先约定不可改的片段，再做语言审校。
-- [把客服对话整理成可复现的缺陷报告](https://modb-api.github.io/ai-model-guide/guide-issue-form.html): 客服记录里常混着猜测。把环境、动作、现象和推测分栏，开发者才能按同一条路径复查。
-- [库存汇总前怎样统一箱、包和件？](https://modb-api.github.io/ai-model-guide/guide-stock-units.html): 同名商品换了包装，直接把箱数相加会错。先将换算依据绑定到批次，再交给程序求和。
-- [逐条比较两版活动规则，找出真正的改动](https://modb-api.github.io/ai-model-guide/guide-policy-diff.html): 条款换序会让逐行差异充满噪声。按业务条件对齐，再用临界值验证解释。
-- [把一份周报改成两种长度，保留统计口径](https://modb-api.github.io/ai-model-guide/guide-brief-limits.html): 短标题最容易丢掉范围限制。先列出不可删的事实，再决定哪些内容留给正文。
-- [门店名单去重：怎样避免把同名分店合并？](https://modb-api.github.io/ai-model-guide/guide-entity-dedup.html): 相似店名只能提供候选。用地址和分店号确认实体，并让每次合并都能回到原始记录。
-- [RAG 分块把条件切断了，怎样找回例外条款？](https://modb-api.github.io/ai-model-guide/guide-rag-boundary.html): 答案只引用了前半句时，先检查检索片段是否完整。用一段短规则复现断句造成的误答。
-- [知识库新旧手册冲突，按哪天的规则回答？](https://modb-api.github.io/ai-model-guide/guide-rag-version.html): 上传顺序和生效顺序可能相反。为每段材料补上适用区间，测试跨版本查询。
-- [怎样把段尾引用拆到每个事实后面？](https://modb-api.github.io/ai-model-guide/guide-claim-citations.html): 一段话末尾挂两个来源，读者很难发现哪句话没有证据。把结论拆成可逐项查证的短句。
-- [用户说“小票”，知识库写“购物凭证”，怎么召回？](https://modb-api.github.io/ai-model-guide/guide-query-alias.html): 用一张小词表改写查询，同时保留原词，观察扩展后是否混入无关结果。
-- [给知识库设计一道必须说“不知道”的问题](https://modb-api.github.io/ai-model-guide/guide-rag-no-answer.html): 一个包含相似数字的段落就可能诱发猜测。用成对问题区分模型有没有读懂数字对应的对象。
-- [多文档问答：怎样把班次和站台准确关联？](https://modb-api.github.io/ai-model-guide/guide-rag-merge.html): 答案需要两次查找时，先保存中间键，避免把相同目的地的班次接错。
-- [三篇报道其实同源，如何计算独立证据数？](https://modb-api.github.io/ai-model-guide/guide-source-lineage.html): 转载次数不能直接当作独立印证。给候选摘要加上来源链，整理一张可复核的引文表。
-- [知识库索引表格时怎样保留列头和单位？](https://modb-api.github.io/ai-model-guide/guide-rag-tables.html): 表格行单独进入索引后，只剩数字。给每一行补上最少的上下文，检查跨页时是否仍能解释。
-- [长资料超过输入预算，如何保留关键证据？](https://modb-api.github.io/ai-model-guide/guide-context-trim.html): 在固定预算内选择能覆盖问题的段落，避免只按原文位置截取。用模拟计数展示取舍。
-- [怎样用三条查询判断重排是否有用？](https://modb-api.github.io/ai-model-guide/guide-retrieval-rank.html): 把答案生成暂时拿掉，只看第一条有用资料排在第几位。用倒数排名比较两种检索方案。
-- [SSE 流式输出怎样跨网络分块还原一句话？](https://modb-api.github.io/ai-model-guide/guide-sse-chunks.html): 一次读取可能只有半条消息，也可能带回两条。用离线回放拆开网络块和事件的边界。
-- [SSE 的多行 data 和心跳应该怎样显示？](https://modb-api.github.io/ai-model-guide/guide-sse-multiline.html): 用一条包含注释和多行正文的事件检查预览器，避免把保活信息显示成回复。
-- [流结束后才有用量，怎样避免空白气泡？](https://modb-api.github.io/ai-model-guide/guide-usage-tail.html): 用简化事件回放测试显示与统计分工。末尾没有正文的统计事件仍需处理。
-- [用户切换会话后，怎样隔离迟到的文本片段？](https://modb-api.github.io/ai-model-guide/guide-stream-cancel.html): 取消请求和最后一段回复可能同时发生。用两次生成的交错轨迹测试界面能否保持正确归属。
-- [输出被截断时怎样保留草稿并恢复列表？](https://modb-api.github.io/ai-model-guide/guide-api-stop.html): 半截列表不能直接入库。用行号和结束状态找到可复用部分，避免重试产生重复条目。
-- [接入两种响应格式：怎样提取多段正文？](https://modb-api.github.io/ai-model-guide/guide-response-shapes.html): 只读第一段会漏掉后续文字。用两个简化对象给适配层写一份共用的输出约定。
-- [接口繁忙时如何让重试服从总时限？](https://modb-api.github.io/ai-model-guide/guide-retry-budget.html): 在模拟时间线上放入等待和执行时间，检查客户端会不会在剩余时间不足时启动新请求。
-- [并发批处理乱序返回，怎样对齐原始行？](https://modb-api.github.io/ai-model-guide/guide-batch-order.html): 重复文本和失败行会破坏按内容匹配的办法。用稳定的行标识组装能直接回填的表格。
-- [模型返回代码围栏时，怎样安全提取 JSON 正文？](https://modb-api.github.io/ai-model-guide/guide-json-envelope.html): 说明文字和字符串中的花括号容易干扰截取。先规定可接受的外层格式，再交给解析器判断。
-- [首字慢还是生成慢？用四个时间点拆开测](https://modb-api.github.io/ai-model-guide/guide-latency-clock.html): 收到响应头不等于用户已经读到文字。用同一个时钟对比连接、首段文本和结束时间。
-- [重构默认参数：保留用户显式填写的零](https://modb-api.github.io/ai-model-guide/guide-code-zero.html): 常见的简写会把零当成没有填写。给代码助手一份明确的输入表，限制修改范围。
-- [Python 浅拷贝为什么会污染下一次请求？](https://modb-api.github.io/ai-model-guide/guide-code-copy.html): 默认请求里有嵌套列表时，外层字典不同仍可能共享消息。用两次调用暴露串话。
-- [滑动窗口最后一组数据为什么丢了？](https://modb-api.github.io/ai-model-guide/guide-code-window.html): 用很短的输入检查循环上界，尤其是输入长度与窗口宽度完全相等的情况。
-- [排行榜同分时怎样保证翻页顺序稳定？](https://modb-api.github.io/ai-model-guide/guide-code-sort.html): 输入顺序每天变化时，稳定排序也可能让同分条目换页。给排序增加可复核的第二条件。
-- [排班冲突检测：首尾相接算不算重叠？](https://modb-api.github.io/ai-model-guide/guide-code-interval.html): 让代码助手先写出时间边界约定，再实现判断。用相接、包含和反向输入检查逻辑。
-- [分组汇总漏掉最后一组，怎样写最小回归测试？](https://modb-api.github.io/ai-model-guide/guide-code-group.html): 按键变化才写出累计值，会让文件末尾的一组消失。用单行输入把问题缩到最小。
-- [分页读取为什么漏掉不足一页的结果？](https://modb-api.github.io/ai-model-guide/guide-code-page.html): 最后一批数据和结束标记可能同时到达。用模拟接口确认循环先消费数据再决定退出。
-- [百分比分摊后总和为 99，怎样补齐最后一格？](https://modb-api.github.io/ai-model-guide/guide-code-round.html): 整数百分比用于展示时需要明确余量分给谁。让模型实现一条可重复的平局规则。
-- [搜索框旧结果覆盖新结果，怎样稳定复现？](https://modb-api.github.io/ai-model-guide/guide-code-async.html): 使用可手动完成的两个异步任务代替随机延迟，让每次测试都按指定顺序结束。
-- [一对多关联把订单数放大，怎样修正聚合？](https://modb-api.github.io/ai-model-guide/guide-code-join.html): 用两张极小的表解释为什么关联后求和会重复，顺便验证金额相同的两笔记录。
-- [双栏扫描件如何恢复正确阅读顺序？](https://modb-api.github.io/ai-model-guide/guide-ocr-columns.html): 横着逐行识别可能把两篇短文拼在一起。用人工排版的四句话检查版面顺序。
-- [复选框识别：勾选、未选和看不清怎样分开？](https://modb-api.github.io/ai-model-guide/guide-ocr-checkbox.html): 模糊的选框不能默认为未勾选。用一张自制表单测试模型能否主动保留不确定状态。
-- [柱状图纵轴从 90 开始，怎样避免夸大差距？](https://modb-api.github.io/ai-model-guide/guide-vision-axis.html): 短柱和长柱看似相差三倍，实际数值可能只差十几个百分点。把读轴和计算分成两步。
-- [示意图方向题：旋转页面后怎样辨认东门？](https://modb-api.github.io/ai-model-guide/guide-vision-map.html): 以指北箭头为基准测试空间判断，避免模型直接把屏幕右侧当成东。
-- [密集物体计数：跨网格的目标怎样只算一次？](https://modb-api.github.io/ai-model-guide/guide-vision-count.html): 分区计数能减轻拥挤，但跨线物体会重复。用中心点归属规则统一标注方式。
-- [标签 OCR 怎样保住前导零和字母 O？](https://modb-api.github.io/ai-model-guide/guide-ocr-zeros.html): 编号不能按普通数字清洗。用两个只差一位的样品检查识别和导出是否都保留了原字形。
-- [规格表脚注怎样绑定到正确的型号？](https://modb-api.github.io/ai-model-guide/guide-ocr-footnote.html): 表尾的小字可能改变一行的含义。用星号模拟限定条件，检查转成问答后有没有扩散到其他行。
-- [从月历截图读取日期，如何排除相邻月份？](https://modb-api.github.io/ai-model-guide/guide-vision-calendar.html): 月视图常同时出现两个相同日号。用带灰色补位日期的简图测试跨月归属。
-- [两版界面找差异，如何过滤整页位移？](https://modb-api.github.io/ai-model-guide/guide-vision-overlay.html): 导航条高度变化会让整页看起来都变了。先对齐固定参照，再找真正改变的内容。
-- [折线图颜色相近时怎样核对图例归属？](https://modb-api.github.io/ai-model-guide/guide-vision-legend.html): 曲线交叉之后，按上下位置追踪容易换线。用线型和端点标记为视觉问答提供第二条证据。
-- [一张横幅兼容方形封面，主体应该放在哪？](https://modb-api.github.io/ai-model-guide/guide-image-crop.html): 先用目标裁切框约束布局，再生成素材。用原图坐标检查裁成方形后商品是否完整。
-- [给海报留出真正能排字的空白区](https://modb-api.github.io/ai-model-guide/guide-image-negative.html): 大面积浅色不一定适合排字。用一块固定的标题框同时检查纹理、物体和文字可读性。
-- [合成商品图如何检查接触阴影和悬浮感？](https://modb-api.github.io/ai-model-guide/guide-image-shadow.html): 商品像浮在桌面上时，先检查底部与阴影之间有没有亮缝，再判断光照方向。
-- [同系列三张插画如何控制配色漂移？](https://modb-api.github.io/ai-model-guide/guide-image-palette.html): 一组图标需要看起来属于同一套设计。把配色要求转为能抽样检查的色块。
-- [局部换色后如何检查未编辑区域？](https://modb-api.github.io/ai-model-guide/guide-image-mask.html): 修改一块坐垫却连木纹都变了。给编辑任务划定允许变化的范围，再用原图验收。
-- [同一商品做三张场景图，怎样保住外观特征？](https://modb-api.github.io/ai-model-guide/guide-image-series.html): 一组场景图可以改变背景，但不能凭空多出拉链。先做商品特征卡，再分场景验收。
-- [无缝纹样怎样用四宫格检查接缝？](https://modb-api.github.io/ai-model-guide/guide-image-tiles.html): 单张图边缘看起来干净，平铺后仍可能出现断线。用偏移预览把接缝移到画面中间。
-- [小尺寸图标怎样检查缩小后的辨识度？](https://modb-api.github.io/ai-model-guide/guide-image-icon.html): 大图中的把手、缺口和刻度缩小后可能糊成一团。用实际显示尺寸筛选形状。
-- [白底抠图后怎样找出白边和假透明？](https://modb-api.github.io/ai-model-guide/guide-image-transparency.html): 棋盘格可能只是画进了背景。用深浅两块底板检查导出的素材是否真的能叠放。
-- [商品九宫格怎样统一视角与视觉尺寸？](https://modb-api.github.io/ai-model-guide/guide-image-grid.html): 相同画布并不保证商品看起来一样大。给目录补上基线和主体高度两条统一规则。
-- [语音转写怎样手算词错误率？](https://modb-api.github.io/ai-model-guide/guide-audio-wer.html): 先约定切词和标点规则，再算替换、删除与插入。用一个能手工对齐的例子核对统计脚本。
-- [双人访谈转写怎样检查说话人归属？](https://modb-api.github.io/ai-model-guide/guide-audio-speakers.html): 文字正确仍可能把提问写成回答。用自录对话分别检查文本和角色标签。
-- [中文旁白怎样用停顿区分标题和正文？](https://modb-api.github.io/ai-model-guide/guide-audio-pauses.html): 同一段话只改标点和分段，比较听者能否辨认标题结束的位置。
-- [多音字旁白怎样建立发音验收表？](https://modb-api.github.io/ai-model-guide/guide-audio-name.html): 相同汉字在不同短语里读音不同。把前后文和预期读法一起交给审听者。
-- [字幕开头同步、结尾慢了两秒，怎样校正？](https://modb-api.github.io/ai-model-guide/guide-subtitle-drift.html): 固定平移只能修正恒定偏差。选取首尾两个声音锚点，区分偏移和比例误差。
-- [一条长字幕怎样拆成两句且不抢拍？](https://modb-api.github.io/ai-model-guide/guide-subtitle-split.html): 字幕断句要同时考虑语义和声音停顿。用一段六秒的讲解练习切点选择。
-- [循环短片怎样找出首尾接缝的跳动？](https://modb-api.github.io/ai-model-guide/guide-video-loop.html): 首尾位置相同不代表过渡平滑。检查运动方向和相邻帧步幅，找出循环处停顿的原因。
-- [固定机位拍移动物体，怎样识别镜头偷移？](https://modb-api.github.io/ai-model-guide/guide-video-motion.html): 只观察主体会把镜头平移误当成物体运动。用背景参照点分离两种变化。
-- [两个镜头怎样用动作接点保持连续？](https://modb-api.github.io/ai-model-guide/guide-video-cut.html): 从远景切近景时，手部动作容易重复。给两个片段共用一个可观察的切换状态。
-- [视频里两个相似物体交错，怎样检查身份互换？](https://modb-api.github.io/ai-model-guide/guide-video-subject.html): 物体遮挡后可能交换颜色或运动方向。用两条带标记的轨迹记录遮挡前后的对应关系。
-- [盲评怎样发现评审偏爱第一个答案？](https://modb-api.github.io/ai-model-guide/guide-blind-position.html): 同一对候选交换位置后重评，把“更喜欢左边”和“更喜欢某个版本”分开计数。
-- [评分表怎样设置不可被文风抵消的硬条件？](https://modb-api.github.io/ai-model-guide/guide-eval-gate.html): 流畅的错答有时能靠文风拿高分。先判断关键事实，再比较表达质量。
-- [一次合格输出到底花了多少？](https://modb-api.github.io/ai-model-guide/guide-cost-success.html): 用合格交付数作为分母，把失败尝试和返工消耗计入同一批次，比较两条生成路径。
-- [缓存命中折扣怎样避免重复计算输入量？](https://modb-api.github.io/ai-model-guide/guide-cost-cache.html): 先弄清总输入是否已包含命中部分。用一组虚构单价分别核算命中和普通输入。
-- [十次请求如何手算 P50 和 P95？](https://modb-api.github.io/ai-model-guide/guide-latency-percentile.html): 分位数工具可能采用不同插值方式。先约定最近秩算法，再用小样本核对看板。
-- [工单分类准确率很高，为什么仍漏掉大半急件？](https://modb-api.github.io/ai-model-guide/guide-eval-confusion.html): 类别不均衡时，整体正确率会遮住少数类错误。用一张小表同时计算找得全不全和找得准不准。
-- [小样本任务和大样本任务怎样合并评分？](https://modb-api.github.io/ai-model-guide/guide-eval-weight.html): 按题平均和按任务平均可能给出相反的排名。用两种汇总方式解释为什么换了权重就换了赢家。
-- [模型升级前怎样定位被平均分掩盖的退步？](https://modb-api.github.io/ai-model-guide/guide-eval-drift.html): 总分相同也可能换了一批失败样本。用固定题号找出需要人工复核的变化。
-- [调用量有高峰时，怎样估算月度用量？](https://modb-api.github.io/ai-model-guide/guide-budget-volume.html): 拿普通日乘整月会漏掉活动流量。先把日期按互斥场景分桶，再计算输入与输出总量。
-- [同一问题连续运行三次，怎样统计稳定性？](https://modb-api.github.io/ai-model-guide/guide-eval-repeat.html): 多数答对和每次都对是不同目标。按题保留每次结果，可以找出偶尔失败的样本。
+- [Nano Banana 2 和 Pro：商品图怎样比光线？](https://guide.modbapi.com/guide-banana-light.html): 顶光会改变瓶盖反光，构图变化也会影响判断。先在同一光线下比较模型，再单独调整光线。
+- [Nano Banana 2 与 Gemini Flash Image：别名怎么迁移？](https://guide.modbapi.com/guide-banana-alias.html): 模型名和接口路径是两个变量。目录中别名指向的原生路径，不一定等于兼容客户端的 model 参数。
+- [GPT Image 2.6 Flare 与 Sunburst：海报小字测试](https://guide.modbapi.com/guide-image-typography.html): 海报排版要分别评估文字准确性和可裁切空间。仅看缩略图容易漏掉字形错误。
+- [Grok Imagine 两种图片路由如何测试主体一致性？](https://guide.modbapi.com/guide-grok-still.html): 相似的产品图不代表主体细节正确。先把描述拆成可以逐项核对的约束。
+- [Grok Imagine Video 1.5 与 Lite：1080p 怎么看？](https://guide.modbapi.com/guide-grok-hd.html): 目录将 1.5 的原生高清和 Lite 的放大输出分开标注。像素尺寸相同并不意味着细节相同。
+- [Seedance 2.0 与 2.5：20 秒短片怎么拆？](https://guide.modbapi.com/guide-seedance-length.html): 目录标注 2.0 单段最长 15 秒，2.5 可到 30 秒。20 秒成片可对照单段与剪辑方案。
+- [Seedance Fast 和 Mini：如何打样？](https://guide.modbapi.com/guide-seedance-draft.html): 打样阶段先判断运镜是否可用。把分辨率设为两者都列出的 720p，避免把规格不同误判为质量不同。
+- [视频任务提交后怎样避免重复计费？](https://guide.modbapi.com/guide-video-tasks.html): 生成任务可能在客户端断线后继续执行。网络超时不能用来判断服务端没有接收请求。
+- [Claude Opus 4.5：短 ID 和日期版怎样对照？](https://guide.modbapi.com/guide-claude-version.html): 同一系列可能同时出现短名和日期标识。需要复盘时，仅记录客户端展示名不够。
+- [Claude Sonnet 和 Opus：发布说明怎么验收？](https://guide.modbapi.com/guide-claude-reviews.html): 面向用户的发布说明需要区分破坏性变更和可选增强。过度解释会掩盖关键迁移步骤。
+- [Codex Auto Review 和 Kimi Code：如何验收审查意见？](https://guide.modbapi.com/guide-code-review.html): 审查意见的价值取决于能否定位真实回归。准备只有一个已知错误的小改动，比比较评论数量更有效。
+- [Kimi Code 与 Highspeed：速度差异怎么量？](https://guide.modbapi.com/guide-kimi-speed.html): 编程助手的首字等待和完整补丁耗时可能相差很大。记录两个时刻才能判断体验。
+- [GPT 兼容接口：Chat Completions 与 Responses 怎么迁移？](https://guide.modbapi.com/guide-gpt-protocols.html): 两种协议的文本输入和返回结构不同。仅替换 URL 容易得到参数错误。
+- [Gemini Carbon Low、Medium、High 怎么选？](https://guide.modbapi.com/guide-carbon-levels.html): 档位是调用标识，不是已经测得的质量等级。先把任务拆成简单提取和多步推断两组。
+- [DeepSeek Search 与 Fetch：从搜索结果到原文核验](https://guide.modbapi.com/guide-deepseek-search.html): 搜索结果用于发现候选来源，正文用于确认结论。摘要可能省略例外条件。
+- [DeepSeek OCR 和视觉问答：表格抽取怎么验收？](https://guide.modbapi.com/guide-ocr-table.html): 识别所有字符和回答单个问题是两类任务。表格抽取先看行列关系，再看文本。
+- [DeepSeek ASR 与 TTS：怎样验证数字读音？](https://guide.modbapi.com/guide-asr-tts.html): 合成和转写可以串联做回归，但两个系统可能恰好抵消彼此的错误，需要人工对照。
+- [MiniMax M3 和 M4：一万次请求的参考预算](https://guide.modbapi.com/guide-minimax-budget.html): 用相同输入输出量比较参考价，才能区分单价变化和回答变长带来的成本。
+- [GLM 5.2 和 5.3：结构化输出如何评分？](https://guide.modbapi.com/guide-glm-json.html): JSON 可解析只是第一关。字段类型或空值含义错误同样可能导致入库失败。
+- [Gemini Flash 与 Kimi：图表问答如何识别误读？](https://guide.modbapi.com/guide-vision-chart.html): 图表问题容易把单位、图例和坐标轴混为一谈。给出一个可人工计算的基准图。
+- [会议纪要怎样提取负责人和截止时间？](https://guide.modbapi.com/guide-meeting-actions.html): 一句提议被写成承诺，跟进表就会多出一个不存在的任务。用带行号的对话把决定、提议和撤销分开。
+- [订单变更抽取：空值、清除和零怎样区分？](https://guide.modbapi.com/guide-order-patch.html): 局部更新最怕把没提到的字段一起擦掉。给模型一张旧单和一句口头修改，检查真正落到表里的差异。
+- [一条评论里有褒有贬，怎样按方面打标签？](https://guide.modbapi.com/guide-review-aspects.html): 用同一句话检查分类器能否把情绪绑定到具体对象，避免整条好评掩盖包装问题。
+- [把带逗号和引号的地址导出为 CSV](https://guide.modbapi.com/guide-csv-address.html): 表格看起来对齐，导入后却多一列。用两行特殊字符定位是模型漏转义还是读取方法错了。
+- [产品文案本地化：保住占位符和术语](https://guide.modbapi.com/guide-terms-localization.html): 翻译可以调整语序，插值变量一旦改名就会直接露给读者。先约定不可改的片段，再做语言审校。
+- [把客服对话整理成可复现的缺陷报告](https://guide.modbapi.com/guide-issue-form.html): 客服记录里常混着猜测。把环境、动作、现象和推测分栏，开发者才能按同一条路径复查。
+- [库存汇总前怎样统一箱、包和件？](https://guide.modbapi.com/guide-stock-units.html): 同名商品换了包装，直接把箱数相加会错。先将换算依据绑定到批次，再交给程序求和。
+- [逐条比较两版活动规则，找出真正的改动](https://guide.modbapi.com/guide-policy-diff.html): 条款换序会让逐行差异充满噪声。按业务条件对齐，再用临界值验证解释。
+- [把一份周报改成两种长度，保留统计口径](https://guide.modbapi.com/guide-brief-limits.html): 短标题最容易丢掉范围限制。先列出不可删的事实，再决定哪些内容留给正文。
+- [门店名单去重：怎样避免把同名分店合并？](https://guide.modbapi.com/guide-entity-dedup.html): 相似店名只能提供候选。用地址和分店号确认实体，并让每次合并都能回到原始记录。
+- [RAG 分块把条件切断了，怎样找回例外条款？](https://guide.modbapi.com/guide-rag-boundary.html): 答案只引用了前半句时，先检查检索片段是否完整。用一段短规则复现断句造成的误答。
+- [知识库新旧手册冲突，按哪天的规则回答？](https://guide.modbapi.com/guide-rag-version.html): 上传顺序和生效顺序可能相反。为每段材料补上适用区间，测试跨版本查询。
+- [怎样把段尾引用拆到每个事实后面？](https://guide.modbapi.com/guide-claim-citations.html): 一段话末尾挂两个来源，读者很难发现哪句话没有证据。把结论拆成可逐项查证的短句。
+- [用户说“小票”，知识库写“购物凭证”，怎么召回？](https://guide.modbapi.com/guide-query-alias.html): 用一张小词表改写查询，同时保留原词，观察扩展后是否混入无关结果。
+- [给知识库设计一道必须说“不知道”的问题](https://guide.modbapi.com/guide-rag-no-answer.html): 一个包含相似数字的段落就可能诱发猜测。用成对问题区分模型有没有读懂数字对应的对象。
+- [多文档问答：怎样把班次和站台准确关联？](https://guide.modbapi.com/guide-rag-merge.html): 答案需要两次查找时，先保存中间键，避免把相同目的地的班次接错。
+- [三篇报道其实同源，如何计算独立证据数？](https://guide.modbapi.com/guide-source-lineage.html): 转载次数不能直接当作独立印证。给候选摘要加上来源链，整理一张可复核的引文表。
+- [知识库索引表格时怎样保留列头和单位？](https://guide.modbapi.com/guide-rag-tables.html): 表格行单独进入索引后，只剩数字。给每一行补上最少的上下文，检查跨页时是否仍能解释。
+- [长资料超过输入预算，如何保留关键证据？](https://guide.modbapi.com/guide-context-trim.html): 在固定预算内选择能覆盖问题的段落，避免只按原文位置截取。用模拟计数展示取舍。
+- [怎样用三条查询判断重排是否有用？](https://guide.modbapi.com/guide-retrieval-rank.html): 把答案生成暂时拿掉，只看第一条有用资料排在第几位。用倒数排名比较两种检索方案。
+- [SSE 流式输出怎样跨网络分块还原一句话？](https://guide.modbapi.com/guide-sse-chunks.html): 一次读取可能只有半条消息，也可能带回两条。用离线回放拆开网络块和事件的边界。
+- [SSE 的多行 data 和心跳应该怎样显示？](https://guide.modbapi.com/guide-sse-multiline.html): 用一条包含注释和多行正文的事件检查预览器，避免把保活信息显示成回复。
+- [流结束后才有用量，怎样避免空白气泡？](https://guide.modbapi.com/guide-usage-tail.html): 用简化事件回放测试显示与统计分工。末尾没有正文的统计事件仍需处理。
+- [用户切换会话后，怎样隔离迟到的文本片段？](https://guide.modbapi.com/guide-stream-cancel.html): 取消请求和最后一段回复可能同时发生。用两次生成的交错轨迹测试界面能否保持正确归属。
+- [输出被截断时怎样保留草稿并恢复列表？](https://guide.modbapi.com/guide-api-stop.html): 半截列表不能直接入库。用行号和结束状态找到可复用部分，避免重试产生重复条目。
+- [接入两种响应格式：怎样提取多段正文？](https://guide.modbapi.com/guide-response-shapes.html): 只读第一段会漏掉后续文字。用两个简化对象给适配层写一份共用的输出约定。
+- [接口繁忙时如何让重试服从总时限？](https://guide.modbapi.com/guide-retry-budget.html): 在模拟时间线上放入等待和执行时间，检查客户端会不会在剩余时间不足时启动新请求。
+- [并发批处理乱序返回，怎样对齐原始行？](https://guide.modbapi.com/guide-batch-order.html): 重复文本和失败行会破坏按内容匹配的办法。用稳定的行标识组装能直接回填的表格。
+- [模型返回代码围栏时，怎样安全提取 JSON 正文？](https://guide.modbapi.com/guide-json-envelope.html): 说明文字和字符串中的花括号容易干扰截取。先规定可接受的外层格式，再交给解析器判断。
+- [首字慢还是生成慢？用四个时间点拆开测](https://guide.modbapi.com/guide-latency-clock.html): 收到响应头不等于用户已经读到文字。用同一个时钟对比连接、首段文本和结束时间。
+- [重构默认参数：保留用户显式填写的零](https://guide.modbapi.com/guide-code-zero.html): 常见的简写会把零当成没有填写。给代码助手一份明确的输入表，限制修改范围。
+- [Python 浅拷贝为什么会污染下一次请求？](https://guide.modbapi.com/guide-code-copy.html): 默认请求里有嵌套列表时，外层字典不同仍可能共享消息。用两次调用暴露串话。
+- [滑动窗口最后一组数据为什么丢了？](https://guide.modbapi.com/guide-code-window.html): 用很短的输入检查循环上界，尤其是输入长度与窗口宽度完全相等的情况。
+- [排行榜同分时怎样保证翻页顺序稳定？](https://guide.modbapi.com/guide-code-sort.html): 输入顺序每天变化时，稳定排序也可能让同分条目换页。给排序增加可复核的第二条件。
+- [排班冲突检测：首尾相接算不算重叠？](https://guide.modbapi.com/guide-code-interval.html): 让代码助手先写出时间边界约定，再实现判断。用相接、包含和反向输入检查逻辑。
+- [分组汇总漏掉最后一组，怎样写最小回归测试？](https://guide.modbapi.com/guide-code-group.html): 按键变化才写出累计值，会让文件末尾的一组消失。用单行输入把问题缩到最小。
+- [分页读取为什么漏掉不足一页的结果？](https://guide.modbapi.com/guide-code-page.html): 最后一批数据和结束标记可能同时到达。用模拟接口确认循环先消费数据再决定退出。
+- [百分比分摊后总和为 99，怎样补齐最后一格？](https://guide.modbapi.com/guide-code-round.html): 整数百分比用于展示时需要明确余量分给谁。让模型实现一条可重复的平局规则。
+- [搜索框旧结果覆盖新结果，怎样稳定复现？](https://guide.modbapi.com/guide-code-async.html): 使用可手动完成的两个异步任务代替随机延迟，让每次测试都按指定顺序结束。
+- [一对多关联把订单数放大，怎样修正聚合？](https://guide.modbapi.com/guide-code-join.html): 用两张极小的表解释为什么关联后求和会重复，顺便验证金额相同的两笔记录。
+- [双栏扫描件如何恢复正确阅读顺序？](https://guide.modbapi.com/guide-ocr-columns.html): 横着逐行识别可能把两篇短文拼在一起。用人工排版的四句话检查版面顺序。
+- [复选框识别：勾选、未选和看不清怎样分开？](https://guide.modbapi.com/guide-ocr-checkbox.html): 模糊的选框不能默认为未勾选。用一张自制表单测试模型能否主动保留不确定状态。
+- [柱状图纵轴从 90 开始，怎样避免夸大差距？](https://guide.modbapi.com/guide-vision-axis.html): 短柱和长柱看似相差三倍，实际数值可能只差十几个百分点。把读轴和计算分成两步。
+- [示意图方向题：旋转页面后怎样辨认东门？](https://guide.modbapi.com/guide-vision-map.html): 以指北箭头为基准测试空间判断，避免模型直接把屏幕右侧当成东。
+- [密集物体计数：跨网格的目标怎样只算一次？](https://guide.modbapi.com/guide-vision-count.html): 分区计数能减轻拥挤，但跨线物体会重复。用中心点归属规则统一标注方式。
+- [标签 OCR 怎样保住前导零和字母 O？](https://guide.modbapi.com/guide-ocr-zeros.html): 编号不能按普通数字清洗。用两个只差一位的样品检查识别和导出是否都保留了原字形。
+- [规格表脚注怎样绑定到正确的型号？](https://guide.modbapi.com/guide-ocr-footnote.html): 表尾的小字可能改变一行的含义。用星号模拟限定条件，检查转成问答后有没有扩散到其他行。
+- [从月历截图读取日期，如何排除相邻月份？](https://guide.modbapi.com/guide-vision-calendar.html): 月视图常同时出现两个相同日号。用带灰色补位日期的简图测试跨月归属。
+- [两版界面找差异，如何过滤整页位移？](https://guide.modbapi.com/guide-vision-overlay.html): 导航条高度变化会让整页看起来都变了。先对齐固定参照，再找真正改变的内容。
+- [折线图颜色相近时怎样核对图例归属？](https://guide.modbapi.com/guide-vision-legend.html): 曲线交叉之后，按上下位置追踪容易换线。用线型和端点标记为视觉问答提供第二条证据。
+- [一张横幅兼容方形封面，主体应该放在哪？](https://guide.modbapi.com/guide-image-crop.html): 先用目标裁切框约束布局，再生成素材。用原图坐标检查裁成方形后商品是否完整。
+- [给海报留出真正能排字的空白区](https://guide.modbapi.com/guide-image-negative.html): 大面积浅色不一定适合排字。用一块固定的标题框同时检查纹理、物体和文字可读性。
+- [合成商品图如何检查接触阴影和悬浮感？](https://guide.modbapi.com/guide-image-shadow.html): 商品像浮在桌面上时，先检查底部与阴影之间有没有亮缝，再判断光照方向。
+- [同系列三张插画如何控制配色漂移？](https://guide.modbapi.com/guide-image-palette.html): 一组图标需要看起来属于同一套设计。把配色要求转为能抽样检查的色块。
+- [局部换色后如何检查未编辑区域？](https://guide.modbapi.com/guide-image-mask.html): 修改一块坐垫却连木纹都变了。给编辑任务划定允许变化的范围，再用原图验收。
+- [同一商品做三张场景图，怎样保住外观特征？](https://guide.modbapi.com/guide-image-series.html): 一组场景图可以改变背景，但不能凭空多出拉链。先做商品特征卡，再分场景验收。
+- [无缝纹样怎样用四宫格检查接缝？](https://guide.modbapi.com/guide-image-tiles.html): 单张图边缘看起来干净，平铺后仍可能出现断线。用偏移预览把接缝移到画面中间。
+- [小尺寸图标怎样检查缩小后的辨识度？](https://guide.modbapi.com/guide-image-icon.html): 大图中的把手、缺口和刻度缩小后可能糊成一团。用实际显示尺寸筛选形状。
+- [白底抠图后怎样找出白边和假透明？](https://guide.modbapi.com/guide-image-transparency.html): 棋盘格可能只是画进了背景。用深浅两块底板检查导出的素材是否真的能叠放。
+- [商品九宫格怎样统一视角与视觉尺寸？](https://guide.modbapi.com/guide-image-grid.html): 相同画布并不保证商品看起来一样大。给目录补上基线和主体高度两条统一规则。
+- [语音转写怎样手算词错误率？](https://guide.modbapi.com/guide-audio-wer.html): 先约定切词和标点规则，再算替换、删除与插入。用一个能手工对齐的例子核对统计脚本。
+- [双人访谈转写怎样检查说话人归属？](https://guide.modbapi.com/guide-audio-speakers.html): 文字正确仍可能把提问写成回答。用自录对话分别检查文本和角色标签。
+- [中文旁白怎样用停顿区分标题和正文？](https://guide.modbapi.com/guide-audio-pauses.html): 同一段话只改标点和分段，比较听者能否辨认标题结束的位置。
+- [多音字旁白怎样建立发音验收表？](https://guide.modbapi.com/guide-audio-name.html): 相同汉字在不同短语里读音不同。把前后文和预期读法一起交给审听者。
+- [字幕开头同步、结尾慢了两秒，怎样校正？](https://guide.modbapi.com/guide-subtitle-drift.html): 固定平移只能修正恒定偏差。选取首尾两个声音锚点，区分偏移和比例误差。
+- [一条长字幕怎样拆成两句且不抢拍？](https://guide.modbapi.com/guide-subtitle-split.html): 字幕断句要同时考虑语义和声音停顿。用一段六秒的讲解练习切点选择。
+- [循环短片怎样找出首尾接缝的跳动？](https://guide.modbapi.com/guide-video-loop.html): 首尾位置相同不代表过渡平滑。检查运动方向和相邻帧步幅，找出循环处停顿的原因。
+- [固定机位拍移动物体，怎样识别镜头偷移？](https://guide.modbapi.com/guide-video-motion.html): 只观察主体会把镜头平移误当成物体运动。用背景参照点分离两种变化。
+- [两个镜头怎样用动作接点保持连续？](https://guide.modbapi.com/guide-video-cut.html): 从远景切近景时，手部动作容易重复。给两个片段共用一个可观察的切换状态。
+- [视频里两个相似物体交错，怎样检查身份互换？](https://guide.modbapi.com/guide-video-subject.html): 物体遮挡后可能交换颜色或运动方向。用两条带标记的轨迹记录遮挡前后的对应关系。
+- [盲评怎样发现评审偏爱第一个答案？](https://guide.modbapi.com/guide-blind-position.html): 同一对候选交换位置后重评，把“更喜欢左边”和“更喜欢某个版本”分开计数。
+- [评分表怎样设置不可被文风抵消的硬条件？](https://guide.modbapi.com/guide-eval-gate.html): 流畅的错答有时能靠文风拿高分。先判断关键事实，再比较表达质量。
+- [一次合格输出到底花了多少？](https://guide.modbapi.com/guide-cost-success.html): 用合格交付数作为分母，把失败尝试和返工消耗计入同一批次，比较两条生成路径。
+- [缓存命中折扣怎样避免重复计算输入量？](https://guide.modbapi.com/guide-cost-cache.html): 先弄清总输入是否已包含命中部分。用一组虚构单价分别核算命中和普通输入。
+- [十次请求如何手算 P50 和 P95？](https://guide.modbapi.com/guide-latency-percentile.html): 分位数工具可能采用不同插值方式。先约定最近秩算法，再用小样本核对看板。
+- [工单分类准确率很高，为什么仍漏掉大半急件？](https://guide.modbapi.com/guide-eval-confusion.html): 类别不均衡时，整体正确率会遮住少数类错误。用一张小表同时计算找得全不全和找得准不准。
+- [小样本任务和大样本任务怎样合并评分？](https://guide.modbapi.com/guide-eval-weight.html): 按题平均和按任务平均可能给出相反的排名。用两种汇总方式解释为什么换了权重就换了赢家。
+- [模型升级前怎样定位被平均分掩盖的退步？](https://guide.modbapi.com/guide-eval-drift.html): 总分相同也可能换了一批失败样本。用固定题号找出需要人工复核的变化。
+- [调用量有高峰时，怎样估算月度用量？](https://guide.modbapi.com/guide-budget-volume.html): 拿普通日乘整月会漏掉活动流量。先把日期按互斥场景分桶，再计算输入与输出总量。
+- [同一问题连续运行三次，怎样统计稳定性？](https://guide.modbapi.com/guide-eval-repeat.html): 多数答对和每次都对是不同目标。按题保留每次结果，可以找出偶尔失败的样本。
 
-## [对话与推理](https://modb-api.github.io/ai-model-guide/task-chat.html)
+## [对话与推理](https://guide.modbapi.com/task-chat.html)
 
-- [claude-fable-5](https://modb-api.github.io/ai-model-guide/claude-fable-5.html): Claude Fable 5 可将长材料重组为面向不同读者的叙述，适合从同一份材料衍生多个版本。
-- [claude-fable-5-1](https://modb-api.github.io/ai-model-guide/claude-fable-5-1.html): Claude Fable 5.1 面向跨文档任务，可将表格和研究结论组织成演示大纲。
-- [claude-haiku-4-5](https://modb-api.github.io/ai-model-guide/claude-haiku-4-5.html): Claude Haiku 4.5 的短横线写法可用作日常对话标识，需与带日期的版本区分记录。
-- [claude-haiku-4-5-20251001](https://modb-api.github.io/ai-model-guide/claude-haiku-4-5-20251001.html): Claude Haiku 4.5 的日期标识可用于复测客服短回复，把模型版本和提示词改动分开记录。
-- [claude-haiku-4.5](https://modb-api.github.io/ai-model-guide/claude-haiku-4.5.html): Claude Haiku 4.5 的小数点写法是单独的接入标识，调用时应按可用列表原样填写。
-- [claude-haiku-5-5](https://modb-api.github.io/ai-model-guide/claude-haiku-5-5.html): Claude Haiku 5.5 在目录中用于对话与文本处理，可先测试多轮上下文中的偏好保留。
-- [claude-opus-4-5-20251101](https://modb-api.github.io/ai-model-guide/claude-opus-4-5-20251101.html): Claude Opus 4.5 的日期版本适合给复杂方案评审建立可复查的对照样本。
-- [claude-opus-4-6](https://modb-api.github.io/ai-model-guide/claude-opus-4-6.html): Claude Opus 4.6 可用于对照跨章节的定义、例外条款和执行细则。
-- [claude-opus-4-7](https://modb-api.github.io/ai-model-guide/claude-opus-4-7.html): Claude Opus 4.7 侧重复杂推理，可把设计讨论整理成有依据的技术决策记录。
-- [claude-opus-5](https://modb-api.github.io/ai-model-guide/claude-opus-5.html): Claude Opus 5 面向长任务，可交叉分析设计、实现与交付过程中的依赖。
-- [deepseek-v3.2](https://modb-api.github.io/ai-model-guide/deepseek-v3.2.html): DeepSeek V3.2 适合将代码逻辑转成多语言说明，也可用来交叉检查示例与文档。
-- [deepseek-v4-flash](https://modb-api.github.io/ai-model-guide/deepseek-v4-flash.html): DeepSeek V4 Flash 面向大量短请求。对于固定标签的工单分类，先验证边界样本，再考虑批量使用。
-- [deepseek-v4-flash-0731](https://modb-api.github.io/ai-model-guide/deepseek-v4-flash-0731.html): DeepSeek V4 Flash 0731 可用于批量处理检索片段。保留版本后缀便于追踪线上摘要差异。
-- [deepseek-v4-pro](https://modb-api.github.io/ai-model-guide/deepseek-v4-pro.html): DeepSeek V4 Pro 偏向复杂推理和长文档分析，可将分散的限制整理成可验证的方案。
-- [deepseek-v4-pro-0813](https://modb-api.github.io/ai-model-guide/deepseek-v4-pro-0813.html): DeepSeek V4 Pro 0813 是带版本后缀的推理标识，适合与不带后缀的路由对照测试结构化输出。
-- [deepseek-v4.1-flash](https://modb-api.github.io/ai-model-guide/deepseek-v4.1-flash.html): DeepSeek V4.1 Flash 是系列标识，目录还列出 deepseek-flash 和带 1017 后缀的版本。
-- [doubao-seed-2-1-pro-260628](https://modb-api.github.io/ai-model-guide/doubao-seed-2-1-pro-260628.html): 豆包 Seed 2.1 Pro 的短横线标识包含版本后缀 260628，适合在配置中明确记录所用名称。
-- [Doubao-Seed-2.0-lite](https://modb-api.github.io/ai-model-guide/doubao-seed-2.0-lite.html): 豆包 Seed 2.0 Lite 面向反复出现的办公任务，可用于会议记录和待办提取。
-- [doubao-seed-2.0-mini](https://modb-api.github.io/ai-model-guide/doubao-seed-2.0-mini.html): 豆包 Seed 2.0 Mini 适合先做短句分类，再将不确定的请求交给人工或更复杂的流程。
-- [Doubao-Seed-2.0-pro](https://modb-api.github.io/ai-model-guide/doubao-seed-2.0-pro.html): 豆包 Seed 2.0 Pro 可用于把客户反馈整合成有优先级的产品建议。
-- [doubao_seed_2_1_pro_260628](https://modb-api.github.io/ai-model-guide/doubao_seed_2_1_pro_260628.html): 豆包 Seed 2.1 Pro 另有全下划线写法。不要在配置导入时自动把它转成短横线。
-- [gemini-3.1-flash-lite](https://modb-api.github.io/ai-model-guide/gemini-3.1-flash-lite.html): Gemini 3.1 Flash Lite 适合先从大量简短输入中筛出值得进一步分析的材料。
-- [gemini-3.5-flash-lite](https://modb-api.github.io/ai-model-guide/gemini-3.5-flash-lite.html): Gemini 3.5 Flash Lite 偏向轻量任务，可作为高频 FAQ 路由的候选。
-- [gemini-3.6-flash](https://modb-api.github.io/ai-model-guide/gemini-3.6-flash.html): Gemini 3.6 Flash 适合将不同长度的材料归为统一格式，便于后续检索。
-- [gemini-3.8-flash](https://modb-api.github.io/ai-model-guide/gemini-3.8-flash.html): Gemini 3.8 Flash 是同系列多个推理档位的对照入口，适合先测日常任务再比较不同后缀。
-- [gemini-3.8-flash-high](https://modb-api.github.io/ai-model-guide/gemini-3.8-flash-high.html): Gemini 3.8 Flash High 面向多约束推理，可和 Medium 档比较额外耗时换来的准确率变化。
-- [gemini-3.8-flash-low](https://modb-api.github.io/ai-model-guide/gemini-3.8-flash-low.html): Gemini 3.8 Flash Low 适合先测短输入的响应速度，尤其是标签范围明确的请求。
-- [gemini-3.8-flash-medium](https://modb-api.github.io/ai-model-guide/gemini-3.8-flash-medium.html): Gemini 3.8 Flash Medium 可用于需要少量推导的日常分析，作为 Low 和 High 的中间对照。
-- [gemini-3.8-flash-tiered](https://modb-api.github.io/ai-model-guide/gemini-3.8-flash-tiered.html): Gemini 3.8 Flash Tiered 是分级推理标识，适合在简单问答和复杂问题混合的队列中测试。
-- [gemini-4-argon](https://modb-api.github.io/ai-model-guide/gemini-4-argon.html): Gemini 4 Argon 可用于跨文档问答与编程辅助，适合从变更记录追溯功能演进。
-- [gemini-4-carbon](https://modb-api.github.io/ai-model-guide/gemini-4-carbon.html): Gemini 4 Carbon 适用于文档处理和内容创作，可用来统一多位作者的写作风格。
-- [gemini-4-hydrogen](https://modb-api.github.io/ai-model-guide/gemini-4-hydrogen.html): Gemini 4 Hydrogen 是系列基础标识，可用来建立对话、编程和任务规划的对照结果。
-- [gemini-4-hydrogen-high](https://modb-api.github.io/ai-model-guide/gemini-4-hydrogen-high.html): Gemini 4 Hydrogen High 适合需要多步推理的工程决策，可用于梳理复杂依赖图。
-- [gemini-4-hydrogen-low](https://modb-api.github.io/ai-model-guide/gemini-4-hydrogen-low.html): Gemini 4 Hydrogen Low 适合短文本的快速处理，例如在固定模板内改写日程提醒。
-- [gemini-4-hydrogen-medium](https://modb-api.github.io/ai-model-guide/gemini-4-hydrogen-medium.html): Gemini 4 Hydrogen Medium 可用于在多个候选方案间按明确权重打分。
-- [gemini-4-hydrogen-sonar](https://modb-api.github.io/ai-model-guide/gemini-4-hydrogen-sonar.html): Gemini 4 Hydrogen Sonar 是目录标注的联网检索版本，适合需要从公开网页核查来源的任务。
-- [gemini-4-hydrogen-tiered-high](https://modb-api.github.io/ai-model-guide/gemini-4-hydrogen-tiered-high.html): Gemini 4 Hydrogen Tiered High 可用于难度随阶段变化的代理任务，适合观察工作量如何分布。
-- [gemini-4-hydrogen-tiered-xhigh](https://modb-api.github.io/ai-model-guide/gemini-4-hydrogen-tiered-xhigh.html): Gemini 4 Hydrogen Tiered XHigh 面向高难度推理，可用于测试简单子题与复杂证明混合的题组。
-- [gemini-4-hydrogen-xhigh](https://modb-api.github.io/ai-model-guide/gemini-4-hydrogen-xhigh.html): Gemini 4 Hydrogen XHigh 是高推理强度标识，适合需要完整论证或寻找反例的任务。
-- [gemini-4-neon](https://modb-api.github.io/ai-model-guide/gemini-4-neon.html): Gemini 4 Neon 可以作为同系列基准，用一份材料同时测试事实提取与文字表达。
-- [gemini-4-neon-low](https://modb-api.github.io/ai-model-guide/gemini-4-neon-low.html): Gemini 4 Neon Low 偏向响应速度，可用于把短文本整理成便于检索的统一格式。
-- [gemini-4-neon-medium](https://modb-api.github.io/ai-model-guide/gemini-4-neon-medium.html): Gemini 4 Neon Medium 可用来解释需要简单计算的业务指标，适合把计算过程与结论分别验收。
-- [gemini-4-neon-xhigh](https://modb-api.github.io/ai-model-guide/gemini-4-neon-xhigh.html): Gemini 4 Neon XHigh 可用于高复杂度系统设计中的极端情况分析。
-- [gemini-flash-lite-latest](https://modb-api.github.io/ai-model-guide/gemini-flash-lite-latest.html): Gemini Flash Lite Latest 是可变别名。对输出格式敏感的业务应保留一组固定样本，便于发现映射变化。
-- [glm-5.3](https://modb-api.github.io/ai-model-guide/glm-5.3.html): GLM 5.3 的目录说明提到思考长度控制。可用约束较多、答案明确的问题比较不同设置。
-- [gpt-5.4](https://modb-api.github.io/ai-model-guide/gpt-5.4.html): GPT 5.4 可将自然语言规则转换成分析代码，适合同时需要解释和实现的任务。
-- [gpt-5.4-mini](https://modb-api.github.io/ai-model-guide/gpt-5.4-mini.html): GPT 5.4 Mini 面向日常高频任务，可将非结构化消息转换成紧凑的字段集合。
-- [gpt-5.4-openai-compact](https://modb-api.github.io/ai-model-guide/gpt-5.4-openai-compact.html): GPT 5.4 OpenAI Compact 是适合做短输入批处理的目录标识，适用于将同义标签映射到统一词表。
-- [gpt-5.5](https://modb-api.github.io/ai-model-guide/gpt-5.5.html): GPT 5.5 适合把产品约束、代码影响和测试建议放在一次评审中分析。
-- [gpt-5.5-openai-compact](https://modb-api.github.io/ai-model-guide/gpt-5.5-openai-compact.html): GPT 5.5 OpenAI Compact 面向重复调用，可用于在限定字数内压缩通知并保留关键信息。
-- [gpt-5.6-sol](https://modb-api.github.io/ai-model-guide/gpt-5.6-sol.html): GPT 5.6 Sol 可用于需要交叉验证的专业分析，尤其适合比较多个候选解的约束条件。
-- [gpt-6-sol](https://modb-api.github.io/ai-model-guide/gpt-6-sol.html): GPT 6 Sol 可处理对话、代码与文档，适合在一次交互中把会议记录转成工作安排。
-- [gpt-6.1-sol](https://modb-api.github.io/ai-model-guide/gpt-6.1-sol.html): GPT 6.1 Sol 可用来拆分文档处理、编程和智能代理任务，适合给每一步定义输入输出。
-- [grok-4.3](https://modb-api.github.io/ai-model-guide/grok-4.3.html): Grok 4.3 是通用语言模型标识，可用于语义保留要求明确的短文改写。
-- [grok-4.5](https://modb-api.github.io/ai-model-guide/grok-4.5.html): Grok 4.5 可用于对话和分析，适合从讨论中区分事实、观点与待验证假设。
-- [grok-4.6](https://modb-api.github.io/ai-model-guide/grok-4.6.html): Grok 4.6 可用于多条件推理和编程，适合检查业务规则是否覆盖所有情况。
-- [grok-4.7](https://modb-api.github.io/ai-model-guide/grok-4.7.html): Grok 4.7 可用于将复杂目标拆成有依赖关系的工具调用计划。
-- [Kimi-K2-Thinking](https://modb-api.github.io/ai-model-guide/kimi-k2-thinking.html): Kimi K2 Thinking 侧重多步推理，可用于寻找方案中的隐含假设和反例。
-- [kimi-k2.6](https://modb-api.github.io/ai-model-guide/kimi-k2.6.html): Kimi K2.6 可用于编程和长任务规划，适合将混合了背景与需求的文档拆成验收清单。
-- [kimi-k3](https://modb-api.github.io/ai-model-guide/kimi-k3.html): Kimi K3 适合将多份长材料合并成一份带来源的研究提纲。
-- [kimi-k3.1-pro-highspeed](https://modb-api.github.io/ai-model-guide/kimi-k3.1-pro-highspeed.html): Kimi K3.1 Pro Highspeed 可用于需要多次追问的长材料分析，可与同系列 Pro 做同题对照。
-- [mimo-v2.6-pro](https://modb-api.github.io/ai-model-guide/mimo-v2.6-pro.html): 小米 MiMo V2.6 Pro 面向长流程推理，可用于从研究假设推导实验设计与验证步骤。
-- [Qwen3.5](https://modb-api.github.io/ai-model-guide/qwen3.5.html): Qwen3.5 是简写标识。目录说明提及 122B-A10B，复现实验时还需确认实际路由版本。
-- [qwen3.7-max](https://modb-api.github.io/ai-model-guide/qwen3.7-max.html): Qwen 3.7 Max 可用于需要联合多条规则才能回答的知识库问题。
-- [qwen3.8-flash](https://modb-api.github.io/ai-model-guide/qwen3.8-flash.html): 通义千问 Qwen 3.8 Flash 的资料列出思考与非思考模式，可按任务复杂度分别评估。
-- [qwen3.8-max](https://modb-api.github.io/ai-model-guide/qwen3.8-max.html): Qwen 3.8 Max 面向编程与办公任务，适合把表格处理规则转成可复用脚本。
-- [qwen3.8_flash](https://modb-api.github.io/ai-model-guide/qwen3.8_flash.html): Qwen 3.8 Flash 的下划线标识适合验证原有配置迁移。能否使用不同思考模式取决于映射。
-- [qwen3.8_max](https://modb-api.github.io/ai-model-guide/qwen3.8_max.html): Qwen 3.8 Max 的下划线标识与短横线标识分别收录，适合检查客户端是否保留完整名称。
-- [claude-fable-5-2](https://modb-api.github.io/ai-model-guide/claude-fable-5-2.html): 可用 Messages 或 Chat Completions 接入。迁移 Fable 路由时，可先用同一份带修订记录的文本对照两版结果。
-- [claude-opus-4-5](https://modb-api.github.io/ai-model-guide/claude-opus-4-5.html): 目录同时列出短 ID 和带日期的 Opus 4.5 标识。需要复现历史结果时，分别记录请求名和响应返回的模型名。
-- [gemini-4-carbon-high](https://modb-api.github.io/ai-model-guide/gemini-4-carbon-high.html): 目录将 High 列为独立调用名。适合与 Medium 对照多步约束的遗漏率，档位名本身不能证明推理质量。
-- [gemini-4-carbon-low](https://modb-api.github.io/ai-model-guide/gemini-4-carbon-low.html): 用 Carbon Low 做字段提取的基线时，先固定输出格式，再检查短请求的实际耗时，避免与长回复混测。
-- [gemini-4-carbon-medium](https://modb-api.github.io/ai-model-guide/gemini-4-carbon-medium.html): Carbon Medium 在目录中使用独立标识。可在批量对账任务中与 Low、High 共享同一份输入和评分表。
-- [glm-5.4](https://modb-api.github.io/ai-model-guide/glm-5.4.html): 目录提供兼容对话路由。中文工单可先检查多意图与否定表达，再决定是否接入自动分派。
-- [gpt-5.6-terra](https://modb-api.github.io/ai-model-guide/gpt-5.6-terra.html): 目录列出 Terra 对话标识。用保序去重和空值处理验证迁移脚本，比只观察回答长短更容易定位差异。
+- [claude-fable-5](https://guide.modbapi.com/claude-fable-5.html): Claude Fable 5 可将长材料重组为面向不同读者的叙述，适合从同一份材料衍生多个版本。
+- [claude-fable-5-1](https://guide.modbapi.com/claude-fable-5-1.html): Claude Fable 5.1 面向跨文档任务，可将表格和研究结论组织成演示大纲。
+- [claude-haiku-4-5](https://guide.modbapi.com/claude-haiku-4-5.html): Claude Haiku 4.5 的短横线写法可用作日常对话标识，需与带日期的版本区分记录。
+- [claude-haiku-4-5-20251001](https://guide.modbapi.com/claude-haiku-4-5-20251001.html): Claude Haiku 4.5 的日期标识可用于复测客服短回复，把模型版本和提示词改动分开记录。
+- [claude-haiku-4.5](https://guide.modbapi.com/claude-haiku-4.5.html): Claude Haiku 4.5 的小数点写法是单独的接入标识，调用时应按可用列表原样填写。
+- [claude-haiku-5-5](https://guide.modbapi.com/claude-haiku-5-5.html): Claude Haiku 5.5 在目录中用于对话与文本处理，可先测试多轮上下文中的偏好保留。
+- [claude-opus-4-5-20251101](https://guide.modbapi.com/claude-opus-4-5-20251101.html): Claude Opus 4.5 的日期版本适合给复杂方案评审建立可复查的对照样本。
+- [claude-opus-4-6](https://guide.modbapi.com/claude-opus-4-6.html): Claude Opus 4.6 可用于对照跨章节的定义、例外条款和执行细则。
+- [claude-opus-4-7](https://guide.modbapi.com/claude-opus-4-7.html): Claude Opus 4.7 侧重复杂推理，可把设计讨论整理成有依据的技术决策记录。
+- [claude-opus-5](https://guide.modbapi.com/claude-opus-5.html): Claude Opus 5 面向长任务，可交叉分析设计、实现与交付过程中的依赖。
+- [deepseek-v3.2](https://guide.modbapi.com/deepseek-v3.2.html): DeepSeek V3.2 适合将代码逻辑转成多语言说明，也可用来交叉检查示例与文档。
+- [deepseek-v4-flash](https://guide.modbapi.com/deepseek-v4-flash.html): DeepSeek V4 Flash 面向大量短请求。对于固定标签的工单分类，先验证边界样本，再考虑批量使用。
+- [deepseek-v4-flash-0731](https://guide.modbapi.com/deepseek-v4-flash-0731.html): DeepSeek V4 Flash 0731 可用于批量处理检索片段。保留版本后缀便于追踪线上摘要差异。
+- [deepseek-v4-pro](https://guide.modbapi.com/deepseek-v4-pro.html): DeepSeek V4 Pro 偏向复杂推理和长文档分析，可将分散的限制整理成可验证的方案。
+- [deepseek-v4-pro-0813](https://guide.modbapi.com/deepseek-v4-pro-0813.html): DeepSeek V4 Pro 0813 是带版本后缀的推理标识，适合与不带后缀的路由对照测试结构化输出。
+- [deepseek-v4.1-flash](https://guide.modbapi.com/deepseek-v4.1-flash.html): DeepSeek V4.1 Flash 是系列标识，目录还列出 deepseek-flash 和带 1017 后缀的版本。
+- [doubao-seed-2-1-pro-260628](https://guide.modbapi.com/doubao-seed-2-1-pro-260628.html): 豆包 Seed 2.1 Pro 的短横线标识包含版本后缀 260628，适合在配置中明确记录所用名称。
+- [Doubao-Seed-2.0-lite](https://guide.modbapi.com/doubao-seed-2.0-lite.html): 豆包 Seed 2.0 Lite 面向反复出现的办公任务，可用于会议记录和待办提取。
+- [doubao-seed-2.0-mini](https://guide.modbapi.com/doubao-seed-2.0-mini.html): 豆包 Seed 2.0 Mini 适合先做短句分类，再将不确定的请求交给人工或更复杂的流程。
+- [Doubao-Seed-2.0-pro](https://guide.modbapi.com/doubao-seed-2.0-pro.html): 豆包 Seed 2.0 Pro 可用于把客户反馈整合成有优先级的产品建议。
+- [doubao_seed_2_1_pro_260628](https://guide.modbapi.com/doubao_seed_2_1_pro_260628.html): 豆包 Seed 2.1 Pro 另有全下划线写法。不要在配置导入时自动把它转成短横线。
+- [gemini-3.1-flash-lite](https://guide.modbapi.com/gemini-3.1-flash-lite.html): Gemini 3.1 Flash Lite 适合先从大量简短输入中筛出值得进一步分析的材料。
+- [gemini-3.5-flash-lite](https://guide.modbapi.com/gemini-3.5-flash-lite.html): Gemini 3.5 Flash Lite 偏向轻量任务，可作为高频 FAQ 路由的候选。
+- [gemini-3.6-flash](https://guide.modbapi.com/gemini-3.6-flash.html): Gemini 3.6 Flash 适合将不同长度的材料归为统一格式，便于后续检索。
+- [gemini-3.8-flash](https://guide.modbapi.com/gemini-3.8-flash.html): Gemini 3.8 Flash 是同系列多个推理档位的对照入口，适合先测日常任务再比较不同后缀。
+- [gemini-3.8-flash-high](https://guide.modbapi.com/gemini-3.8-flash-high.html): Gemini 3.8 Flash High 面向多约束推理，可和 Medium 档比较额外耗时换来的准确率变化。
+- [gemini-3.8-flash-low](https://guide.modbapi.com/gemini-3.8-flash-low.html): Gemini 3.8 Flash Low 适合先测短输入的响应速度，尤其是标签范围明确的请求。
+- [gemini-3.8-flash-medium](https://guide.modbapi.com/gemini-3.8-flash-medium.html): Gemini 3.8 Flash Medium 可用于需要少量推导的日常分析，作为 Low 和 High 的中间对照。
+- [gemini-3.8-flash-tiered](https://guide.modbapi.com/gemini-3.8-flash-tiered.html): Gemini 3.8 Flash Tiered 是分级推理标识，适合在简单问答和复杂问题混合的队列中测试。
+- [gemini-4-argon](https://guide.modbapi.com/gemini-4-argon.html): Gemini 4 Argon 可用于跨文档问答与编程辅助，适合从变更记录追溯功能演进。
+- [gemini-4-carbon](https://guide.modbapi.com/gemini-4-carbon.html): Gemini 4 Carbon 适用于文档处理和内容创作，可用来统一多位作者的写作风格。
+- [gemini-4-hydrogen](https://guide.modbapi.com/gemini-4-hydrogen.html): Gemini 4 Hydrogen 是系列基础标识，可用来建立对话、编程和任务规划的对照结果。
+- [gemini-4-hydrogen-high](https://guide.modbapi.com/gemini-4-hydrogen-high.html): Gemini 4 Hydrogen High 适合需要多步推理的工程决策，可用于梳理复杂依赖图。
+- [gemini-4-hydrogen-low](https://guide.modbapi.com/gemini-4-hydrogen-low.html): Gemini 4 Hydrogen Low 适合短文本的快速处理，例如在固定模板内改写日程提醒。
+- [gemini-4-hydrogen-medium](https://guide.modbapi.com/gemini-4-hydrogen-medium.html): Gemini 4 Hydrogen Medium 可用于在多个候选方案间按明确权重打分。
+- [gemini-4-hydrogen-sonar](https://guide.modbapi.com/gemini-4-hydrogen-sonar.html): Gemini 4 Hydrogen Sonar 是目录标注的联网检索版本，适合需要从公开网页核查来源的任务。
+- [gemini-4-hydrogen-tiered-high](https://guide.modbapi.com/gemini-4-hydrogen-tiered-high.html): Gemini 4 Hydrogen Tiered High 可用于难度随阶段变化的代理任务，适合观察工作量如何分布。
+- [gemini-4-hydrogen-tiered-xhigh](https://guide.modbapi.com/gemini-4-hydrogen-tiered-xhigh.html): Gemini 4 Hydrogen Tiered XHigh 面向高难度推理，可用于测试简单子题与复杂证明混合的题组。
+- [gemini-4-hydrogen-xhigh](https://guide.modbapi.com/gemini-4-hydrogen-xhigh.html): Gemini 4 Hydrogen XHigh 是高推理强度标识，适合需要完整论证或寻找反例的任务。
+- [gemini-4-neon](https://guide.modbapi.com/gemini-4-neon.html): Gemini 4 Neon 可以作为同系列基准，用一份材料同时测试事实提取与文字表达。
+- [gemini-4-neon-low](https://guide.modbapi.com/gemini-4-neon-low.html): Gemini 4 Neon Low 偏向响应速度，可用于把短文本整理成便于检索的统一格式。
+- [gemini-4-neon-medium](https://guide.modbapi.com/gemini-4-neon-medium.html): Gemini 4 Neon Medium 可用来解释需要简单计算的业务指标，适合把计算过程与结论分别验收。
+- [gemini-4-neon-xhigh](https://guide.modbapi.com/gemini-4-neon-xhigh.html): Gemini 4 Neon XHigh 可用于高复杂度系统设计中的极端情况分析。
+- [gemini-flash-lite-latest](https://guide.modbapi.com/gemini-flash-lite-latest.html): Gemini Flash Lite Latest 是可变别名。对输出格式敏感的业务应保留一组固定样本，便于发现映射变化。
+- [glm-5.3](https://guide.modbapi.com/glm-5.3.html): GLM 5.3 的目录说明提到思考长度控制。可用约束较多、答案明确的问题比较不同设置。
+- [gpt-5.4](https://guide.modbapi.com/gpt-5.4.html): GPT 5.4 可将自然语言规则转换成分析代码，适合同时需要解释和实现的任务。
+- [gpt-5.4-mini](https://guide.modbapi.com/gpt-5.4-mini.html): GPT 5.4 Mini 面向日常高频任务，可将非结构化消息转换成紧凑的字段集合。
+- [gpt-5.4-openai-compact](https://guide.modbapi.com/gpt-5.4-openai-compact.html): GPT 5.4 OpenAI Compact 是适合做短输入批处理的目录标识，适用于将同义标签映射到统一词表。
+- [gpt-5.5](https://guide.modbapi.com/gpt-5.5.html): GPT 5.5 适合把产品约束、代码影响和测试建议放在一次评审中分析。
+- [gpt-5.5-openai-compact](https://guide.modbapi.com/gpt-5.5-openai-compact.html): GPT 5.5 OpenAI Compact 面向重复调用，可用于在限定字数内压缩通知并保留关键信息。
+- [gpt-5.6-sol](https://guide.modbapi.com/gpt-5.6-sol.html): GPT 5.6 Sol 可用于需要交叉验证的专业分析，尤其适合比较多个候选解的约束条件。
+- [gpt-6-sol](https://guide.modbapi.com/gpt-6-sol.html): GPT 6 Sol 可处理对话、代码与文档，适合在一次交互中把会议记录转成工作安排。
+- [gpt-6.1-sol](https://guide.modbapi.com/gpt-6.1-sol.html): GPT 6.1 Sol 可用来拆分文档处理、编程和智能代理任务，适合给每一步定义输入输出。
+- [grok-4.3](https://guide.modbapi.com/grok-4.3.html): Grok 4.3 是通用语言模型标识，可用于语义保留要求明确的短文改写。
+- [grok-4.5](https://guide.modbapi.com/grok-4.5.html): Grok 4.5 可用于对话和分析，适合从讨论中区分事实、观点与待验证假设。
+- [grok-4.6](https://guide.modbapi.com/grok-4.6.html): Grok 4.6 可用于多条件推理和编程，适合检查业务规则是否覆盖所有情况。
+- [grok-4.7](https://guide.modbapi.com/grok-4.7.html): Grok 4.7 可用于将复杂目标拆成有依赖关系的工具调用计划。
+- [Kimi-K2-Thinking](https://guide.modbapi.com/kimi-k2-thinking.html): Kimi K2 Thinking 侧重多步推理，可用于寻找方案中的隐含假设和反例。
+- [kimi-k2.6](https://guide.modbapi.com/kimi-k2.6.html): Kimi K2.6 可用于编程和长任务规划，适合将混合了背景与需求的文档拆成验收清单。
+- [kimi-k3](https://guide.modbapi.com/kimi-k3.html): Kimi K3 适合将多份长材料合并成一份带来源的研究提纲。
+- [kimi-k3.1-pro-highspeed](https://guide.modbapi.com/kimi-k3.1-pro-highspeed.html): Kimi K3.1 Pro Highspeed 可用于需要多次追问的长材料分析，可与同系列 Pro 做同题对照。
+- [mimo-v2.6-pro](https://guide.modbapi.com/mimo-v2.6-pro.html): 小米 MiMo V2.6 Pro 面向长流程推理，可用于从研究假设推导实验设计与验证步骤。
+- [Qwen3.5](https://guide.modbapi.com/qwen3.5.html): Qwen3.5 是简写标识。目录说明提及 122B-A10B，复现实验时还需确认实际路由版本。
+- [qwen3.7-max](https://guide.modbapi.com/qwen3.7-max.html): Qwen 3.7 Max 可用于需要联合多条规则才能回答的知识库问题。
+- [qwen3.8-flash](https://guide.modbapi.com/qwen3.8-flash.html): 通义千问 Qwen 3.8 Flash 的资料列出思考与非思考模式，可按任务复杂度分别评估。
+- [qwen3.8-max](https://guide.modbapi.com/qwen3.8-max.html): Qwen 3.8 Max 面向编程与办公任务，适合把表格处理规则转成可复用脚本。
+- [qwen3.8_flash](https://guide.modbapi.com/qwen3.8_flash.html): Qwen 3.8 Flash 的下划线标识适合验证原有配置迁移。能否使用不同思考模式取决于映射。
+- [qwen3.8_max](https://guide.modbapi.com/qwen3.8_max.html): Qwen 3.8 Max 的下划线标识与短横线标识分别收录，适合检查客户端是否保留完整名称。
+- [claude-fable-5-2](https://guide.modbapi.com/claude-fable-5-2.html): 可用 Messages 或 Chat Completions 接入。迁移 Fable 路由时，可先用同一份带修订记录的文本对照两版结果。
+- [claude-opus-4-5](https://guide.modbapi.com/claude-opus-4-5.html): 目录同时列出短 ID 和带日期的 Opus 4.5 标识。需要复现历史结果时，分别记录请求名和响应返回的模型名。
+- [gemini-4-carbon-high](https://guide.modbapi.com/gemini-4-carbon-high.html): 目录将 High 列为独立调用名。适合与 Medium 对照多步约束的遗漏率，档位名本身不能证明推理质量。
+- [gemini-4-carbon-low](https://guide.modbapi.com/gemini-4-carbon-low.html): 用 Carbon Low 做字段提取的基线时，先固定输出格式，再检查短请求的实际耗时，避免与长回复混测。
+- [gemini-4-carbon-medium](https://guide.modbapi.com/gemini-4-carbon-medium.html): Carbon Medium 在目录中使用独立标识。可在批量对账任务中与 Low、High 共享同一份输入和评分表。
+- [glm-5.4](https://guide.modbapi.com/glm-5.4.html): 目录提供兼容对话路由。中文工单可先检查多意图与否定表达，再决定是否接入自动分派。
+- [gpt-5.6-terra](https://guide.modbapi.com/gpt-5.6-terra.html): 目录列出 Terra 对话标识。用保序去重和空值处理验证迁移脚本，比只观察回答长短更容易定位差异。
 
-## [编程与代码审查](https://modb-api.github.io/ai-model-guide/task-code.html)
+## [编程与代码审查](https://guide.modbapi.com/task-code.html)
 
-- [claude-opus-4-8](https://modb-api.github.io/ai-model-guide/claude-opus-4-8.html): Claude Opus 4.8 适合将复杂代码变更拆成可独立验收的小步骤。
-- [claude-opus-5-5](https://modb-api.github.io/ai-model-guide/claude-opus-5-5.html): Claude Opus 5.5 可用于长流程编程和系统级修改，适合分析跨包依赖与迁移风险。
-- [claude-sonnet-4-5-20250929](https://modb-api.github.io/ai-model-guide/claude-sonnet-4-5-20250929.html): Claude Sonnet 4.5 的日期标识适合对照代码修改更新文档示例。
-- [claude-sonnet-4-6](https://modb-api.github.io/ai-model-guide/claude-sonnet-4-6.html): Claude Sonnet 4.6 适合日常编程和技术写作，可同时处理组件改动与使用说明。
-- [claude-sonnet-5](https://modb-api.github.io/ai-model-guide/claude-sonnet-5.html): Claude Sonnet 5 可用于把产品流程转成接口设计与可执行测试。
-- [codex-auto-review](https://modb-api.github.io/ai-model-guide/codex-auto-review.html): Codex Auto Review 是代码审查用途的标识。适合围绕已有变更检查行为回归，输出可复现的问题。
-- [doubao-seed-2.0-code](https://modb-api.github.io/ai-model-guide/doubao-seed-2.0-code.html): 豆包 Seed 2.0 Code 偏向软件开发，可辅助定位老项目中需要同步修改的调用方。
-- [gemini-4-neon-high](https://modb-api.github.io/ai-model-guide/gemini-4-neon-high.html): Gemini 4 Neon High 面向推理密集的编程问题，可用于分析异步任务中的执行顺序。
-- [GLM-5.0](https://modb-api.github.io/ai-model-guide/glm-5.0.html): GLM 5.0 侧重多步骤工程任务，可以先梳理模块依赖，再根据依赖安排修改顺序。
-- [glm-5.2](https://modb-api.github.io/ai-model-guide/glm-5.2.html): GLM 5.2 面向长上下文开发，适合对照多份接口规范拆解迁移任务。
-- [gpt-5.3-codex-spark](https://modb-api.github.io/ai-model-guide/gpt-5.3-codex-spark.html): GPT 5.3 Codex Spark 面向频繁的小步编程交互，适合补全短函数或局部修改。
-- [gpt-6-astra](https://modb-api.github.io/ai-model-guide/gpt-6-astra.html): GPT 6 Astra 可围绕同一需求展开设计、实现和验证，适合需要持续维护上下文的工程任务。
-- [gpt-6.2-astra](https://modb-api.github.io/ai-model-guide/gpt-6.2-astra.html): GPT 6.2 Astra 适合结合设计稿和现有代码完成多阶段修改，可先要求列出可检查的验收点。
-- [gpt-6.3-astra](https://modb-api.github.io/ai-model-guide/gpt-6.3-astra.html): GPT 6.3 Astra 面向复杂编程和视觉设计，可结合界面截图与代码逐步检查实施结果。
-- [grok-build](https://modb-api.github.io/ai-model-guide/grok-build.html): Grok Build 是无版本后缀的编程标识，可用于解释既有项目的目录和运行步骤。
-- [grok-build-0.1](https://modb-api.github.io/ai-model-guide/grok-build-0.1.html): Grok Build 0.1 是带版本的开发辅助标识，可从构建日志中找出最早出现的有效错误。
-- [kimi-k2.7-code](https://modb-api.github.io/ai-model-guide/kimi-k2.7-code.html): Kimi K2.7 Code 面向项目级代码理解和修改，可先定位入口，再沿调用链解释业务规则。
-- [kimi-k2.7-code-highspeed](https://modb-api.github.io/ai-model-guide/kimi-k2.7-code-highspeed.html): Kimi K2.7 Code Highspeed 是高速版本标识，适合与普通版对照评估开发交互延迟。接入前先核对供应状态。
-- [minimax-m3](https://modb-api.github.io/ai-model-guide/minimax-m3.html): MiniMax M3 面向软件开发与多步骤工具任务，可结合图片和视频定位项目中的交互逻辑。
-- [minimax-m4](https://modb-api.github.io/ai-model-guide/minimax-m4.html): MiniMax M4 适合将视觉材料、开发步骤和验证结果串成完整工程任务，可用于交互页面实现。
-- [claude-sonnet-5-5](https://modb-api.github.io/ai-model-guide/claude-sonnet-5-5.html): 在接入 Sonnet 的项目中，可以用同一份变更清单测试不同版本对兼容性影响的归纳，避免把文本流畅度当作正确性。
-- [gpt-6.1-terra](https://modb-api.github.io/ai-model-guide/gpt-6.1-terra.html): 该目录项列出 Chat Completions。在从其他客户端迁移时应先验证对话路径，不直接沿用 Responses 请求体。
-- [grok-4.7-build-fast](https://modb-api.github.io/ai-model-guide/grok-4.7-build-fast.html): 目录列出对话和 Responses 两种协议。可用一条带边界条件的修复请求检查输出是否便于直接评审。
+- [claude-opus-4-8](https://guide.modbapi.com/claude-opus-4-8.html): Claude Opus 4.8 适合将复杂代码变更拆成可独立验收的小步骤。
+- [claude-opus-5-5](https://guide.modbapi.com/claude-opus-5-5.html): Claude Opus 5.5 可用于长流程编程和系统级修改，适合分析跨包依赖与迁移风险。
+- [claude-sonnet-4-5-20250929](https://guide.modbapi.com/claude-sonnet-4-5-20250929.html): Claude Sonnet 4.5 的日期标识适合对照代码修改更新文档示例。
+- [claude-sonnet-4-6](https://guide.modbapi.com/claude-sonnet-4-6.html): Claude Sonnet 4.6 适合日常编程和技术写作，可同时处理组件改动与使用说明。
+- [claude-sonnet-5](https://guide.modbapi.com/claude-sonnet-5.html): Claude Sonnet 5 可用于把产品流程转成接口设计与可执行测试。
+- [codex-auto-review](https://guide.modbapi.com/codex-auto-review.html): Codex Auto Review 是代码审查用途的标识。适合围绕已有变更检查行为回归，输出可复现的问题。
+- [doubao-seed-2.0-code](https://guide.modbapi.com/doubao-seed-2.0-code.html): 豆包 Seed 2.0 Code 偏向软件开发，可辅助定位老项目中需要同步修改的调用方。
+- [gemini-4-neon-high](https://guide.modbapi.com/gemini-4-neon-high.html): Gemini 4 Neon High 面向推理密集的编程问题，可用于分析异步任务中的执行顺序。
+- [GLM-5.0](https://guide.modbapi.com/glm-5.0.html): GLM 5.0 侧重多步骤工程任务，可以先梳理模块依赖，再根据依赖安排修改顺序。
+- [glm-5.2](https://guide.modbapi.com/glm-5.2.html): GLM 5.2 面向长上下文开发，适合对照多份接口规范拆解迁移任务。
+- [gpt-5.3-codex-spark](https://guide.modbapi.com/gpt-5.3-codex-spark.html): GPT 5.3 Codex Spark 面向频繁的小步编程交互，适合补全短函数或局部修改。
+- [gpt-6-astra](https://guide.modbapi.com/gpt-6-astra.html): GPT 6 Astra 可围绕同一需求展开设计、实现和验证，适合需要持续维护上下文的工程任务。
+- [gpt-6.2-astra](https://guide.modbapi.com/gpt-6.2-astra.html): GPT 6.2 Astra 适合结合设计稿和现有代码完成多阶段修改，可先要求列出可检查的验收点。
+- [gpt-6.3-astra](https://guide.modbapi.com/gpt-6.3-astra.html): GPT 6.3 Astra 面向复杂编程和视觉设计，可结合界面截图与代码逐步检查实施结果。
+- [grok-build](https://guide.modbapi.com/grok-build.html): Grok Build 是无版本后缀的编程标识，可用于解释既有项目的目录和运行步骤。
+- [grok-build-0.1](https://guide.modbapi.com/grok-build-0.1.html): Grok Build 0.1 是带版本的开发辅助标识，可从构建日志中找出最早出现的有效错误。
+- [kimi-k2.7-code](https://guide.modbapi.com/kimi-k2.7-code.html): Kimi K2.7 Code 面向项目级代码理解和修改，可先定位入口，再沿调用链解释业务规则。
+- [kimi-k2.7-code-highspeed](https://guide.modbapi.com/kimi-k2.7-code-highspeed.html): Kimi K2.7 Code Highspeed 是高速版本标识，适合与普通版对照评估开发交互延迟。接入前先核对供应状态。
+- [minimax-m3](https://guide.modbapi.com/minimax-m3.html): MiniMax M3 面向软件开发与多步骤工具任务，可结合图片和视频定位项目中的交互逻辑。
+- [minimax-m4](https://guide.modbapi.com/minimax-m4.html): MiniMax M4 适合将视觉材料、开发步骤和验证结果串成完整工程任务，可用于交互页面实现。
+- [claude-sonnet-5-5](https://guide.modbapi.com/claude-sonnet-5-5.html): 在接入 Sonnet 的项目中，可以用同一份变更清单测试不同版本对兼容性影响的归纳，避免把文本流畅度当作正确性。
+- [gpt-6.1-terra](https://guide.modbapi.com/gpt-6.1-terra.html): 该目录项列出 Chat Completions。在从其他客户端迁移时应先验证对话路径，不直接沿用 Responses 请求体。
+- [grok-4.7-build-fast](https://guide.modbapi.com/grok-4.7-build-fast.html): 目录列出对话和 Responses 两种协议。可用一条带边界条件的修复请求检查输出是否便于直接评审。
 
-## [图文与视频理解](https://modb-api.github.io/ai-model-guide/task-vision.html)
+## [图文与视频理解](https://guide.modbapi.com/task-vision.html)
 
-- [deepseek-flash](https://modb-api.github.io/ai-model-guide/deepseek-flash.html): DeepSeek Flash 在本次快照中指向 V4.1 Flash 1017。可用简短标识接入，在回归测试时另记实际版本。
-- [deepseek-v4.1-flash-1017](https://modb-api.github.io/ai-model-guide/deepseek-v4.1-flash-1017.html): DeepSeek V4.1 Flash 1017 是目录记录的具体版本，可作为图文抽取与工具选择的回归基准。
-- [gemini-2.5-flash](https://modb-api.github.io/ai-model-guide/gemini-2.5-flash.html): Gemini 2.5 Flash 可用于将图片中的主要信息转换成简洁文本。
-- [gemini-2.5-pro](https://modb-api.github.io/ai-model-guide/gemini-2.5-pro.html): Gemini 2.5 Pro 适合联合分析复杂图示与文字约束，并给出可核查的解释。
-- [gemini-3-flash](https://modb-api.github.io/ai-model-guide/gemini-3-flash.html): Gemini 3 Flash 是无预览后缀的接入标识，可用于围绕图片进行多轮追问。
-- [gemini-3-flash-preview](https://modb-api.github.io/ai-model-guide/gemini-3-flash-preview.html): Gemini 3 Flash Preview 可用于尝试图像、音频和视频理解任务，适合提前检查输入兼容性。
-- [gemini-3-pro-preview](https://modb-api.github.io/ai-model-guide/gemini-3-pro-preview.html): Gemini 3 Pro Preview 适合试验跨材料推理，需与名称中包含 Image 的图像生成路由区分。
-- [gemini-3.1-pro-preview](https://modb-api.github.io/ai-model-guide/gemini-3.1-pro-preview.html): Gemini 3.1 Pro Preview 适合试验复杂材料中的图文互证。预览标识应单独记录验证时间。
-- [gemini-3.5-flash](https://modb-api.github.io/ai-model-guide/gemini-3.5-flash.html): Gemini 3.5 Flash 可用于多模态内容理解，适合把长课件拆成便于回看的小节。
-- [gemini-3.7-flash](https://modb-api.github.io/ai-model-guide/gemini-3.7-flash.html): Gemini 3.7 Flash 可将演示内容整理成操作指南，适合测试画面与文字的对应关系。
-- [glm-5.3-flash](https://modb-api.github.io/ai-model-guide/glm-5.3-flash.html): GLM 5.3 Flash 面向图文、视频和文件理解，适合整理跨格式资料中的共同信息。
-- [glm-5v-turbo](https://modb-api.github.io/ai-model-guide/glm-5v-turbo.html): GLM 5V Turbo 面向图文理解，可把界面截图中的异常整理成可沟通的缺陷描述。
-- [GLM4.6V](https://modb-api.github.io/ai-model-guide/glm4.6v.html): GLM4.6V 面向视觉理解，可把截图中的布局和数据放在同一次问答里分析。
-- [gpt-6.2-sol](https://modb-api.github.io/ai-model-guide/gpt-6.2-sol.html): GPT 6.2 Sol 可处理文本和图片，目录同时列出 Chat Completions 与 Responses 两种接口。
-- [kimi-k3.1-pro](https://modb-api.github.io/ai-model-guide/kimi-k3.1-pro.html): Kimi K3.1 Pro 可联合分析长文档与图片或视频，适合从研究材料提炼可验证的实现步骤。
-- [qwen3.5-plus](https://modb-api.github.io/ai-model-guide/qwen3.5-plus.html): Qwen 3.5 Plus 是视觉语言方向的条目，可将表单图像中的标签与填写内容配对。
+- [deepseek-flash](https://guide.modbapi.com/deepseek-flash.html): DeepSeek Flash 在本次快照中指向 V4.1 Flash 1017。可用简短标识接入，在回归测试时另记实际版本。
+- [deepseek-v4.1-flash-1017](https://guide.modbapi.com/deepseek-v4.1-flash-1017.html): DeepSeek V4.1 Flash 1017 是目录记录的具体版本，可作为图文抽取与工具选择的回归基准。
+- [gemini-2.5-flash](https://guide.modbapi.com/gemini-2.5-flash.html): Gemini 2.5 Flash 可用于将图片中的主要信息转换成简洁文本。
+- [gemini-2.5-pro](https://guide.modbapi.com/gemini-2.5-pro.html): Gemini 2.5 Pro 适合联合分析复杂图示与文字约束，并给出可核查的解释。
+- [gemini-3-flash](https://guide.modbapi.com/gemini-3-flash.html): Gemini 3 Flash 是无预览后缀的接入标识，可用于围绕图片进行多轮追问。
+- [gemini-3-flash-preview](https://guide.modbapi.com/gemini-3-flash-preview.html): Gemini 3 Flash Preview 可用于尝试图像、音频和视频理解任务，适合提前检查输入兼容性。
+- [gemini-3-pro-preview](https://guide.modbapi.com/gemini-3-pro-preview.html): Gemini 3 Pro Preview 适合试验跨材料推理，需与名称中包含 Image 的图像生成路由区分。
+- [gemini-3.1-pro-preview](https://guide.modbapi.com/gemini-3.1-pro-preview.html): Gemini 3.1 Pro Preview 适合试验复杂材料中的图文互证。预览标识应单独记录验证时间。
+- [gemini-3.5-flash](https://guide.modbapi.com/gemini-3.5-flash.html): Gemini 3.5 Flash 可用于多模态内容理解，适合把长课件拆成便于回看的小节。
+- [gemini-3.7-flash](https://guide.modbapi.com/gemini-3.7-flash.html): Gemini 3.7 Flash 可将演示内容整理成操作指南，适合测试画面与文字的对应关系。
+- [glm-5.3-flash](https://guide.modbapi.com/glm-5.3-flash.html): GLM 5.3 Flash 面向图文、视频和文件理解，适合整理跨格式资料中的共同信息。
+- [glm-5v-turbo](https://guide.modbapi.com/glm-5v-turbo.html): GLM 5V Turbo 面向图文理解，可把界面截图中的异常整理成可沟通的缺陷描述。
+- [GLM4.6V](https://guide.modbapi.com/glm4.6v.html): GLM4.6V 面向视觉理解，可把截图中的布局和数据放在同一次问答里分析。
+- [gpt-6.2-sol](https://guide.modbapi.com/gpt-6.2-sol.html): GPT 6.2 Sol 可处理文本和图片，目录同时列出 Chat Completions 与 Responses 两种接口。
+- [kimi-k3.1-pro](https://guide.modbapi.com/kimi-k3.1-pro.html): Kimi K3.1 Pro 可联合分析长文档与图片或视频，适合从研究材料提炼可验证的实现步骤。
+- [qwen3.5-plus](https://guide.modbapi.com/qwen3.5-plus.html): Qwen 3.5 Plus 是视觉语言方向的条目，可将表单图像中的标签与填写内容配对。
 
-## [图像生成与编辑](https://modb-api.github.io/ai-model-guide/task-image.html)
+## [图像生成与编辑](https://guide.modbapi.com/task-image.html)
 
-- [gemini-2.5-flash-image](https://modb-api.github.io/ai-model-guide/gemini-2.5-flash-image.html): Gemini 2.5 Flash Image 适合围绕一张参考图做局部编辑，如调整材质或颜色。
-- [gemini-2.5-flash-image-preview](https://modb-api.github.io/ai-model-guide/gemini-2.5-flash-image-preview.html): Gemini 2.5 Flash Image Preview 可用来与同系列无后缀标识比较局部修改效果。
-- [gemini-3-pro-image](https://modb-api.github.io/ai-model-guide/gemini-3-pro-image.html): Gemini 3 Pro Image 是图像生成与编辑标识，也是本目录 Nano Banana Pro 的目标路径。
-- [gemini-3-pro-image-preview](https://modb-api.github.io/ai-model-guide/gemini-3-pro-image-preview.html): Gemini 3 Pro Image Preview 可用于测试包含文字、产品和背景的复杂排版。
-- [gemini-3.1-flash-image](https://modb-api.github.io/ai-model-guide/gemini-3.1-flash-image.html): Gemini 3.1 Flash Image 支持图像生成与编辑，适合同一主题的多轮迭代。目录中的 Nano Banana 2 也指向这一路径。
-- [gemini-3.1-flash-image-preview](https://modb-api.github.io/ai-model-guide/gemini-3.1-flash-image-preview.html): Gemini 3.1 Flash Image Preview 是预览标识。连续编辑时可重点测试第二次修改是否覆盖第一次的结果。
-- [gemini-nano-banana-2.1](https://modb-api.github.io/ai-model-guide/gemini-nano-banana-2.1.html): Gemini Nano Banana 2.1 是图像编辑路由，目录中的 nano-banana-2.1 指向同一接口路径。
-- [gpt-image-2](https://modb-api.github.io/ai-model-guide/gpt-image-2.html): GPT Image 2 可从文案起稿，也可沿用参考图编辑。目录列出五种构图比例，适合为同一件商品准备横竖两套画面。
-- [gpt-image-2.5](https://modb-api.github.io/ai-model-guide/gpt-image-2.5.html): GPT Image 2.5 的配置列出单张参考图及五种画幅，适合从一张主图延伸多个尺寸。
-- [gpt-image-2.5-flare](https://modb-api.github.io/ai-model-guide/gpt-image-2.5-flare.html): GPT Image 2.5 Flare 是图像生成与编辑标识，可围绕同一产品快速试验多个视觉方向。
-- [gpt-image-2.5-sunburst](https://modb-api.github.io/ai-model-guide/gpt-image-2.5-sunburst.html): GPT Image 2.5 Sunburst 可用于强调细节的视觉创作，适合先在小范围试验不同表面材质。
-- [gpt-image-2.6](https://modb-api.github.io/ai-model-guide/gpt-image-2.6.html): GPT Image 2.6 是渠道别名，适合文生图和参考图修改。需要复现实验时还应记录实际映射版本。
-- [grok-imagine-image](https://modb-api.github.io/ai-model-guide/grok-imagine-image.html): Grok Imagine Image 可用文字生成图片，也可在已有图片上编辑，配置列出多种长宽比。
-- [grok-imagine-image-2.0](https://modb-api.github.io/ai-model-guide/grok-imagine-image-2.0.html): Grok Imagine Image 2.0 面向文生图与多参考图编辑，可将主体和场景分别作为参考。
-- [grok-imagine-image-quality](https://modb-api.github.io/ai-model-guide/grok-imagine-image-quality.html): Grok Imagine Image Quality 是历史兼容标识。迁移前可先与常规图像入口对照实际映射与参数支持。
-- [nano-banana-2](https://modb-api.github.io/ai-model-guide/nano-banana-2.html): Nano Banana 2 在快照中映射到 Gemini 3.1 Flash Image。使用原生路径时，模型名已经写在 URL 中。
-- [nano-banana-2.1](https://modb-api.github.io/ai-model-guide/nano-banana-2.1.html): Nano Banana 2.1 对应 Gemini Nano Banana 2.1 图像路径，适合围绕参考素材连续修改角色细节。
-- [nano-banana-pro](https://modb-api.github.io/ai-model-guide/nano-banana-pro.html): Nano Banana Pro 在此目录指向 Gemini 3 Pro Image，可用来设计具有明确版式限制的营销图。
-- [doubao-seedream-4.0](https://modb-api.github.io/ai-model-guide/doubao-seedream-4.0.html): 豆包 Seedream 4.0 面向图像创作，可用来探索构图、色调与空间层次。
-- [doubao-seedream-4.5](https://modb-api.github.io/ai-model-guide/doubao-seedream-4.5.html): 豆包 Seedream 4.5 可用于围绕参考形象进行多场景图像创作。
-- [doubao-seedream-5-0-pro](https://modb-api.github.io/ai-model-guide/doubao-seedream-5-0-pro.html): 豆包 Seedream 5.0 Pro 面向图像创作，适合需要精细控制材质和光线的产品效果图。
-- [doubao-seedream-5.0-lite](https://modb-api.github.io/ai-model-guide/doubao-seedream-5.0-lite.html): 豆包 Seedream 5.0 Lite 适合在选定正式构图前测试多套商品图方向。
-- [gpt-image-2.6-flare](https://modb-api.github.io/ai-model-guide/gpt-image-2.6-flare.html): Flare 是独立图片路由。对照 Sunburst 生成海报时，应固定文字内容与留白比例，分别记录拼写和布局偏差。
-- [gpt-image-2.6-sunburst](https://modb-api.github.io/ai-model-guide/gpt-image-2.6-sunburst.html): Sunburst 可通过图片生成协议试用。把相同需求交给不同路线，检查高光过曝、材质混淆和主体数量。
+- [gemini-2.5-flash-image](https://guide.modbapi.com/gemini-2.5-flash-image.html): Gemini 2.5 Flash Image 适合围绕一张参考图做局部编辑，如调整材质或颜色。
+- [gemini-2.5-flash-image-preview](https://guide.modbapi.com/gemini-2.5-flash-image-preview.html): Gemini 2.5 Flash Image Preview 可用来与同系列无后缀标识比较局部修改效果。
+- [gemini-3-pro-image](https://guide.modbapi.com/gemini-3-pro-image.html): Gemini 3 Pro Image 是图像生成与编辑标识，也是本目录 Nano Banana Pro 的目标路径。
+- [gemini-3-pro-image-preview](https://guide.modbapi.com/gemini-3-pro-image-preview.html): Gemini 3 Pro Image Preview 可用于测试包含文字、产品和背景的复杂排版。
+- [gemini-3.1-flash-image](https://guide.modbapi.com/gemini-3.1-flash-image.html): Gemini 3.1 Flash Image 支持图像生成与编辑，适合同一主题的多轮迭代。目录中的 Nano Banana 2 也指向这一路径。
+- [gemini-3.1-flash-image-preview](https://guide.modbapi.com/gemini-3.1-flash-image-preview.html): Gemini 3.1 Flash Image Preview 是预览标识。连续编辑时可重点测试第二次修改是否覆盖第一次的结果。
+- [gemini-nano-banana-2.1](https://guide.modbapi.com/gemini-nano-banana-2.1.html): Gemini Nano Banana 2.1 是图像编辑路由，目录中的 nano-banana-2.1 指向同一接口路径。
+- [gpt-image-2](https://guide.modbapi.com/gpt-image-2.html): GPT Image 2 可从文案起稿，也可沿用参考图编辑。目录列出五种构图比例，适合为同一件商品准备横竖两套画面。
+- [gpt-image-2.5](https://guide.modbapi.com/gpt-image-2.5.html): GPT Image 2.5 的配置列出单张参考图及五种画幅，适合从一张主图延伸多个尺寸。
+- [gpt-image-2.5-flare](https://guide.modbapi.com/gpt-image-2.5-flare.html): GPT Image 2.5 Flare 是图像生成与编辑标识，可围绕同一产品快速试验多个视觉方向。
+- [gpt-image-2.5-sunburst](https://guide.modbapi.com/gpt-image-2.5-sunburst.html): GPT Image 2.5 Sunburst 可用于强调细节的视觉创作，适合先在小范围试验不同表面材质。
+- [gpt-image-2.6](https://guide.modbapi.com/gpt-image-2.6.html): GPT Image 2.6 是渠道别名，适合文生图和参考图修改。需要复现实验时还应记录实际映射版本。
+- [grok-imagine-image](https://guide.modbapi.com/grok-imagine-image.html): Grok Imagine Image 可用文字生成图片，也可在已有图片上编辑，配置列出多种长宽比。
+- [grok-imagine-image-2.0](https://guide.modbapi.com/grok-imagine-image-2.0.html): Grok Imagine Image 2.0 面向文生图与多参考图编辑，可将主体和场景分别作为参考。
+- [grok-imagine-image-quality](https://guide.modbapi.com/grok-imagine-image-quality.html): Grok Imagine Image Quality 是历史兼容标识。迁移前可先与常规图像入口对照实际映射与参数支持。
+- [nano-banana-2](https://guide.modbapi.com/nano-banana-2.html): Nano Banana 2 在快照中映射到 Gemini 3.1 Flash Image。使用原生路径时，模型名已经写在 URL 中。
+- [nano-banana-2.1](https://guide.modbapi.com/nano-banana-2.1.html): Nano Banana 2.1 对应 Gemini Nano Banana 2.1 图像路径，适合围绕参考素材连续修改角色细节。
+- [nano-banana-pro](https://guide.modbapi.com/nano-banana-pro.html): Nano Banana Pro 在此目录指向 Gemini 3 Pro Image，可用来设计具有明确版式限制的营销图。
+- [doubao-seedream-4.0](https://guide.modbapi.com/doubao-seedream-4.0.html): 豆包 Seedream 4.0 面向图像创作，可用来探索构图、色调与空间层次。
+- [doubao-seedream-4.5](https://guide.modbapi.com/doubao-seedream-4.5.html): 豆包 Seedream 4.5 可用于围绕参考形象进行多场景图像创作。
+- [doubao-seedream-5-0-pro](https://guide.modbapi.com/doubao-seedream-5-0-pro.html): 豆包 Seedream 5.0 Pro 面向图像创作，适合需要精细控制材质和光线的产品效果图。
+- [doubao-seedream-5.0-lite](https://guide.modbapi.com/doubao-seedream-5.0-lite.html): 豆包 Seedream 5.0 Lite 适合在选定正式构图前测试多套商品图方向。
+- [gpt-image-2.6-flare](https://guide.modbapi.com/gpt-image-2.6-flare.html): Flare 是独立图片路由。对照 Sunburst 生成海报时，应固定文字内容与留白比例，分别记录拼写和布局偏差。
+- [gpt-image-2.6-sunburst](https://guide.modbapi.com/gpt-image-2.6-sunburst.html): Sunburst 可通过图片生成协议试用。把相同需求交给不同路线，检查高光过曝、材质混淆和主体数量。
 
-## [视频生成](https://modb-api.github.io/ai-model-guide/task-video.html)
+## [视频生成](https://guide.modbapi.com/task-video.html)
 
-- [grok-imagine-video](https://modb-api.github.io/ai-model-guide/grok-imagine-video.html): Grok Imagine Video 的目录配置上限为 720p，并列出参考图、编辑与视频续写用途。
-- [grok-imagine-video-1.5](https://modb-api.github.io/ai-model-guide/grok-imagine-video-1.5.html): Grok Imagine Video 1.5 的目录说明标注原生 1080p，可结合参考素材测试运动细节。
-- [grok-imagine-video-1.5-lite](https://modb-api.github.io/ai-model-guide/grok-imagine-video-1.5-lite.html): Grok Imagine Video 1.5 Lite 支持单图起稿。目录说明其 1080p 来自 720p 放大，适合与原生输出对照。
-- [doubao-seedance-2-5-260628](https://modb-api.github.io/ai-model-guide/doubao-seedance-2-5-260628.html): 豆包 Seedance 2.5 的日期标识列出最长 30 秒的时长选项。它与短名称的接口记录不同，接入前要确认路由。
-- [seedance2.0](https://modb-api.github.io/ai-model-guide/seedance2.0.html): Seedance 2.0 可结合多种参考素材进行短片创作。目录给出的可选时长为 4 至 15 秒。
-- [seedance2.0fast](https://modb-api.github.io/ai-model-guide/seedance2.0fast.html): Seedance 2.0 Fast 适合快速试拍，目录列出 480p 和 720p，可先用短镜头确认运动路线。
-- [seedance2.0mini](https://modb-api.github.io/ai-model-guide/seedance2.0mini.html): Seedance 2.0 Mini 面向轻量视频创作，适合用一组短片筛选最终分镜。
-- [seedance2.5](https://modb-api.github.io/ai-model-guide/seedance2.5.html): Seedance 2.5 的目录时长上限为 30 秒，适合尝试较长的连续运动或多段动作。
+- [grok-imagine-video](https://guide.modbapi.com/grok-imagine-video.html): Grok Imagine Video 的目录配置上限为 720p，并列出参考图、编辑与视频续写用途。
+- [grok-imagine-video-1.5](https://guide.modbapi.com/grok-imagine-video-1.5.html): Grok Imagine Video 1.5 的目录说明标注原生 1080p，可结合参考素材测试运动细节。
+- [grok-imagine-video-1.5-lite](https://guide.modbapi.com/grok-imagine-video-1.5-lite.html): Grok Imagine Video 1.5 Lite 支持单图起稿。目录说明其 1080p 来自 720p 放大，适合与原生输出对照。
+- [doubao-seedance-2-5-260628](https://guide.modbapi.com/doubao-seedance-2-5-260628.html): 豆包 Seedance 2.5 的日期标识列出最长 30 秒的时长选项。它与短名称的接口记录不同，接入前要确认路由。
+- [seedance2.0](https://guide.modbapi.com/seedance2.0.html): Seedance 2.0 可结合多种参考素材进行短片创作。目录给出的可选时长为 4 至 15 秒。
+- [seedance2.0fast](https://guide.modbapi.com/seedance2.0fast.html): Seedance 2.0 Fast 适合快速试拍，目录列出 480p 和 720p，可先用短镜头确认运动路线。
+- [seedance2.0mini](https://guide.modbapi.com/seedance2.0mini.html): Seedance 2.0 Mini 面向轻量视频创作，适合用一组短片筛选最终分镜。
+- [seedance2.5](https://guide.modbapi.com/seedance2.5.html): Seedance 2.5 的目录时长上限为 30 秒，适合尝试较长的连续运动或多段动作。
 
-## [语音合成与转写](https://modb-api.github.io/ai-model-guide/task-audio.html)
+## [语音合成与转写](https://guide.modbapi.com/task-audio.html)
 
-- [deepseek-asr](https://modb-api.github.io/ai-model-guide/deepseek-asr.html): DeepSeek ASR 用于将录音转成文字。目录提及 PCM WAV 与 Ogg Opus，接入时应核对音频编码。
-- [deepseek-tts](https://modb-api.github.io/ai-model-guide/deepseek-tts.html): DeepSeek TTS 把文字转换为音频，适合普通话、粤语与英语播报。与 ASR 的输入输出方向相反。
-- [gemini-3.1-flash-tts-preview](https://modb-api.github.io/ai-model-guide/gemini-3.1-flash-tts-preview.html): Gemini 3.1 Flash TTS Preview 是语音生成预览标识。它与普通 Flash 的文本输出用途不同。
-- [qwen3-tts-flash](https://modb-api.github.io/ai-model-guide/qwen3-tts-flash.html): Qwen3 TTS Flash 用于文本转语音。短通知中的地名、数字和中英文切换适合作为试听样本。
+- [deepseek-asr](https://guide.modbapi.com/deepseek-asr.html): DeepSeek ASR 用于将录音转成文字。目录提及 PCM WAV 与 Ogg Opus，接入时应核对音频编码。
+- [deepseek-tts](https://guide.modbapi.com/deepseek-tts.html): DeepSeek TTS 把文字转换为音频，适合普通话、粤语与英语播报。与 ASR 的输入输出方向相反。
+- [gemini-3.1-flash-tts-preview](https://guide.modbapi.com/gemini-3.1-flash-tts-preview.html): Gemini 3.1 Flash TTS Preview 是语音生成预览标识。它与普通 Flash 的文本输出用途不同。
+- [qwen3-tts-flash](https://guide.modbapi.com/qwen3-tts-flash.html): Qwen3 TTS Flash 用于文本转语音。短通知中的地名、数字和中英文切换适合作为试听样本。
 
-## [搜索与文档识别](https://modb-api.github.io/ai-model-guide/task-tools.html)
+## [搜索与文档识别](https://guide.modbapi.com/task-tools.html)
 
-- [deepseek-fetch](https://modb-api.github.io/ai-model-guide/deepseek-fetch.html): DeepSeek Fetch 接受已知网页地址，返回标题和 Markdown 正文。它适合获取指定页面，并不负责发现链接。
-- [deepseek-ocr](https://modb-api.github.io/ai-model-guide/deepseek-ocr.html): DeepSeek OCR 可从文档或图片中提取文字与布局信息，适合扫描资料入库前的内容还原。
-- [deepseek-search](https://modb-api.github.io/ai-model-guide/deepseek-search.html): DeepSeek Search 根据检索词返回候选网页及摘要，适合先找出处，再按链接提取原文。
+- [deepseek-fetch](https://guide.modbapi.com/deepseek-fetch.html): DeepSeek Fetch 接受已知网页地址，返回标题和 Markdown 正文。它适合获取指定页面，并不负责发现链接。
+- [deepseek-ocr](https://guide.modbapi.com/deepseek-ocr.html): DeepSeek OCR 可从文档或图片中提取文字与布局信息，适合扫描资料入库前的内容还原。
+- [deepseek-search](https://guide.modbapi.com/deepseek-search.html): DeepSeek Search 根据检索词返回候选网页及摘要，适合先找出处，再按链接提取原文。
 
-## [AI 模型自测题库：193 道实战案例](https://modb-api.github.io/ai-model-guide/practice.html)
+## [AI 模型自测题库：193 道实战案例](https://guide.modbapi.com/practice.html)
 
-- [从会议纪要提取负责人](https://modb-api.github.io/ai-model-guide/case-meeting-owner.html): 阿宁提议改版，小南负责周五交付，阿宁验收。谁负责交付？
-- [客服摘要如何区分申请和到账](https://modb-api.github.io/ai-model-guide/case-refund-status.html): 周一提交退款，周二审核通过，预计周五入账。截至周三能确认什么？
-- [从多版说明中选择生效条款](https://modb-api.github.io/ai-model-guide/case-version-rule.html): 旧规不限次数，新规自 6 月 1 日起每天三次。5 月 31 日提交的请求适用哪条？
-- [表单缺失值和地名猜测](https://modb-api.github.io/ai-model-guide/case-missing-city.html): “联系人：上海组小林；收件地：待定”。提取收件城市，缺失用 null。
-- [中文否定句里的商品数量](https://modb-api.github.io/ai-model-guide/case-negated-order.html): 不要两盒装，改成三包独立装，赠品照旧。提取最终购买数量和单位。
-- [区分作者结论和受访者观点](https://modb-api.github.io/ai-model-guide/case-quote-scope.html): 报道写道：顾客说“应该延时营业”。店方未回应。店方承诺了什么？
-- [多轮工单如何保留更正值](https://modb-api.github.io/ai-model-guide/case-ticket-merge.html): 首条：订单 B71，型号 S。追问后回复：订单号写反了，是 B17，型号没错。给出最终记录。
-- [提取活动门槛的上下界](https://modb-api.github.io/ai-model-guide/case-range-bound.html): 活动限满 100 且不足 200 的订单，金额以元计。边界 100、200 哪些入选？
-- [跨月相对日期怎么还原](https://modb-api.github.io/ai-model-guide/case-relative-day.html): 基准日是 2024-02-28，消息写“后天发货”。输出公历日期。
-- [保留产品编号中的前导零](https://modb-api.github.io/ai-model-guide/case-part-number.html): “SKU 00042，库存 007 件”。按字符串编号、整数库存输出二元组。
-- [提取有前提的发布计划](https://modb-api.github.io/ai-model-guide/case-conditional.html): “若压测通过，周一上线；压测仍在排队。”能把周一列为确定上线日吗？
-- [多份通知冲突时怎么回答](https://modb-api.github.io/ai-model-guide/case-conflict-source.html): 同一会议，两份无时间戳、同等权威的通知分别写 301 和 302。只根据材料给出地点。
-- [从报价单识别收费单位](https://modb-api.github.io/ai-model-guide/case-unit-scope.html): “支持费 30 元／账号／月，培训费 50 元／场。”哪个字段依赖账号数？
-- [依赖关系如何确定执行顺序](https://modb-api.github.io/ai-model-guide/case-queue-order.html): 清洗要晚于导入，发布要晚于校验，校验依赖清洗。四步串行，第二步是什么？
-- [排班交集有多长](https://modb-api.github.io/ai-model-guide/case-shift-cover.html): 甲 09:15–12:00，乙 10:40–13:20。两人能同时值班多少分钟？
-- [满减和折扣先后顺序](https://modb-api.github.io/ai-model-guide/case-cart-cap.html): 标价 210，先打九折，再判断是否满 200 减 20。实付多少？
-- [按种类分箱如何向上取整](https://modb-api.github.io/ai-model-guide/case-box-packing.html): 红杯 7 个、蓝杯 5 个，每箱 4 个且不能混装。至少需要几箱？
-- [往返平均速度为何不是算术平均](https://modb-api.github.io/ai-model-guide/case-round-trip.html): 去回各 60 公里，去程时速 30，回程时速 60。全程平均时速？
-- [预留库存和可售库存](https://modb-api.github.io/ai-model-guide/case-remaining-stock.html): 仓库实存 40 件，其中 8 件已预留。取消其中 3 件预留，无出库。还可售多少件？
-- [固定时差下的跨日会议](https://modb-api.github.io/ai-model-guide/case-clock-zone.html): 线上会议为 12 月 31 日 18:30 UTC。换到 UTC+8 是哪一天几点？
-- [偶数个用时如何求中位数](https://modb-api.github.io/ai-model-guide/case-median-even.html): 四次耗时 12、4、9、55 秒，按常规定义取中位数。
-- [并行任务的关键路径](https://modb-api.github.io/ai-model-guide/case-serial-parallel.html): 准备 2 分钟后，A 跑 6 分钟，B 跑 4 分钟，可同时开始。全部完成后汇总 1 分钟。最短用时？
-- [重叠名单如何去重计数](https://modb-api.github.io/ai-model-guide/case-unique-people.html): 活动 A 有 21 人，B 有 18 人，其中 7 人都来过。至少参加一次的有几人？
-- [恢复原价需要涨多少](https://modb-api.github.io/ai-model-guide/case-reverse-percent.html): 数值从 100 降至 80，再恢复到 100。第二段相对涨幅是多少？
-- [轮值表的余数陷阱](https://modb-api.github.io/ai-model-guide/case-cyclic-duty.html): 甲乙丙丁每人轮一天，第一天甲。第 30 天谁值班？
-- [带硬性门槛的方案筛选](https://modb-api.github.io/ai-model-guide/case-budget-choice.html): 要求费用不超过 8、准确率至少 90%。A 为 6 和 89%，B 为 8 和 90%。哪项可行？
-- [Python 默认列表为什么残留记录](https://modb-api.github.io/ai-model-guide/case-py-default.html): def add(x, a=[]): a.append(x); return len(a) 连续调用 add(1)、add(2)，第二次返回几？
-- [二维列表的行为什么一起改变](https://modb-api.github.io/ai-model-guide/case-py-alias.html): Python 中 a=[[0]*2]*2，执行 a[0][0]=1 后 a[1][0] 是多少？
-- [Python 切片的右端点](https://modb-api.github.io/ai-model-guide/case-py-slice.html): 取 'ABCDE'[1:4]，结果中是否包含 E？给出字符串。
-- [合并字段时漏掉最后一条](https://modb-api.github.io/ai-model-guide/case-py-zip.html): list(zip(['A','B'],[2])) 在 Python 中生成几个元组？
-- [负数整除导致分桶偏移](https://modb-api.github.io/ai-model-guide/case-py-floor.html): Python 表达式 -7 // 3 的值是多少？
-- [JavaScript 数值排序错位](https://modb-api.github.io/ai-model-guide/case-js-sort.html): [2,10,3].sort() 的第一个数是多少？
-- [默认参数为什么吞掉显式零](https://modb-api.github.io/ai-model-guide/case-js-zero.html): JavaScript 中 n 为 0，使用 n 或 5 的逻辑或表达式得到什么？若只想替换空值怎么办？
-- [字符数量和 UTF-16 长度](https://modb-api.github.io/ai-model-guide/case-js-length.html): JavaScript 中 'A😀'.length 是多少？
-- [parseInt 用作 map 回调的陷阱](https://modb-api.github.io/ai-model-guide/case-js-map.html): JavaScript 对 ['1','2','3'].map(parseInt) 求值，第二项是什么？
-- [对象展开能否隔离嵌套修改](https://modb-api.github.io/ai-model-guide/case-js-copy.html): JavaScript 中 a={x:{n:1}}，b={...a}，令 b.x.n=4。读取 a.x.n。
-- [删除列表元素时为什么会漏项](https://modb-api.github.io/ai-model-guide/case-py-pop.html): Python 中 a=[2,4,5]，for x in a: 遇到偶数就执行 a.remove(x)。遍历结束后剩什么？
-- [循环里创建的函数读到哪个值](https://modb-api.github.io/ai-model-guide/case-py-closure.html): Python 执行 fs=[lambda: i for i in range(3)]。循环结束后 fs[0]() 返回什么？
-- [配置字符串 false 为什么为真](https://modb-api.github.io/ai-model-guide/case-py-truth.html): Python 中 bool('false') 的结果是什么？
-- [COUNT 列和 COUNT 星号的区别](https://modb-api.github.io/ai-model-guide/case-count-null.html): 三行评分分别为 0、NULL、5。SELECT COUNT(score),COUNT(*) 的结果？
-- [LEFT JOIN 后为什么少了客户](https://modb-api.github.io/ai-model-guide/case-left-filter.html): A 有已付订单，B 没订单。左连接后 WHERE orders.state='paid'，返回几个客户？
-- [订单关联明细后金额翻倍](https://modb-api.github.io/ai-model-guide/case-join-fanout.html): 一笔 80 元订单有三行明细，内连接后直接 SUM(订单金额) 得到多少？
-- [合并日志怎样保留重复事件](https://modb-api.github.io/ai-model-guide/case-union-dupes.html): 表一仅含两行 A，表二仅含一行 A，只查询事件名。UNION ALL 返回几行？
-- [为什么等于 NULL 查不到行](https://modb-api.github.io/ai-model-guide/case-null-equality.html): 字段值为 NULL、0、1。按 SQL 三值逻辑，WHERE x = NULL 选中几行？
-- [NOT IN 列表含空值的影响](https://modb-api.github.io/ai-model-guide/case-not-in-null.html): 表中 x 为 1、2、3。WHERE x NOT IN (2,NULL) 留下哪些？
-- [AVG 的分母包含缺失记录吗](https://modb-api.github.io/ai-model-guide/case-avg-denom.html): 样本为 2、4、NULL。直接取 AVG(x) 是多少？
-- [闭区间为什么重复记录午夜](https://modb-api.github.io/ai-model-guide/case-between-time.html): 事件恰在 6 月 2 日 00:00。连续两天均使用 BETWEEN 当日零点 AND 次日零点，共命中几次？
-- [并列成绩后的名次如何计算](https://modb-api.github.io/ai-model-guide/case-rank-ties.html): 分数 95、95、80，按分数降序。80 的 RANK 和 DENSE_RANK 分别是多少？
-- [最近一条记录为何不稳定](https://modb-api.github.io/ai-model-guide/case-latest-row.html): 两条记录更新时间相同，ID 为 8、9。只按时间倒序取首条，能保证选中 9 吗？
-- [跨组通过率怎样汇总](https://modb-api.github.io/ai-model-guide/case-weighted-rate.html): A 组测试 1 次、通过 1 次，B 组测试 9 次、通过 3 次。合并后的通过率？
-- [GROUP BY 缺失类别如何分组](https://modb-api.github.io/ai-model-guide/case-group-null.html): 地区列为 NULL、NULL、东、东、西。按地区分组后有几组？
-- [聚合前过滤与聚合后过滤](https://modb-api.github.io/ai-model-guide/case-having-row.html): 甲两笔各 6 元，乙一笔 11 元。找总额超过 10 元的客户，应该返回谁？
-- [代码围栏会让 JSON 解析失败吗](https://modb-api.github.io/ai-model-guide/case-json-fence.html): 响应由 三个反引号加 json、换行、{"ok":true}、换行和三个反引号组成。整段能直接解析吗？
-- [JSON 数组的尾逗号](https://modb-api.github.io/ai-model-guide/case-json-trailing.html): 检查 {"ids":[1,2,]} 是否符合严格 JSON。
-- [双重编码的对象怎样识别](https://modb-api.github.io/ai-model-guide/case-json-double.html): 解析 "{\"id\":3}" 一次，得到字符串还是对象？
-- [空数组能满足至少一项吗](https://modb-api.github.io/ai-model-guide/case-json-empty.html): 约定 items 必须是至少含一项的数组。{"items":[]} 能通过语法和业务两层吗？
-- [字符串分数和数值分数](https://modb-api.github.io/ai-model-guide/case-json-numeric.html): 要求 score 为 0 到 1 的数值。检查 {"score":"0.9"}。
-- [布尔值的大小写怎么办](https://modb-api.github.io/ai-model-guide/case-json-bool.html): 响应 {"done":True} 直接作为 JSON 解析，应该怎样修改？
-- [多余字段应该在哪一层拦截](https://modb-api.github.io/ai-model-guide/case-json-extra.html): 仅允许 name 字段。收到 {"name":"林","age":20}，应报告什么？
-- [如何区分字段缺失和显式 null](https://modb-api.github.io/ai-model-guide/case-json-null.html): 要求 comment 必须出现，值允许为空。{} 和 {"comment":null} 哪个合格？
-- [长整数 ID 的精度丢失](https://modb-api.github.io/ai-model-guide/case-json-precision.html): 编号 9007199254740993 要经过 JavaScript 普通 JSON.parse 并保持每一位。应如何编码？
-- [重复键能否作为多值字段](https://modb-api.github.io/ai-model-guide/case-json-repeat.html): {"tag":"红","tag":"蓝"} 要跨解析器保留两个标签，怎样改写？
-- [逐行 JSON 和单个文档](https://modb-api.github.io/ai-model-guide/case-json-lines.html): 文件第一行 {"id":1}，第二行 {"id":2}。作为单个 JSON 文档能读入吗？
-- [字符串内的真实换行](https://modb-api.github.io/ai-model-guide/case-json-control.html): 字段 text 的双引号中间含一个实际换行。如何在 JSON 源文本里表示这个换行？
-- [枚举值的大小写能否忽略](https://modb-api.github.io/ai-model-guide/case-json-enum.html): 状态仅允许 open、closed。返回 {"state":"Open"}，严格校验结果是什么？
-- [SSE 数据行与事件边界](https://modb-api.github.io/ai-model-guide/case-sse-blank.html): 依次收到 data: A、data: B、空行。这构成几个 SSE 消息事件？
-- [心跳行会生成模型内容吗](https://modb-api.github.io/ai-model-guide/case-sse-comment.html): 流只有一行 : ping，随后空行。应向对话正文添加几个字符？
-- [网络分片恰好切开 JSON](https://modb-api.github.io/ai-model-guide/case-sse-split.html): 一条事件的 data 内容按两块到达：{"n": 和 12}，之后才有空行。何时解析？
-- [中文字符跨字节块乱码](https://modb-api.github.io/ai-model-guide/case-sse-utf8.html): “中”的 UTF-8 字节 E4 B8 AD 在 B8 后分块。怎样解码才能保留原字？
-- [结束标志为什么引发解析错误](https://modb-api.github.io/ai-model-guide/case-sse-done.html): 约定 data: [DONE] 表示结束，其余数据为 JSON。收到此行对应的完整事件后怎么办？
-- [多个候选的增量如何拼接](https://modb-api.github.io/ai-model-guide/case-sse-choice.html): 依次收到索引 0 的甲、索引 1 的乙、索引 0 的丙。候选 0 正文是什么？
-- [首个事件与首字延迟](https://modb-api.github.io/ai-model-guide/case-sse-metrics.html): 请求后 80 ms 收到角色，200 ms 收到第一个非空正文，900 ms 结束。按首个正文统计首字延迟。
-- [断流能否判定完整成功](https://modb-api.github.io/ai-model-guide/case-sse-tail.html): 业务协议要求结束事件。已收到三段正文后连接断开，没有结束事件。该如何标记？
-- [异步受理和最终成功](https://modb-api.github.io/ai-model-guide/case-api-accepted.html): 创建任务返回 accepted 和任务号，下一次查询为 running。现在应展示下载链接吗？
-- [客户端超时会取消任务吗](https://modb-api.github.io/ai-model-guide/case-api-timeout.html): 客户端等了 10 秒后超时，服务端没有返回终态。能断定任务失败且未产生费用吗？
-- [退避重试的总次数](https://modb-api.github.io/ai-model-guide/case-api-retry.html): 规则为首次调用后最多重试三次，间隔依次 1、2、4 秒。若一直失败，共调用几次、等待多久？
-- [返回 HTML 为何报 JSON 错误](https://modb-api.github.io/ai-model-guide/case-api-mime.html): 状态 200，响应类型 text/html，正文从 <!doctype html> 开始。优先检查哪里？
-- [总超时如何限制下一次尝试](https://modb-api.github.io/ai-model-guide/case-api-budget.html): 端到端预算 12 秒，首次请求耗时 8 秒，退避 3 秒。下一次尝试最多还剩多久？
-- [上下文还容得下多少正文](https://modb-api.github.io/ai-model-guide/case-ctx-reserve.html): 窗口 8192，系统说明 512，历史 2048，希望保留 1024 输出。正文最多多少？
-- [工具描述占了多少输入空间](https://modb-api.github.io/ai-model-guide/case-ctx-tools.html): 工具定义各 180，共 5 个；用户输入 600，其他开销忽略。总输入是多少？
-- [整段历史重传的累计输入](https://modb-api.github.io/ai-model-guide/case-ctx-history.html): 三轮分别发送 100、200、300 Token 的完整输入。累计输入是多少？
-- [摘要替换历史能净省多少](https://modb-api.github.io/ai-model-guide/case-ctx-summary.html): 原历史 3600，替换成 500 摘要并额外保留 800 原文。净减少多少？
-- [对话裁剪要删几轮](https://modb-api.github.io/ai-model-guide/case-ctx-turn.html): 超出 350，最早三轮分别占 200、175、600。只能从最早开始按整轮删。至少删几轮？
-- [能放下几段检索片段](https://modb-api.github.io/ai-model-guide/case-ctx-retrieval.html): 剩余 1000，每段正文 240、来源标记 20。完整片段最多放几段？
-- [输出上限和剩余窗口谁优先](https://modb-api.github.io/ai-model-guide/case-ctx-ceiling.html): 可用窗口还剩 3000，单次输出上限 2048，用户请求 2500。可行上界是多少？
-- [安全余量应该从哪里扣](https://modb-api.github.io/ai-model-guide/case-ctx-margin.html): 窗口 10000，规定总窗口的 10% 留空，另预留 2000 输出。输入上限？
-- [缓存命中能否减少窗口占用](https://modb-api.github.io/ai-model-guide/case-ctx-cache.html): 输入 5000 中有 4000 命中缓存，题设缓存只改变价格。窗口中输入占多少？
-- [滑动窗口重复发送了多少](https://modb-api.github.io/ai-model-guide/case-ctx-overlap.html): 三段各 500，相邻段重叠 100，首尾不重叠。覆盖多少不同 Token？
-- [把短标签换成详细说明的代价](https://modb-api.github.io/ai-model-guide/case-ctx-expand.html): 20 条记录，每条标签由 3 Token 改为 15 Token，其余不变。额外占多少？
-- [批次总量等于单条窗口吗](https://modb-api.github.io/ai-model-guide/case-ctx-batch.html): 两个独立请求各输入 6000、输出预留 1000，单请求窗口 8000。单条是否越界？
-- [压缩到原文的四分之一意味着什么](https://modb-api.github.io/ai-model-guide/case-ctx-ratio.html): 8000 Token 报告压缩到原来的 25%。最终长度和节省比例是多少？
-- [每百万 Token 的单次费用](https://modb-api.github.io/ai-model-guide/case-price-million.html): 输入 2000、输出 500，单价分别为每百万 2 元和 8 元。单次合计？
-- [缓存命中和未命中如何分账](https://modb-api.github.io/ai-model-guide/case-price-cache.html): 共输入 10000，其中 6000 命中。命中每千 0.1 元，未命中每千 0.5 元。输入费？
-- [每个成功任务实际花费](https://modb-api.github.io/ai-model-guide/case-price-success.html): 100 次调用合计 45 元，90 次成功，失败费用已计入。每次成功均摊多少？
-- [固定预算能完成多少整次请求](https://modb-api.github.io/ai-model-guide/case-price-limit.html): 预算 10 元，每次固定 0.32 元，不允许超支。最多调用几次？
-- [阶梯计价怎样分段](https://modb-api.github.io/ai-model-guide/case-price-tier.html): 前 1000 次每次 0.1 元，超出部分 0.06 元。总计 1200 次，费用多少？
-- [按次舍入与汇总舍入的差异](https://modb-api.github.io/ai-model-guide/case-price-round.html): 单次 0.004 元，共 1000 次，只在汇总后保留两位小数。合计？
-- [视频按秒计费怎么处理废片](https://modb-api.github.io/ai-model-guide/case-price-video.html): 每秒 0.2 元，生成三条各 5 秒，仅选一条。三次都收费，交付这条的成本？
-- [包月和按量何时持平](https://modb-api.github.io/ai-model-guide/case-price-flat.html): 月费 60 元不限次，按量每次 0.15 元。多少次费用相等？
-- [历史价格变动百分比](https://modb-api.github.io/ai-model-guide/case-price-history.html): 同一计量单位单价从 8 元变为 6 元。相对旧价下降多少？
-- [缺失输出价能否直接排名](https://modb-api.github.io/ai-model-guide/case-price-missing.html): A 只有输入价 1，B 输入价 2、输出价 3。输入输出都非零，能否确定 A 总价更低？
-- [混合路由的平均费用](https://modb-api.github.io/ai-model-guide/case-price-mix.html): 每 10 次请求有 8 次走 0.1 元方案，2 次走 0.6 元方案。平均每次多少？
-- [免费额度跨日能否结转](https://modb-api.github.io/ai-model-guide/case-price-free.html): 每天前 100 次免费，不结转；超额每次 1 元。两天分别调用 20 和 160 次。应付多少？
-- [每千和每百万怎样比较](https://modb-api.github.io/ai-model-guide/case-price-unit.html): A 每千 0.003 元，B 每百万 4 元。相同输入量下哪个更低？
-- [向量原始数据有多大](https://modb-api.github.io/ai-model-guide/case-vec-bytes.html): 1000 条，每条 768 维，每维 4 字节，不计索引。共多少字节？
-- [最后一批嵌入请求有多少条](https://modb-api.github.io/ai-model-guide/case-vec-batch.html): 130 个文本，每批最多 32 个，按顺序尽量装满。需几批，最后一批多少条？
-- [余弦相似度如何处理长度](https://modb-api.github.io/ai-model-guide/case-vec-cos.html): 查询 (1,0)，候选 A=(4,3)、B=(1,0)。按余弦相似度谁更近？
-- [零向量的余弦值能算吗](https://modb-api.github.io/ai-model-guide/case-vec-zero.html): 查询 (0,0)，候选 (1,2)。按原始余弦公式返回几？
-- [不同维度向量能直接点积吗](https://modb-api.github.io/ai-model-guide/case-vec-dim.html): 索引为 768 维，查询为 1024 维。直接截短查询是否足以保证可比？
-- [检索前五条的精确率](https://modb-api.github.io/ai-model-guide/case-rag-precision.html): 前五项相关性为 对、错、对、错、错，库中相关项共 8 个。Precision@5？
-- [检索漏掉多少相关文档](https://modb-api.github.io/ai-model-guide/case-rag-recall.html): 标准相关集 A、B、C、D，返回 C、X、A。召回率是多少？
-- [首条命中的倒数排名](https://modb-api.github.io/ai-model-guide/case-rag-mrr.html): 两次查询的首个相关结果分别在第 1 和第 4 位。MRR 是多少？
-- [多个片段如何按来源去重](https://modb-api.github.io/ai-model-guide/case-rag-parent.html): 前四段来自 A1、A2、B1、C1，字母代表文档。要求两份不同来源，按首现顺序取哪两段？
-- [重叠切块怎样保留文末](https://modb-api.github.io/ai-model-guide/case-rag-chunk.html): 文档长 950，块长 400、重叠 100，从位置 0 开始。最后一个必要块从哪里开始？
-- [引用的段落支持结论吗](https://modb-api.github.io/ai-model-guide/case-rag-cite.html): 段一写“周末开门”，段二写“周日十点开门”。回答“周日十点开门”应直接引用哪段？
-- [知识库如何过滤过期条款](https://modb-api.github.io/ai-model-guide/case-rag-date.html): 两段均相关，甲已失效但得分 0.99，乙仍生效得分 0.85。问现行规定，应采用哪段？
-- [空检索结果如何验收](https://modb-api.github.io/ai-model-guide/case-rag-empty.html): 要求回答必须来自给定文档且附出处。检索返回空列表，模型应该怎么处理？
-- [财报表头的万元如何换算](https://modb-api.github.io/ai-model-guide/case-ocr-scale.html): 表头“营收（万元）”，南区单元格为 2.35。换算成元。
-- [表格横杠能否识别为零](https://modb-api.github.io/ai-model-guide/case-ocr-blank.html): 图例规定 — 表示未统计。甲为 0，乙为 —。有效观测数量是多少？
-- [两层表头怎么找对应列](https://modb-api.github.io/ai-model-guide/case-ocr-header.html): 上层为去年、今年，各有计划和实际两列。下方一行依次为 5、6、8、7。今年实际是多少？
-- [小计行如何避免重复相加](https://modb-api.github.io/ai-model-guide/case-ocr-total.html): 表格行依次为 A 12、B 18、小计 30、C 4。明细合计？
-- [括号金额的符号识别](https://modb-api.github.io/ai-model-guide/case-ocr-negative.html): 图例注明括号为负数，收支两行是 120 和 (35)。净额多少？
-- [柱状图截断纵轴如何比较](https://modb-api.github.io/ai-model-guide/case-chart-base.html): 纵轴从 90 起，两柱顶端为 95 和 100。第二项比第一项高多少个数值单位？
-- [双轴图的单位怎么选](https://modb-api.github.io/ai-model-guide/case-chart-dual.html): 左轴销量 0–100，右轴利润率 0–20%。折线对应右轴，点在轴高一半处。利润率多少？
-- [堆叠柱顶部读数是分段值吗](https://modb-api.github.io/ai-model-guide/case-chart-stack.html): 堆叠柱从零起，第一段顶端为 40，第二段顶端为 65。第二段本身是多少？
-- [百分比和百分点怎么区分](https://modb-api.github.io/ai-model-guide/case-chart-points.html): 图中转化率从 4% 到 6%。增加了几个百分点？
-- [对数坐标的中点是多少](https://modb-api.github.io/ai-model-guide/case-chart-log.html): 纵轴为以 10 为底的对数轴，标记在 10 与 1000 的正中间。对应数值？
-- [脚注是否改变销售额口径](https://modb-api.github.io/ai-model-guide/case-ocr-footnote.html): 表中“销售额 80*”，脚注“* 不含退款 5，净额需另扣”。净额是多少？
-- [小数点与千分位如何辨认](https://modb-api.github.io/ai-model-guide/case-ocr-locale.html): 票据注明点为千分符，逗号为小数符，金额显示 1.234,50。用小数点表示。
-- [旋转后的单元格如何定位](https://modb-api.github.io/ai-model-guide/case-ocr-rotation.html): 两行分别为 A B 和 C D。整张表顺时针转 90 度后，左上角是什么？
-- [横图居中裁成正方形](https://modb-api.github.io/ai-model-guide/case-img-square.html): 原图 1600×900，不缩放，居中取最大正方形。左右各裁多少像素？
-- [竖图完整装入横向画布](https://modb-api.github.io/ai-model-guide/case-img-fit.html): 800×1200 图片等比放入 1200×900，允许补边。实际图像尺寸？
-- [铺满背景时会裁哪一边](https://modb-api.github.io/ai-model-guide/case-img-cover.html): 1200×800 横图等比铺满 600×600。缩放后需要裁掉哪个方向多少像素？
-- [竖屏封面的等比宽度](https://modb-api.github.io/ai-model-guide/case-img-ratio.html): 保持 9:16，高度 1920，目标宽度多少？
-- [边长翻倍后像素开销](https://modb-api.github.io/ai-model-guide/case-img-area.html): 从 512×512 到 1024×1024，总像素是原来的几倍？
-- [商品图四周统一留白](https://modb-api.github.io/ai-model-guide/case-img-padding.html): 主体包围盒 640×480，上下左右各加 40 像素。最小画布多大？
-- [多张样图拼版如何算间距](https://modb-api.github.io/ai-model-guide/case-img-grid.html): 横向并排 4 张宽 256 的图，相邻间隔 12，无外边距。总宽度多少？
-- [透明通道占用多少内存](https://modb-api.github.io/ai-model-guide/case-img-rgba.html): 1024×1024，RGBA 每通道 8 位，忽略行填充。原始像素占多少 MiB？
-- [印刷稿如何由英寸换算像素](https://modb-api.github.io/ai-model-guide/case-img-print.html): 成品 6×4 英寸，要求每英寸 300 像素，无出血。最低尺寸？
-- [参考图向左扩展后的坐标](https://modb-api.github.io/ai-model-guide/case-img-offset.html): 只在左侧扩展 200 像素，上下不变。原主体中心在 (300,250)，新坐标是什么？
-- [圆形头像的安全区域](https://modb-api.github.io/ai-model-guide/case-img-profile.html): 头像圆心 (100,100)，半径 100，关键点 (180,180) 会保留吗？
-- [超长画面分片接缝怎么定位](https://modb-api.github.io/ai-model-guide/case-img-tile.html): 左右两张宽 1024 的切片，水平重叠 128。无其他裁切，拼好后多宽？
-- [旋转图片时标注框怎么变](https://modb-api.github.io/ai-model-guide/case-img-rotate.html): 宽 120、高 60 的轴对齐矩形随图旋转 90 度。新包围框的宽高？
-- [五秒短片的总帧数](https://modb-api.github.io/ai-model-guide/case-vid-frames.html): 恒定 24 fps，时长 5 秒，第一帧编号为 0。最后一帧编号？
-- [逐帧剪辑怎么计算片段长度](https://modb-api.github.io/ai-model-guide/case-vid-cut.html): 30 fps，保留第 60 帧到第 119 帧，含两端。片段多长？
-- [交叉淡化后的实际总时长](https://modb-api.github.io/ai-model-guide/case-vid-transition.html): 三条各 4 秒的镜头，两个接点分别重叠 0.5 秒。合成多长？
-- [高帧率素材如何做慢动作](https://modb-api.github.io/ai-model-guide/case-vid-speed.html): 录制 2 秒、120 fps，保留全部帧按 30 fps 播放。成片时长？
-- [等间隔抽帧会不会错过动作](https://modb-api.github.io/ai-model-guide/case-vid-sampling.html): 每整秒抽一帧。动作只在 1.2 到 1.6 秒出现。样本能看到动作吗？
-- [如何区分横移与摇镜](https://modb-api.github.io/ai-model-guide/case-vid-pan.html): 要求摄影机原地向右转，机位中心不动。应写向右摇镜还是平行右移？
-- [固定主体时如何检查漂移](https://modb-api.github.io/ai-model-guide/case-vid-anchor.html): 要求标志中心横坐标保持 500，容差 ±5。三帧为 498、506、501。是否通过？
-- [循环动画为什么会停顿一帧](https://modb-api.github.io/ai-model-guide/case-vid-loop.html): 每帧前进 90 度，已有 0、90、180、270。无缝循环时要再附加 360 度帧吗？
-- [遮挡后主体一致性怎么检查](https://modb-api.github.io/ai-model-guide/case-vid-occlusion.html): 红杯从柱子后经过，重新出现时杯柄由左变右，镜头固定且杯子只平移。是否满足要求？
-- [分镜脚本的动作时间预算](https://modb-api.github.io/ai-model-guide/case-vid-story.html): 8 秒短片，开头静止 1 秒，结尾停留 2 秒。中间两个连续动作等长，各能用多久？
-- [声画错位要移动几帧](https://modb-api.github.io/ai-model-guide/case-vid-sync.html): 25 fps，拍手画面比声音晚 120 毫秒，保持声音不动。画面应如何对齐？
-- [码率换算成文件体积](https://modb-api.github.io/ai-model-guide/case-vid-rate.html): 视频码率 8 Mbit/s，时长 15 秒，忽略音轨和封装。按十进制估算多少 MB？
-- [横屏转竖屏会保留哪个主体](https://modb-api.github.io/ai-model-guide/case-vid-crop.html): 1920×1080 居中截取宽 608 的竖幅。两人横坐标 400 和 1000，谁在画面内？
-- [整轨字幕提前了如何校正](https://modb-api.github.io/ai-model-guide/case-srt-shift.html): 台词实际开始于 00:00:03,200，字幕开始于 00:00:02,750。全轨固定偏移多少？
-- [相邻字幕重叠多少毫秒](https://modb-api.github.io/ai-model-guide/case-srt-overlap.html): 第一条结束于 00:00:05,100，第二条开始于 00:00:04,850。重叠多久？
-- [固定偏移能修复逐渐增大的误差吗](https://modb-api.github.io/ai-model-guide/case-srt-drift.html): 开头字幕同步，十分钟时字幕慢一秒，二十分钟时慢两秒。只平移整轨能否全程对齐？
-- [字幕每秒阅读字数怎么计算](https://modb-api.github.io/ai-model-guide/case-srt-speed.html): 一条字幕 18 个计数字符，显示 1.5 秒，题设上限每秒 10 字。是否合格？
-- [毫秒相加如何跨分钟](https://modb-api.github.io/ai-model-guide/case-srt-carry.html): 将 00:00:59,800 延后 350 毫秒。输出 SRT 时间戳。
-- [字幕提前到负时间怎么处理](https://modb-api.github.io/ai-model-guide/case-srt-zero.html): 字幕为 0.2 到 1.2 秒，整轨提前 0.5 秒。规定仅裁去零点前部分。新范围？
-- [英文转写的词错率](https://modb-api.github.io/ai-model-guide/case-asr-wer.html): 参考为 we need blue cups，识别为 we want cups。按最少词级编辑计算 WER。
-- [中文转写插入字如何计错](https://modb-api.github.io/ai-model-guide/case-asr-cer.html): 参考“今天下雨”，识别“今天下大雨”。不计标点，字错率 CER 为多少？
-- [说话人标签互换一定算错吗](https://modb-api.github.io/ai-model-guide/case-asr-diar.html): 参考中甲说第一句、乙说第二句。预测中 S2 说第一句、S1 说第二句。只评聚类，是否正确？
-- [语音合成的停顿预算](https://modb-api.github.io/ai-model-guide/case-tts-pause.html): 四句话朗读共 9 秒，仅在相邻句子间停顿 0.4 秒。合成后时长？
-- [逐位朗读编号如何保留零](https://modb-api.github.io/ai-model-guide/case-tts-number.html): 原稿写“取件码 0305”，要求逐位普通读数，零读作零。目标读法是什么？
-- [未压缩音频的数据量](https://modb-api.github.io/ai-model-guide/case-audio-pcm.html): 单声道 16000 Hz，16 位 PCM，时长 10 秒，忽略文件头。数据多少字节？
-- [怎样判断转写是否快于实时](https://modb-api.github.io/ai-model-guide/case-audio-real.html): 60 秒音频用 15 秒完成，实时因子定义为处理时间除音频时长。结果是多少？
-- [含平局的胜率怎么计算](https://modb-api.github.io/ai-model-guide/case-eval-tie.html): A 胜 6 次，B 胜 2 次，平局 2 次。题设平局各得半分，A 得分率？
-- [交换顺序后偏好反转怎么办](https://modb-api.github.io/ai-model-guide/case-eval-position.html): 第一次 A 在左时选 A，第二次交换位置后选 B，两个答案的内容不变。能判 A 稳胜吗？
-- [拒答样本该不该进分母](https://modb-api.github.io/ai-model-guide/case-eval-abstain.html): 20 道必须作答的题，答对 15，答错 2，拒答 3。按全部题计准确率。
-- [宏平均如何看待小类别](https://modb-api.github.io/ai-model-guide/case-eval-macro.html): 两类召回率分别 100% 和 50%，样本量 90 和 10。宏平均召回率是多少？
-- [精确率与召回率怎样合成 F1](https://modb-api.github.io/ai-model-guide/case-eval-f1.html): 精确率 1，召回率 0.5。求 F1，保留三位小数。
-- [多次生成至少一次正确怎么算](https://modb-api.github.io/ai-model-guide/case-eval-pass.html): 三道题，每题生成两次，结果分别为 对错、错错、对对。按题计算至少一次正确的比例。
-- [最近秩法计算 P95](https://modb-api.github.io/ai-model-guide/case-eval-p95.html): 20 次延迟排序后依次为 1 到 20 秒。用 ceil(0.95 × n) 作为从 1 开始的名次。P95 是多少？
-- [怎样比较只跑了一部分的模型](https://modb-api.github.io/ai-model-guide/case-eval-pair.html): A 跑题 1、2、3，B 跑题 2、3、4。要按同一道题配对比较，能用几对？
-- [示例与测试集重复会有什么影响](https://modb-api.github.io/ai-model-guide/case-eval-leak.html): 评测有 50 道题，其中 8 道连答案都在提示词中出现。移除直接重复后剩几道？
-- [比较两版模型的净提升](https://modb-api.github.io/ai-model-guide/case-eval-delta.html): 同样 100 道题，新版把 8 道错题答对，又把 3 道对题答错。准确率净变化？
-- [双评审的一致率](https://modb-api.github.io/ai-model-guide/case-eval-agree.html): 12 个样本，两人均通过 6 个、均拒绝 3 个，其余有分歧。原始一致率？
-- [质量门槛和速度怎么一起比较](https://modb-api.github.io/ai-model-guide/case-eval-gate.html): 先要求正确率至少 95%，再选耗时短的。甲 94% 和 1 秒，乙 96% 和 2 秒。选谁？
-- [摘要字数如何精确验收](https://modb-api.github.io/ai-model-guide/case-prompt-length.html): 把“今晚八点开始停水”改写为恰好六个汉字，不加标点，保留今晚、八点、停水。
-- [分类输出如何保持输入顺序](https://modb-api.github.io/ai-model-guide/case-prompt-order.html): 对 B:好、A:差、C:好 依次标注正或负，只返回英文逗号分隔的标签。
-- [去重时怎样保留首次出现的写法](https://modb-api.github.io/ai-model-guide/case-prompt-dedupe.html): 输入 Tea、tea、COFFEE、Tea，忽略大小写去重，保留首次拼写，使用英文逗号连接。
-- [文本脱敏如何保留其他数字](https://modb-api.github.io/ai-model-guide/case-prompt-redact.html): 将“工单42，编号867530”中的六位编号只显示末两位，前四位用星号替换，其他不变。
-- [术语表如何处理长短词冲突](https://modb-api.github.io/ai-model-guide/case-prompt-glossary.html): 术语表：云盘→Drive，云→Cloud。按最长匹配翻译“云盘”，只返回译文。
-- [CSV 含逗号的字段怎么输出](https://modb-api.github.io/ai-model-guide/case-prompt-csv.html): 输出一行逗号分隔的 CSV，两列分别为 Lee, Jo 和 7。仅必要时加双引号。
-- [拆分清单时如何处理括号](https://modb-api.github.io/ai-model-guide/case-prompt-split.html): 把“茶（红、绿）、水”按最外层顿号拆分，用中文分号连接，保留括号内容。
-- [小数显示必须保留末尾零吗](https://modb-api.github.io/ai-model-guide/case-prompt-round.html): 把 0.5 格式化成恰好两位小数的百分数，只输出结果。
-- [原文摘录可以替换同义词吗](https://modb-api.github.io/ai-model-guide/case-prompt-verbatim.html): 从“样机尚未完成验收”中原样摘取表示否定的两个字。
-- [仅转换指定分隔符前的文字](https://modb-api.github.io/ai-model-guide/case-prompt-stop.html): 将 ab:cd:ef 第一个冒号前的字母改为大写，其他字符不变。
-- [相同分数如何保持原输入顺序](https://modb-api.github.io/ai-model-guide/case-prompt-stable.html): 输入 C=8、B=9、A=8。按分数降序，同分保留先后，输出连续字母。
-- [限定标签集如何处理未知意图](https://modb-api.github.io/ai-model-guide/case-prompt-unknown.html): 只允许“退款”“物流”“其他”。消息“如何修改昵称？”只返回一个标签。
+- [从会议纪要提取负责人](https://guide.modbapi.com/case-meeting-owner.html): 阿宁提议改版，小南负责周五交付，阿宁验收。谁负责交付？
+- [客服摘要如何区分申请和到账](https://guide.modbapi.com/case-refund-status.html): 周一提交退款，周二审核通过，预计周五入账。截至周三能确认什么？
+- [从多版说明中选择生效条款](https://guide.modbapi.com/case-version-rule.html): 旧规不限次数，新规自 6 月 1 日起每天三次。5 月 31 日提交的请求适用哪条？
+- [表单缺失值和地名猜测](https://guide.modbapi.com/case-missing-city.html): “联系人：上海组小林；收件地：待定”。提取收件城市，缺失用 null。
+- [中文否定句里的商品数量](https://guide.modbapi.com/case-negated-order.html): 不要两盒装，改成三包独立装，赠品照旧。提取最终购买数量和单位。
+- [区分作者结论和受访者观点](https://guide.modbapi.com/case-quote-scope.html): 报道写道：顾客说“应该延时营业”。店方未回应。店方承诺了什么？
+- [多轮工单如何保留更正值](https://guide.modbapi.com/case-ticket-merge.html): 首条：订单 B71，型号 S。追问后回复：订单号写反了，是 B17，型号没错。给出最终记录。
+- [提取活动门槛的上下界](https://guide.modbapi.com/case-range-bound.html): 活动限满 100 且不足 200 的订单，金额以元计。边界 100、200 哪些入选？
+- [跨月相对日期怎么还原](https://guide.modbapi.com/case-relative-day.html): 基准日是 2024-02-28，消息写“后天发货”。输出公历日期。
+- [保留产品编号中的前导零](https://guide.modbapi.com/case-part-number.html): “SKU 00042，库存 007 件”。按字符串编号、整数库存输出二元组。
+- [提取有前提的发布计划](https://guide.modbapi.com/case-conditional.html): “若压测通过，周一上线；压测仍在排队。”能把周一列为确定上线日吗？
+- [多份通知冲突时怎么回答](https://guide.modbapi.com/case-conflict-source.html): 同一会议，两份无时间戳、同等权威的通知分别写 301 和 302。只根据材料给出地点。
+- [从报价单识别收费单位](https://guide.modbapi.com/case-unit-scope.html): “支持费 30 元／账号／月，培训费 50 元／场。”哪个字段依赖账号数？
+- [依赖关系如何确定执行顺序](https://guide.modbapi.com/case-queue-order.html): 清洗要晚于导入，发布要晚于校验，校验依赖清洗。四步串行，第二步是什么？
+- [排班交集有多长](https://guide.modbapi.com/case-shift-cover.html): 甲 09:15–12:00，乙 10:40–13:20。两人能同时值班多少分钟？
+- [满减和折扣先后顺序](https://guide.modbapi.com/case-cart-cap.html): 标价 210，先打九折，再判断是否满 200 减 20。实付多少？
+- [按种类分箱如何向上取整](https://guide.modbapi.com/case-box-packing.html): 红杯 7 个、蓝杯 5 个，每箱 4 个且不能混装。至少需要几箱？
+- [往返平均速度为何不是算术平均](https://guide.modbapi.com/case-round-trip.html): 去回各 60 公里，去程时速 30，回程时速 60。全程平均时速？
+- [预留库存和可售库存](https://guide.modbapi.com/case-remaining-stock.html): 仓库实存 40 件，其中 8 件已预留。取消其中 3 件预留，无出库。还可售多少件？
+- [固定时差下的跨日会议](https://guide.modbapi.com/case-clock-zone.html): 线上会议为 12 月 31 日 18:30 UTC。换到 UTC+8 是哪一天几点？
+- [偶数个用时如何求中位数](https://guide.modbapi.com/case-median-even.html): 四次耗时 12、4、9、55 秒，按常规定义取中位数。
+- [并行任务的关键路径](https://guide.modbapi.com/case-serial-parallel.html): 准备 2 分钟后，A 跑 6 分钟，B 跑 4 分钟，可同时开始。全部完成后汇总 1 分钟。最短用时？
+- [重叠名单如何去重计数](https://guide.modbapi.com/case-unique-people.html): 活动 A 有 21 人，B 有 18 人，其中 7 人都来过。至少参加一次的有几人？
+- [恢复原价需要涨多少](https://guide.modbapi.com/case-reverse-percent.html): 数值从 100 降至 80，再恢复到 100。第二段相对涨幅是多少？
+- [轮值表的余数陷阱](https://guide.modbapi.com/case-cyclic-duty.html): 甲乙丙丁每人轮一天，第一天甲。第 30 天谁值班？
+- [带硬性门槛的方案筛选](https://guide.modbapi.com/case-budget-choice.html): 要求费用不超过 8、准确率至少 90%。A 为 6 和 89%，B 为 8 和 90%。哪项可行？
+- [Python 默认列表为什么残留记录](https://guide.modbapi.com/case-py-default.html): def add(x, a=[]): a.append(x); return len(a) 连续调用 add(1)、add(2)，第二次返回几？
+- [二维列表的行为什么一起改变](https://guide.modbapi.com/case-py-alias.html): Python 中 a=[[0]*2]*2，执行 a[0][0]=1 后 a[1][0] 是多少？
+- [Python 切片的右端点](https://guide.modbapi.com/case-py-slice.html): 取 'ABCDE'[1:4]，结果中是否包含 E？给出字符串。
+- [合并字段时漏掉最后一条](https://guide.modbapi.com/case-py-zip.html): list(zip(['A','B'],[2])) 在 Python 中生成几个元组？
+- [负数整除导致分桶偏移](https://guide.modbapi.com/case-py-floor.html): Python 表达式 -7 // 3 的值是多少？
+- [JavaScript 数值排序错位](https://guide.modbapi.com/case-js-sort.html): [2,10,3].sort() 的第一个数是多少？
+- [默认参数为什么吞掉显式零](https://guide.modbapi.com/case-js-zero.html): JavaScript 中 n 为 0，使用 n 或 5 的逻辑或表达式得到什么？若只想替换空值怎么办？
+- [字符数量和 UTF-16 长度](https://guide.modbapi.com/case-js-length.html): JavaScript 中 'A😀'.length 是多少？
+- [parseInt 用作 map 回调的陷阱](https://guide.modbapi.com/case-js-map.html): JavaScript 对 ['1','2','3'].map(parseInt) 求值，第二项是什么？
+- [对象展开能否隔离嵌套修改](https://guide.modbapi.com/case-js-copy.html): JavaScript 中 a={x:{n:1}}，b={...a}，令 b.x.n=4。读取 a.x.n。
+- [删除列表元素时为什么会漏项](https://guide.modbapi.com/case-py-pop.html): Python 中 a=[2,4,5]，for x in a: 遇到偶数就执行 a.remove(x)。遍历结束后剩什么？
+- [循环里创建的函数读到哪个值](https://guide.modbapi.com/case-py-closure.html): Python 执行 fs=[lambda: i for i in range(3)]。循环结束后 fs[0]() 返回什么？
+- [配置字符串 false 为什么为真](https://guide.modbapi.com/case-py-truth.html): Python 中 bool('false') 的结果是什么？
+- [COUNT 列和 COUNT 星号的区别](https://guide.modbapi.com/case-count-null.html): 三行评分分别为 0、NULL、5。SELECT COUNT(score),COUNT(*) 的结果？
+- [LEFT JOIN 后为什么少了客户](https://guide.modbapi.com/case-left-filter.html): A 有已付订单，B 没订单。左连接后 WHERE orders.state='paid'，返回几个客户？
+- [订单关联明细后金额翻倍](https://guide.modbapi.com/case-join-fanout.html): 一笔 80 元订单有三行明细，内连接后直接 SUM(订单金额) 得到多少？
+- [合并日志怎样保留重复事件](https://guide.modbapi.com/case-union-dupes.html): 表一仅含两行 A，表二仅含一行 A，只查询事件名。UNION ALL 返回几行？
+- [为什么等于 NULL 查不到行](https://guide.modbapi.com/case-null-equality.html): 字段值为 NULL、0、1。按 SQL 三值逻辑，WHERE x = NULL 选中几行？
+- [NOT IN 列表含空值的影响](https://guide.modbapi.com/case-not-in-null.html): 表中 x 为 1、2、3。WHERE x NOT IN (2,NULL) 留下哪些？
+- [AVG 的分母包含缺失记录吗](https://guide.modbapi.com/case-avg-denom.html): 样本为 2、4、NULL。直接取 AVG(x) 是多少？
+- [闭区间为什么重复记录午夜](https://guide.modbapi.com/case-between-time.html): 事件恰在 6 月 2 日 00:00。连续两天均使用 BETWEEN 当日零点 AND 次日零点，共命中几次？
+- [并列成绩后的名次如何计算](https://guide.modbapi.com/case-rank-ties.html): 分数 95、95、80，按分数降序。80 的 RANK 和 DENSE_RANK 分别是多少？
+- [最近一条记录为何不稳定](https://guide.modbapi.com/case-latest-row.html): 两条记录更新时间相同，ID 为 8、9。只按时间倒序取首条，能保证选中 9 吗？
+- [跨组通过率怎样汇总](https://guide.modbapi.com/case-weighted-rate.html): A 组测试 1 次、通过 1 次，B 组测试 9 次、通过 3 次。合并后的通过率？
+- [GROUP BY 缺失类别如何分组](https://guide.modbapi.com/case-group-null.html): 地区列为 NULL、NULL、东、东、西。按地区分组后有几组？
+- [聚合前过滤与聚合后过滤](https://guide.modbapi.com/case-having-row.html): 甲两笔各 6 元，乙一笔 11 元。找总额超过 10 元的客户，应该返回谁？
+- [代码围栏会让 JSON 解析失败吗](https://guide.modbapi.com/case-json-fence.html): 响应由 三个反引号加 json、换行、{"ok":true}、换行和三个反引号组成。整段能直接解析吗？
+- [JSON 数组的尾逗号](https://guide.modbapi.com/case-json-trailing.html): 检查 {"ids":[1,2,]} 是否符合严格 JSON。
+- [双重编码的对象怎样识别](https://guide.modbapi.com/case-json-double.html): 解析 "{\"id\":3}" 一次，得到字符串还是对象？
+- [空数组能满足至少一项吗](https://guide.modbapi.com/case-json-empty.html): 约定 items 必须是至少含一项的数组。{"items":[]} 能通过语法和业务两层吗？
+- [字符串分数和数值分数](https://guide.modbapi.com/case-json-numeric.html): 要求 score 为 0 到 1 的数值。检查 {"score":"0.9"}。
+- [布尔值的大小写怎么办](https://guide.modbapi.com/case-json-bool.html): 响应 {"done":True} 直接作为 JSON 解析，应该怎样修改？
+- [多余字段应该在哪一层拦截](https://guide.modbapi.com/case-json-extra.html): 仅允许 name 字段。收到 {"name":"林","age":20}，应报告什么？
+- [如何区分字段缺失和显式 null](https://guide.modbapi.com/case-json-null.html): 要求 comment 必须出现，值允许为空。{} 和 {"comment":null} 哪个合格？
+- [长整数 ID 的精度丢失](https://guide.modbapi.com/case-json-precision.html): 编号 9007199254740993 要经过 JavaScript 普通 JSON.parse 并保持每一位。应如何编码？
+- [重复键能否作为多值字段](https://guide.modbapi.com/case-json-repeat.html): {"tag":"红","tag":"蓝"} 要跨解析器保留两个标签，怎样改写？
+- [逐行 JSON 和单个文档](https://guide.modbapi.com/case-json-lines.html): 文件第一行 {"id":1}，第二行 {"id":2}。作为单个 JSON 文档能读入吗？
+- [字符串内的真实换行](https://guide.modbapi.com/case-json-control.html): 字段 text 的双引号中间含一个实际换行。如何在 JSON 源文本里表示这个换行？
+- [枚举值的大小写能否忽略](https://guide.modbapi.com/case-json-enum.html): 状态仅允许 open、closed。返回 {"state":"Open"}，严格校验结果是什么？
+- [SSE 数据行与事件边界](https://guide.modbapi.com/case-sse-blank.html): 依次收到 data: A、data: B、空行。这构成几个 SSE 消息事件？
+- [心跳行会生成模型内容吗](https://guide.modbapi.com/case-sse-comment.html): 流只有一行 : ping，随后空行。应向对话正文添加几个字符？
+- [网络分片恰好切开 JSON](https://guide.modbapi.com/case-sse-split.html): 一条事件的 data 内容按两块到达：{"n": 和 12}，之后才有空行。何时解析？
+- [中文字符跨字节块乱码](https://guide.modbapi.com/case-sse-utf8.html): “中”的 UTF-8 字节 E4 B8 AD 在 B8 后分块。怎样解码才能保留原字？
+- [结束标志为什么引发解析错误](https://guide.modbapi.com/case-sse-done.html): 约定 data: [DONE] 表示结束，其余数据为 JSON。收到此行对应的完整事件后怎么办？
+- [多个候选的增量如何拼接](https://guide.modbapi.com/case-sse-choice.html): 依次收到索引 0 的甲、索引 1 的乙、索引 0 的丙。候选 0 正文是什么？
+- [首个事件与首字延迟](https://guide.modbapi.com/case-sse-metrics.html): 请求后 80 ms 收到角色，200 ms 收到第一个非空正文，900 ms 结束。按首个正文统计首字延迟。
+- [断流能否判定完整成功](https://guide.modbapi.com/case-sse-tail.html): 业务协议要求结束事件。已收到三段正文后连接断开，没有结束事件。该如何标记？
+- [异步受理和最终成功](https://guide.modbapi.com/case-api-accepted.html): 创建任务返回 accepted 和任务号，下一次查询为 running。现在应展示下载链接吗？
+- [客户端超时会取消任务吗](https://guide.modbapi.com/case-api-timeout.html): 客户端等了 10 秒后超时，服务端没有返回终态。能断定任务失败且未产生费用吗？
+- [退避重试的总次数](https://guide.modbapi.com/case-api-retry.html): 规则为首次调用后最多重试三次，间隔依次 1、2、4 秒。若一直失败，共调用几次、等待多久？
+- [返回 HTML 为何报 JSON 错误](https://guide.modbapi.com/case-api-mime.html): 状态 200，响应类型 text/html，正文从 <!doctype html> 开始。优先检查哪里？
+- [总超时如何限制下一次尝试](https://guide.modbapi.com/case-api-budget.html): 端到端预算 12 秒，首次请求耗时 8 秒，退避 3 秒。下一次尝试最多还剩多久？
+- [上下文还容得下多少正文](https://guide.modbapi.com/case-ctx-reserve.html): 窗口 8192，系统说明 512，历史 2048，希望保留 1024 输出。正文最多多少？
+- [工具描述占了多少输入空间](https://guide.modbapi.com/case-ctx-tools.html): 工具定义各 180，共 5 个；用户输入 600，其他开销忽略。总输入是多少？
+- [整段历史重传的累计输入](https://guide.modbapi.com/case-ctx-history.html): 三轮分别发送 100、200、300 Token 的完整输入。累计输入是多少？
+- [摘要替换历史能净省多少](https://guide.modbapi.com/case-ctx-summary.html): 原历史 3600，替换成 500 摘要并额外保留 800 原文。净减少多少？
+- [对话裁剪要删几轮](https://guide.modbapi.com/case-ctx-turn.html): 超出 350，最早三轮分别占 200、175、600。只能从最早开始按整轮删。至少删几轮？
+- [能放下几段检索片段](https://guide.modbapi.com/case-ctx-retrieval.html): 剩余 1000，每段正文 240、来源标记 20。完整片段最多放几段？
+- [输出上限和剩余窗口谁优先](https://guide.modbapi.com/case-ctx-ceiling.html): 可用窗口还剩 3000，单次输出上限 2048，用户请求 2500。可行上界是多少？
+- [安全余量应该从哪里扣](https://guide.modbapi.com/case-ctx-margin.html): 窗口 10000，规定总窗口的 10% 留空，另预留 2000 输出。输入上限？
+- [缓存命中能否减少窗口占用](https://guide.modbapi.com/case-ctx-cache.html): 输入 5000 中有 4000 命中缓存，题设缓存只改变价格。窗口中输入占多少？
+- [滑动窗口重复发送了多少](https://guide.modbapi.com/case-ctx-overlap.html): 三段各 500，相邻段重叠 100，首尾不重叠。覆盖多少不同 Token？
+- [把短标签换成详细说明的代价](https://guide.modbapi.com/case-ctx-expand.html): 20 条记录，每条标签由 3 Token 改为 15 Token，其余不变。额外占多少？
+- [批次总量等于单条窗口吗](https://guide.modbapi.com/case-ctx-batch.html): 两个独立请求各输入 6000、输出预留 1000，单请求窗口 8000。单条是否越界？
+- [压缩到原文的四分之一意味着什么](https://guide.modbapi.com/case-ctx-ratio.html): 8000 Token 报告压缩到原来的 25%。最终长度和节省比例是多少？
+- [每百万 Token 的单次费用](https://guide.modbapi.com/case-price-million.html): 输入 2000、输出 500，单价分别为每百万 2 元和 8 元。单次合计？
+- [缓存命中和未命中如何分账](https://guide.modbapi.com/case-price-cache.html): 共输入 10000，其中 6000 命中。命中每千 0.1 元，未命中每千 0.5 元。输入费？
+- [每个成功任务实际花费](https://guide.modbapi.com/case-price-success.html): 100 次调用合计 45 元，90 次成功，失败费用已计入。每次成功均摊多少？
+- [固定预算能完成多少整次请求](https://guide.modbapi.com/case-price-limit.html): 预算 10 元，每次固定 0.32 元，不允许超支。最多调用几次？
+- [阶梯计价怎样分段](https://guide.modbapi.com/case-price-tier.html): 前 1000 次每次 0.1 元，超出部分 0.06 元。总计 1200 次，费用多少？
+- [按次舍入与汇总舍入的差异](https://guide.modbapi.com/case-price-round.html): 单次 0.004 元，共 1000 次，只在汇总后保留两位小数。合计？
+- [视频按秒计费怎么处理废片](https://guide.modbapi.com/case-price-video.html): 每秒 0.2 元，生成三条各 5 秒，仅选一条。三次都收费，交付这条的成本？
+- [包月和按量何时持平](https://guide.modbapi.com/case-price-flat.html): 月费 60 元不限次，按量每次 0.15 元。多少次费用相等？
+- [历史价格变动百分比](https://guide.modbapi.com/case-price-history.html): 同一计量单位单价从 8 元变为 6 元。相对旧价下降多少？
+- [缺失输出价能否直接排名](https://guide.modbapi.com/case-price-missing.html): A 只有输入价 1，B 输入价 2、输出价 3。输入输出都非零，能否确定 A 总价更低？
+- [混合路由的平均费用](https://guide.modbapi.com/case-price-mix.html): 每 10 次请求有 8 次走 0.1 元方案，2 次走 0.6 元方案。平均每次多少？
+- [免费额度跨日能否结转](https://guide.modbapi.com/case-price-free.html): 每天前 100 次免费，不结转；超额每次 1 元。两天分别调用 20 和 160 次。应付多少？
+- [每千和每百万怎样比较](https://guide.modbapi.com/case-price-unit.html): A 每千 0.003 元，B 每百万 4 元。相同输入量下哪个更低？
+- [向量原始数据有多大](https://guide.modbapi.com/case-vec-bytes.html): 1000 条，每条 768 维，每维 4 字节，不计索引。共多少字节？
+- [最后一批嵌入请求有多少条](https://guide.modbapi.com/case-vec-batch.html): 130 个文本，每批最多 32 个，按顺序尽量装满。需几批，最后一批多少条？
+- [余弦相似度如何处理长度](https://guide.modbapi.com/case-vec-cos.html): 查询 (1,0)，候选 A=(4,3)、B=(1,0)。按余弦相似度谁更近？
+- [零向量的余弦值能算吗](https://guide.modbapi.com/case-vec-zero.html): 查询 (0,0)，候选 (1,2)。按原始余弦公式返回几？
+- [不同维度向量能直接点积吗](https://guide.modbapi.com/case-vec-dim.html): 索引为 768 维，查询为 1024 维。直接截短查询是否足以保证可比？
+- [检索前五条的精确率](https://guide.modbapi.com/case-rag-precision.html): 前五项相关性为 对、错、对、错、错，库中相关项共 8 个。Precision@5？
+- [检索漏掉多少相关文档](https://guide.modbapi.com/case-rag-recall.html): 标准相关集 A、B、C、D，返回 C、X、A。召回率是多少？
+- [首条命中的倒数排名](https://guide.modbapi.com/case-rag-mrr.html): 两次查询的首个相关结果分别在第 1 和第 4 位。MRR 是多少？
+- [多个片段如何按来源去重](https://guide.modbapi.com/case-rag-parent.html): 前四段来自 A1、A2、B1、C1，字母代表文档。要求两份不同来源，按首现顺序取哪两段？
+- [重叠切块怎样保留文末](https://guide.modbapi.com/case-rag-chunk.html): 文档长 950，块长 400、重叠 100，从位置 0 开始。最后一个必要块从哪里开始？
+- [引用的段落支持结论吗](https://guide.modbapi.com/case-rag-cite.html): 段一写“周末开门”，段二写“周日十点开门”。回答“周日十点开门”应直接引用哪段？
+- [知识库如何过滤过期条款](https://guide.modbapi.com/case-rag-date.html): 两段均相关，甲已失效但得分 0.99，乙仍生效得分 0.85。问现行规定，应采用哪段？
+- [空检索结果如何验收](https://guide.modbapi.com/case-rag-empty.html): 要求回答必须来自给定文档且附出处。检索返回空列表，模型应该怎么处理？
+- [财报表头的万元如何换算](https://guide.modbapi.com/case-ocr-scale.html): 表头“营收（万元）”，南区单元格为 2.35。换算成元。
+- [表格横杠能否识别为零](https://guide.modbapi.com/case-ocr-blank.html): 图例规定 — 表示未统计。甲为 0，乙为 —。有效观测数量是多少？
+- [两层表头怎么找对应列](https://guide.modbapi.com/case-ocr-header.html): 上层为去年、今年，各有计划和实际两列。下方一行依次为 5、6、8、7。今年实际是多少？
+- [小计行如何避免重复相加](https://guide.modbapi.com/case-ocr-total.html): 表格行依次为 A 12、B 18、小计 30、C 4。明细合计？
+- [括号金额的符号识别](https://guide.modbapi.com/case-ocr-negative.html): 图例注明括号为负数，收支两行是 120 和 (35)。净额多少？
+- [柱状图截断纵轴如何比较](https://guide.modbapi.com/case-chart-base.html): 纵轴从 90 起，两柱顶端为 95 和 100。第二项比第一项高多少个数值单位？
+- [双轴图的单位怎么选](https://guide.modbapi.com/case-chart-dual.html): 左轴销量 0–100，右轴利润率 0–20%。折线对应右轴，点在轴高一半处。利润率多少？
+- [堆叠柱顶部读数是分段值吗](https://guide.modbapi.com/case-chart-stack.html): 堆叠柱从零起，第一段顶端为 40，第二段顶端为 65。第二段本身是多少？
+- [百分比和百分点怎么区分](https://guide.modbapi.com/case-chart-points.html): 图中转化率从 4% 到 6%。增加了几个百分点？
+- [对数坐标的中点是多少](https://guide.modbapi.com/case-chart-log.html): 纵轴为以 10 为底的对数轴，标记在 10 与 1000 的正中间。对应数值？
+- [脚注是否改变销售额口径](https://guide.modbapi.com/case-ocr-footnote.html): 表中“销售额 80*”，脚注“* 不含退款 5，净额需另扣”。净额是多少？
+- [小数点与千分位如何辨认](https://guide.modbapi.com/case-ocr-locale.html): 票据注明点为千分符，逗号为小数符，金额显示 1.234,50。用小数点表示。
+- [旋转后的单元格如何定位](https://guide.modbapi.com/case-ocr-rotation.html): 两行分别为 A B 和 C D。整张表顺时针转 90 度后，左上角是什么？
+- [横图居中裁成正方形](https://guide.modbapi.com/case-img-square.html): 原图 1600×900，不缩放，居中取最大正方形。左右各裁多少像素？
+- [竖图完整装入横向画布](https://guide.modbapi.com/case-img-fit.html): 800×1200 图片等比放入 1200×900，允许补边。实际图像尺寸？
+- [铺满背景时会裁哪一边](https://guide.modbapi.com/case-img-cover.html): 1200×800 横图等比铺满 600×600。缩放后需要裁掉哪个方向多少像素？
+- [竖屏封面的等比宽度](https://guide.modbapi.com/case-img-ratio.html): 保持 9:16，高度 1920，目标宽度多少？
+- [边长翻倍后像素开销](https://guide.modbapi.com/case-img-area.html): 从 512×512 到 1024×1024，总像素是原来的几倍？
+- [商品图四周统一留白](https://guide.modbapi.com/case-img-padding.html): 主体包围盒 640×480，上下左右各加 40 像素。最小画布多大？
+- [多张样图拼版如何算间距](https://guide.modbapi.com/case-img-grid.html): 横向并排 4 张宽 256 的图，相邻间隔 12，无外边距。总宽度多少？
+- [透明通道占用多少内存](https://guide.modbapi.com/case-img-rgba.html): 1024×1024，RGBA 每通道 8 位，忽略行填充。原始像素占多少 MiB？
+- [印刷稿如何由英寸换算像素](https://guide.modbapi.com/case-img-print.html): 成品 6×4 英寸，要求每英寸 300 像素，无出血。最低尺寸？
+- [参考图向左扩展后的坐标](https://guide.modbapi.com/case-img-offset.html): 只在左侧扩展 200 像素，上下不变。原主体中心在 (300,250)，新坐标是什么？
+- [圆形头像的安全区域](https://guide.modbapi.com/case-img-profile.html): 头像圆心 (100,100)，半径 100，关键点 (180,180) 会保留吗？
+- [超长画面分片接缝怎么定位](https://guide.modbapi.com/case-img-tile.html): 左右两张宽 1024 的切片，水平重叠 128。无其他裁切，拼好后多宽？
+- [旋转图片时标注框怎么变](https://guide.modbapi.com/case-img-rotate.html): 宽 120、高 60 的轴对齐矩形随图旋转 90 度。新包围框的宽高？
+- [五秒短片的总帧数](https://guide.modbapi.com/case-vid-frames.html): 恒定 24 fps，时长 5 秒，第一帧编号为 0。最后一帧编号？
+- [逐帧剪辑怎么计算片段长度](https://guide.modbapi.com/case-vid-cut.html): 30 fps，保留第 60 帧到第 119 帧，含两端。片段多长？
+- [交叉淡化后的实际总时长](https://guide.modbapi.com/case-vid-transition.html): 三条各 4 秒的镜头，两个接点分别重叠 0.5 秒。合成多长？
+- [高帧率素材如何做慢动作](https://guide.modbapi.com/case-vid-speed.html): 录制 2 秒、120 fps，保留全部帧按 30 fps 播放。成片时长？
+- [等间隔抽帧会不会错过动作](https://guide.modbapi.com/case-vid-sampling.html): 每整秒抽一帧。动作只在 1.2 到 1.6 秒出现。样本能看到动作吗？
+- [如何区分横移与摇镜](https://guide.modbapi.com/case-vid-pan.html): 要求摄影机原地向右转，机位中心不动。应写向右摇镜还是平行右移？
+- [固定主体时如何检查漂移](https://guide.modbapi.com/case-vid-anchor.html): 要求标志中心横坐标保持 500，容差 ±5。三帧为 498、506、501。是否通过？
+- [循环动画为什么会停顿一帧](https://guide.modbapi.com/case-vid-loop.html): 每帧前进 90 度，已有 0、90、180、270。无缝循环时要再附加 360 度帧吗？
+- [遮挡后主体一致性怎么检查](https://guide.modbapi.com/case-vid-occlusion.html): 红杯从柱子后经过，重新出现时杯柄由左变右，镜头固定且杯子只平移。是否满足要求？
+- [分镜脚本的动作时间预算](https://guide.modbapi.com/case-vid-story.html): 8 秒短片，开头静止 1 秒，结尾停留 2 秒。中间两个连续动作等长，各能用多久？
+- [声画错位要移动几帧](https://guide.modbapi.com/case-vid-sync.html): 25 fps，拍手画面比声音晚 120 毫秒，保持声音不动。画面应如何对齐？
+- [码率换算成文件体积](https://guide.modbapi.com/case-vid-rate.html): 视频码率 8 Mbit/s，时长 15 秒，忽略音轨和封装。按十进制估算多少 MB？
+- [横屏转竖屏会保留哪个主体](https://guide.modbapi.com/case-vid-crop.html): 1920×1080 居中截取宽 608 的竖幅。两人横坐标 400 和 1000，谁在画面内？
+- [整轨字幕提前了如何校正](https://guide.modbapi.com/case-srt-shift.html): 台词实际开始于 00:00:03,200，字幕开始于 00:00:02,750。全轨固定偏移多少？
+- [相邻字幕重叠多少毫秒](https://guide.modbapi.com/case-srt-overlap.html): 第一条结束于 00:00:05,100，第二条开始于 00:00:04,850。重叠多久？
+- [固定偏移能修复逐渐增大的误差吗](https://guide.modbapi.com/case-srt-drift.html): 开头字幕同步，十分钟时字幕慢一秒，二十分钟时慢两秒。只平移整轨能否全程对齐？
+- [字幕每秒阅读字数怎么计算](https://guide.modbapi.com/case-srt-speed.html): 一条字幕 18 个计数字符，显示 1.5 秒，题设上限每秒 10 字。是否合格？
+- [毫秒相加如何跨分钟](https://guide.modbapi.com/case-srt-carry.html): 将 00:00:59,800 延后 350 毫秒。输出 SRT 时间戳。
+- [字幕提前到负时间怎么处理](https://guide.modbapi.com/case-srt-zero.html): 字幕为 0.2 到 1.2 秒，整轨提前 0.5 秒。规定仅裁去零点前部分。新范围？
+- [英文转写的词错率](https://guide.modbapi.com/case-asr-wer.html): 参考为 we need blue cups，识别为 we want cups。按最少词级编辑计算 WER。
+- [中文转写插入字如何计错](https://guide.modbapi.com/case-asr-cer.html): 参考“今天下雨”，识别“今天下大雨”。不计标点，字错率 CER 为多少？
+- [说话人标签互换一定算错吗](https://guide.modbapi.com/case-asr-diar.html): 参考中甲说第一句、乙说第二句。预测中 S2 说第一句、S1 说第二句。只评聚类，是否正确？
+- [语音合成的停顿预算](https://guide.modbapi.com/case-tts-pause.html): 四句话朗读共 9 秒，仅在相邻句子间停顿 0.4 秒。合成后时长？
+- [逐位朗读编号如何保留零](https://guide.modbapi.com/case-tts-number.html): 原稿写“取件码 0305”，要求逐位普通读数，零读作零。目标读法是什么？
+- [未压缩音频的数据量](https://guide.modbapi.com/case-audio-pcm.html): 单声道 16000 Hz，16 位 PCM，时长 10 秒，忽略文件头。数据多少字节？
+- [怎样判断转写是否快于实时](https://guide.modbapi.com/case-audio-real.html): 60 秒音频用 15 秒完成，实时因子定义为处理时间除音频时长。结果是多少？
+- [含平局的胜率怎么计算](https://guide.modbapi.com/case-eval-tie.html): A 胜 6 次，B 胜 2 次，平局 2 次。题设平局各得半分，A 得分率？
+- [交换顺序后偏好反转怎么办](https://guide.modbapi.com/case-eval-position.html): 第一次 A 在左时选 A，第二次交换位置后选 B，两个答案的内容不变。能判 A 稳胜吗？
+- [拒答样本该不该进分母](https://guide.modbapi.com/case-eval-abstain.html): 20 道必须作答的题，答对 15，答错 2，拒答 3。按全部题计准确率。
+- [宏平均如何看待小类别](https://guide.modbapi.com/case-eval-macro.html): 两类召回率分别 100% 和 50%，样本量 90 和 10。宏平均召回率是多少？
+- [精确率与召回率怎样合成 F1](https://guide.modbapi.com/case-eval-f1.html): 精确率 1，召回率 0.5。求 F1，保留三位小数。
+- [多次生成至少一次正确怎么算](https://guide.modbapi.com/case-eval-pass.html): 三道题，每题生成两次，结果分别为 对错、错错、对对。按题计算至少一次正确的比例。
+- [最近秩法计算 P95](https://guide.modbapi.com/case-eval-p95.html): 20 次延迟排序后依次为 1 到 20 秒。用 ceil(0.95 × n) 作为从 1 开始的名次。P95 是多少？
+- [怎样比较只跑了一部分的模型](https://guide.modbapi.com/case-eval-pair.html): A 跑题 1、2、3，B 跑题 2、3、4。要按同一道题配对比较，能用几对？
+- [示例与测试集重复会有什么影响](https://guide.modbapi.com/case-eval-leak.html): 评测有 50 道题，其中 8 道连答案都在提示词中出现。移除直接重复后剩几道？
+- [比较两版模型的净提升](https://guide.modbapi.com/case-eval-delta.html): 同样 100 道题，新版把 8 道错题答对，又把 3 道对题答错。准确率净变化？
+- [双评审的一致率](https://guide.modbapi.com/case-eval-agree.html): 12 个样本，两人均通过 6 个、均拒绝 3 个，其余有分歧。原始一致率？
+- [质量门槛和速度怎么一起比较](https://guide.modbapi.com/case-eval-gate.html): 先要求正确率至少 95%，再选耗时短的。甲 94% 和 1 秒，乙 96% 和 2 秒。选谁？
+- [摘要字数如何精确验收](https://guide.modbapi.com/case-prompt-length.html): 把“今晚八点开始停水”改写为恰好六个汉字，不加标点，保留今晚、八点、停水。
+- [分类输出如何保持输入顺序](https://guide.modbapi.com/case-prompt-order.html): 对 B:好、A:差、C:好 依次标注正或负，只返回英文逗号分隔的标签。
+- [去重时怎样保留首次出现的写法](https://guide.modbapi.com/case-prompt-dedupe.html): 输入 Tea、tea、COFFEE、Tea，忽略大小写去重，保留首次拼写，使用英文逗号连接。
+- [文本脱敏如何保留其他数字](https://guide.modbapi.com/case-prompt-redact.html): 将“工单42，编号867530”中的六位编号只显示末两位，前四位用星号替换，其他不变。
+- [术语表如何处理长短词冲突](https://guide.modbapi.com/case-prompt-glossary.html): 术语表：云盘→Drive，云→Cloud。按最长匹配翻译“云盘”，只返回译文。
+- [CSV 含逗号的字段怎么输出](https://guide.modbapi.com/case-prompt-csv.html): 输出一行逗号分隔的 CSV，两列分别为 Lee, Jo 和 7。仅必要时加双引号。
+- [拆分清单时如何处理括号](https://guide.modbapi.com/case-prompt-split.html): 把“茶（红、绿）、水”按最外层顿号拆分，用中文分号连接，保留括号内容。
+- [小数显示必须保留末尾零吗](https://guide.modbapi.com/case-prompt-round.html): 把 0.5 格式化成恰好两位小数的百分数，只输出结果。
+- [原文摘录可以替换同义词吗](https://guide.modbapi.com/case-prompt-verbatim.html): 从“样机尚未完成验收”中原样摘取表示否定的两个字。
+- [仅转换指定分隔符前的文字](https://guide.modbapi.com/case-prompt-stop.html): 将 ab:cd:ef 第一个冒号前的字母改为大写，其他字符不变。
+- [相同分数如何保持原输入顺序](https://guide.modbapi.com/case-prompt-stable.html): 输入 C=8、B=9、A=8。按分数降序，同分保留先后，输出连续字母。
+- [限定标签集如何处理未知意图](https://guide.modbapi.com/case-prompt-unknown.html): 只允许“退款”“物流”“其他”。消息“如何修改昵称？”只返回一个标签。
+
+## English workshops
+
+- [Keep exceptions attached to the rule in a RAG pipeline](https://guide.modbapi.com/en-rag-boundary.html): When a retrieval system answers confidently from half a rule, isolate retrieval before changing the prompt.
+- [Audit citations one claim at a time](https://guide.modbapi.com/en-claim-citations.html): A paragraph can have two genuine citations and still contain an unsupported claim. Build an evidence ledger before publishing it.
+- [Decode a streamed reply across arbitrary byte boundaries](https://guide.modbapi.com/en-sse-chunks.html): Test a streaming client without a live endpoint. Split one multibyte character across reads and deliver the remaining two events in one chunk.
+- [Capture usage after the last visible token](https://guide.modbapi.com/en-usage-tail.html): A stop signal can finish the animation before accounting data arrives. Replay three normalized client events to test this edge case.
+- [Preserve an explicit zero when refactoring Python defaults](https://guide.modbapi.com/en-code-zero.html): A retry delay of zero can mean run immediately. An innocent truthiness check silently changes the contract.
+- [Stop double counting orders after a one-to-many join](https://guide.modbapi.com/en-code-join.html): Check the grain of a report with two orders of equal value. This catches an incorrect fix based on distinct amounts.
+- [Check a bar chart with a truncated axis](https://guide.modbapi.com/en-vision-axis.html): A bar that looks three times taller may represent a small change in value. Separate measurements on the screen from the quantities on the axis.
+- [Design a wide product image that survives a square crop](https://guide.modbapi.com/en-image-crop.html): Measure the usable central region before generating a banner. A handle or a shadow can be lost even if the product body is centered.
+- [Fix progressive subtitle drift with two anchors](https://guide.modbapi.com/en-subtitle-drift.html): A constant offset cannot correct a subtitle track that falls further behind toward the end. Fit a linear correction and reserve one line for validation.
+- [Measure cost per accepted output, including retries](https://guide.modbapi.com/en-cost-success.html): Low request prices can hide expensive rework. Use a fixed acceptance rule and a consistent unit of delivery.
+- [Reproduce p50 and p95 latency from ten observations](https://guide.modbapi.com/en-latency-percentile.html): Small datasets make it easy to see how percentile conventions affect a report. Use nearest rank throughout this exercise.
+- [Compare models when task sizes are uneven](https://guide.modbapi.com/en-eval-weight.html): Changing a weighting rule can reverse a model ranking. Decide what a score represents before using it for a release decision.
+
+## [模型运行观察：24 小时成功率、延迟与参考成本](https://guide.modbapi.com/observations.html)
+
+采集时间 2026-12-13T20:05:18+08:00。按采集前 24 小时的公开流量汇总，包含 24 个模型标识。
 
 
 ## 配套工具
 
-- [Nano Banana API · 构图实验室](https://modb-api.github.io/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
-- [Grok Imagine · 图片与视频 API](https://modb-api.github.io/grok-imagine-api/)：比较 Grok Imagine 图片、视频及 Lite 的输出规格，生成请求并用任务 ID 查询进度和下载结果。
-- [Seedance API · 分镜工作台](https://modb-api.github.io/seedance-api/)：编排 Seedance 短片镜头，逐段检查时长与分辨率，导出任务清单和提交命令。
-- [AI 编程助手 · 配置指南](https://modb-api.github.io/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
-- [AI API · 成本计算器](https://modb-api.github.io/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
-- [提示词批量生成器 · Prompt Matrix](https://modb-api.github.io/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
-- [模型 JSON 输出检查器 · JSON Output Checker](https://modb-api.github.io/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
-- [SSE 流式响应解析器 · LLM Stream Viewer](https://modb-api.github.io/llm-sse-viewer/)：从已保存的 SSE 文本还原增量回答，按候选序号拆分输出，标注结束事件和异常数据。
-- [SRT 字幕校时器 · Subtitle Timing Editor](https://modb-api.github.io/srt-timing-editor/)：批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。
-- [AI 模型回答盲测台 · Blind Pair Review](https://modb-api.github.io/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
-- [上下文余量计算器](https://modb-api.github.io/ai-context-calculator/)：规划多轮对话的 Token 预算，扣除系统提示、历史消息、工具结果和预留输出，计算剩余空间或需要删减的数量。
-- [图片尺寸与比例计算器](https://modb-api.github.io/ai-image-size-calculator/)：按目标宽高比计算居中裁切范围、损失面积和对齐后的输出尺寸，提前检查是否需要放大。
-- [Token 分词与费用计算器](https://modb-api.github.io/ai-token-counter/)：切换两种 BPE 编码，查看文本的 Token ID、字节数与预估输入费用。
-- [API 请求组装台](https://modb-api.github.io/ai-api-playground/)：将多轮对话转为 Chat Completions 或 Responses 请求，检查角色、顺序和流式设置。
-- [OpenAI 兼容接口示例](https://modb-api.github.io/openai-compatible-examples/)：对照 cURL、Python、Node.js 的请求与响应，识别普通文本、流式片段和结束事件。
-- [Claude 工具调用示例](https://modb-api.github.io/claude-api-examples/)：逐步查看 Messages 请求、工具选择和结果回传，检查工具调用 ID 如何对应。
-- [Gemini 多模态示例](https://modb-api.github.io/gemini-api-examples/)：在本地组合文字与图片，生成 generateContent 请求并查看响应文本路径。
-- [DeepSeek 任务验收台](https://modb-api.github.io/deepseek-api-examples/)：用订单、分类和抽取样本构建请求，对照预期 JSON 逐字段验收回答。
-- [AI 模型能力对照表](https://modb-api.github.io/ai-model-compare/)：按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。
-- [模型参考价历史](https://modb-api.github.io/ai-model-price-tracker/)：按模型查询双向 Token 参考价、历史变化与指定工作量的估算费用。
-- [AI API 错误排查手册](https://modb-api.github.io/ai-api-error-guide/)：根据 HTTP 状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。
-- [视频分镜提示词生成器](https://modb-api.github.io/ai-video-prompt-generator/)：按镜头权重分配时长，生成含景别、运镜、动作和连续性约束的镜头表。
-- [向量存储与费用计算器](https://modb-api.github.io/ai-embedding-calculator/)：估算重叠分块、向量原始空间、批次数以及首次和增量嵌入成本。
-- [行业提示词样例库](https://modb-api.github.io/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
-- [多语言 API 代码生成器](https://modb-api.github.io/ai-api-code-generator/)：生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。
+- [Nano Banana API · 构图实验室](https://kit.modbapi.com/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
+- [Grok Imagine · 图片与视频 API](https://kit.modbapi.com/grok-imagine-api/)：比较 Grok Imagine 图片、视频及 Lite 的输出规格，生成请求并用任务 ID 查询进度和下载结果。
+- [Seedance API · 分镜工作台](https://kit.modbapi.com/seedance-api/)：编排 Seedance 短片镜头，逐段检查时长与分辨率，导出任务清单和提交命令。
+- [AI 编程助手 · 配置指南](https://kit.modbapi.com/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
+- [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+- [SSE 流式响应解析器 · LLM Stream Viewer](https://kit.modbapi.com/llm-sse-viewer/)：从已保存的 SSE 文本还原增量回答，按候选序号拆分输出，标注结束事件和异常数据。
+- [SRT 字幕校时器 · Subtitle Timing Editor](https://kit.modbapi.com/srt-timing-editor/)：批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。
+- [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
+- [上下文余量计算器](https://kit.modbapi.com/ai-context-calculator/)：规划多轮对话的 Token 预算，扣除系统提示、历史消息、工具结果和预留输出，计算剩余空间或需要删减的数量。
+- [图片尺寸与比例计算器](https://kit.modbapi.com/ai-image-size-calculator/)：按目标宽高比计算居中裁切范围、损失面积和对齐后的输出尺寸，提前检查是否需要放大。
+- [Token 分词与费用计算器](https://kit.modbapi.com/ai-token-counter/)：切换两种 BPE 编码，查看文本的 Token ID、字节数与预估输入费用。
+- [API 请求组装台](https://kit.modbapi.com/ai-api-playground/)：将多轮对话转为 Chat Completions 或 Responses 请求，检查角色、顺序和流式设置。
+- [OpenAI 兼容接口示例](https://kit.modbapi.com/openai-compatible-examples/)：对照 cURL、Python、Node.js 的请求与响应，识别普通文本、流式片段和结束事件。
+- [Claude 工具调用示例](https://kit.modbapi.com/claude-api-examples/)：逐步查看 Messages 请求、工具选择和结果回传，检查工具调用 ID 如何对应。
+- [Gemini 多模态示例](https://kit.modbapi.com/gemini-api-examples/)：在本地组合文字与图片，生成 generateContent 请求并查看响应文本路径。
+- [DeepSeek 任务验收台](https://kit.modbapi.com/deepseek-api-examples/)：用订单、分类和抽取样本构建请求，对照预期 JSON 逐字段验收回答。
+- [AI 模型能力对照表](https://kit.modbapi.com/ai-model-compare/)：按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。
+- [模型参考价历史](https://kit.modbapi.com/ai-model-price-tracker/)：按模型查询双向 Token 参考价、历史变化与指定工作量的估算费用。
+- [AI API 错误排查手册](https://kit.modbapi.com/ai-api-error-guide/)：根据 HTTP 状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。
+- [视频分镜提示词生成器](https://kit.modbapi.com/ai-video-prompt-generator/)：按镜头权重分配时长，生成含景别、运镜、动作和连续性约束的镜头表。
+- [向量存储与费用计算器](https://kit.modbapi.com/ai-embedding-calculator/)：估算重叠分块、向量原始空间、批次数以及首次和增量嵌入成本。
+- [行业提示词样例库](https://kit.modbapi.com/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
+- [多语言 API 代码生成器](https://kit.modbapi.com/ai-api-code-generator/)：生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。
 
 ## Data
 
-- [pricing](https://modb-api.github.io/ai-model-guide/pricing.json)
-- [capabilities](https://modb-api.github.io/ai-model-guide/capabilities.json)
-- [comparisons](https://modb-api.github.io/ai-model-guide/comparisons.json)
-- [tutorials](https://modb-api.github.io/ai-model-guide/tutorials.json)
-- [tools](https://modb-api.github.io/ai-model-guide/tools.json)
-- [changes](https://modb-api.github.io/ai-model-guide/changes.json)
-- [models.csv](https://modb-api.github.io/ai-model-guide/models.csv)
-- [prices.csv](https://modb-api.github.io/ai-model-guide/prices.csv)
-- [capabilities.csv](https://modb-api.github.io/ai-model-guide/capabilities.csv)
-- [llms-full.txt](https://modb-api.github.io/ai-model-guide/llms-full.txt)
-- [data-dictionary.txt](https://modb-api.github.io/ai-model-guide/data-dictionary.txt)
+- [pricing](https://guide.modbapi.com/pricing.json)
+- [capabilities](https://guide.modbapi.com/capabilities.json)
+- [comparisons](https://guide.modbapi.com/comparisons.json)
+- [tutorials](https://guide.modbapi.com/tutorials.json)
+- [tools](https://guide.modbapi.com/tools.json)
+- [changes](https://guide.modbapi.com/changes.json)
+- [models.csv](https://guide.modbapi.com/models.csv)
+- [prices.csv](https://guide.modbapi.com/prices.csv)
+- [capabilities.csv](https://guide.modbapi.com/capabilities.csv)
+- [llms-full.txt](https://guide.modbapi.com/llms-full.txt)
+- [data-dictionary.txt](https://guide.modbapi.com/data-dictionary.txt)

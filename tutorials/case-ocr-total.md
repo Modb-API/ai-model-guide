@@ -30,5 +30,5 @@
 
 ## 配套工具
 
-- [Gemini 多模态示例](https://modb-api.github.io/gemini-api-examples/)：在本地组合文字与图片，生成 generateContent 请求并查看响应文本路径。
-- [AI 模型能力对照表](https://modb-api.github.io/ai-model-compare/)：按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。
+- [Gemini 多模态示例](https://kit.modbapi.com/gemini-api-examples/)：在本地组合文字与图片，生成 generateContent 请求并查看响应文本路径。
+- [AI 模型能力对照表](https://kit.modbapi.com/ai-model-compare/)：按模型 ID 对照公开状态、协议、任务、分辨率和时长，区分目录事实与编辑建议。

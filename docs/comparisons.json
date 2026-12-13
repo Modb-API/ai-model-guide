@@ -10,7 +10,7 @@
       ],
       "question": "Nano Banana 2 和 Pro：商品图怎样比光线？",
       "criteria": "按六张图中可直接排版的数量算通过率。若两组都失败，先缩短商品描述，再加光线，避免把提示词问题归因于模型。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-banana-light.html"
+      "url": "https://guide.modbapi.com/guide-banana-light.html"
     },
     {
       "models": [
@@ -19,7 +19,7 @@
       ],
       "question": "Nano Banana 2 与 Gemini Flash Image：别名怎么迁移？",
       "criteria": "如果一个返回 URL、另一个返回编码内容，先把两者转成图片再比较。成功一次不能证明别名长期等价。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-banana-alias.html"
+      "url": "https://guide.modbapi.com/guide-banana-alias.html"
     },
     {
       "models": [
@@ -28,7 +28,7 @@
       ],
       "question": "GPT Image 2.6 Flare 与 Sunburst：海报小字测试",
       "criteria": "统计完全正确且留白达标的图片。若文字经常出错，改让模型只生成底图，用排版软件覆盖可编辑文字。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-image-typography.html"
+      "url": "https://guide.modbapi.com/guide-image-typography.html"
     },
     {
       "models": [
@@ -37,7 +37,7 @@
       ],
       "question": "Grok Imagine 两种图片路由如何测试主体一致性？",
       "criteria": "如果主要错误是左右方向，优先尝试参考图工作流；若仅光照失败，保留原路线，改用更明确的灯位描述。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-grok-still.html"
+      "url": "https://guide.modbapi.com/guide-grok-still.html"
     },
     {
       "models": [
@@ -46,7 +46,7 @@
       ],
       "question": "Grok Imagine Video 1.5 与 Lite：1080p 怎么看？",
       "criteria": "若最终只在小屏播放，也按实际尺寸盲看一次。以可交付片段的成本选路由，不按文件分辨率单独排序。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-grok-hd.html"
+      "url": "https://guide.modbapi.com/guide-grok-hd.html"
     },
     {
       "models": [
@@ -55,7 +55,7 @@
       ],
       "question": "Seedance 2.0 与 2.5：20 秒短片怎么拆？",
       "criteria": "如果衔接处道具频繁变形，优先试单段。如果经常只修改结尾，计算单独重做 6 秒的总成本。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-seedance-length.html"
+      "url": "https://guide.modbapi.com/guide-seedance-length.html"
     },
     {
       "models": [
@@ -64,7 +64,7 @@
       ],
       "question": "Seedance Fast 和 Mini：如何打样？",
       "criteria": "预览时间优先看端到端耗时。若某路由更快但频繁穿模，用总等待时间除以合格片段数重新比较。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-seedance-draft.html"
+      "url": "https://guide.modbapi.com/guide-seedance-draft.html"
     },
     {
       "models": [
@@ -73,7 +73,7 @@
       ],
       "question": "视频任务提交后怎样避免重复计费？",
       "criteria": "遇到断线先查任务记录；没有 id 时先对账。不要把查询失败视为创建失败，只有确认需要新任务时才重新提交。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-video-tasks.html"
+      "url": "https://guide.modbapi.com/guide-video-tasks.html"
     },
     {
       "models": [
@@ -82,7 +82,7 @@
       ],
       "question": "Claude Opus 4.5：短 ID 和日期版怎样对照？",
       "criteria": "对照五条意见逐一计分。若两个名称都能用但输出不同，先重复同一 ID 估算随机波动，再判断差异。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-claude-version.html"
+      "url": "https://guide.modbapi.com/guide-claude-version.html"
     },
     {
       "models": [
@@ -91,7 +91,7 @@
       ],
       "question": "Claude Sonnet 和 Opus：发布说明怎么验收？",
       "criteria": "漏报破坏性改动直接判失败。其余输出按编辑耗时计分，比较达到发布标准所需的人工时间。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-claude-reviews.html"
+      "url": "https://guide.modbapi.com/guide-claude-reviews.html"
     },
     {
       "models": [
@@ -100,7 +100,7 @@
       ],
       "question": "Codex Auto Review 和 Kimi Code：如何验收审查意见？",
       "criteria": "只有能在修改后失败、修复后通过的用例才算命中。把风格建议和错误指控单独统计。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-code-review.html"
+      "url": "https://guide.modbapi.com/guide-code-review.html"
     },
     {
       "models": [
@@ -109,7 +109,7 @@
       ],
       "question": "Kimi Code 与 Highspeed：速度差异怎么量？",
       "criteria": "并列展示中位耗时、慢请求和单测通过率。若补丁经常失败，比较每次成功修改的整体时间。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-kimi-speed.html"
+      "url": "https://guide.modbapi.com/guide-kimi-speed.html"
     },
     {
       "models": [
@@ -118,7 +118,7 @@
       ],
       "question": "GPT 兼容接口：Chat Completions 与 Responses 怎么迁移？",
       "criteria": "两条非流式路径都通过后再迁移流式事件。保留独立解析器，分别覆盖空输出、工具调用和服务端错误。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-gpt-protocols.html"
+      "url": "https://guide.modbapi.com/guide-gpt-protocols.html"
     },
     {
       "models": [
@@ -128,7 +128,7 @@
       ],
       "question": "Gemini Carbon Low、Medium、High 怎么选？",
       "criteria": "若简单题结果接近，按该组延迟和成本选型。复杂题单独决策，避免大量简单题掩盖推理错误。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-carbon-levels.html"
+      "url": "https://guide.modbapi.com/guide-carbon-levels.html"
     },
     {
       "models": [
@@ -137,7 +137,7 @@
       ],
       "question": "DeepSeek Search 与 Fetch：从搜索结果到原文核验",
       "criteria": "将结论与原文段落逐条关联。若新版公告覆盖旧版，展示两者日期，避免把旧摘要当作现行规则。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-deepseek-search.html"
+      "url": "https://guide.modbapi.com/guide-deepseek-search.html"
     },
     {
       "models": [
@@ -146,7 +146,7 @@
       ],
       "question": "DeepSeek OCR 和视觉问答：表格抽取怎么验收？",
       "criteria": "批量导入按完全正确的行数评分。只做问答则按目标字段评分，不能用一次答对替代整表校验。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-ocr-table.html"
+      "url": "https://guide.modbapi.com/guide-ocr-table.html"
     },
     {
       "models": [
@@ -155,7 +155,7 @@
       ],
       "question": "DeepSeek ASR 与 TTS：怎样验证数字读音？",
       "criteria": "如果两份转写都丢前导零，检查转写与归一化；若仅合成音出错，回听编号位置定位问题。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-asr-tts.html"
+      "url": "https://guide.modbapi.com/guide-asr-tts.html"
     },
     {
       "models": [
@@ -164,7 +164,7 @@
       ],
       "question": "MiniMax M3 和 M4：一万次请求的参考预算",
       "criteria": "若输出翻倍，分别变成 18 与 47 美元。实际账单还需核对缓存、分组和阶梯；这些数字不代表实测用量。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-minimax-budget.html"
+      "url": "https://guide.modbapi.com/guide-minimax-budget.html"
     },
     {
       "models": [
@@ -173,7 +173,7 @@
       ],
       "question": "GLM 5.2 和 5.3：结构化输出如何评分？",
       "criteria": "单独记录首次通过和补救后通过。若自动重试才成功，把两次请求的时间与实际费用一起计入。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-glm-json.html"
+      "url": "https://guide.modbapi.com/guide-glm-json.html"
     },
     {
       "models": [
@@ -182,7 +182,7 @@
       ],
       "question": "Gemini Flash 与 Kimi：图表问答如何识别误读？",
       "criteria": "第一张差值应为 3000 件。若颜色交换后仍回答相同系列名，检查是否依赖了默认配色而没有读取图例。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-vision-chart.html"
+      "url": "https://guide.modbapi.com/guide-vision-chart.html"
     },
     {
       "models": [
@@ -191,7 +191,7 @@
       ],
       "question": "会议纪要怎样提取负责人和截止时间？",
       "criteria": "最终只有林的样稿，期限周五，依据 L1、L3。封面留在待确认区。若出现具体年月日，补充“会议日期未知，不换算”。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-meeting-actions.html"
+      "url": "https://guide.modbapi.com/guide-meeting-actions.html"
     },
     {
       "models": [
@@ -200,7 +200,7 @@
       ],
       "question": "订单变更抽取：空值、清除和零怎样区分？",
       "criteria": "首轮应为 {\"gift\":0,\"note\":null}，应用后楼层仍为 6。若赠品仍是 2，检查合并代码是否按真假值跳过了 0。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-order-patch.html"
+      "url": "https://guide.modbapi.com/guide-order-patch.html"
     },
     {
       "models": [
@@ -209,7 +209,7 @@
       ],
       "question": "一条评论里有褒有贬，怎样按方面打标签？",
       "criteria": "首轮杯身正向、包装负向、补寄待收；次轮进度变为已收。若包装也变好评，要求把首次体验和售后结果分列。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-review-aspects.html"
+      "url": "https://guide.modbapi.com/guide-review-aspects.html"
     },
     {
       "models": [
@@ -218,7 +218,7 @@
       ],
       "question": "把带逗号和引号的地址导出为 CSV",
       "criteria": "首条地址整体加双引号，第二条写成 \"Room \"\"B\"\"\"。若原始文件正确而表格显示 1，导入时把编号列设为文本。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-csv-address.html"
+      "url": "https://guide.modbapi.com/guide-csv-address.html"
     },
     {
       "models": [
@@ -227,7 +227,7 @@
       ],
       "question": "产品文案本地化：保住占位符和术语",
       "criteria": "可接受“将 {count} 份草稿保存到 {space} 空间。”若变量改成 {空间}，先用编号代替变量，译后按表恢复再验。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-terms-localization.html"
+      "url": "https://guide.modbapi.com/guide-terms-localization.html"
     },
     {
       "models": [
@@ -236,7 +236,7 @@
       ],
       "question": "把客服对话整理成可复现的缺陷报告",
       "criteria": "报告应包含“横屏→筛蓝→翻页”及期望保留蓝色筛选。系统版本未知，缓存仅是猜测；若写成根因，把它移到待验证假设。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-issue-form.html"
+      "url": "https://guide.modbapi.com/guide-issue-form.html"
     },
     {
       "models": [
@@ -245,7 +245,7 @@
       ],
       "question": "库存汇总前怎样统一箱、包和件？",
       "criteria": "完整样本是 48＋15＋2＝65 件。缺规格时只确认 50 件和 3 包待换算，不要将待换算部分视作零。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-stock-units.html"
+      "url": "https://guide.modbapi.com/guide-stock-units.html"
     },
     {
       "models": [
@@ -254,7 +254,7 @@
       ],
       "question": "逐条比较两版活动规则，找出真正的改动",
       "criteria": "三单结果依次为是转否、是转是、是转否。若第一单没变，检查“满”和“超过”是否都被转成了大于等于。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-policy-diff.html"
+      "url": "https://guide.modbapi.com/guide-policy-diff.html"
     },
     {
       "models": [
@@ -263,7 +263,7 @@
       ],
       "question": "把一份周报改成两种长度，保留统计口径",
       "criteria": "标题可写“试点3店周退货由10单降至8单”。简报可提包装启用时间，不能写成包装带来下降；超长先删修饰语。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-brief-limits.html"
+      "url": "https://guide.modbapi.com/guide-brief-limits.html"
     },
     {
       "models": [
@@ -272,7 +272,7 @@
       ],
       "question": "门店名单去重：怎样避免把同名分店合并？",
       "criteria": "输出两组 {a,b} 与 {c}。缺少店号时 c 仍需单独复核。若 18 被当成 8，改为提取完整门牌号后做相等比较。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-entity-dedup.html"
+      "url": "https://guide.modbapi.com/guide-entity-dedup.html"
     },
     {
       "models": [
@@ -281,7 +281,7 @@
       ],
       "question": "RAG 分块把条件切断了，怎样找回例外条款？",
       "criteria": "首轮应提示依据不足，补齐后应答不可拍并引 P1、P2。若两段都在仍答错，改为先列例外再匹配对象。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-rag-boundary.html"
+      "url": "https://guide.modbapi.com/guide-rag-boundary.html"
     },
     {
       "models": [
@@ -290,7 +290,7 @@
       ],
       "question": "知识库新旧手册冲突，按哪天的规则回答？",
       "criteria": "两次查询分别命中 A 的 14 天、B 的 21 天。若两个版本都入选，检查失效日比较是否误用了小于等于。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-rag-version.html"
+      "url": "https://guide.modbapi.com/guide-rag-version.html"
     },
     {
       "models": [
@@ -299,7 +299,7 @@
       ],
       "question": "怎样把段尾引用拆到每个事实后面？",
       "criteria": "可发布“周二开门〔S1〕，预约免费〔S2〕”。入场费和讲解待核；若仍写免票，让模型标注每个价格对应的服务。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-claim-citations.html"
+      "url": "https://guide.modbapi.com/guide-claim-citations.html"
     },
     {
       "models": [
@@ -308,7 +308,7 @@
       ],
       "question": "用户说“小票”，知识库写“购物凭证”，怎么召回？",
       "criteria": "首问应定位 D1；标题只能证明有补办说明，不能据此承诺可补。若返回 D2，去掉只含“票”的宽泛扩展。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-query-alias.html"
+      "url": "https://guide.modbapi.com/guide-query-alias.html"
     },
     {
       "models": [
@@ -317,7 +317,7 @@
       ],
       "question": "给知识库设计一道必须说“不知道”的问题",
       "criteria": "甲为 12 人；乙先缺年龄，后为 8 岁。若答 12 岁，把数字和单位一起抽取后再判断问题类型。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-rag-no-answer.html"
+      "url": "https://guide.modbapi.com/guide-rag-no-answer.html"
     },
     {
       "models": [
@@ -326,7 +326,7 @@
       ],
       "question": "多文档问答：怎样把班次和站台准确关联？",
       "criteria": "完整答案为 T2、7 号，缺行时站台未知。若变成 5 号，检查是否按行序拼接，改用班次等值关联。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-rag-merge.html"
+      "url": "https://guide.modbapi.com/guide-rag-merge.html"
     },
     {
       "models": [
@@ -335,7 +335,7 @@
       ],
       "question": "三篇报道其实同源，如何计算独立证据数？",
       "criteria": "A、B、C 只贡献一条源证据，D 是另一种观察。不能写成三方证实开放 6 条；缺失原文时标记待核。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-source-lineage.html"
+      "url": "https://guide.modbapi.com/guide-source-lineage.html"
     },
     {
       "models": [
@@ -344,7 +344,7 @@
       ],
       "question": "知识库索引表格时怎样保留列头和单位？",
       "criteria": "答案应分别为 14 元和 3 元。调换两列及对应数值再试，若结果颠倒，检查转换时是否按固定位置套表头。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-rag-tables.html"
+      "url": "https://guide.modbapi.com/guide-rag-tables.html"
     },
     {
       "models": [
@@ -353,7 +353,7 @@
       ],
       "question": "长资料超过输入预算，如何保留关键证据？",
       "criteria": "B＋C 占 570，余 30。正式拼接还要计入分隔符与来源标记；若超量，先压缩背景或冗余措辞，保留例外原文。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-context-trim.html"
+      "url": "https://guide.modbapi.com/guide-context-trim.html"
     },
     {
       "models": [
@@ -362,7 +362,7 @@
       ],
       "question": "怎样用三条查询判断重排是否有用？",
       "criteria": "均值从 1/3 升至 2/3，覆盖仍为 2/3。第三问需先召回 C；若有人给缺失项记 1/3，重新检查评分条件。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-retrieval-rank.html"
+      "url": "https://guide.modbapi.com/guide-retrieval-rank.html"
     },
     {
       "models": [
@@ -371,7 +371,7 @@
       ],
       "question": "SSE 流式输出怎样跨网络分块还原一句话？",
       "criteria": "应有两次事件回调，合起来是“山海”。出现替换字符先查解码，出现半段 JSON 则检查是否提前清空了缓冲区。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-sse-chunks.html"
+      "url": "https://guide.modbapi.com/guide-sse-chunks.html"
     },
     {
       "models": [
@@ -380,7 +380,7 @@
       ],
       "question": "SSE 的多行 data 和心跳应该怎样显示？",
       "criteria": "只收到一条 draft，正文两行，不含 ping。若出现两条气泡，把消息创建动作移到事件完成时。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-sse-multiline.html"
+      "url": "https://guide.modbapi.com/guide-sse-multiline.html"
     },
     {
       "models": [
@@ -389,7 +389,7 @@
       ],
       "question": "流结束后才有用量，怎样避免空白气泡？",
       "criteria": "完整记录只显示一个“好”，用量合计 15。缺统计时显示未知，若显示零，检查初始值是否掩盖了缺失状态。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-usage-tail.html"
+      "url": "https://guide.modbapi.com/guide-usage-tail.html"
     },
     {
       "models": [
@@ -398,7 +398,7 @@
       ],
       "question": "用户切换会话后，怎样隔离迟到的文本片段？",
       "criteria": "A1 保留“旧”并标为已停止，B1 只有“新”。再在 A 会话开启 A2，确认迟到片段不会仅凭会话相同混入。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-stream-cancel.html"
+      "url": "https://guide.modbapi.com/guide-stream-cancel.html"
     },
     {
       "models": [
@@ -407,7 +407,7 @@
       ],
       "question": "输出被截断时怎样保留草稿并恢复列表？",
       "criteria": "正常合并为四行。第二轮编号 2 与原值矛盾时应提示复核，不覆盖绿色；若输出必须整体一致，改为整份重生成。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-api-stop.html"
+      "url": "https://guide.modbapi.com/guide-api-stop.html"
     },
     {
       "models": [
@@ -416,7 +416,7 @@
       ],
       "question": "接入两种响应格式：怎样提取多段正文？",
       "criteria": "两条正常输入都应返回“春雨”，不能混入草稿。若只得“春”，查找取首项的逻辑，改为收集后按顺序连接。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-response-shapes.html"
+      "url": "https://guide.modbapi.com/guide-response-shapes.html"
     },
     {
       "models": [
@@ -425,7 +425,7 @@
       ],
       "question": "接口繁忙时如何让重试服从总时限？",
       "criteria": "第二次可开始，第三次不能开始。若日志仍有三次发起记录，把判断从检查次数改为同时检查等待、执行和总期限。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-retry-budget.html"
+      "url": "https://guide.modbapi.com/guide-retry-budget.html"
     },
     {
       "models": [
@@ -434,7 +434,7 @@
       ],
       "question": "并发批处理乱序返回，怎样对齐原始行？",
       "criteria": "首轮三行状态为成功、超时、成功，补录后仍是三行。若第一行被覆盖，检查映射表是否错用水果名作为键。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-batch-order.html"
+      "url": "https://guide.modbapi.com/guide-batch-order.html"
     },
     {
       "models": [
@@ -443,7 +443,7 @@
       ],
       "question": "模型返回代码围栏时，怎样安全提取 JSON 正文？",
       "criteria": "示例应保留 A}B 和整数零；相邻对象与字符串数量应拒绝。若只截到第一个右括号，去掉按括号位置切片的代码。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-json-envelope.html"
+      "url": "https://guide.modbapi.com/guide-json-envelope.html"
     },
     {
       "models": [
@@ -452,7 +452,7 @@
       ],
       "question": "首字慢还是生成慢？用四个时间点拆开测",
       "criteria": "两段分别为 630 和 1600 ms。整段显示最早在 2350 ms 看到内容。若报告首字只需 120 ms，检查埋点触发条件。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-latency-clock.html"
+      "url": "https://guide.modbapi.com/guide-latency-clock.html"
     },
     {
       "models": [
@@ -461,7 +461,7 @@
       ],
       "question": "重构默认参数：保留用户显式填写的零",
       "criteria": "四项依次返回 5、5、0、2。若模型只改为 get 的默认值，再测 None；这个输入能区分缺键和已存在的空值。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-code-zero.html"
+      "url": "https://guide.modbapi.com/guide-code-zero.html"
     },
     {
       "models": [
@@ -470,7 +470,7 @@
       ],
       "question": "Python 浅拷贝为什么会污染下一次请求？",
       "criteria": "此例修复后 b 和 base 都应为空。若元素又变成可修改的字典，加一条修改元素内容的测试，决定是否继续复制内层。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-code-copy.html"
+      "url": "https://guide.modbapi.com/guide-code-copy.html"
     },
     {
       "models": [
@@ -479,7 +479,7 @@
       ],
       "question": "滑动窗口最后一组数据为什么丢了？",
       "criteria": "输入 abcd 时得到 abc 和 bcd；abc 仍有一窗，ab 无窗。零宽度应明确报错，不能产出空片段序列。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-code-window.html"
+      "url": "https://guide.modbapi.com/guide-code-window.html"
     },
     {
       "models": [
@@ -488,7 +488,7 @@
       ],
       "question": "排行榜同分时怎样保证翻页顺序稳定？",
       "criteria": "两次第一页都应是 b、a，第二页是 c。若得到 b、c，检查是否把整个二元组一起反转了。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-code-sort.html"
+      "url": "https://guide.modbapi.com/guide-code-sort.html"
     },
     {
       "models": [
@@ -497,7 +497,7 @@
       ],
       "question": "排班冲突检测：首尾相接算不算重叠？",
       "criteria": "甲乙不冲突，甲丙冲突，交换参数结果不变。若包含场景失败，检查是否只检测了一个区间的端点。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-code-interval.html"
+      "url": "https://guide.modbapi.com/guide-code-interval.html"
     },
     {
       "models": [
@@ -506,7 +506,7 @@
       ],
       "question": "分组汇总漏掉最后一组，怎样写最小回归测试？",
       "criteria": "空文件没有输出，单行得到米 4，完整输入为茶 5、米 4。若茶被拆成两条，检查上游排序约定是否满足。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-code-group.html"
+      "url": "https://guide.modbapi.com/guide-code-group.html"
     },
     {
       "models": [
@@ -515,7 +515,7 @@
       ],
       "question": "分页读取为什么漏掉不足一页的结果？",
       "criteria": "首轮完整结果是 1、2、3；变体仍应读到 3。若游标反复返回 p2，报告分页异常并停止，不重复消费同一页。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-code-page.html"
+      "url": "https://guide.modbapi.com/guide-code-page.html"
     },
     {
       "models": [
@@ -524,7 +524,7 @@
       ],
       "question": "百分比分摊后总和为 99，怎样补齐最后一格？",
       "criteria": "三项为 34、33、33，A 始终获得余量。零票样本应标为暂无数据；若出现除零，先处理总数为空的分支。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-code-round.html"
+      "url": "https://guide.modbapi.com/guide-code-round.html"
     },
     {
       "models": [
@@ -533,7 +533,7 @@
       ],
       "question": "搜索框旧结果覆盖新结果，怎样稳定复现？",
       "criteria": "最后只显示杯子，迟到的失败也不应弹错。若旧请求先结束导致动画提前关闭，检查清理分支是否也验证请求号。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-code-async.html"
+      "url": "https://guide.modbapi.com/guide-code-async.html"
     },
     {
       "models": [
@@ -542,7 +542,7 @@
       ],
       "question": "一对多关联把订单数放大，怎样修正聚合？",
       "criteria": "原始两单应为 60，加 O3 后为 70。对金额去重会把前两单合成 30，应按订单号确定粒度。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-code-join.html"
+      "url": "https://guide.modbapi.com/guide-code-join.html"
     },
     {
       "models": [
@@ -551,7 +551,7 @@
       ],
       "question": "双栏扫描件如何恢复正确阅读顺序？",
       "criteria": "预期为甲、甲、乙、乙。若得到交替顺序，先分列再在列内从上到下排序；跨栏标题单独保留一次。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-ocr-columns.html"
+      "url": "https://guide.modbapi.com/guide-ocr-columns.html"
     },
     {
       "models": [
@@ -560,7 +560,7 @@
       ],
       "question": "复选框识别：勾选、未选和看不清怎样分开？",
       "criteria": "到店已选，快递未选，自提未知。若色块被解释成勾选，补充“看不到框内标记时不得推断”并保留局部截图。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-ocr-checkbox.html"
+      "url": "https://guide.modbapi.com/guide-ocr-checkbox.html"
     },
     {
       "models": [
@@ -569,7 +569,7 @@
       ],
       "question": "柱状图纵轴从 90 开始，怎样避免夸大差距？",
       "criteria": "截断图可见高度比为 15:5，实际增幅为 10÷95，约 10.53%。若说增长两倍，要求写出分母代表的原值。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-vision-axis.html"
+      "url": "https://guide.modbapi.com/guide-vision-axis.html"
     },
     {
       "models": [
@@ -578,7 +578,7 @@
       ],
       "question": "示意图方向题：旋转页面后怎样辨认东门？",
       "criteria": "原图东门 B 在右，旋转后 B 在下。若第二张仍答右，检查模型是否读到箭头，再单独裁出方向标验证。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-vision-map.html"
+      "url": "https://guide.modbapi.com/guide-vision-map.html"
     },
     {
       "models": [
@@ -587,7 +587,7 @@
       ],
       "question": "密集物体计数：跨网格的目标怎样只算一次？",
       "criteria": "初始左 1 右 2，移动后左 2 右 1，总数都为 3。若得到 4，检查是否把两边露出的半圆各算了一次。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-vision-count.html"
+      "url": "https://guide.modbapi.com/guide-vision-count.html"
     },
     {
       "models": [
@@ -596,7 +596,7 @@
       ],
       "question": "标签 OCR 怎样保住前导零和字母 O？",
       "criteria": "两条编号必须不同。若识别时已经相同，回看原图；若导出后才合并，检查是否把字母 O 全局替换成 0。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-ocr-zeros.html"
+      "url": "https://guide.modbapi.com/guide-ocr-zeros.html"
     },
     {
       "models": [
@@ -605,7 +605,7 @@
       ],
       "question": "规格表脚注怎样绑定到正确的型号？",
       "criteria": "原图 A 有省电限定，B 的测试条件未知。若两行都附上脚注，将脚注表与数据行分开识别，再按符号关联。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-ocr-footnote.html"
+      "url": "https://guide.modbapi.com/guide-ocr-footnote.html"
     },
     {
       "models": [
@@ -614,7 +614,7 @@
       ],
       "question": "从月历截图读取日期，如何排除相邻月份？",
       "criteria": "第一次为 5 月 1 日，第二次为 4 月 1 日。若总是回答 4 月，裁出完整首尾周，保留标题和图例再试。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-vision-calendar.html"
+      "url": "https://guide.modbapi.com/guide-vision-calendar.html"
     },
     {
       "models": [
@@ -623,7 +623,7 @@
       ],
       "question": "两版界面找差异，如何过滤整页位移？",
       "criteria": "两版相对距离都是 140 像素，按钮文字改变。若报告按钮独立下移，要求写出所用参照物再比较。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-vision-overlay.html"
+      "url": "https://guide.modbapi.com/guide-vision-overlay.html"
     },
     {
       "models": [
@@ -632,7 +632,7 @@
       ],
       "question": "折线图颜色相近时怎样核对图例归属？",
       "criteria": "三月圆点实线 A 为 6，比 B 高 3。若灰度图读错，增大标记并在曲线末端直接写系列名。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-vision-legend.html"
+      "url": "https://guide.modbapi.com/guide-vision-legend.html"
     },
     {
       "models": [
@@ -641,7 +641,7 @@
       ],
       "question": "一张横幅兼容方形封面，主体应该放在哪？",
       "criteria": "主体若位于 x=400 至 1200，两侧各剩 50 像素。若壶把出框，先缩小主体占比，再考虑单独制作方图。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-image-crop.html"
+      "url": "https://guide.modbapi.com/guide-image-crop.html"
     },
     {
       "models": [
@@ -650,7 +650,7 @@
       ],
       "question": "给海报留出真正能排字的空白区",
       "criteria": "两行都能清楚读出、没有物件穿字即可保留。若标题必须挪动才可读，先降低背景细节，保持标题框位置不变。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-image-negative.html"
+      "url": "https://guide.modbapi.com/guide-image-negative.html"
     },
     {
       "models": [
@@ -659,7 +659,7 @@
       ],
       "question": "合成商品图如何检查接触阴影和悬浮感？",
       "criteria": "合格图底座接触处连续、远端阴影渐淡。若出现亮缝，局部修复底座周边，避免整图重绘改变罐身比例。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-image-shadow.html"
+      "url": "https://guide.modbapi.com/guide-image-shadow.html"
     },
     {
       "models": [
@@ -668,7 +668,7 @@
       ],
       "question": "同系列三张插画如何控制配色漂移？",
       "criteria": "主色目标为 36、107、101。若采样为 36、123、101，绿色偏差为 16，超出允许范围；需要精确品牌色时用设计软件统一替换色块。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-image-palette.html"
+      "url": "https://guide.modbapi.com/guide-image-palette.html"
     },
     {
       "models": [
@@ -677,7 +677,7 @@
       ],
       "question": "局部换色后如何检查未编辑区域？",
       "criteria": "只改布料时，椅腿轮廓不应出现双影。整图偏移先配准；局部纹理被重画则仅合成通过检查的椅面区域。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-image-mask.html"
+      "url": "https://guide.modbapi.com/guide-image-mask.html"
     },
     {
       "models": [
@@ -686,7 +686,7 @@
       ],
       "question": "同一商品做三张场景图，怎样保住外观特征？",
       "criteria": "三张图共有九个检查位。若一处被书挡住，先改道具位置；若绿标跑到左侧，检查是否发生整体镜像。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-image-series.html"
+      "url": "https://guide.modbapi.com/guide-image-series.html"
     },
     {
       "models": [
@@ -695,7 +695,7 @@
       ],
       "question": "无缝纹样怎样用四宫格检查接缝？",
       "criteria": "横竖两条缝都应连续。若只有一条通过，修复偏移后的断口再反向偏移，重新平铺，检查四角交点。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-image-tiles.html"
+      "url": "https://guide.modbapi.com/guide-image-tiles.html"
     },
     {
       "models": [
@@ -704,7 +704,7 @@
       ],
       "question": "小尺寸图标怎样检查缩小后的辨识度？",
       "criteria": "若 32 像素能认出、16 像素像普通圆环，先加粗指针并拉开顶钮间隙；小图单独导出，不放大截图验收。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-image-icon.html"
+      "url": "https://guide.modbapi.com/guide-image-icon.html"
     },
     {
       "models": [
@@ -713,7 +713,7 @@
       ],
       "question": "白底抠图后怎样找出白边和假透明？",
       "criteria": "四角和孔内应随底色变化，高光保持白色。若边缘有白环，仅处理边缘混色；若棋盘格不变，需要重新建立透明蒙版。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-image-transparency.html"
+      "url": "https://guide.modbapi.com/guide-image-transparency.html"
     },
     {
       "models": [
@@ -722,7 +722,7 @@
       ],
       "question": "商品九宫格怎样统一视角与视觉尺寸？",
       "criteria": "瓶盖应接近 y=90。若上下对齐而侧面宽度突变，先检查拍摄角度，不能靠压扁或拉宽商品来补齐。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-image-grid.html"
+      "url": "https://guide.modbapi.com/guide-image-grid.html"
     },
     {
       "models": [
@@ -731,7 +731,7 @@
       ],
       "question": "双人访谈转写怎样检查说话人归属？",
       "criteria": "换错后只有两句归属正确，但三句文字可全部正确。若只统计文本相似度会漏掉审阅责任人的错误。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-audio-speakers.html"
+      "url": "https://guide.modbapi.com/guide-audio-speakers.html"
     },
     {
       "models": [
@@ -740,7 +740,7 @@
       ],
       "question": "循环短片怎样找出首尾接缝的跳动？",
       "criteria": "正常步幅约 5°，中间重复 0° 会停一帧。若确有重复，去掉一帧再预览；方向倒转时需重做运动设计。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-video-loop.html"
+      "url": "https://guide.modbapi.com/guide-video-loop.html"
     },
     {
       "models": [
@@ -749,7 +749,7 @@
       ],
       "question": "固定机位拍移动物体，怎样识别镜头偷移？",
       "criteria": "相对右移 170 像素，背景也移了 50 像素。若要求机位固定，这版需返工；两背景点距离改变时另查变焦。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-video-motion.html"
+      "url": "https://guide.modbapi.com/guide-video-motion.html"
     },
     {
       "models": [
@@ -758,7 +758,7 @@
       ],
       "question": "两个镜头怎样用动作接点保持连续？",
       "criteria": "正确衔接只出现一次开始倒水，水位不会回落。若近景已经半杯水，重做 B 的起始状态，转场淡化无法补回缺失动作。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-video-cut.html"
+      "url": "https://guide.modbapi.com/guide-video-cut.html"
     },
     {
       "models": [
@@ -767,7 +767,7 @@
       ],
       "question": "视频里两个相似物体交错，怎样检查身份互换？",
       "criteria": "结尾红条纹在右、蓝圆点在左。若只保留颜色却换了纹样，减少遮挡长度或让两条路径略微错开再试。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-video-subject.html"
+      "url": "https://guide.modbapi.com/guide-video-subject.html"
     },
     {
       "models": [
@@ -776,7 +776,7 @@
       ],
       "question": "盲评怎样发现评审偏爱第一个答案？",
       "criteria": "按约束应选甲。两次都选左意味着胜者改变，不能给甲记两胜；增加更多题对后再判断是否存在系统偏好。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-blind-position.html"
+      "url": "https://guide.modbapi.com/guide-blind-position.html"
     },
     {
       "models": [
@@ -785,7 +785,7 @@
       ],
       "question": "评分表怎样设置不可被文风抵消的硬条件？",
       "criteria": "A 被淘汰，B 可进入文风评分。若 A 因礼貌胜出，检查排序是否在过滤事实错误之前就加总了分数。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-eval-gate.html"
+      "url": "https://guide.modbapi.com/guide-eval-gate.html"
     },
     {
       "models": [
@@ -794,7 +794,7 @@
       ],
       "question": "一次合格输出到底花了多少？",
       "criteria": "甲每份 0.20 元，乙约 0.167 元；补交后甲仍为 15÷75＝0.20 元。合格为零时标记无交付，不填零成本。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-cost-success.html"
+      "url": "https://guide.modbapi.com/guide-cost-success.html"
     },
     {
       "models": [
@@ -803,7 +803,7 @@
       ],
       "question": "缓存命中折扣怎样避免重复计算输入量？",
       "criteria": "合计 15 元，未命中为 24 元，节省 9 元。若得到 27 元，查是否多算了 6000 普通输入；真实账单先核对字段口径。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-cost-cache.html"
+      "url": "https://guide.modbapi.com/guide-cost-cache.html"
     },
     {
       "models": [
@@ -812,7 +812,7 @@
       ],
       "question": "十次请求如何手算 P50 和 P95？",
       "criteria": "前后 P50 均为 130，P95 从 900 变成 180。小样本中这个口径的 P95 恰是最大值，先扩大样本再做长期判断。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-latency-percentile.html"
+      "url": "https://guide.modbapi.com/guide-latency-percentile.html"
     },
     {
       "models": [
@@ -821,7 +821,7 @@
       ],
       "question": "工单分类准确率很高，为什么仍漏掉大半急件？",
       "criteria": "误标 1、漏标 6，精确率 80%、召回率 40%、准确率 93%。若业务更怕漏件，先复查那 6 单的共同措辞。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-eval-confusion.html"
+      "url": "https://guide.modbapi.com/guide-eval-confusion.html"
     },
     {
       "models": [
@@ -830,7 +830,7 @@
       ],
       "question": "小样本任务和大样本任务怎样合并评分？",
       "criteria": "按题甲 85% 高于乙 81%；按任务甲 65% 低于乙 85%。上线前按预期业务构成选权重，并保留分项结果。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-eval-weight.html"
+      "url": "https://guide.modbapi.com/guide-eval-weight.html"
     },
     {
       "models": [
@@ -839,7 +839,7 @@
       ],
       "question": "模型升级前怎样定位被平均分掩盖的退步？",
       "criteria": "两版都是 80%，B 退步、E 改善。若 B 是必须通过的字段校验，单独复现 B 后再决定是否切换。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-eval-drift.html"
+      "url": "https://guide.modbapi.com/guide-eval-drift.html"
     },
     {
       "models": [
@@ -848,7 +848,7 @@
       ],
       "question": "调用量有高峰时，怎样估算月度用量？",
       "criteria": "基准 21000 次，输入 1680 万、输出 420 万。上调后 23000 次，若得到 25000 次，检查活动日是否又算了普通日。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-budget-volume.html"
+      "url": "https://guide.modbapi.com/guide-budget-volume.html"
     },
     {
       "models": [
@@ -857,7 +857,7 @@
       ],
       "question": "同一问题连续运行三次，怎样统计稳定性？",
       "criteria": "总体 7/12，多数通过 3/4，全过 1/4。甲和丙都稳定，但丙稳定答错；若只追求一致性会误判丙。",
-      "url": "https://modb-api.github.io/ai-model-guide/guide-eval-repeat.html"
+      "url": "https://guide.modbapi.com/guide-eval-repeat.html"
     }
   ]
 }

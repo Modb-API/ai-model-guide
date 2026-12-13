@@ -1,5 +1,6 @@
 """Check the two public reading paths and publication URLs before deployment."""
 import json
+from editions import ENGLISH
 from recipes import TUTORIALS, TOPIC, SAMPLES, LIVE, referral
 import re
 import xml.etree.ElementTree as ET
@@ -36,6 +37,8 @@ assert len(TUTORIALS)==len({k for k,*_ in TUTORIALS})
 for k,title,ids,_,steps in TUTORIALS:
     assert set(ids)<=expected and len(steps)==3 and title in readme and 'guide-'+k+'.html' in manifest
 pages = expected | set(CASE_TOOLS) | {'practice'} | {'guide-'+k for k,*_ in TUTORIALS} | {'index'} | {'task-'+k for k in KIND}
+pages.update('en-'+k for k in ENGLISH)
+pages.add('observations')
 assert {p.stem for p in OUT.glob('*.html')} == pages
 if base:
     urls = [e.text for e in ET.parse(OUT/'sitemap.xml').iterfind('.//{*}loc')]
@@ -70,6 +73,12 @@ for stem in pages:
     for target in parser.targets:
         if not target.startswith('https://'):
             assert (OUT/target).is_file(), (file,target)
+for key, (title, lead, sample, steps) in ENGLISH.items():
+    assert 'en-'+key+'.html' in links['guide-'+key] and 'guide-'+key+'.html' in links['en-'+key]
+    assert title in (ROOT/'README.en.md').read_text() and referral(key,'tutorial-en-web') in links['en-'+key]
+    for lang in ('en-', 'guide-'):
+        source = (OUT/(lang+key+'.html')).read_text()
+        assert not base or all('hreflang="'+code+'"' in source for code in ('en','zh-CN'))
 published = json.loads((OUT/'tutorials.json').read_text())['items']
 assert len(published) == len(TUTORIALS) == len({t['title'] for t in published})
 assert len(set(SAMPLES.values())) == len(SAMPLES)

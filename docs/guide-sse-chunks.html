@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SSE 流式输出怎样跨网络分块还原一句话？ | ModbAPI 模型指南</title><meta name="description" content="一次读取可能只有半条消息，也可能带回两条。用离线回放拆开网络块和事件的边界。">
-<link rel="canonical" href="https://modb-api.github.io/ai-model-guide/guide-sse-chunks.html"><meta property="og:url" content="https://modb-api.github.io/ai-model-guide/guide-sse-chunks.html">
+<link rel="canonical" href="https://guide.modbapi.com/guide-sse-chunks.html"><meta property="og:url" content="https://guide.modbapi.com/guide-sse-chunks.html"><link rel="alternate" hreflang="zh-CN" href="https://guide.modbapi.com/guide-sse-chunks.html"><link rel="alternate" hreflang="en" href="https://guide.modbapi.com/en-sse-chunks.html">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="SSE 流式输出怎样跨网络分块还原一句话？"><meta name="twitter:description" content="一次读取可能只有半条消息，也可能带回两条。用离线回放拆开网络块和事件的边界。">
 <meta property="og:locale" content="zh_CN"><meta property="og:title" content="SSE 流式输出怎样跨网络分块还原一句话？"><meta property="og:description" content="一次读取可能只有半条消息，也可能带回两条。用离线回放拆开网络块和事件的边界。">
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "SSE 流式输出怎样跨网络分块还原一句话？", "description": "一次读取可能只有半条消息，也可能带回两条。用离线回放拆开网络块和事件的边界。", "inLanguage": "zh-CN", "url": "https://modb-api.github.io/ai-model-guide/guide-sse-chunks.html"}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "SSE 流式输出怎样跨网络分块还原一句话？", "description": "一次读取可能只有半条消息，也可能带回两条。用离线回放拆开网络块和事件的边界。", "inLanguage": "zh-CN", "url": "https://guide.modbapi.com/guide-sse-chunks.html"}</script></head>
 <body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
 <a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=guide-sse-chunks.html&amp;utm_term=header">访问 ModbAPI ↗</a></header>
-<main><nav><a href="index.html">全部模型</a></nav><h1>SSE 流式输出怎样跨网络分块还原一句话？</h1><p>一次读取可能只有半条消息，也可能带回两条。用离线回放拆开网络块和事件的边界。</p><h2>练习材料</h2><pre><code>data: {&quot;text&quot;:&quot;山&quot;}
+<main><nav><a href="index.html">全部模型</a></nav><h1>SSE 流式输出怎样跨网络分块还原一句话？</h1><p>一次读取可能只有半条消息，也可能带回两条。用离线回放拆开网络块和事件的边界。</p><p><a href="en-sse-chunks.html" lang="en">Read in English</a></p><h2>练习材料</h2><pre><code>data: {&quot;text&quot;:&quot;山&quot;}
 
 data: {&quot;text&quot;:&quot;海&quot;}
 
@@ -21,4 +21,4 @@ data: {&quot;text&quot;:&quot;海&quot;}
 <small>GPT　/　图文与视频理解</small>
 <h3><a href="gpt-6.2-sol.html">gpt-6.2-sol</a></h3><b>图文办公流程</b>
 <p>GPT 6.2 Sol 可处理文本和图片，目录同时列出 Chat Completions 与 Responses 两种接口。</p><div class="line"><a href="gpt-6.2-sol.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="gpt-6.2-sol" aria-pressed="false" aria-label="对比 gpt-6.2-sol">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://modb-api.github.io/ai-api-playground/">API 请求组装台</a> · 将多轮对话转为 Chat Completions 或 Responses 请求，检查角色、顺序和流式设置。</p><p><a href="https://modb-api.github.io/llm-sse-viewer/">SSE 流式响应解析器 · LLM Stream Viewer</a> · 从已保存的 SSE 文本还原增量回答，按候选序号拆分输出，标注结束事件和异常数据。</p><p><a href="https://modb-api.github.io/ai-api-error-guide/">AI API 错误排查手册</a> · 根据 HTTP 状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>
+<button hidden type="button" data-pick="gpt-6.2-sol" aria-pressed="false" aria-label="对比 gpt-6.2-sol">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://kit.modbapi.com/ai-api-playground/">API 请求组装台</a> · 将多轮对话转为 Chat Completions 或 Responses 请求，检查角色、顺序和流式设置。</p><p><a href="https://kit.modbapi.com/llm-sse-viewer/">SSE 流式响应解析器 · LLM Stream Viewer</a> · 从已保存的 SSE 文本还原增量回答，按候选序号拆分输出，标注结束事件和异常数据。</p><p><a href="https://kit.modbapi.com/ai-api-error-guide/">AI API 错误排查手册</a> · 根据 HTTP 状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

@@ -1,1 +1,1 @@
-https://modb-api.github.io/ai-model-guide/
+https://guide.modbapi.com/

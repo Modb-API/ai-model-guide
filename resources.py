@@ -40,7 +40,7 @@ def write_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n')
 
 
-def export_resources(models, out, base):
+def export_resources(models, out, base, workshops):
     ids = {m['id'] for m in models}
     write_json(ROOT/'data/pending.json', sorted(set(LIVE)-ids))
     source = 'https://github.com/Modb-API/ai-model-guide/blob/main/data/history/'+DATE+'.json'
@@ -81,7 +81,7 @@ def export_resources(models, out, base):
     with (out/'llms.txt').open('a') as file:
         file.write(tool_md(TOOLS)+'\n\n## Data\n\n'+links+'\n')
     with (out/'llms-full.txt').open('w') as file:
-        for path in [ROOT/'README.md', *sorted((ROOT/'tutorials').glob('*.md')), *sorted((ROOT/'models').glob('*.md'))]:
+        for path in [ROOT/'README.md', ROOT/'OBSERVATIONS.md', *sorted((ROOT/'tutorials').glob('*.md')), *sorted((ROOT/'models').glob('*.md'))]:
             file.write('\n\nSource: https://github.com/Modb-API/ai-model-guide/blob/main/'+path.relative_to(ROOT).as_posix()+'\n\n'+path.read_text())
     (out/'data-dictionary.txt').write_text(f'''目录最后变化日期：{DATE}。快照：{source}
 数据源：https://api.modbapi.com/api/pricing 或 https://modbapi.com/edge-api/pricing 。只保留公开模型、协议、计量方式及参考单价。
@@ -98,6 +98,12 @@ comparisons / tutorials：对照问题、步骤和判读标准，不代表已跑
 Explore {len(models)} editorial entries including historical aliases. {len(ids & LIVE.keys())} were in the public catalog at the last recorded change ({DATE}). Start with a task, compare protocols and try the same sample on two models. The examples are proposed tests, not measured scores. Running API requests may incur charges.
 
 [Hands-on tutorials in Chinese ({len(TUTORIALS)})](README.md#实战教程与选型对比) · [Practice questions and worked answers (Chinese)](tutorials/practice.md)
+
+## English workshops
+
+{workshops}
+
+[Service metrics and cost estimates]({base}observations.html) · [Developer tools](https://kit.modbapi.com/)
 
 ## Browser tools
 

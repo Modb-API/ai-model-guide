@@ -1,0 +1,161 @@
+{
+  "at": "2026-12-13T20:05:18+08:00",
+  "source": "https://api.modbapi.com/api/perf-metrics/summary?hours=24",
+  "prices": "https://api.modbapi.com/api/pricing",
+  "models": [
+    {
+      "model_name": "gpt-6.3-astra",
+      "avg_latency_ms": 14865,
+      "success_rate": 99.69,
+      "avg_tps": 28.28,
+      "input_per_million": 8,
+      "output_per_million": 40
+    },
+    {
+      "model_name": "gpt-6.2-sol",
+      "avg_latency_ms": 12245,
+      "success_rate": 98.26,
+      "avg_tps": 33.09,
+      "input_per_million": 2,
+      "output_per_million": 10
+    },
+    {
+      "model_name": "gpt-6.1-sol",
+      "avg_latency_ms": 16762,
+      "success_rate": 99.89,
+      "avg_tps": 33.4
+    },
+    {
+      "model_name": "gpt-6.2-astra",
+      "avg_latency_ms": 13189,
+      "success_rate": 99.93,
+      "avg_tps": 29.81,
+      "input_per_million": 8,
+      "output_per_million": 40
+    },
+    {
+      "model_name": "gpt-6-astra",
+      "avg_latency_ms": 12243,
+      "success_rate": 99.94,
+      "avg_tps": 28.63,
+      "input_per_million": 10,
+      "output_per_million": 50
+    },
+    {
+      "model_name": "gpt-5.6-sol",
+      "avg_latency_ms": 15951,
+      "success_rate": 99.88,
+      "avg_tps": 33.45
+    },
+    {
+      "model_name": "gpt-6-sol",
+      "avg_latency_ms": 9306,
+      "success_rate": 99.98,
+      "avg_tps": 35.45
+    },
+    {
+      "model_name": "codex-auto-review",
+      "avg_latency_ms": 7016,
+      "success_rate": 99.96,
+      "avg_tps": 37.67
+    },
+    {
+      "model_name": "grok-4.7",
+      "avg_latency_ms": 18124,
+      "success_rate": 97.97,
+      "avg_tps": 68.05
+    },
+    {
+      "model_name": "gpt-image-2.6",
+      "avg_latency_ms": 34879,
+      "success_rate": 99.41,
+      "avg_tps": 26
+    },
+    {
+      "model_name": "grok-4.5",
+      "avg_latency_ms": 11137,
+      "success_rate": 95.55,
+      "avg_tps": 89.44
+    },
+    {
+      "model_name": "grok-4.6",
+      "avg_latency_ms": 12155,
+      "success_rate": 93.8,
+      "avg_tps": 63.06
+    },
+    {
+      "model_name": "gemini-4-hydrogen",
+      "avg_latency_ms": 31971,
+      "success_rate": 95.24,
+      "avg_tps": 157.72
+    },
+    {
+      "model_name": "gemini-4-neon-low",
+      "avg_latency_ms": 1897,
+      "success_rate": 37.5,
+      "avg_tps": 54.13
+    },
+    {
+      "model_name": "gemini-4-hydrogen-low",
+      "avg_latency_ms": 1001,
+      "success_rate": 37.5,
+      "avg_tps": 106.58
+    },
+    {
+      "model_name": "gemini-4-neon",
+      "avg_latency_ms": 41046,
+      "success_rate": 100,
+      "avg_tps": 36.9
+    },
+    {
+      "model_name": "grok-imagine-image",
+      "avg_latency_ms": 11064,
+      "success_rate": 100,
+      "avg_tps": 0
+    },
+    {
+      "model_name": "gemini-4-carbon",
+      "avg_latency_ms": 26842,
+      "success_rate": 85.71,
+      "avg_tps": 32.21
+    },
+    {
+      "model_name": "gemini-4-carbon-low",
+      "avg_latency_ms": 1797,
+      "success_rate": 50,
+      "avg_tps": 4.69,
+      "input_per_million": 4,
+      "output_per_million": 20
+    },
+    {
+      "model_name": "claude-haiku-4-5",
+      "avg_latency_ms": 5805,
+      "success_rate": 100,
+      "avg_tps": 78.78
+    },
+    {
+      "model_name": "claude-fable-5",
+      "avg_latency_ms": 24355,
+      "success_rate": 100,
+      "avg_tps": 189.6
+    },
+    {
+      "model_name": "gemini-4-hydrogen-medium",
+      "avg_latency_ms": 267,
+      "success_rate": 0,
+      "avg_tps": 0
+    },
+    {
+      "model_name": "gemini-4-neon-medium",
+      "avg_latency_ms": 293,
+      "success_rate": 0,
+      "avg_tps": 0
+    },
+    {
+      "model_name": "gemini-4-argon",
+      "avg_latency_ms": 433,
+      "success_rate": 0,
+      "avg_tps": 0
+    }
+  ]
+}

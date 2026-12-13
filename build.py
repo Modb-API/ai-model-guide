@@ -1,5 +1,6 @@
 """Generate the GitHub handbook and a self-contained Pages site. Python 3.9+."""
 import argparse
+from editions import ENGLISH, publish_editions
 from practice import CASE_TOOLS, COUNT, browse, publish_exercises
 from recipes import TUTORIALS, TOPIC, SAMPLES, LIVE, recipe, referral, export_tables, DATE
 from resources import TOOLS, tool_md, tool_html, selection, export_resources
@@ -73,6 +74,8 @@ def markdown(base):
 
 [在 ModbAPI 查看可用模型与价格 ↗]({CTA}) · [JSON 数据](data/models.json) · [维护与发布](CONTRIBUTING.md)
 
+[在线指南]({base}) · [工具箱](https://kit.modbapi.com/) · [模型运行观察](OBSERVATIONS.md) · [English workshops](README.en.md)
+
 [模型自测题库：{COUNT} 道案例与解析](tutorials/practice.md)
 
 ## 从一个任务开始
@@ -100,6 +103,8 @@ def markdown(base):
             intro += f'\n### {current_topic}\n\n'
         intro += f'- [{title}](tutorials/{key}.md)\n'
         guide = f'[返回模型指南](../README.md)\n\n# {title}\n\n{lead}\n\n'
+        if key in ENGLISH:
+            guide += f'[English](en-{key}.md)\n\n'
         if key in SAMPLES:
             guide += f'## 练习材料\n\n```text\n{SAMPLES[key]}\n```\n\n'
         guide += '\n\n'.join(f'## {heading}\n\n{step}' for heading,step in zip(['准备样本','执行对照','判读结果'], steps))
@@ -207,28 +212,37 @@ def website(base):
         elif stem.startswith('guide-'):
             ids = next(ids for gid,_,ids,*_ in TUTORIALS if gid==stem[6:])
             items_for_page = selection(BY_SLUG[ids[0]], ids, stem[6:])
-        body += tool_html(items_for_page)
+        en = stem.startswith('en-')
+        if en:
+            items_for_page = selection('chat', tutorial=stem[3:])
+            body += '<h2>Related tools</h2>' + ''.join(f'<p><a href="{t["url"]}">{esc(t["en"])}</a></p>' for t in items_for_page)
+        else:
+            body += tool_html(items_for_page)
         schema={'@context':'https://schema.org','@type':kind,'name':title,'description':desc,
-                'inLanguage':'zh-CN'}
+                'inLanguage':'en' if en else 'zh-CN'}
         address = ''
         if base:
             schema['url'] = url
             address = f'<link rel="canonical" href="{esc(url)}"><meta property="og:url" content="{esc(url)}">'
+        if base and (en or (stem.startswith('guide-') and stem[6:] in ENGLISH)):
+            pair = stem[3:] if en else stem[6:]
+            address += f'<link rel="alternate" hreflang="zh-CN" href="{base}guide-{pair}.html"><link rel="alternate" hreflang="en" href="{base}en-{pair}.html">'
         structured=json.dumps(schema,ensure_ascii=False).replace('<','\\u003c')
         put(OUT/(file or 'index.html'), f'''<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)} | ModbAPI 模型指南</title><meta name="description" content="{esc(desc)}">
+<html lang="{'en' if en else 'zh-CN'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)} | ModbAPI {'Model Guide' if en else '模型指南'}</title><meta name="description" content="{esc(desc)}">
 {address}
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}">
-<meta property="og:locale" content="zh_CN"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
+<meta property="og:locale" content="{'en_US' if en else 'zh_CN'}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="{'article' if kind=='TechArticle' else 'website'}">
 <link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
 <script type="application/ld+json">{structured}</script></head>
-<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
-<a class="action" href="{esc(referral(next((m['id'] for m in MODELS if slug(m)+'.html'==file),file or 'index'),'header'))}">访问 ModbAPI ↗</a></header>
-<main>{body}</main><footer>ModbAPI　/　目录快照 {DATE}　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>{NOTICE}</p></footer></body></html>''')
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> {'Model guide' if en else '模型指南'}</a>
+<a class="action" href="{esc(referral(next((m['id'] for m in MODELS if slug(m)+'.html'==file),file or 'index'),'header'))}">{'Visit' if en else '访问'} ModbAPI ↗</a></header>
+<main>{body}</main>{'<footer><a href="https://kit.modbapi.com/">Developer tools</a> · Examples are illustrative. API calls may incur charges.</footer>' if en else f"""<footer>ModbAPI　/　目录快照 {DATE}　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>{NOTICE}</p></footer>"""}</body></html>''')
 
     tabs = ''.join(f'<a href="task-{k}.html">{t}</a>' for k,(t,_) in KIND.items())
+    english_links = ''.join(f'<li><a href="en-{k}.html">{esc(v[0])}</a></li>' for k,v in ENGLISH.items())
     for key in ['',*KIND]:
         items=[m for m in MODELS if not key or m['category']==key]
         series = ''.join(f'<option>{esc(s)}</option>' for s in sorted({m['series'] for m in items}))
@@ -239,6 +253,8 @@ def website(base):
         page('task-'+key+'.html' if key else '', heading+' · API 与试用示例',tip,f'''
 <section class="hero"><small>AI MODEL GUIDE　 /　 {DATE}</small><h1>{heading}</h1><p>{tip}</p></section>
 <nav aria-label="按任务查看"><a {current} href="index.html">全部</a>{nav}</nav>
+<nav><a href="observations.html">模型运行与成本观察</a><a href="https://kit.modbapi.com/">开发工具箱 ↗</a></nav>
+<details lang="en" id="english"><summary>English workshops · {len(ENGLISH)}</summary><ul>{english_links}</ul></details>
 {browse(key)}
 <section id="tutorials"><h2>实战教程与选型对比 · {len(TUTORIALS)} 篇</h2><p>按专题展开。示例和预期结果用于练习，不代表实测成绩。</p>{guides}</section>
 <p><a href="capabilities.csv">能力与协议表</a> · <a href="prices.csv">参考价历史</a> · <a href="https://github.com/Modb-API/ai-model-guide/blob/main/BENCHMARK.md">如何记录延迟、质量与费用</a></p>
@@ -251,6 +267,8 @@ def website(base):
         file='guide-'+gid+'.html'
         index.append(f'- [{title}]({base}{file}): {lead}')
         body=f'<nav><a href="index.html">全部模型</a></nav><h1>{esc(title)}</h1><p>{esc(lead)}</p>'
+        if gid in ENGLISH:
+            body += f'<p><a href="en-{gid}.html" lang="en">Read in English</a></p>'
         if gid in SAMPLES:
             body+=f'<h2>练习材料</h2><pre><code>{esc(SAMPLES[gid])}</code></pre>'
         for heading,step in zip(['准备样本','执行对照','判读结果'], steps):
@@ -282,6 +300,7 @@ def website(base):
 <pre><code>{esc(cmd)}</code></pre><p>{esc(inspect)}</p><h2>如何估算费用和验收？</h2><p>{esc(rate)}</p><p>{esc(KIND[cat][1])}</p>{further}
 <h2>相关条目</h2>{cards(related(m))}''','TechArticle')
     publish_exercises(page, put, index, base, KIND)
+    workshops = publish_editions(page, put, index, base, OUT)
     put(OUT/'llms.txt','\n'.join(index))
     (OUT/'.nojekyll').touch()
     robots = 'User-agent: *\nAllow: /'
@@ -295,7 +314,7 @@ def website(base):
     shutil.copyfile(ROOT/'data/models.json', OUT/'models.json')
     for asset in ['guide.css','guide.js']:
         shutil.copyfile(ROOT/'assets'/asset,OUT/asset)
-    export_resources(MODELS, OUT, base)
+    export_resources(MODELS, OUT, base, workshops)
     print(f'{len(MODELS)} entries, {len(pages)} static HTML pages', base)
 
 
