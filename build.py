@@ -227,6 +227,8 @@ def website(base):
         if base and (en or (stem.startswith('guide-') and stem[6:] in ENGLISH)):
             pair = stem[3:] if en else stem[6:]
             address += f'<link rel="alternate" hreflang="zh-CN" href="{base}guide-{pair}.html"><link rel="alternate" hreflang="en" href="{base}en-{pair}.html">'
+        if not file and base == 'https://guide.modbapi.com/':
+            address += '\n<meta name="baidu-site-verification" content="codeva-mxOrP2vIYC" />'
         structured=json.dumps(schema,ensure_ascii=False).replace('<','\\u003c')
         put(OUT/(file or 'index.html'), f'''<!doctype html>
 <html lang="{'en' if en else 'zh-CN'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
