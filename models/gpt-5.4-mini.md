@@ -1,0 +1,29 @@
+[模型指南](../README.md) / [对话与推理](../README.md#chat)
+
+# gpt-5.4-mini：短文本抽取
+
+GPT 5.4 Mini 面向日常高频任务，可将非结构化消息转换成紧凑的字段集合。
+
+[在 ModbAPI 核对 gpt-5.4-mini 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github)
+
+## 怎么试用？
+
+从“周三下午送到前台，电话稍后补”提取时间、地点和电话，确认缺失电话保留为空。
+
+## API 接入信息
+
+模型 ID：`gpt-5.4-mini`
+
+| 目录字段 | 记录值 |
+| --- | --- |
+| 任务 | 对话与推理 |
+
+接口路径：
+
+- `/v1/chat/completions`
+
+**相关条目**：[gpt-5.4](gpt-5.4.md) · [gpt-5.4-openai-compact](gpt-5.4-openai-compact.md) · [gpt-5.5](gpt-5.5.md)
+
+[目录数据](../data/models.json) · 2026-12-13
+
+资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。

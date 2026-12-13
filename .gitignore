@@ -1,0 +1,7 @@
+/site/
+__pycache__/
+*.sql
+*.sql.*
+.env*
+.DS_Store
+._*

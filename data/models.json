@@ -1,0 +1,2584 @@
+{
+  "snapshot": "2026-12-13",
+  "models": [
+    {
+      "id": "claude-fable-5",
+      "series": "Claude",
+      "category": "chat",
+      "topic": "报告改写",
+      "summary": "Claude Fable 5 可将长材料重组为面向不同读者的叙述，适合从同一份材料衍生多个版本。",
+      "trial": "将季度报告改成管理层摘要和新员工问答，核查两版是否保留相同的基准期和数字。",
+      "paths": [
+        "/v1/messages"
+      ]
+    },
+    {
+      "id": "claude-fable-5-1",
+      "series": "Claude",
+      "category": "chat",
+      "topic": "研究材料转演示稿",
+      "summary": "Claude Fable 5.1 面向跨文档任务，可将表格和研究结论组织成演示大纲。",
+      "trial": "将两份调研表整理成五页汇报，每页附数据出处，检查分母和样本量是否一致。",
+      "paths": [
+        "/v1/messages"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ],
+      "reference": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "id": "claude-haiku-4-5",
+      "series": "Claude",
+      "category": "chat",
+      "topic": "对话分类别名",
+      "summary": "Claude Haiku 4.5 的短横线写法可用作日常对话标识，需与带日期的版本区分记录。",
+      "trial": "分别用短名称和日期名称判断售后问题类型，比较返回标签是否属于约定集合。",
+      "paths": [
+        "/v1/messages"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "claude-haiku-4-5-20251001",
+      "series": "Claude",
+      "category": "chat",
+      "topic": "短回复基准",
+      "summary": "Claude Haiku 4.5 的日期标识可用于复测客服短回复，把模型版本和提示词改动分开记录。",
+      "trial": "根据退换规则回复“已拆封能退吗”，要求两句内说明所需信息，检查是否直接承诺退款。",
+      "paths": [
+        "/v1/messages"
+      ]
+    },
+    {
+      "id": "claude-haiku-4.5",
+      "series": "Claude",
+      "category": "chat",
+      "topic": "小数点命名兼容",
+      "summary": "Claude Haiku 4.5 的小数点写法是单独的接入标识，调用时应按可用列表原样填写。",
+      "trial": "将同一段退货说明压缩成三条，和短横线版本对照，检查两种请求是否都保留时限。",
+      "paths": [
+        "/v1/messages"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "series": "Claude",
+      "category": "chat",
+      "topic": "多轮客服对话",
+      "summary": "Claude Haiku 5.5 在目录中用于对话与文本处理，可先测试多轮上下文中的偏好保留。",
+      "trial": "先告知只接受周末送货，再连续变更地址，核查最终确认是否仍包含周末要求。",
+      "paths": [
+        "/v1/messages"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "claude-opus-4-5-20251101",
+      "series": "Claude",
+      "category": "chat",
+      "topic": "技术方案评估",
+      "summary": "Claude Opus 4.5 的日期版本适合给复杂方案评审建立可复查的对照样本。",
+      "trial": "比较分批迁移与一次迁移，分别说明停机窗口和回滚条件，核对是否满足给定的最大停机时间。",
+      "paths": [
+        "/v1/messages"
+      ]
+    },
+    {
+      "id": "claude-opus-4-6",
+      "series": "Claude",
+      "category": "chat",
+      "topic": "长文档核对",
+      "summary": "Claude Opus 4.6 可用于对照跨章节的定义、例外条款和执行细则。",
+      "trial": "列出同一服务周期在正文与附录中的冲突，逐条给章节号和原句，检查是否混淆工作日与自然日。",
+      "paths": [
+        "/v1/messages"
+      ]
+    },
+    {
+      "id": "claude-opus-4-7",
+      "series": "Claude",
+      "category": "chat",
+      "topic": "架构决策记录",
+      "summary": "Claude Opus 4.7 侧重复杂推理，可把设计讨论整理成有依据的技术决策记录。",
+      "trial": "根据评审纪要列出被否决的缓存方案和理由，标明缺乏证据的观点，检查是否虚构与会者结论。",
+      "paths": [
+        "/v1/messages"
+      ]
+    },
+    {
+      "id": "claude-opus-4-8",
+      "series": "Claude",
+      "category": "code",
+      "topic": "多阶段重构",
+      "summary": "Claude Opus 4.8 适合将复杂代码变更拆成可独立验收的小步骤。",
+      "trial": "将一个直接读写文件的模块改为可替换存储层，逐步列出兼容性测试，确认每步都能单独回退。",
+      "paths": [
+        "/v1/messages"
+      ]
+    },
+    {
+      "id": "claude-opus-5",
+      "series": "Claude",
+      "category": "chat",
+      "topic": "跨团队项目规划",
+      "summary": "Claude Opus 5 面向长任务，可交叉分析设计、实现与交付过程中的依赖。",
+      "trial": "根据三支团队的里程碑找出关键路径，模拟其中一项延期两天，验证新交付日是否合理。",
+      "paths": [
+        "/v1/messages"
+      ]
+    },
+    {
+      "id": "claude-opus-5-5",
+      "series": "Claude",
+      "category": "code",
+      "topic": "大型工程重构",
+      "summary": "Claude Opus 5.5 可用于长流程编程和系统级修改，适合分析跨包依赖与迁移风险。",
+      "trial": "拆分共用模块并列出旧入口的兼容计划，核查是否引入循环依赖和重复实现。",
+      "paths": [
+        "/v1/messages"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ],
+      "reference": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "id": "claude-sonnet-4-5-20250929",
+      "series": "Claude",
+      "category": "code",
+      "topic": "文档与代码同步",
+      "summary": "Claude Sonnet 4.5 的日期标识适合对照代码修改更新文档示例。",
+      "trial": "给定一次分页参数改名的提交，更新 README 示例并标出未修改的兼容参数，运行示例核对。",
+      "paths": [
+        "/v1/messages"
+      ]
+    },
+    {
+      "id": "claude-sonnet-4-6",
+      "series": "Claude",
+      "category": "code",
+      "topic": "前端组件改造",
+      "summary": "Claude Sonnet 4.6 适合日常编程和技术写作，可同时处理组件改动与使用说明。",
+      "trial": "把点击展开的菜单改成键盘也能操作，列出焦点顺序，检查 Esc 关闭后焦点是否返回按钮。",
+      "paths": [
+        "/v1/messages"
+      ]
+    },
+    {
+      "id": "claude-sonnet-5",
+      "series": "Claude",
+      "category": "code",
+      "topic": "业务流程实现",
+      "summary": "Claude Sonnet 5 可用于把产品流程转成接口设计与可执行测试。",
+      "trial": "依据草稿、审核、发布三种状态生成转换表和测试，核对被禁止的跳转是否都有测试覆盖。",
+      "paths": [
+        "/v1/messages"
+      ]
+    },
+    {
+      "id": "codex-auto-review",
+      "series": "Codex",
+      "category": "code",
+      "topic": "变更审查",
+      "summary": "Codex Auto Review 是代码审查用途的标识。适合围绕已有变更检查行为回归，输出可复现的问题。",
+      "trial": "审查一段把小于改成小于等于的差异，只报告会改变行为的输入，要求给出最小测试样例。",
+      "paths": []
+    },
+    {
+      "id": "deepseek-asr",
+      "series": "DeepSeek",
+      "category": "audio",
+      "topic": "录音转文字",
+      "summary": "DeepSeek ASR 用于将录音转成文字。目录提及 PCM WAV 与 Ogg Opus，接入时应核对音频编码。",
+      "trial": "转写一段含中英文项目名的例会录音，对照人工稿检查专名、数字和断句。",
+      "paths": [
+        "/v1/tools/asr"
+      ],
+      "reference": "https://api-docs.deepseek.com/zh-cn/guides/asr"
+    },
+    {
+      "id": "deepseek-fetch",
+      "series": "DeepSeek",
+      "category": "tools",
+      "topic": "网页正文提取",
+      "summary": "DeepSeek Fetch 接受已知网页地址，返回标题和 Markdown 正文。它适合获取指定页面，并不负责发现链接。",
+      "trial": "用一篇有目录与代码块的公开文档做样本，检查标题层级、代码缩进以及正文是否夹带导航文字。",
+      "paths": [
+        "/v1/tools/fetch"
+      ],
+      "reference": "https://api-docs.deepseek.com/zh-cn/guides/search"
+    },
+    {
+      "id": "deepseek-flash",
+      "series": "DeepSeek",
+      "category": "vision",
+      "topic": "通用对话别名",
+      "summary": "DeepSeek Flash 在本次快照中指向 V4.1 Flash 1017。可用简短标识接入，在回归测试时另记实际版本。",
+      "trial": "提供同一张菜单，提取菜名与价格，对比简短标识和带版本标识的字段完整度。",
+      "paths": [
+        "/v1/chat/completions",
+        "/v1/responses",
+        "/v1/messages"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ],
+      "reference": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+    },
+    {
+      "id": "deepseek-ocr",
+      "series": "DeepSeek",
+      "category": "tools",
+      "topic": "版面文字识别",
+      "summary": "DeepSeek OCR 可从文档或图片中提取文字与布局信息，适合扫描资料入库前的内容还原。",
+      "trial": "选一页含双栏和跨列表格的扫描件，核对阅读顺序、表头及小数点。",
+      "paths": [
+        "/v1/tools/ocr"
+      ],
+      "reference": "https://api-docs.deepseek.com/zh-cn/guides/ocr"
+    },
+    {
+      "id": "deepseek-search",
+      "series": "DeepSeek",
+      "category": "tools",
+      "topic": "网页检索",
+      "summary": "DeepSeek Search 根据检索词返回候选网页及摘要，适合先找出处，再按链接提取原文。",
+      "trial": "查找一份公开标准的发布页，核对结果的域名、发布日期和标题，再打开原文验证摘要。",
+      "paths": [
+        "/v1/tools/search"
+      ],
+      "reference": "https://api-docs.deepseek.com/zh-cn/guides/search"
+    },
+    {
+      "id": "deepseek-tts",
+      "series": "DeepSeek",
+      "category": "audio",
+      "topic": "多语种语音合成",
+      "summary": "DeepSeek TTS 把文字转换为音频，适合普通话、粤语与英语播报。与 ASR 的输入输出方向相反。",
+      "trial": "让同一段双语站名播报使用不同音色，检查英文重音、粤语地名和句末停顿。",
+      "paths": [
+        "/v1/tools/tts"
+      ],
+      "input": [
+        "text"
+      ],
+      "output": [
+        "audio"
+      ],
+      "reference": "https://api-docs.deepseek.com/zh-cn/guides/tts"
+    },
+    {
+      "id": "deepseek-v3.2",
+      "series": "DeepSeek",
+      "category": "chat",
+      "topic": "多语言技术说明",
+      "summary": "DeepSeek V3.2 适合将代码逻辑转成多语言说明，也可用来交叉检查示例与文档。",
+      "trial": "为同一个分页函数写中英文说明，检查两版对空列表、页码起点和返回值的描述是否一致。",
+      "paths": []
+    },
+    {
+      "id": "deepseek-v4-flash",
+      "series": "DeepSeek",
+      "category": "chat",
+      "topic": "客服工单分流",
+      "summary": "DeepSeek V4 Flash 面向大量短请求。对于固定标签的工单分类，先验证边界样本，再考虑批量使用。",
+      "trial": "将“还没发货但想改地址”归入物流、改址或退款之一，仅返回标签。检查同义改写是否改变结果。",
+      "paths": []
+    },
+    {
+      "id": "deepseek-v4-flash-0731",
+      "series": "DeepSeek",
+      "category": "chat",
+      "topic": "检索结果摘要",
+      "summary": "DeepSeek V4 Flash 0731 可用于批量处理检索片段。保留版本后缀便于追踪线上摘要差异。",
+      "trial": "给出三段带编号的知识库文本，其中一段已过期。要求答案附片段编号，检查是否引用过期内容。",
+      "paths": []
+    },
+    {
+      "id": "deepseek-v4-pro",
+      "series": "DeepSeek",
+      "category": "chat",
+      "topic": "多条件规划",
+      "summary": "DeepSeek V4 Pro 偏向复杂推理和长文档分析，可将分散的限制整理成可验证的方案。",
+      "trial": "给出预算、工期及人员休假表，排出发布计划，逐项核算是否存在资源冲突。",
+      "paths": []
+    },
+    {
+      "id": "deepseek-v4-pro-0813",
+      "series": "DeepSeek",
+      "category": "chat",
+      "topic": "固定版本回归",
+      "summary": "DeepSeek V4 Pro 0813 是带版本后缀的推理标识，适合与不带后缀的路由对照测试结构化输出。",
+      "trial": "让两个标识从合同节选提取金额、期限、缺失字段，对比 JSON 类型、空值和原文引句。",
+      "paths": []
+    },
+    {
+      "id": "deepseek-v4.1-flash",
+      "series": "DeepSeek",
+      "category": "chat",
+      "topic": "系列别名对照",
+      "summary": "DeepSeek V4.1 Flash 是系列标识，目录还列出 deepseek-flash 和带 1017 后缀的版本。",
+      "trial": "用相同输入请求一张分类表，在不同接入协议之间比较空值、字段名和数组顺序。",
+      "paths": [
+        "/v1/chat/completions",
+        "/v1/responses",
+        "/v1/messages"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ],
+      "reference": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+    },
+    {
+      "id": "deepseek-v4.1-flash-1017",
+      "series": "DeepSeek",
+      "category": "vision",
+      "topic": "图文版本回归",
+      "summary": "DeepSeek V4.1 Flash 1017 是目录记录的具体版本，可作为图文抽取与工具选择的回归基准。",
+      "trial": "从一张行程单提取车次与日期，要求缺失座位号返回空值，和同系列别名比较。",
+      "paths": [
+        "/v1/chat/completions",
+        "/v1/responses",
+        "/v1/messages"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ],
+      "reference": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+    },
+    {
+      "id": "doubao-seed-2-1-pro-260628",
+      "series": "Doubao",
+      "category": "chat",
+      "topic": "带日期的豆包路由",
+      "summary": "豆包 Seed 2.1 Pro 的短横线标识包含版本后缀 260628，适合在配置中明确记录所用名称。",
+      "trial": "用日期标识提取一份周报的里程碑，检查返回模型标识与实际请求记录是否一致。",
+      "paths": [
+        "/v1/chat/completions"
+      ]
+    },
+    {
+      "id": "doubao-seed-2.0-code",
+      "series": "Doubao",
+      "category": "code",
+      "topic": "企业代码维护",
+      "summary": "豆包 Seed 2.0 Code 偏向软件开发，可辅助定位老项目中需要同步修改的调用方。",
+      "trial": "将返回单条记录的接口改成返回列表，列出要修改的调用方，检查空列表分支。",
+      "paths": [
+        "/v1/chat/completions"
+      ]
+    },
+    {
+      "id": "Doubao-Seed-2.0-lite",
+      "series": "Doubao",
+      "category": "chat",
+      "topic": "企业消息整理",
+      "summary": "豆包 Seed 2.0 Lite 面向反复出现的办公任务，可用于会议记录和待办提取。",
+      "trial": "从对话中提取事项、负责人和截止日，区分已经完成的工作与新任务。",
+      "paths": [
+        "/v1/chat/completions"
+      ]
+    },
+    {
+      "id": "doubao-seed-2.0-mini",
+      "series": "Doubao",
+      "category": "chat",
+      "topic": "实时意图分类",
+      "summary": "豆包 Seed 2.0 Mini 适合先做短句分类，再将不确定的请求交给人工或更复杂的流程。",
+      "trial": "把“好像重复了”分到已知意图或待澄清，检查信息不足时是否贸然判定为重复付费。",
+      "paths": [
+        "/v1/chat/completions"
+      ]
+    },
+    {
+      "id": "Doubao-Seed-2.0-pro",
+      "series": "Doubao",
+      "category": "chat",
+      "topic": "综合业务分析",
+      "summary": "豆包 Seed 2.0 Pro 可用于把客户反馈整合成有优先级的产品建议。",
+      "trial": "对十条反馈去重分组，列出每组原始编号，核对重复意见有没有被多次计数。",
+      "paths": [
+        "/v1/chat/completions"
+      ]
+    },
+    {
+      "id": "doubao_seed_2_1_pro_260628",
+      "series": "Doubao",
+      "category": "chat",
+      "topic": "下划线路由核对",
+      "summary": "豆包 Seed 2.1 Pro 另有全下划线写法。不要在配置导入时自动把它转成短横线。",
+      "trial": "导入含两种写法的配置，分别对同一段文字做摘要，检查日志是否能区分两次调用。",
+      "paths": [
+        "/v1/chat/completions"
+      ]
+    },
+    {
+      "id": "gemini-2.5-flash",
+      "series": "Gemini",
+      "category": "vision",
+      "topic": "图片说明生成",
+      "summary": "Gemini 2.5 Flash 可用于将图片中的主要信息转换成简洁文本。",
+      "trial": "为折线图写一段无障碍说明，包含趋势和异常点，检查是否添加了图中没有的因果关系。",
+      "paths": [
+        "/v1beta/models/gemini-2.5-flash:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-2.5-flash-image",
+      "series": "Gemini",
+      "category": "image",
+      "topic": "局部改色",
+      "summary": "Gemini 2.5 Flash Image 适合围绕一张参考图做局部编辑，如调整材质或颜色。",
+      "trial": "只把木椅坐垫从蓝色改成橘色，比较编辑前后的木纹、椅腿和投影位置。",
+      "paths": [
+        "/v1beta/models/gemini-2.5-flash-image:generateContent"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "image"
+      ]
+    },
+    {
+      "id": "gemini-2.5-flash-image-preview",
+      "series": "Gemini",
+      "category": "image",
+      "topic": "预览版编辑对照",
+      "summary": "Gemini 2.5 Flash Image Preview 可用来与同系列无后缀标识比较局部修改效果。",
+      "trial": "给同一张室内照片换掉墙画，分别记录两个版本对窗框和墙面色温的保留程度。",
+      "paths": [
+        "/v1beta/models/gemini-2.5-flash-image-preview:generateContent"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "image"
+      ]
+    },
+    {
+      "id": "gemini-2.5-pro",
+      "series": "Gemini",
+      "category": "vision",
+      "topic": "图文推导",
+      "summary": "Gemini 2.5 Pro 适合联合分析复杂图示与文字约束，并给出可核查的解释。",
+      "trial": "根据有向流程图找出最长路径，列出各节点耗时，手动复算总时长。",
+      "paths": [
+        "/v1beta/models/gemini-2.5-pro:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-3-flash",
+      "series": "Gemini",
+      "category": "vision",
+      "topic": "多模态对话",
+      "summary": "Gemini 3 Flash 是无预览后缀的接入标识，可用于围绕图片进行多轮追问。",
+      "trial": "给一张车站平面图，先找出口再问无障碍路线，检查第二轮是否沿用相同起点。",
+      "paths": [
+        "/v1beta/models/gemini-3-flash:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-3-flash-preview",
+      "series": "Gemini",
+      "category": "vision",
+      "topic": "多媒体预览验证",
+      "summary": "Gemini 3 Flash Preview 可用于尝试图像、音频和视频理解任务，适合提前检查输入兼容性。",
+      "trial": "给一段含画外音的演示，分开总结画面内容与口述内容，核对两者冲突处。",
+      "paths": [
+        "/v1beta/models/gemini-3-flash-preview:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-3-pro-image",
+      "series": "Gemini",
+      "category": "image",
+      "topic": "视觉版式设计",
+      "summary": "Gemini 3 Pro Image 是图像生成与编辑标识，也是本目录 Nano Banana Pro 的目标路径。",
+      "trial": "设计三栏产品对比海报，要求主商品置中、两侧等宽，检查列宽和标题拼写。",
+      "paths": [
+        "/v1beta/models/gemini-3-pro-image:generateContent"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text",
+        "image"
+      ]
+    },
+    {
+      "id": "gemini-3-pro-image-preview",
+      "series": "Gemini",
+      "category": "image",
+      "topic": "海报打样",
+      "summary": "Gemini 3 Pro Image Preview 可用于测试包含文字、产品和背景的复杂排版。",
+      "trial": "制作一张题为“夜航”的展览海报，标题置顶、船在下方，逐字核查标题和日期。",
+      "paths": [
+        "/v1beta/models/gemini-3-pro-image-preview:generateContent"
+      ],
+      "input": [
+        "image",
+        "text"
+      ],
+      "output": [
+        "image"
+      ]
+    },
+    {
+      "id": "gemini-3-pro-preview",
+      "series": "Gemini",
+      "category": "vision",
+      "topic": "复杂材料预览",
+      "summary": "Gemini 3 Pro Preview 适合试验跨材料推理，需与名称中包含 Image 的图像生成路由区分。",
+      "trial": "给两页产品规格和一张对比图，标出描述矛盾处，核对每项是否指向正确型号。",
+      "paths": [
+        "/v1beta/models/gemini-3-pro-preview:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-3.1-flash-image",
+      "series": "Gemini",
+      "category": "image",
+      "topic": "系列插画",
+      "summary": "Gemini 3.1 Flash Image 支持图像生成与编辑，适合同一主题的多轮迭代。目录中的 Nano Banana 2 也指向这一路径。",
+      "trial": "让同一只红围巾狐狸分别出现在车站和森林，检查围巾纹理、尾尖颜色及画风。",
+      "paths": [
+        "/v1beta/models/gemini-3.1-flash-image:generateContent"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "image"
+      ]
+    },
+    {
+      "id": "gemini-3.1-flash-image-preview",
+      "series": "Gemini",
+      "category": "image",
+      "topic": "连续编辑测试",
+      "summary": "Gemini 3.1 Flash Image Preview 是预览标识。连续编辑时可重点测试第二次修改是否覆盖第一次的结果。",
+      "trial": "先把场景改成黄昏，再增加一盏路灯，核对黄昏光线和原建筑是否保留。",
+      "paths": [
+        "/v1beta/models/gemini-3.1-flash-image-preview:generateContent"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "image"
+      ]
+    },
+    {
+      "id": "gemini-3.1-flash-lite",
+      "series": "Gemini",
+      "category": "chat",
+      "topic": "内容粗筛",
+      "summary": "Gemini 3.1 Flash Lite 适合先从大量简短输入中筛出值得进一步分析的材料。",
+      "trial": "根据标题与摘要筛选包含实测数据的文章，检查是否漏掉标题没有数字的实测文。",
+      "paths": [
+        "/v1beta/models/gemini-3.1-flash-lite:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-3.1-flash-tts-preview",
+      "series": "Gemini",
+      "category": "audio",
+      "topic": "旁白合成",
+      "summary": "Gemini 3.1 Flash TTS Preview 是语音生成预览标识。它与普通 Flash 的文本输出用途不同。",
+      "trial": "用同一段展馆介绍试听两种不同节奏，比较专有名词读音和句间停顿。",
+      "paths": [
+        "/v1beta/models/gemini-3.1-flash-tts-preview:generateContent"
+      ],
+      "input": [
+        "text"
+      ],
+      "output": [
+        "audio"
+      ]
+    },
+    {
+      "id": "gemini-3.1-pro-preview",
+      "series": "Gemini",
+      "category": "vision",
+      "topic": "多模态研究预览",
+      "summary": "Gemini 3.1 Pro Preview 适合试验复杂材料中的图文互证。预览标识应单独记录验证时间。",
+      "trial": "对照报告正文与图表，找出同比和环比混用的位置，并返回对应图号。",
+      "paths": [
+        "/v1beta/models/gemini-3.1-pro-preview:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-3.5-flash",
+      "series": "Gemini",
+      "category": "vision",
+      "topic": "课程视频摘要",
+      "summary": "Gemini 3.5 Flash 可用于多模态内容理解，适合把长课件拆成便于回看的小节。",
+      "trial": "将一段演示课按操作步骤分章，检查章节起点是否对齐实际画面变化。",
+      "paths": [
+        "/v1beta/models/gemini-3.5-flash:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-3.5-flash-lite",
+      "series": "Gemini",
+      "category": "chat",
+      "topic": "大批量短问答",
+      "summary": "Gemini 3.5 Flash Lite 偏向轻量任务，可作为高频 FAQ 路由的候选。",
+      "trial": "给出三条相似的配送政策，只返回最相关的条目编号，检查跨境订单是否匹配正确。",
+      "paths": [
+        "/v1beta/models/gemini-3.5-flash-lite:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-3.6-flash",
+      "series": "Gemini",
+      "category": "chat",
+      "topic": "批量摘要与归档",
+      "summary": "Gemini 3.6 Flash 适合将不同长度的材料归为统一格式，便于后续检索。",
+      "trial": "给每篇公告生成标题、日期和一句摘要，核对正文日期与发布日期有没有混用。",
+      "paths": [
+        "/v1beta/models/gemini-3.6-flash:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-3.7-flash",
+      "series": "Gemini",
+      "category": "vision",
+      "topic": "操作演示转文档",
+      "summary": "Gemini 3.7 Flash 可将演示内容整理成操作指南，适合测试画面与文字的对应关系。",
+      "trial": "根据录屏写出导出报表的步骤，检查每个按钮名称和点击顺序是否与画面相同。",
+      "paths": [
+        "/v1beta/models/gemini-3.7-flash:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "series": "Gemini",
+      "category": "chat",
+      "topic": "多模态通用基线",
+      "summary": "Gemini 3.8 Flash 是同系列多个推理档位的对照入口，适合先测日常任务再比较不同后缀。",
+      "trial": "给出产品截图和反馈，按影响排序三个问题，记录准确率、耗时和输出长度。",
+      "paths": [
+        "/v1beta/models/gemini-3.8-flash:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-3.8-flash-high",
+      "series": "Gemini",
+      "category": "chat",
+      "topic": "高强度推理对照",
+      "summary": "Gemini 3.8 Flash High 面向多约束推理，可和 Medium 档比较额外耗时换来的准确率变化。",
+      "trial": "把带先后关系的六项任务分到两天，核查所有依赖和工时上限。",
+      "paths": [
+        "/v1beta/models/gemini-3.8-flash-high:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-3.8-flash-low",
+      "series": "Gemini",
+      "category": "chat",
+      "topic": "低强度快速分类",
+      "summary": "Gemini 3.8 Flash Low 适合先测短输入的响应速度，尤其是标签范围明确的请求。",
+      "trial": "将十个商品标题按指定目录归类，记录格式错误数和每次响应时间。",
+      "paths": [
+        "/v1beta/models/gemini-3.8-flash-low:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-3.8-flash-medium",
+      "series": "Gemini",
+      "category": "chat",
+      "topic": "中档推理基线",
+      "summary": "Gemini 3.8 Flash Medium 可用于需要少量推导的日常分析，作为 Low 和 High 的中间对照。",
+      "trial": "从库存变化记录计算期末数量，单独检查退货、损耗两类交易的正负号。",
+      "paths": [
+        "/v1beta/models/gemini-3.8-flash-medium:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-3.8-flash-tiered",
+      "series": "Gemini",
+      "category": "chat",
+      "topic": "混合难度请求",
+      "summary": "Gemini 3.8 Flash Tiered 是分级推理标识，适合在简单问答和复杂问题混合的队列中测试。",
+      "trial": "交替提交摘要与排班问题，按题型分别统计耗时和正确率，避免平均值掩盖慢请求。",
+      "paths": [
+        "/v1beta/models/gemini-3.8-flash-tiered:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-4-argon",
+      "series": "Gemini",
+      "category": "chat",
+      "topic": "项目文档问答",
+      "summary": "Gemini 4 Argon 可用于跨文档问答与编程辅助，适合从变更记录追溯功能演进。",
+      "trial": "沿三个版本的发布记录找出某参数首次出现的版本，检查是否误用后续补充说明。",
+      "paths": [
+        "/v1beta/models/gemini-4-argon:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-4-carbon",
+      "series": "Gemini",
+      "category": "chat",
+      "topic": "编辑与写作",
+      "summary": "Gemini 4 Carbon 适用于文档处理和内容创作，可用来统一多位作者的写作风格。",
+      "trial": "按给定术语表修改三段帮助文档，核对产品名和按钮标签是否原样保留。",
+      "paths": [
+        "/v1beta/models/gemini-4-carbon:generateContent"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "series": "Gemini",
+      "category": "chat",
+      "topic": "通用工具编排",
+      "summary": "Gemini 4 Hydrogen 是系列基础标识，可用来建立对话、编程和任务规划的对照结果。",
+      "trial": "给出可选工具及其参数，要求为行程查询排出执行顺序，核对是否先确认出发日期。",
+      "paths": [
+        "/v1beta/models/gemini-4-hydrogen:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-4-hydrogen-high",
+      "series": "Gemini",
+      "category": "chat",
+      "topic": "复杂依赖判断",
+      "summary": "Gemini 4 Hydrogen High 适合需要多步推理的工程决策，可用于梳理复杂依赖图。",
+      "trial": "根据软件包依赖关系给出升级次序，检查共享依赖的版本限制是否同时满足。",
+      "paths": [
+        "/v1beta/models/gemini-4-hydrogen-high:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-4-hydrogen-low",
+      "series": "Gemini",
+      "category": "chat",
+      "topic": "轻量办公处理",
+      "summary": "Gemini 4 Hydrogen Low 适合短文本的快速处理，例如在固定模板内改写日程提醒。",
+      "trial": "把三个时区的会议通知统一为北京时间，检查跨日日期和星期是否同步调整。",
+      "paths": [
+        "/v1beta/models/gemini-4-hydrogen-low:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-4-hydrogen-medium",
+      "series": "Gemini",
+      "category": "chat",
+      "topic": "中等难度决策",
+      "summary": "Gemini 4 Hydrogen Medium 可用于在多个候选方案间按明确权重打分。",
+      "trial": "给出三家供应商的时效和成本，按给定权重计算总分，复算归一化方向。",
+      "paths": [
+        "/v1beta/models/gemini-4-hydrogen-medium:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-4-hydrogen-sonar",
+      "series": "Gemini",
+      "category": "chat",
+      "topic": "联网资料核对",
+      "summary": "Gemini 4 Hydrogen Sonar 是目录标注的联网检索版本，适合需要从公开网页核查来源的任务。",
+      "trial": "找出指定开源项目的发布公告，要求附原始链接和日期，打开页面确认引用内容。",
+      "paths": [
+        "/v1beta/models/gemini-4-hydrogen-sonar:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-4-hydrogen-tiered-high",
+      "series": "Gemini",
+      "category": "chat",
+      "topic": "分级长流程推理",
+      "summary": "Gemini 4 Hydrogen Tiered High 可用于难度随阶段变化的代理任务，适合观察工作量如何分布。",
+      "trial": "先归类项目问题，再为阻塞项安排修复顺序，分别记录两阶段耗时和遗漏项。",
+      "paths": [
+        "/v1beta/models/gemini-4-hydrogen-tiered-high:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-4-hydrogen-tiered-xhigh",
+      "series": "Gemini",
+      "category": "chat",
+      "topic": "分级数学推理",
+      "summary": "Gemini 4 Hydrogen Tiered XHigh 面向高难度推理，可用于测试简单子题与复杂证明混合的题组。",
+      "trial": "先列出前五个三角数，再证明通项公式，分别检查数值与归纳步骤。",
+      "paths": [
+        "/v1beta/models/gemini-4-hydrogen-tiered-xhigh:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-4-hydrogen-xhigh",
+      "series": "Gemini",
+      "category": "chat",
+      "topic": "高难度反例搜索",
+      "summary": "Gemini 4 Hydrogen XHigh 是高推理强度标识，适合需要完整论证或寻找反例的任务。",
+      "trial": "为按面额从大到小找零的算法构造反例，要求同时给出贪心解和更优解，核算硬币数量。",
+      "paths": [
+        "/v1beta/models/gemini-4-hydrogen-xhigh:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-4-neon",
+      "series": "Gemini",
+      "category": "chat",
+      "topic": "通用分析与创作",
+      "summary": "Gemini 4 Neon 可以作为同系列基准，用一份材料同时测试事实提取与文字表达。",
+      "trial": "把发布记录转成面向用户的更新摘要，保留功能限制并逐条回查来源。",
+      "paths": [
+        "/v1beta/models/gemini-4-neon:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-4-neon-high",
+      "series": "Gemini",
+      "category": "code",
+      "topic": "复杂代码分析",
+      "summary": "Gemini 4 Neon High 面向推理密集的编程问题，可用于分析异步任务中的执行顺序。",
+      "trial": "给出两个并发更新流程，找出可能导致旧数据覆盖的顺序，验证建议是否能保留新值。",
+      "paths": [
+        "/v1beta/models/gemini-4-neon-high:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-4-neon-low",
+      "series": "Gemini",
+      "category": "chat",
+      "topic": "高频短文整理",
+      "summary": "Gemini 4 Neon Low 偏向响应速度，可用于把短文本整理成便于检索的统一格式。",
+      "trial": "把五条随手笔记改成标题和关键词，检查是否加入原文不存在的人名和地点。",
+      "paths": [
+        "/v1beta/models/gemini-4-neon-low:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-4-neon-medium",
+      "series": "Gemini",
+      "category": "chat",
+      "topic": "数据解释",
+      "summary": "Gemini 4 Neon Medium 可用来解释需要简单计算的业务指标，适合把计算过程与结论分别验收。",
+      "trial": "解释订单数增长但成交额下降的原因，计算客单价变化，区分可证明结论和猜测。",
+      "paths": [
+        "/v1beta/models/gemini-4-neon-medium:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-4-neon-xhigh",
+      "series": "Gemini",
+      "category": "chat",
+      "topic": "深度方案验证",
+      "summary": "Gemini 4 Neon XHigh 可用于高复杂度系统设计中的极端情况分析。",
+      "trial": "为跨时区日历同步设计冲突处理规则，用夏令时切换和重复事件验证结果。",
+      "paths": [
+        "/v1beta/models/gemini-4-neon-xhigh:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-flash-lite-latest",
+      "series": "Gemini",
+      "category": "chat",
+      "topic": "滚动别名监测",
+      "summary": "Gemini Flash Lite Latest 是可变别名。对输出格式敏感的业务应保留一组固定样本，便于发现映射变化。",
+      "trial": "定期用相同的五条评论生成情感标签，比较标签集合、额外说明和返回格式。",
+      "paths": [
+        "/v1beta/models/gemini-flash-lite-latest:generateContent"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gemini-nano-banana-2.1",
+      "series": "Gemini",
+      "category": "image",
+      "topic": "多轮参考图编辑",
+      "summary": "Gemini Nano Banana 2.1 是图像编辑路由，目录中的 nano-banana-2.1 指向同一接口路径。",
+      "trial": "将一辆红色单车移到海边，再修改天空颜色，检查车轮结构和车身涂装是否保留。",
+      "paths": [
+        "/v1beta/models/gemini-nano-banana-2.1:generateContent"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "image"
+      ]
+    },
+    {
+      "id": "GLM-5.0",
+      "series": "GLM",
+      "category": "code",
+      "topic": "跨模块开发",
+      "summary": "GLM 5.0 侧重多步骤工程任务，可以先梳理模块依赖，再根据依赖安排修改顺序。",
+      "trial": "为订单新增取消状态，列出数据库、接口和界面的变更次序，检查是否考虑重复取消。",
+      "paths": []
+    },
+    {
+      "id": "glm-5.2",
+      "series": "GLM",
+      "category": "code",
+      "topic": "大型项目迁移",
+      "summary": "GLM 5.2 面向长上下文开发，适合对照多份接口规范拆解迁移任务。",
+      "trial": "对比两版接口及三个调用方，列出仍依赖旧字段的位置，逐个核查文件名和迁移顺序。",
+      "paths": []
+    },
+    {
+      "id": "glm-5.3",
+      "series": "GLM",
+      "category": "chat",
+      "topic": "控制推理篇幅",
+      "summary": "GLM 5.3 的目录说明提到思考长度控制。可用约束较多、答案明确的问题比较不同设置。",
+      "trial": "给三位同事安排两个值班时段，附上不可用时间。对比不同设置下的约束满足率和耗时。",
+      "paths": []
+    },
+    {
+      "id": "glm-5.3-flash",
+      "series": "GLM",
+      "category": "vision",
+      "topic": "多模态文件整理",
+      "summary": "GLM 5.3 Flash 面向图文、视频和文件理解，适合整理跨格式资料中的共同信息。",
+      "trial": "给出培训讲义和演示片段，按讲义章节匹配演示内容，标注未演示的步骤。",
+      "paths": [
+        "/v1/chat/completions"
+      ],
+      "reference": "https://docs.bigmodel.cn/cn/guide/start/pricing"
+    },
+    {
+      "id": "glm-5v-turbo",
+      "series": "GLM",
+      "category": "vision",
+      "topic": "界面截图分析",
+      "summary": "GLM 5V Turbo 面向图文理解，可把界面截图中的异常整理成可沟通的缺陷描述。",
+      "trial": "给出窄屏页面截图，指出被截断的文字位置，区分可见现象与推测原因。",
+      "paths": [
+        "/v1/chat/completions"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "GLM4.6V",
+      "series": "GLM",
+      "category": "vision",
+      "topic": "图表问答",
+      "summary": "GLM4.6V 面向视觉理解，可把截图中的布局和数据放在同一次问答里分析。",
+      "trial": "给出一张含双纵轴的折线图，要求逐条说明单位并标记读不清的刻度，核对是否混用了左右轴。",
+      "paths": []
+    },
+    {
+      "id": "gpt-5.3-codex-spark",
+      "series": "GPT",
+      "category": "code",
+      "topic": "编辑器短迭代",
+      "summary": "GPT 5.3 Codex Spark 面向频繁的小步编程交互，适合补全短函数或局部修改。",
+      "trial": "只补齐日期格式化函数中的空值分支，保持公开签名不变。比较首段返回时间和改动行数。",
+      "paths": []
+    },
+    {
+      "id": "gpt-5.4",
+      "series": "GPT",
+      "category": "chat",
+      "topic": "数据分析脚本",
+      "summary": "GPT 5.4 可将自然语言规则转换成分析代码，适合同时需要解释和实现的任务。",
+      "trial": "把按周统计退货量的口径写成 Python，给一组跨年输入，核对周起始日和缺失日期。",
+      "paths": []
+    },
+    {
+      "id": "gpt-5.4-mini",
+      "series": "GPT",
+      "category": "chat",
+      "topic": "短文本抽取",
+      "summary": "GPT 5.4 Mini 面向日常高频任务，可将非结构化消息转换成紧凑的字段集合。",
+      "trial": "从“周三下午送到前台，电话稍后补”提取时间、地点和电话，确认缺失电话保留为空。",
+      "paths": [
+        "/v1/chat/completions"
+      ]
+    },
+    {
+      "id": "gpt-5.4-openai-compact",
+      "series": "GPT",
+      "category": "chat",
+      "topic": "标签规范化",
+      "summary": "GPT 5.4 OpenAI Compact 是适合做短输入批处理的目录标识，适用于将同义标签映射到统一词表。",
+      "trial": "把“发票抬头、开票、查物流”映射到给定词表，保持输入顺序并检查未知词是否单独标注。",
+      "paths": [
+        "/v1/chat/completions"
+      ]
+    },
+    {
+      "id": "gpt-5.5",
+      "series": "GPT",
+      "category": "chat",
+      "topic": "产品需求评审",
+      "summary": "GPT 5.5 适合把产品约束、代码影响和测试建议放在一次评审中分析。",
+      "trial": "给出会员续期规则，找出自动续期与手动续期重叠时的歧义，要求提供一组能区分两种解释的日期。",
+      "paths": [
+        "/v1/chat/completions"
+      ]
+    },
+    {
+      "id": "gpt-5.5-openai-compact",
+      "series": "GPT",
+      "category": "chat",
+      "topic": "批量内容改写",
+      "summary": "GPT 5.5 OpenAI Compact 面向重复调用，可用于在限定字数内压缩通知并保留关键信息。",
+      "trial": "将三条维护公告分别缩到四十字以内，逐条核对日期、时区和服务名称。",
+      "paths": [
+        "/v1/chat/completions"
+      ]
+    },
+    {
+      "id": "gpt-5.6-sol",
+      "series": "GPT",
+      "category": "chat",
+      "topic": "推理与校验",
+      "summary": "GPT 5.6 Sol 可用于需要交叉验证的专业分析，尤其适合比较多个候选解的约束条件。",
+      "trial": "为两条不同运费公式找出费用相等的订单重量，代回原式验证，并检查分段边界。",
+      "paths": [
+        "/v1/chat/completions"
+      ]
+    },
+    {
+      "id": "gpt-6-astra",
+      "series": "GPT",
+      "category": "code",
+      "topic": "多步骤项目交付",
+      "summary": "GPT 6 Astra 可围绕同一需求展开设计、实现和验证，适合需要持续维护上下文的工程任务。",
+      "trial": "根据需求写一个 CSV 导入器，再用含引号与换行的数据验证，检查失败时是否留下部分数据。",
+      "paths": [
+        "/v1/chat/completions"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ],
+      "reference": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "id": "gpt-6-sol",
+      "series": "GPT",
+      "category": "chat",
+      "topic": "日常工作助理",
+      "summary": "GPT 6 Sol 可处理对话、代码与文档，适合在一次交互中把会议记录转成工作安排。",
+      "trial": "把三段讨论合并为本周行动表，保留负责人和依赖关系，核对延期事项是否重复出现。",
+      "paths": [
+        "/v1/chat/completions"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gpt-6.1-sol",
+      "series": "GPT",
+      "category": "chat",
+      "topic": "工具任务编排",
+      "summary": "GPT 6.1 Sol 可用来拆分文档处理、编程和智能代理任务，适合给每一步定义输入输出。",
+      "trial": "设计从会议纪要生成日历草稿的流程，检查遇到缺失时区时是否先要求补充。",
+      "paths": [
+        "/v1/chat/completions"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "series": "GPT",
+      "category": "code",
+      "topic": "端到端功能修改",
+      "summary": "GPT 6.2 Astra 适合结合设计稿和现有代码完成多阶段修改，可先要求列出可检查的验收点。",
+      "trial": "将设计稿中的筛选器加入列表页面，检查清空条件、分页重置和窄屏布局。",
+      "paths": [
+        "/v1/chat/completions",
+        "/v1/responses"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ],
+      "reference": "https://developers.openai.com/api/docs/models/gpt-6.2-astra"
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "series": "GPT",
+      "category": "vision",
+      "topic": "图文办公流程",
+      "summary": "GPT 6.2 Sol 可处理文本和图片，目录同时列出 Chat Completions 与 Responses 两种接口。",
+      "trial": "对照流程截图整理操作步骤，分别用两种接口提问，检查步骤次序和按钮名称。",
+      "paths": [
+        "/v1/chat/completions",
+        "/v1/responses"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ],
+      "reference": "https://developers.openai.com/api/docs/models/gpt-6.2-sol"
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "series": "GPT",
+      "category": "code",
+      "topic": "代码与视觉验收",
+      "summary": "GPT 6.3 Astra 面向复杂编程和视觉设计，可结合界面截图与代码逐步检查实施结果。",
+      "trial": "根据设计稿调整仪表盘，分别对照桌面与窄屏截图，逐个核查布局偏差和标签溢出。",
+      "paths": [
+        "/v1/chat/completions",
+        "/v1/responses"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio"
+      ],
+      "output": [
+        "text"
+      ],
+      "reference": "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+    },
+    {
+      "id": "gpt-image-2",
+      "series": "GPT",
+      "category": "image",
+      "topic": "商品主图换景",
+      "summary": "GPT Image 2 可从文案起稿，也可沿用参考图编辑。目录列出五种构图比例，适合为同一件商品准备横竖两套画面。",
+      "trial": "把白底咖啡杯移到雨天窗边，保持杯柄朝右、杯身花纹不变。对照原图检查轮廓与反光。",
+      "paths": [
+        "/v1/images/generations"
+      ],
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text",
+        "image"
+      ],
+      "ratios": [
+        "1:1",
+        "16:9",
+        "9:16",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "1k"
+      ],
+      "max_attachments": 5
+    },
+    {
+      "id": "gpt-image-2.5",
+      "series": "GPT",
+      "category": "image",
+      "topic": "参考图复用",
+      "summary": "GPT Image 2.5 的配置列出单张参考图及五种画幅，适合从一张主图延伸多个尺寸。",
+      "trial": "把方形花束图扩成横幅，保留全部花朵并在左侧留白，检查边缘是否出现重复花瓣。",
+      "paths": [
+        "/v1/images/generations"
+      ],
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text",
+        "image"
+      ],
+      "ratios": [
+        "1:1",
+        "16:9",
+        "9:16",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "1k"
+      ],
+      "max_attachments": 1
+    },
+    {
+      "id": "gpt-image-2.5-flare",
+      "series": "GPT",
+      "category": "image",
+      "topic": "广告构图探索",
+      "summary": "GPT Image 2.5 Flare 是图像生成与编辑标识，可围绕同一产品快速试验多个视觉方向。",
+      "trial": "生成蓝底、米色底和户外三种耳机广告构图，检查耳机左右方向与品牌留白位置。",
+      "paths": [
+        "/v1/images/generations"
+      ],
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text",
+        "image"
+      ],
+      "max_attachments": 4
+    },
+    {
+      "id": "gpt-image-2.5-sunburst",
+      "series": "GPT",
+      "category": "image",
+      "topic": "精细材质表现",
+      "summary": "GPT Image 2.5 Sunburst 可用于强调细节的视觉创作，适合先在小范围试验不同表面材质。",
+      "trial": "绘制磨砂金属手表与皮表带的特写，检查表盘刻度、皮革纹理和高光边界。",
+      "paths": [
+        "/v1/images/generations"
+      ],
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text",
+        "image"
+      ],
+      "max_attachments": 4
+    },
+    {
+      "id": "gpt-image-2.6",
+      "series": "GPT",
+      "category": "image",
+      "topic": "图像编辑别名",
+      "summary": "GPT Image 2.6 是渠道别名，适合文生图和参考图修改。需要复现实验时还应记录实际映射版本。",
+      "trial": "保持原始手绘线稿不变，分别上水彩与彩铅色，核查轮廓偏移和越界位置。",
+      "paths": [
+        "/v1/images/generations"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "image"
+      ]
+    },
+    {
+      "id": "grok-4.3",
+      "series": "Grok",
+      "category": "chat",
+      "topic": "双语润色",
+      "summary": "Grok 4.3 是通用语言模型标识，可用于语义保留要求明确的短文改写。",
+      "trial": "把中文产品更新改成英文发行说明，逐项核对专有名词、版本号和否定语气。",
+      "paths": [
+        "/v1/chat/completions"
+      ],
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "grok-4.5",
+      "series": "Grok",
+      "category": "chat",
+      "topic": "观点梳理",
+      "summary": "Grok 4.5 可用于对话和分析，适合从讨论中区分事实、观点与待验证假设。",
+      "trial": "将项目群的讨论按三类整理，每项附原句，检查是否把预测误写成已发生事件。",
+      "paths": [
+        "/v1/chat/completions"
+      ],
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "grok-4.6",
+      "series": "Grok",
+      "category": "chat",
+      "topic": "逻辑冲突排查",
+      "summary": "Grok 4.6 可用于多条件推理和编程，适合检查业务规则是否覆盖所有情况。",
+      "trial": "为满减和免邮两条规则建立真值表，验证金额刚好达到门槛时的组合结果。",
+      "paths": [
+        "/v1/chat/completions"
+      ],
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "grok-4.7",
+      "series": "Grok",
+      "category": "chat",
+      "topic": "代理任务拆解",
+      "summary": "Grok 4.7 可用于将复杂目标拆成有依赖关系的工具调用计划。",
+      "trial": "设计查库存、核地址、出报价的步骤，模拟库存查询失败，检查是否停止后续报价。",
+      "paths": [
+        "/v1/chat/completions"
+      ],
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "grok-build",
+      "series": "Grok",
+      "category": "code",
+      "topic": "项目开发助手",
+      "summary": "Grok Build 是无版本后缀的编程标识，可用于解释既有项目的目录和运行步骤。",
+      "trial": "根据项目配置整理最短启动流程，检查每条命令是否对应真实的脚本名称。",
+      "paths": [
+        "/v1/chat/completions"
+      ],
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "grok-build-0.1",
+      "series": "Grok",
+      "category": "code",
+      "topic": "构建错误定位",
+      "summary": "Grok Build 0.1 是带版本的开发辅助标识，可从构建日志中找出最早出现的有效错误。",
+      "trial": "给一份含连锁报错的编译日志，定位首个缺失依赖，检查建议是否只修改相关配置。",
+      "paths": [
+        "/v1/chat/completions"
+      ],
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    {
+      "id": "grok-imagine-image",
+      "series": "Grok",
+      "category": "image",
+      "topic": "参考图换背景",
+      "summary": "Grok Imagine Image 可用文字生成图片，也可在已有图片上编辑，配置列出多种长宽比。",
+      "trial": "把正方形鞋子主图扩展成竖版橱窗图，核查鞋带、鞋底与阴影是否连贯。",
+      "paths": [
+        "/v1/images/generations"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "image"
+      ],
+      "ratios": [
+        "auto",
+        "1:1",
+        "16:9",
+        "9:16",
+        "4:3",
+        "3:4",
+        "3:2",
+        "2:3",
+        "2:1",
+        "1:2",
+        "19.5:9",
+        "9:19.5",
+        "20:9",
+        "9:20",
+        "21:9",
+        "5:2"
+      ],
+      "resolutions": [
+        "1k",
+        "2k"
+      ],
+      "max_attachments": 5,
+      "reference": "https://docs.grok.com/developers/models/grok-imagine-image"
+    },
+    {
+      "id": "grok-imagine-image-2.0",
+      "series": "Grok",
+      "category": "image",
+      "topic": "多图合成",
+      "summary": "Grok Imagine Image 2.0 面向文生图与多参考图编辑，可将主体和场景分别作为参考。",
+      "trial": "把图一的台灯放进图二的书房，检查灯罩比例和桌面投影是否符合场景光线。",
+      "paths": [
+        "/v1/images/generations"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "image"
+      ],
+      "ratios": [
+        "auto",
+        "1:1",
+        "16:9",
+        "9:16",
+        "4:3",
+        "3:4",
+        "3:2",
+        "2:3",
+        "2:1",
+        "1:2",
+        "19.5:9",
+        "9:19.5",
+        "20:9",
+        "9:20",
+        "21:9",
+        "5:2"
+      ],
+      "resolutions": [
+        "1k",
+        "2k"
+      ],
+      "max_attachments": 5,
+      "reference": "https://docs.grok.com/developers/models/grok-imagine-image-2.0"
+    },
+    {
+      "id": "grok-imagine-image-quality",
+      "series": "Grok",
+      "category": "image",
+      "topic": "旧版图像标识迁移",
+      "summary": "Grok Imagine Image Quality 是历史兼容标识。迁移前可先与常规图像入口对照实际映射与参数支持。",
+      "trial": "用同一张旧项目样图执行局部重绘，比较新旧入口接受的参考图数量和输出尺寸。",
+      "paths": [
+        "/v1/images/generations"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "image"
+      ],
+      "ratios": [
+        "auto",
+        "1:1",
+        "16:9",
+        "9:16",
+        "4:3",
+        "3:4",
+        "3:2",
+        "2:3",
+        "2:1",
+        "1:2",
+        "19.5:9",
+        "9:19.5",
+        "20:9",
+        "9:20"
+      ],
+      "resolutions": [
+        "1k",
+        "2k"
+      ],
+      "max_attachments": 3,
+      "reference": "https://docs.grok.com/developers/migration/imagine-image-quality-nov-2"
+    },
+    {
+      "id": "grok-imagine-video",
+      "series": "Grok",
+      "category": "video",
+      "topic": "视频编辑与续写",
+      "summary": "Grok Imagine Video 的目录配置上限为 720p，并列出参考图、编辑与视频续写用途。",
+      "trial": "续写镜头中小船靠岸的动作，逐帧检查接缝处船速、水波方向与光照变化。",
+      "paths": [
+        "/v1/videos"
+      ],
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "video"
+      ],
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4",
+        "3:2",
+        "2:3",
+        "21:9",
+        "5:2"
+      ],
+      "resolutions": [
+        "480p",
+        "720p"
+      ],
+      "durations": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "max_attachments": 7,
+      "reference": "https://docs.grok.com/developers/models/grok-imagine-video"
+    },
+    {
+      "id": "grok-imagine-video-1.5",
+      "series": "Grok",
+      "category": "video",
+      "topic": "高清图生视频",
+      "summary": "Grok Imagine Video 1.5 的目录说明标注原生 1080p，可结合参考素材测试运动细节。",
+      "trial": "让参考图中的风车缓慢转动五秒，检查叶片边缘、中心轴和背景是否稳定。",
+      "paths": [
+        "/v1/videos"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "video"
+      ],
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4",
+        "3:2",
+        "2:3",
+        "21:9",
+        "5:2"
+      ],
+      "resolutions": [
+        "480p",
+        "720p",
+        "1080p"
+      ],
+      "durations": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "reference": "https://docs.grok.com/developers/models/grok-imagine-video-1.5"
+    },
+    {
+      "id": "grok-imagine-video-1.5-lite",
+      "series": "Grok",
+      "category": "video",
+      "topic": "单图视频预演",
+      "summary": "Grok Imagine Video 1.5 Lite 支持单图起稿。目录说明其 1080p 来自 720p 放大，适合与原生输出对照。",
+      "trial": "用带织物纹理的背包做转台短片，比较放大前后的纹路和边缘闪烁。",
+      "paths": [
+        "/v1/videos"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "video"
+      ],
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4",
+        "3:2",
+        "2:3",
+        "21:9",
+        "5:2"
+      ],
+      "resolutions": [
+        "480p",
+        "720p",
+        "1080p"
+      ],
+      "durations": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "max_attachments": 1,
+      "reference": "https://docs.grok.com/developers/models/grok-imagine-video-1.5-lite"
+    },
+    {
+      "id": "Kimi-K2-Thinking",
+      "series": "Kimi",
+      "category": "chat",
+      "topic": "方案论证",
+      "summary": "Kimi K2 Thinking 侧重多步推理，可用于寻找方案中的隐含假设和反例。",
+      "trial": "比较定时同步与事件同步，在允许延迟五分钟的条件下各给一个失效场景，并写出选择理由。",
+      "paths": []
+    },
+    {
+      "id": "kimi-k2.6",
+      "series": "Kimi",
+      "category": "chat",
+      "topic": "需求拆解",
+      "summary": "Kimi K2.6 可用于编程和长任务规划，适合将混合了背景与需求的文档拆成验收清单。",
+      "trial": "把一页导出功能需求改写成验收用例，分开已确定规则和待确认项，检查是否擅自补充限制。",
+      "paths": []
+    },
+    {
+      "id": "kimi-k2.7-code",
+      "series": "Kimi",
+      "category": "code",
+      "topic": "代码库导读",
+      "summary": "Kimi K2.7 Code 面向项目级代码理解和修改，可先定位入口，再沿调用链解释业务规则。",
+      "trial": "给出路由和数据层代码，追踪一个字段从请求到落库的路径，核对每一步是否真有对应调用。",
+      "paths": []
+    },
+    {
+      "id": "kimi-k2.7-code-highspeed",
+      "series": "Kimi",
+      "category": "code",
+      "topic": "编程响应对照",
+      "summary": "Kimi K2.7 Code Highspeed 是高速版本标识，适合与普通版对照评估开发交互延迟。接入前先核对供应状态。",
+      "trial": "为相同函数生成三条边界测试，分别记录首段延迟、总耗时和通过数。",
+      "paths": [
+        "/v1/chat/completions"
+      ],
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ],
+      "reference": "https://platform.kimi.com/docs/pricing/chat"
+    },
+    {
+      "id": "kimi-k3",
+      "series": "Kimi",
+      "category": "chat",
+      "topic": "跨文档研究",
+      "summary": "Kimi K3 适合将多份长材料合并成一份带来源的研究提纲。",
+      "trial": "按年份合并三份项目复盘，给每个结论标出原文小节，抽查是否把后来的结论写进早期记录。",
+      "paths": []
+    },
+    {
+      "id": "kimi-k3.1-pro",
+      "series": "Kimi",
+      "category": "vision",
+      "topic": "图文研究与代码",
+      "summary": "Kimi K3.1 Pro 可联合分析长文档与图片或视频，适合从研究材料提炼可验证的实现步骤。",
+      "trial": "根据实验图表与方法说明还原数据处理流程，逐项标注哪些步骤缺少参数。",
+      "paths": [
+        "/v1/chat/completions"
+      ],
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ],
+      "reference": "https://platform.kimi.com/docs/pricing/chat"
+    },
+    {
+      "id": "kimi-k3.1-pro-highspeed",
+      "series": "Kimi",
+      "category": "chat",
+      "topic": "高速长文档问答",
+      "summary": "Kimi K3.1 Pro Highspeed 可用于需要多次追问的长材料分析，可与同系列 Pro 做同题对照。",
+      "trial": "从手册不同章节各找出一项限制，比较两路回答的引文位置和完整耗时。",
+      "paths": [
+        "/v1/chat/completions"
+      ],
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ],
+      "reference": "https://platform.kimi.com/docs/pricing/chat"
+    },
+    {
+      "id": "mimo-v2.6-pro",
+      "series": "MiMo",
+      "category": "chat",
+      "topic": "科研任务拆解",
+      "summary": "小米 MiMo V2.6 Pro 面向长流程推理，可用于从研究假设推导实验设计与验证步骤。",
+      "trial": "为比较两种排序算法拟定实验，列出控制变量，检查是否区分平均耗时和极端输入。",
+      "paths": [
+        "/v1/chat/completions"
+      ],
+      "reference": "https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go"
+    },
+    {
+      "id": "minimax-m3",
+      "series": "MiniMax",
+      "category": "code",
+      "topic": "大型代码库理解",
+      "summary": "MiniMax M3 面向软件开发与多步骤工具任务，可结合图片和视频定位项目中的交互逻辑。",
+      "trial": "对照录屏与界面代码，标出每次点击对应的状态更新，核对是否漏掉加载失败分支。",
+      "paths": [
+        "/v1/chat/completions",
+        "/v1/messages"
+      ],
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ],
+      "reference": "https://platform.minimax.io/docs/pricing/overview"
+    },
+    {
+      "id": "minimax-m4",
+      "series": "MiniMax",
+      "category": "code",
+      "topic": "长流程交互开发",
+      "summary": "MiniMax M4 适合将视觉材料、开发步骤和验证结果串成完整工程任务，可用于交互页面实现。",
+      "trial": "根据交互原型实现可筛选的日历，检查月末切换、键盘导航和筛选状态保留。",
+      "paths": [
+        "/v1/chat/completions",
+        "/v1/messages"
+      ],
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ],
+      "reference": "https://platform.minimax.io/docs/pricing/overview"
+    },
+    {
+      "id": "nano-banana-2",
+      "series": "Nano Banana",
+      "category": "image",
+      "topic": "Nano Banana 2 别名",
+      "summary": "Nano Banana 2 在快照中映射到 Gemini 3.1 Flash Image。使用原生路径时，模型名已经写在 URL 中。",
+      "trial": "从同一张手绘草图生成两种配色的图标，比较别名与完整路径下的轮廓保留情况。",
+      "paths": [
+        "/v1beta/models/gemini-3.1-flash-image:generateContent"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text",
+        "image"
+      ],
+      "reference": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "id": "nano-banana-2.1",
+      "series": "Nano Banana",
+      "category": "image",
+      "topic": "Nano Banana 2.1 别名",
+      "summary": "Nano Banana 2.1 对应 Gemini Nano Banana 2.1 图像路径，适合围绕参考素材连续修改角色细节。",
+      "trial": "让同一只蓝色机器人先戴帽子再换背包，检查第二次编辑后帽子是否还在。",
+      "paths": [
+        "/v1beta/models/gemini-nano-banana-2.1:generateContent"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text",
+        "image"
+      ],
+      "reference": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "id": "nano-banana-pro",
+      "series": "Nano Banana",
+      "category": "image",
+      "topic": "Nano Banana Pro 别名",
+      "summary": "Nano Banana Pro 在此目录指向 Gemini 3 Pro Image，可用来设计具有明确版式限制的营销图。",
+      "trial": "用参考产品生成活动头图，要求右侧三分之一留给标题，检查留白是否足够排两行文字。",
+      "paths": [
+        "/v1beta/models/gemini-3-pro-image:generateContent"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text",
+        "image"
+      ],
+      "reference": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "id": "qwen3-tts-flash",
+      "series": "Qwen",
+      "category": "audio",
+      "topic": "多语言播报",
+      "summary": "Qwen3 TTS Flash 用于文本转语音。短通知中的地名、数字和中英文切换适合作为试听样本。",
+      "trial": "合成“G12 次列车将在 15:05 开始检票”，核对字母、时间和停顿是否自然。",
+      "paths": [
+        "/v1/audio/speech"
+      ]
+    },
+    {
+      "id": "Qwen3.5",
+      "series": "Qwen",
+      "category": "chat",
+      "topic": "通用文本基线",
+      "summary": "Qwen3.5 是简写标识。目录说明提及 122B-A10B，复现实验时还需确认实际路由版本。",
+      "trial": "用同一组中英文商品描述生成双语属性表，检查型号、单位和数值是否原样保留。",
+      "paths": [
+        "/v1/chat/completions"
+      ]
+    },
+    {
+      "id": "qwen3.5-plus",
+      "series": "Qwen",
+      "category": "vision",
+      "topic": "视觉表单理解",
+      "summary": "Qwen 3.5 Plus 是视觉语言方向的条目，可将表单图像中的标签与填写内容配对。",
+      "trial": "给一张多栏报名表，提取已勾选字段及所在栏位，检查空白栏是否被误填。",
+      "paths": [
+        "/v1/chat/completions"
+      ]
+    },
+    {
+      "id": "qwen3.7-max",
+      "series": "Qwen",
+      "category": "chat",
+      "topic": "复杂问答",
+      "summary": "Qwen 3.7 Max 可用于需要联合多条规则才能回答的知识库问题。",
+      "trial": "给出三种会员等级及互斥优惠，计算指定订单的可用折扣并引用对应规则。",
+      "paths": [
+        "/v1/chat/completions"
+      ]
+    },
+    {
+      "id": "qwen3.8-flash",
+      "series": "Qwen",
+      "category": "chat",
+      "topic": "思考模式对照",
+      "summary": "通义千问 Qwen 3.8 Flash 的资料列出思考与非思考模式，可按任务复杂度分别评估。",
+      "trial": "用两种模式分别做短句分类和排班题，对照准确率与整体延迟。",
+      "paths": [
+        "/v1/chat/completions"
+      ],
+      "reference": "https://help.aliyun.com/zh/model-studio/model-pricing"
+    },
+    {
+      "id": "qwen3.8-max",
+      "series": "Qwen",
+      "category": "chat",
+      "topic": "办公自动化",
+      "summary": "Qwen 3.8 Max 面向编程与办公任务，适合把表格处理规则转成可复用脚本。",
+      "trial": "按部门汇总三份报表，先写字段映射再给合并脚本，核对重复人员和空部门处理方式。",
+      "paths": [
+        "/v1/chat/completions"
+      ]
+    },
+    {
+      "id": "qwen3.8_flash",
+      "series": "Qwen",
+      "category": "chat",
+      "topic": "Flash 命名兼容",
+      "summary": "Qwen 3.8 Flash 的下划线标识适合验证原有配置迁移。能否使用不同思考模式取决于映射。",
+      "trial": "从配置文件读取模型名生成三条标题，核查发送前后下划线和大小写是否一致。",
+      "paths": [
+        "/v1/chat/completions"
+      ],
+      "reference": "https://help.aliyun.com/zh/model-studio/model-pricing"
+    },
+    {
+      "id": "qwen3.8_max",
+      "series": "Qwen",
+      "category": "chat",
+      "topic": "Max 命名兼容",
+      "summary": "Qwen 3.8 Max 的下划线标识与短横线标识分别收录，适合检查客户端是否保留完整名称。",
+      "trial": "让两种标识生成相同的数据透视表公式，保存请求名称并比较公式能否计算出预期总额。",
+      "paths": [
+        "/v1/chat/completions"
+      ],
+      "reference": "https://help.aliyun.com/zh/model-studio/model-pricing"
+    },
+    {
+      "id": "doubao-seedance-2-5-260628",
+      "series": "Seedance",
+      "category": "video",
+      "topic": "长镜头版本测试",
+      "summary": "豆包 Seedance 2.5 的日期标识列出最长 30 秒的时长选项。它与短名称的接口记录不同，接入前要确认路由。",
+      "trial": "设计从花店门口缓慢推进至桌面花束的镜头，检查长片段中花束颜色和运动方向是否连续。",
+      "paths": [],
+      "input": [
+        "video"
+      ],
+      "output": [
+        "video"
+      ],
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "480p",
+        "720p",
+        "1080p"
+      ],
+      "durations": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ]
+    },
+    {
+      "id": "seedance2.0",
+      "series": "Seedance",
+      "category": "video",
+      "topic": "音画同步短片",
+      "summary": "Seedance 2.0 可结合多种参考素材进行短片创作。目录给出的可选时长为 4 至 15 秒。",
+      "trial": "制作八秒鼓点短片，每次敲击时切换灯光，检查第三拍后是否出现音画漂移。",
+      "paths": [
+        "/api/v3/contents/generations/tasks"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "video",
+        "audio"
+      ],
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "480p",
+        "720p",
+        "1080p"
+      ],
+      "durations": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "reference": "https://www.volcengine.com/docs/82379/1099320"
+    },
+    {
+      "id": "seedance2.0fast",
+      "series": "Seedance",
+      "category": "video",
+      "topic": "动作预演",
+      "summary": "Seedance 2.0 Fast 适合快速试拍，目录列出 480p 和 720p，可先用短镜头确认运动路线。",
+      "trial": "做四秒纸飞机从左向右掠过桌面的镜头，比较两种分辨率下的轨迹连续性。",
+      "paths": [
+        "/api/v3/contents/generations/tasks"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "video",
+        "audio"
+      ],
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "480p",
+        "720p"
+      ],
+      "durations": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "reference": "https://www.volcengine.com/docs/82379/1099320"
+    },
+    {
+      "id": "seedance2.0mini",
+      "series": "Seedance",
+      "category": "video",
+      "topic": "批量分镜草稿",
+      "summary": "Seedance 2.0 Mini 面向轻量视频创作，适合用一组短片筛选最终分镜。",
+      "trial": "分别生成茶壶的俯拍、侧拍和推近镜头，检查三个片段能否按相同光线方向剪接。",
+      "paths": [
+        "/api/v3/contents/generations/tasks"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "video"
+      ],
+      "resolutions": [
+        "480p",
+        "720p"
+      ],
+      "durations": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "reference": "https://www.volcengine.com/docs/82379/1099320"
+    },
+    {
+      "id": "seedance2.5",
+      "series": "Seedance",
+      "category": "video",
+      "topic": "长镜头叙事",
+      "summary": "Seedance 2.5 的目录时长上限为 30 秒，适合尝试较长的连续运动或多段动作。",
+      "trial": "拍摄二十秒的一镜到底街景，镜头先跟随自行车再转向花店，核对转场时是否跳帧。",
+      "paths": [
+        "/api/v3/contents/generations/tasks"
+      ],
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "video"
+      ],
+      "ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "resolutions": [
+        "480p",
+        "720p",
+        "1080p"
+      ],
+      "durations": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "reference": "https://www.volcengine.com/docs/82379/1099320"
+    },
+    {
+      "id": "doubao-seedream-4.0",
+      "series": "Seedream",
+      "category": "image",
+      "topic": "场景概念图",
+      "summary": "豆包 Seedream 4.0 面向图像创作，可用来探索构图、色调与空间层次。",
+      "trial": "绘制清晨书店，前景绿植、中景长桌、远处拱窗，核对三个层次和光源位置。",
+      "paths": [
+        "/v1/images/generations"
+      ]
+    },
+    {
+      "id": "doubao-seedream-4.5",
+      "series": "Seedream",
+      "category": "image",
+      "topic": "人物造型延续",
+      "summary": "豆包 Seedream 4.5 可用于围绕参考形象进行多场景图像创作。",
+      "trial": "保留插画人物的发型与眼镜，只将外套改成雨衣，检查手部及镜框细节。",
+      "paths": [
+        "/v1/images/generations"
+      ]
+    },
+    {
+      "id": "doubao-seedream-5-0-pro",
+      "series": "Seedream",
+      "category": "image",
+      "topic": "商业视觉设计",
+      "summary": "豆包 Seedream 5.0 Pro 面向图像创作，适合需要精细控制材质和光线的产品效果图。",
+      "trial": "画透明玻璃香水瓶，左侧柔光、右侧留白，放大检查瓶盖边缘和折射方向。",
+      "paths": [
+        "/v1/images/generations"
+      ]
+    },
+    {
+      "id": "doubao-seedream-5.0-lite",
+      "series": "Seedream",
+      "category": "image",
+      "topic": "电商图批量草稿",
+      "summary": "豆包 Seedream 5.0 Lite 适合在选定正式构图前测试多套商品图方向。",
+      "trial": "给同一款帆布包安排通勤、野餐和旅行三个场景，逐张检查肩带数量与主体比例。",
+      "paths": [
+        "/v1/images/generations"
+      ]
+    }
+  ]
+}
