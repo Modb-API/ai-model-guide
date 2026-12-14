@@ -1,6 +1,6 @@
 # AI 模型选型与 API 指南 · AI Model Guide
 
-按任务对比 GPT、Claude、Gemini、DeepSeek、Kimi、通义千问 Qwen、Grok、智谱 GLM、豆包、MiniMax 和小米 MiMo。收录 **153 个模型与服务标识**，更新于 2026-12-13。
+按任务对比 GPT、Claude、Gemini、DeepSeek、Kimi、通义千问 Qwen、Grok、智谱 GLM、豆包、MiniMax 和小米 MiMo。收录 **153 个模型与服务标识**，更新于 2026-12-14。
 
 用 `Ctrl + F` 或 `⌘ + F` 搜索模型名或任务，例如「代码审查」「图生视频」「语音合成」。点击模型 ID 可查看接口路径、试用题和验收方法。
 
@@ -54,7 +54,7 @@
 - [行业提示词样例库](https://kit.modbapi.com/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
 - [多语言 API 代码生成器](https://kit.modbapi.com/ai-api-code-generator/)：生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。
 
-已编写条目中，公开目录列出 100 项，另有 53 条历史记录。
+已编写条目中，公开目录列出 99 项，另有 54 条历史记录。
 
 [能力与协议表](docs/capabilities.csv) · [价格记录](docs/prices.csv) · [如何记录延迟、质量与费用](BENCHMARK.md)
 

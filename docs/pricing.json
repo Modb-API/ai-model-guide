@@ -1,6 +1,6 @@
 {
-  "snapshot": "2026-12-13",
-  "source": "https://github.com/Modb-API/ai-model-guide/blob/main/data/history/2026-12-13.json",
+  "snapshot": "2026-12-14",
+  "source": "https://github.com/Modb-API/ai-model-guide/blob/main/data/history/2026-12-14.json",
   "editorial": "https://github.com/Modb-API/ai-model-guide/tree/main/data",
   "items": [
     {
@@ -62,6 +62,60 @@
       "input_usd_per_million": 0.8,
       "output_usd_per_million": 3.1,
       "example_usd_10k": 31.5
+    },
+    {
+      "id": "claude-fable-5-2",
+      "input_usd_per_million": 8,
+      "output_usd_per_million": 40,
+      "example_usd_10k": 360
+    },
+    {
+      "id": "claude-opus-4-5",
+      "input_usd_per_million": 5,
+      "output_usd_per_million": 25,
+      "example_usd_10k": 225
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "input_usd_per_million": 2,
+      "output_usd_per_million": 10,
+      "example_usd_10k": 90
+    },
+    {
+      "id": "gemini-4-carbon-high",
+      "input_usd_per_million": 4,
+      "output_usd_per_million": 20,
+      "example_usd_10k": 180
+    },
+    {
+      "id": "gemini-4-carbon-low",
+      "input_usd_per_million": 4,
+      "output_usd_per_million": 20,
+      "example_usd_10k": 180
+    },
+    {
+      "id": "gemini-4-carbon-medium",
+      "input_usd_per_million": 4,
+      "output_usd_per_million": 20,
+      "example_usd_10k": 180
+    },
+    {
+      "id": "glm-5.4",
+      "input_usd_per_million": 1.4,
+      "output_usd_per_million": 4.4,
+      "example_usd_10k": 50.0
+    },
+    {
+      "id": "gpt-5.6-terra",
+      "input_usd_per_million": 2,
+      "output_usd_per_million": 12,
+      "example_usd_10k": 100
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "input_usd_per_million": 1,
+      "output_usd_per_million": 5,
+      "example_usd_10k": 45
     }
   ]
 }

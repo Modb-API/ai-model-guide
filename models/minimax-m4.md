@@ -27,7 +27,7 @@ MiniMax M4 适合将视觉材料、开发步骤和验证结果串成完整工程
 
 ## 如何接入和核算费用？
 
-2026-12-13 公开目录列出：openai、openai-response、openai-response-compact、anthropic、gemini、openai-alpha-search
+2026-12-14 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -63,6 +63,6 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [模型参考价历史](https://kit.modbapi.com/ai-model-price-tracker/)：按模型查询双向 Token 参考价、历史变化与指定工作量的估算费用。
 - [AI 编程助手 · 配置指南](https://kit.modbapi.com/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
 
-[目录数据](../data/models.json) · 2026-12-13 · [快照附带的参考资料](https://platform.minimax.io/docs/pricing/overview)
+[目录数据](../data/models.json) · 2026-12-14 · [快照附带的参考资料](https://platform.minimax.io/docs/pricing/overview)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。

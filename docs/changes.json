@@ -1,6 +1,97 @@
 {
-  "snapshot": "2026-12-13",
-  "source": "https://github.com/Modb-API/ai-model-guide/blob/main/data/history/2026-12-13.json",
+  "snapshot": "2026-12-14",
+  "source": "https://github.com/Modb-API/ai-model-guide/blob/main/data/history/2026-12-14.json",
   "editorial": "https://github.com/Modb-API/ai-model-guide/tree/main/data",
-  "items": []
+  "items": [
+    {
+      "date": "2026-12-14",
+      "added": [],
+      "removed": [
+        "doubao-seed-2-1-pro-260628"
+      ],
+      "prices": [
+        {
+          "id": "claude-fable-5-2",
+          "before": null,
+          "after": [
+            8,
+            40,
+            360
+          ]
+        },
+        {
+          "id": "claude-opus-4-5",
+          "before": null,
+          "after": [
+            5,
+            25,
+            225
+          ]
+        },
+        {
+          "id": "claude-sonnet-5-5",
+          "before": null,
+          "after": [
+            2,
+            10,
+            90
+          ]
+        },
+        {
+          "id": "gemini-4-carbon-high",
+          "before": null,
+          "after": [
+            4,
+            20,
+            180
+          ]
+        },
+        {
+          "id": "gemini-4-carbon-low",
+          "before": null,
+          "after": [
+            4,
+            20,
+            180
+          ]
+        },
+        {
+          "id": "gemini-4-carbon-medium",
+          "before": null,
+          "after": [
+            4,
+            20,
+            180
+          ]
+        },
+        {
+          "id": "glm-5.4",
+          "before": null,
+          "after": [
+            1.4,
+            4.4,
+            50.0
+          ]
+        },
+        {
+          "id": "gpt-5.6-terra",
+          "before": null,
+          "after": [
+            2,
+            12,
+            100
+          ]
+        },
+        {
+          "id": "gpt-6.1-terra",
+          "before": null,
+          "after": [
+            1,
+            5,
+            45
+          ]
+        }
+      ]
+    }
+  ]
 }

@@ -16,7 +16,7 @@
 <h2>怎么试用 gpt-5.3-codex-spark？</h2><blockquote>只补齐日期格式化函数中的空值分支，保持公开签名不变。比较首段返回时间和改动行数。</blockquote></div>
 <aside><h2>API 接入信息</h2><div class="line"><code id="model">gpt-5.3-codex-spark</code><button id="copy" hidden>复制 ID</button></div>
 <dl><dt>任务</dt><dd>编程与代码审查</dd></dl><h3>目录接口路径</h3>快照未注明路径，请先确认接入协议。<p>调用前请核对实际路由和参数。</p></aside></section>
-<h2>如何接入 gpt-5.3-codex-spark？</h2><p>2026-12-13 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。</p>
+<h2>如何接入 gpt-5.3-codex-spark？</h2><p>2026-12-14 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。</p>
 <p>在本机设置 MODB_API_KEY。执行生成请求可能计费。示例使用兼容接口，不要直接替换为上游路径。</p>
 <pre><code>curl -fsS https://api.modbapi.com/v1/models \
   -H &quot;Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}&quot;</code></pre><p>只检查当前令牌能看到的模型列表。查找完整 ID：gpt-5.3-codex-spark。列表查询不能验证具体任务，确认专用接口后再提交。</p><h2>如何估算费用和验收？</h2><p>没有可核算的双向 Token 参考价。先核对分组和计量单位，再估算预算；缺失值不表示免费。</p><p>补全、审查与跨文件重构需要不同的验证方式。用同一份代码和测试集，比较通过的用例、意外改动和需要人工返工的地方。</p>
@@ -32,4 +32,4 @@
 <small>GPT　/　编程与代码审查</small>
 <h3><a href="gpt-6.2-astra.html">gpt-6.2-astra</a></h3><b>端到端功能修改</b>
 <p>GPT 6.2 Astra 适合结合设计稿和现有代码完成多阶段修改，可先要求列出可检查的验收点。</p><div class="line"><a href="gpt-6.2-astra.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="gpt-6.2-astra" aria-pressed="false" aria-label="对比 gpt-6.2-astra">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://kit.modbapi.com/ai-coding-api-guide/">AI 编程助手 · 配置指南</a> · 为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。</p><p><a href="https://kit.modbapi.com/llm-json-checker/">模型 JSON 输出检查器 · JSON Output Checker</a> · 用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>
+<button hidden type="button" data-pick="gpt-6.2-astra" aria-pressed="false" aria-label="对比 gpt-6.2-astra">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://kit.modbapi.com/ai-coding-api-guide/">AI 编程助手 · 配置指南</a> · 为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。</p><p><a href="https://kit.modbapi.com/llm-json-checker/">模型 JSON 输出检查器 · JSON Output Checker</a> · 用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-14　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

@@ -26,7 +26,7 @@ Gemini 2.5 Flash Image 适合围绕一张参考图做局部编辑，如调整材
 
 ## 如何接入和核算费用？
 
-2026-12-13 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-14 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -52,6 +52,6 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [Nano Banana API · 构图实验室](https://kit.modbapi.com/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
 
-[目录数据](../data/models.json) · 2026-12-13
+[目录数据](../data/models.json) · 2026-12-14
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。

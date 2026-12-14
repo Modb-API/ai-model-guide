@@ -1,6 +1,6 @@
 {
-  "snapshot": "2026-12-13",
-  "source": "https://github.com/Modb-API/ai-model-guide/blob/main/data/history/2026-12-13.json",
+  "snapshot": "2026-12-14",
+  "source": "https://github.com/Modb-API/ai-model-guide/blob/main/data/history/2026-12-14.json",
   "editorial": "https://github.com/Modb-API/ai-model-guide/tree/main/data",
   "items": [
     {
@@ -180,13 +180,13 @@
       "category": "audio",
       "listed": true,
       "protocols": [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
+        "deepseek-asr",
         "gemini",
+        "openai",
         "openai-alpha-search",
-        "deepseek-asr"
+        "openai-response",
+        "openai-response-compact"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -196,13 +196,13 @@
       "category": "tools",
       "listed": true,
       "protocols": [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
+        "deepseek-fetch",
         "gemini",
+        "openai",
         "openai-alpha-search",
-        "deepseek-fetch"
+        "openai-response",
+        "openai-response-compact"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -212,12 +212,12 @@
       "category": "vision",
       "listed": true,
       "protocols": [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
-        "openai-alpha-search"
+        "openai",
+        "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -227,13 +227,13 @@
       "category": "tools",
       "listed": true,
       "protocols": [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
+        "deepseek-ocr",
         "gemini",
+        "openai",
         "openai-alpha-search",
-        "deepseek-ocr"
+        "openai-response",
+        "openai-response-compact"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -243,13 +243,13 @@
       "category": "tools",
       "listed": true,
       "protocols": [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
+        "deepseek-search",
         "gemini",
+        "openai",
         "openai-alpha-search",
-        "deepseek-search"
+        "openai-response",
+        "openai-response-compact"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -259,13 +259,13 @@
       "category": "audio",
       "listed": true,
       "protocols": [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
+        "deepseek-tts",
         "gemini",
+        "openai",
         "openai-alpha-search",
-        "deepseek-tts"
+        "openai-response",
+        "openai-response-compact"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -299,12 +299,12 @@
       "category": "chat",
       "listed": true,
       "protocols": [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
-        "openai-alpha-search"
+        "openai",
+        "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -322,12 +322,12 @@
       "category": "chat",
       "listed": true,
       "protocols": [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
-        "openai-alpha-search"
+        "openai",
+        "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -337,12 +337,12 @@
       "category": "vision",
       "listed": true,
       "protocols": [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
-        "openai-alpha-search"
+        "openai",
+        "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -350,16 +350,8 @@
     {
       "id": "doubao-seed-2-1-pro-260628",
       "category": "chat",
-      "listed": true,
-      "protocols": [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
-        "anthropic",
-        "gemini",
-        "openai-alpha-search",
-        "doubao"
-      ],
+      "listed": false,
+      "protocols": [],
       "resolutions": [],
       "durations_sec": []
     },
@@ -460,8 +452,8 @@
       "listed": true,
       "protocols": [
         "gemini",
-        "openai",
-        "image-generation"
+        "image-generation",
+        "openai"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -472,8 +464,8 @@
       "listed": true,
       "protocols": [
         "gemini",
-        "openai",
-        "image-generation"
+        "image-generation",
+        "openai"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -495,8 +487,8 @@
       "listed": true,
       "protocols": [
         "gemini",
-        "openai",
-        "image-generation"
+        "image-generation",
+        "openai"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -507,8 +499,8 @@
       "listed": true,
       "protocols": [
         "gemini",
-        "openai",
-        "image-generation"
+        "image-generation",
+        "openai"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -621,8 +613,8 @@
       "category": "chat",
       "listed": true,
       "protocols": [
-        "openai",
-        "gemini"
+        "gemini",
+        "openai"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -665,8 +657,8 @@
       "category": "chat",
       "listed": true,
       "protocols": [
-        "openai",
-        "gemini"
+        "gemini",
+        "openai"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -676,8 +668,8 @@
       "category": "chat",
       "listed": true,
       "protocols": [
-        "openai",
-        "gemini"
+        "gemini",
+        "openai"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -687,8 +679,8 @@
       "category": "chat",
       "listed": true,
       "protocols": [
-        "openai",
-        "gemini"
+        "gemini",
+        "openai"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -698,8 +690,8 @@
       "category": "chat",
       "listed": true,
       "protocols": [
-        "openai",
-        "gemini"
+        "gemini",
+        "openai"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -709,8 +701,8 @@
       "category": "chat",
       "listed": true,
       "protocols": [
-        "openai",
-        "gemini"
+        "gemini",
+        "openai"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -720,8 +712,8 @@
       "category": "chat",
       "listed": true,
       "protocols": [
-        "openai",
-        "gemini"
+        "gemini",
+        "openai"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -731,8 +723,8 @@
       "category": "chat",
       "listed": true,
       "protocols": [
-        "openai",
-        "gemini"
+        "gemini",
+        "openai"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -753,8 +745,8 @@
       "category": "code",
       "listed": true,
       "protocols": [
-        "openai",
-        "gemini"
+        "gemini",
+        "openai"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -764,8 +756,8 @@
       "category": "chat",
       "listed": true,
       "protocols": [
-        "openai",
-        "gemini"
+        "gemini",
+        "openai"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -775,8 +767,8 @@
       "category": "chat",
       "listed": true,
       "protocols": [
-        "openai",
-        "gemini"
+        "gemini",
+        "openai"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -786,8 +778,8 @@
       "category": "chat",
       "listed": true,
       "protocols": [
-        "openai",
-        "gemini"
+        "gemini",
+        "openai"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -806,8 +798,8 @@
       "listed": true,
       "protocols": [
         "gemini",
-        "openai",
-        "image-generation"
+        "image-generation",
+        "openai"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -835,12 +827,12 @@
       "category": "chat",
       "listed": true,
       "protocols": [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
-        "openai-alpha-search"
+        "openai",
+        "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -850,12 +842,12 @@
       "category": "vision",
       "listed": true,
       "protocols": [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
-        "openai-alpha-search"
+        "openai",
+        "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -1151,8 +1143,8 @@
       "category": "video",
       "listed": true,
       "protocols": [
-        "openai-video",
-        "openai"
+        "openai",
+        "openai-video"
       ],
       "resolutions": [
         "480p",
@@ -1181,8 +1173,8 @@
       "category": "video",
       "listed": true,
       "protocols": [
-        "openai-video",
-        "openai"
+        "openai",
+        "openai-video"
       ],
       "resolutions": [
         "480p",
@@ -1212,8 +1204,8 @@
       "category": "video",
       "listed": true,
       "protocols": [
-        "openai-video",
-        "openai"
+        "openai",
+        "openai-video"
       ],
       "resolutions": [
         "480p",
@@ -1251,12 +1243,12 @@
       "category": "chat",
       "listed": true,
       "protocols": [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
-        "openai-alpha-search"
+        "openai",
+        "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -1266,12 +1258,12 @@
       "category": "code",
       "listed": true,
       "protocols": [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
-        "openai-alpha-search"
+        "openai",
+        "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -1281,12 +1273,12 @@
       "category": "code",
       "listed": true,
       "protocols": [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
-        "openai-alpha-search"
+        "openai",
+        "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -1296,12 +1288,12 @@
       "category": "chat",
       "listed": true,
       "protocols": [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
-        "openai-alpha-search"
+        "openai",
+        "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -1311,12 +1303,12 @@
       "category": "vision",
       "listed": true,
       "protocols": [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
-        "openai-alpha-search"
+        "openai",
+        "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -1326,12 +1318,12 @@
       "category": "chat",
       "listed": true,
       "protocols": [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
-        "openai-alpha-search"
+        "openai",
+        "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -1349,12 +1341,12 @@
       "category": "code",
       "listed": true,
       "protocols": [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
-        "openai-alpha-search"
+        "openai",
+        "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -1364,12 +1356,12 @@
       "category": "code",
       "listed": true,
       "protocols": [
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
-        "openai-alpha-search"
+        "openai",
+        "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -1380,8 +1372,8 @@
       "listed": true,
       "protocols": [
         "gemini",
-        "openai",
-        "image-generation"
+        "image-generation",
+        "openai"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -1392,8 +1384,8 @@
       "listed": true,
       "protocols": [
         "gemini",
-        "openai",
-        "image-generation"
+        "image-generation",
+        "openai"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -1404,8 +1396,8 @@
       "listed": true,
       "protocols": [
         "gemini",
-        "openai",
-        "image-generation"
+        "image-generation",
+        "openai"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -1520,8 +1512,8 @@
       "listed": true,
       "protocols": [
         "openai",
-        "volcengine",
-        "openai-video"
+        "openai-video",
+        "volcengine"
       ],
       "resolutions": [
         "480p",
@@ -1549,8 +1541,8 @@
       "listed": true,
       "protocols": [
         "openai",
-        "volcengine",
-        "openai-video"
+        "openai-video",
+        "volcengine"
       ],
       "resolutions": [
         "480p",
@@ -1577,8 +1569,8 @@
       "listed": true,
       "protocols": [
         "openai",
-        "volcengine",
-        "openai-video"
+        "openai-video",
+        "volcengine"
       ],
       "resolutions": [
         "480p",
@@ -1605,8 +1597,8 @@
       "listed": true,
       "protocols": [
         "openai",
-        "volcengine",
-        "openai-video"
+        "openai-video",
+        "volcengine"
       ],
       "resolutions": [
         "480p",
@@ -1713,6 +1705,7 @@
       "category": "chat",
       "listed": true,
       "protocols": [
+        "gemini",
         "openai"
       ],
       "resolutions": [],
@@ -1723,6 +1716,7 @@
       "category": "chat",
       "listed": true,
       "protocols": [
+        "gemini",
         "openai"
       ],
       "resolutions": [],
@@ -1733,6 +1727,7 @@
       "category": "chat",
       "listed": true,
       "protocols": [
+        "gemini",
         "openai"
       ],
       "resolutions": [],
@@ -1753,7 +1748,8 @@
       "category": "chat",
       "listed": true,
       "protocols": [
-        "openai"
+        "openai",
+        "openai-response"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -1763,7 +1759,8 @@
       "category": "code",
       "listed": true,
       "protocols": [
-        "openai"
+        "openai",
+        "openai-response"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -1773,13 +1770,14 @@
       "category": "image",
       "listed": true,
       "protocols": [
-        "image-generation",
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
-        "openai-alpha-search"
+        "image-edit",
+        "image-generation",
+        "openai",
+        "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact"
       ],
       "resolutions": [],
       "durations_sec": []
@@ -1789,13 +1787,14 @@
       "category": "image",
       "listed": true,
       "protocols": [
-        "image-generation",
-        "openai",
-        "openai-response",
-        "openai-response-compact",
         "anthropic",
         "gemini",
-        "openai-alpha-search"
+        "image-edit",
+        "image-generation",
+        "openai",
+        "openai-alpha-search",
+        "openai-response",
+        "openai-response-compact"
       ],
       "resolutions": [],
       "durations_sec": []

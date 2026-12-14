@@ -16,7 +16,7 @@
 <h2>怎么试用 glm-5.3-flash？</h2><blockquote>给出培训讲义和演示片段，按讲义章节匹配演示内容，标注未演示的步骤。</blockquote><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">快照附带的参考资料 ↗</a></div>
 <aside><h2>API 接入信息</h2><div class="line"><code id="model">glm-5.3-flash</code><button id="copy" hidden>复制 ID</button></div>
 <dl><dt>任务</dt><dd>图文与视频理解</dd></dl><h3>目录接口路径</h3><code>/v1/chat/completions</code><p>调用前请核对实际路由和参数。</p></aside></section>
-<h2>如何接入 glm-5.3-flash？</h2><p>2026-12-13 公开目录列出：openai、openai-response、openai-response-compact、anthropic、gemini、openai-alpha-search</p>
+<h2>如何接入 glm-5.3-flash？</h2><p>2026-12-14 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact</p>
 <p>在本机设置 MODB_API_KEY。执行生成请求可能计费。示例使用兼容接口，不要直接替换为上游路径。</p>
 <pre><code>curl -fsS https://api.modbapi.com/v1/chat/completions \
   -H &quot;Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}&quot; \
@@ -42,4 +42,4 @@
 <small>Gemini　/　图文与视频理解</small>
 <h3><a href="gemini-3.7-flash.html">gemini-3.7-flash</a></h3><b>操作演示转文档</b>
 <p>Gemini 3.7 Flash 可将演示内容整理成操作指南，适合测试画面与文字的对应关系。</p><div class="line"><a href="gemini-3.7-flash.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="gemini-3.7-flash" aria-pressed="false" aria-label="对比 gemini-3.7-flash">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://kit.modbapi.com/prompt-matrix/">提示词批量生成器 · Prompt Matrix</a> · 把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。</p><p><a href="https://kit.modbapi.com/llm-json-checker/">模型 JSON 输出检查器 · JSON Output Checker</a> · 用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-13　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>
+<button hidden type="button" data-pick="gemini-3.7-flash" aria-pressed="false" aria-label="对比 gemini-3.7-flash">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://kit.modbapi.com/prompt-matrix/">提示词批量生成器 · Prompt Matrix</a> · 把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。</p><p><a href="https://kit.modbapi.com/llm-json-checker/">模型 JSON 输出检查器 · JSON Output Checker</a> · 用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-14　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>
