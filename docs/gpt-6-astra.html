@@ -16,7 +16,7 @@
 <h2>怎么试用 gpt-6-astra？</h2><blockquote>根据需求写一个 CSV 导入器，再用含引号与换行的数据验证，检查失败时是否留下部分数据。</blockquote><a href="https://developers.openai.com/api/docs/pricing">快照附带的参考资料 ↗</a></div>
 <aside><h2>API 接入信息</h2><div class="line"><code id="model">gpt-6-astra</code><button id="copy" hidden>复制 ID</button></div>
 <dl><dt>任务</dt><dd>编程与代码审查</dd><dt>输入</dt><dd>文本、图片</dd><dt>输出</dt><dd>文本</dd></dl><h3>目录接口路径</h3><code>/v1/chat/completions</code><p>调用前请核对实际路由和参数。</p></aside></section>
-<h2>如何接入 gpt-6-astra？</h2><p>2026-12-14 公开目录列出：openai</p>
+<h2>如何接入 gpt-6-astra？</h2><p>2026-12-19 公开目录列出：openai</p>
 <p>在本机设置 MODB_API_KEY。执行生成请求可能计费。示例使用兼容接口，不要直接替换为上游路径。</p>
 <pre><code>curl -fsS https://api.modbapi.com/v1/chat/completions \
   -H &quot;Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}&quot; \
@@ -42,4 +42,4 @@
 <small>GPT　/　编程与代码审查</small>
 <h3><a href="gpt-6.1-terra.html">gpt-6.1-terra</a></h3><b>兼容接口迁移</b>
 <p>该目录项列出 Chat Completions。在从其他客户端迁移时应先验证对话路径，不直接沿用 Responses 请求体。</p><div class="line"><a href="gpt-6.1-terra.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="gpt-6.1-terra" aria-pressed="false" aria-label="对比 gpt-6.1-terra">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://kit.modbapi.com/ai-coding-api-guide/">AI 编程助手 · 配置指南</a> · 为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。</p><p><a href="https://kit.modbapi.com/llm-json-checker/">模型 JSON 输出检查器 · JSON Output Checker</a> · 用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-14　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>
+<button hidden type="button" data-pick="gpt-6.1-terra" aria-pressed="false" aria-label="对比 gpt-6.1-terra">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://kit.modbapi.com/ai-coding-api-guide/">AI 编程助手 · 配置指南</a> · 为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。</p><p><a href="https://kit.modbapi.com/llm-json-checker/">模型 JSON 输出检查器 · JSON Output Checker</a> · 用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-19　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

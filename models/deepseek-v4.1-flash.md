@@ -28,7 +28,7 @@ DeepSeek V4.1 Flash 是系列标识，目录还列出 deepseek-flash 和带 1017
 
 ## 如何接入和核算费用？
 
-2026-12-14 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
+2026-12-19 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -55,7 +55,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 [库存汇总前怎样统一箱、包和件？](../tutorials/stock-units.md) · [用户说“小票”，知识库写“购物凭证”，怎么召回？](../tutorials/query-alias.md) · [工单分类准确率很高，为什么仍漏掉大半急件？](../tutorials/eval-confusion.md)
 
-**相关条目**：[deepseek-v4-pro](deepseek-v4-pro.md) · [claude-fable-5-1](claude-fable-5-1.md) · [gemini-3.6-flash](gemini-3.6-flash.md)
+**相关条目**：[deepseek-v4-pro](deepseek-v4-pro.md) · [claude-fable-5-1](claude-fable-5-1.md) · [gemini-3.8-flash](gemini-3.8-flash.md)
 
 
 ## 配套工具
@@ -64,6 +64,6 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-14 · [快照附带的参考资料](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)
+[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。

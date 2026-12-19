@@ -29,7 +29,7 @@ Grok Imagine Image 2.0 面向文生图与多参考图编辑，可将主体和场
 
 ## 如何接入和核算费用？
 
-2026-12-14 公开目录列出：image-generation、openai、openai-response
+2026-12-19 公开目录列出：image-generation、openai、openai-response
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -61,6 +61,6 @@ curl -fsS https://api.modbapi.com/v1/images/generations \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [Nano Banana API · 构图实验室](https://kit.modbapi.com/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
 
-[目录数据](../data/models.json) · 2026-12-14 · [快照附带的参考资料](https://docs.grok.com/developers/models/grok-imagine-image-2.0)
+[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://docs.grok.com/developers/models/grok-imagine-image-2.0)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。

@@ -2,7 +2,7 @@
 
 [中文](README.md) · [Browse models](https://guide.modbapi.com/) · [Check API access and pricing](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=index&utm_term=readme-en)
 
-Explore 153 editorial entries including historical aliases. 99 were in the public catalog at the last recorded change (2026-12-14). Start with a task, compare protocols and try the same sample on two models. The examples are proposed tests, not measured scores. Running API requests may incur charges.
+Explore 153 editorial entries including historical aliases. 92 were in the public catalog at the last recorded change (2026-12-19). Start with a task, compare protocols and try the same sample on two models. The examples are proposed tests, not measured scores. Running API requests may incur charges.
 
 [Hands-on tutorials in Chinese (100)](README.md#实战教程与选型对比) · [Practice questions and worked answers (Chinese)](tutorials/practice.md)
 

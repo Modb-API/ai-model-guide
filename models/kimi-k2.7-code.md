@@ -24,7 +24,7 @@ Kimi K2.7 Code 面向项目级代码理解和修改，可先定位入口，再�
 
 ## 如何接入和核算费用？
 
-2026-12-14 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
+2026-12-19 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -60,6 +60,6 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [多语言 API 代码生成器](https://kit.modbapi.com/ai-api-code-generator/)：生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-14
+[目录数据](../data/models.json) · 2026-12-19
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。

@@ -24,7 +24,7 @@ Claude Opus 4.6 可用于对照跨章节的定义、例外条款和执行细则�
 
 ## 如何接入和核算费用？
 
-2026-12-14 公开目录列出：anthropic、openai
+2026-12-19 公开目录列出：anthropic、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -60,6 +60,6 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [Claude 工具调用示例](https://kit.modbapi.com/claude-api-examples/)：逐步查看 Messages 请求、工具选择和结果回传，检查工具调用 ID 如何对应。
 - [行业提示词样例库](https://kit.modbapi.com/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
 
-[目录数据](../data/models.json) · 2026-12-14
+[目录数据](../data/models.json) · 2026-12-19
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。

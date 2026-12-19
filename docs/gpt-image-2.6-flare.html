@@ -16,7 +16,7 @@
 <h2>怎么试用 gpt-image-2.6-flare？</h2><blockquote>横版深蓝海报，左上角白字 RIVER 07，右半边完全留白，左下角一只白色纸船。</blockquote></div>
 <aside><h2>API 接入信息</h2><div class="line"><code id="model">gpt-image-2.6-flare</code><button id="copy" hidden>复制 ID</button></div>
 <dl><dt>任务</dt><dd>图像生成与编辑</dd></dl><h3>目录接口路径</h3><code>/v1/images/generations</code><p>调用前请核对实际路由和参数。</p></aside></section>
-<h2>如何接入 gpt-image-2.6-flare？</h2><p>2026-12-14 公开目录列出：anthropic、gemini、image-edit、image-generation、openai、openai-alpha-search、openai-response、openai-response-compact</p>
+<h2>如何接入 gpt-image-2.6-flare？</h2><p>2026-12-19 公开目录列出：anthropic、gemini、image-edit、image-generation、openai、openai-alpha-search、openai-response、openai-response-compact</p>
 <p>在本机设置 MODB_API_KEY。执行生成请求可能计费。示例使用兼容接口，不要直接替换为上游路径。</p>
 <pre><code>curl -fsS https://api.modbapi.com/v1/images/generations \
   -H &quot;Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}&quot; \
@@ -38,4 +38,4 @@
 <small>Grok　/　图像生成与编辑</small>
 <h3><a href="grok-imagine-image-2.0.html">grok-imagine-image-2.0</a></h3><b>多图合成</b>
 <p>Grok Imagine Image 2.0 面向文生图与多参考图编辑，可将主体和场景分别作为参考。</p><div class="line"><a href="grok-imagine-image-2.0.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="grok-imagine-image-2.0" aria-pressed="false" aria-label="对比 grok-imagine-image-2.0">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://kit.modbapi.com/prompt-matrix/">提示词批量生成器 · Prompt Matrix</a> · 把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。</p><p><a href="https://kit.modbapi.com/ai-image-size-calculator/">图片尺寸与比例计算器</a> · 按目标宽高比计算居中裁切范围、损失面积和对齐后的输出尺寸，提前检查是否需要放大。</p><p><a href="https://kit.modbapi.com/nano-banana-api/">Nano Banana API · 构图实验室</a> · 为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-14　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>
+<button hidden type="button" data-pick="grok-imagine-image-2.0" aria-pressed="false" aria-label="对比 grok-imagine-image-2.0">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://kit.modbapi.com/prompt-matrix/">提示词批量生成器 · Prompt Matrix</a> · 把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。</p><p><a href="https://kit.modbapi.com/ai-image-size-calculator/">图片尺寸与比例计算器</a> · 按目标宽高比计算居中裁切范围、损失面积和对齐后的输出尺寸，提前检查是否需要放大。</p><p><a href="https://kit.modbapi.com/nano-banana-api/">Nano Banana API · 构图实验室</a> · 为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-19　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

@@ -16,7 +16,7 @@
 <h2>怎么试用 deepseek-v4.1-flash-1017？</h2><blockquote>从一张行程单提取车次与日期，要求缺失座位号返回空值，和同系列别名比较。</blockquote><a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">快照附带的参考资料 ↗</a></div>
 <aside><h2>API 接入信息</h2><div class="line"><code id="model">deepseek-v4.1-flash-1017</code><button id="copy" hidden>复制 ID</button></div>
 <dl><dt>任务</dt><dd>图文与视频理解</dd><dt>输入</dt><dd>文本、图片</dd><dt>输出</dt><dd>文本</dd></dl><h3>目录接口路径</h3><code>/v1/chat/completions</code><code>/v1/responses</code><code>/v1/messages</code><p>调用前请核对实际路由和参数。</p></aside></section>
-<h2>如何接入 deepseek-v4.1-flash-1017？</h2><p>2026-12-14 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact</p>
+<h2>如何接入 deepseek-v4.1-flash-1017？</h2><p>2026-12-19 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact</p>
 <p>在本机设置 MODB_API_KEY。执行生成请求可能计费。示例使用兼容接口，不要直接替换为上游路径。</p>
 <pre><code>curl -fsS https://api.modbapi.com/v1/chat/completions \
   -H &quot;Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}&quot; \
@@ -34,12 +34,12 @@
 <small>DeepSeek　/　图文与视频理解</small>
 <h3><a href="deepseek-flash.html">deepseek-flash</a></h3><b>通用对话别名</b>
 <p>DeepSeek Flash 在本次快照中指向 V4.1 Flash 1017。可用简短标识接入，在回归测试时另记实际版本。</p><div class="line"><a href="deepseek-flash.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="deepseek-flash" aria-pressed="false" aria-label="对比 deepseek-flash">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;多媒体预览验证&quot;, &quot;选型说明&quot;: &quot;Gemini 3 Flash Preview 可用于尝试图像、音频和视频理解任务，适合提前检查输入兼容性。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3-flash-preview:generateContent&quot;}" data-id="gemini-3-flash-preview" data-cat="vision" data-series="Gemini">
-<small>Gemini　/　图文与视频理解</small>
-<h3><a href="gemini-3-flash-preview.html">gemini-3-flash-preview</a></h3><b>多媒体预览验证</b>
-<p>Gemini 3 Flash Preview 可用于尝试图像、音频和视频理解任务，适合提前检查输入兼容性。</p><div class="line"><a href="gemini-3-flash-preview.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="gemini-3-flash-preview" aria-pressed="false" aria-label="对比 gemini-3-flash-preview">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;多模态研究预览&quot;, &quot;选型说明&quot;: &quot;Gemini 3.1 Pro Preview 适合试验复杂材料中的图文互证。预览标识应单独记录验证时间。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3.1-pro-preview:generateContent&quot;}" data-id="gemini-3.1-pro-preview" data-cat="vision" data-series="Gemini">
-<small>Gemini　/　图文与视频理解</small>
-<h3><a href="gemini-3.1-pro-preview.html">gemini-3.1-pro-preview</a></h3><b>多模态研究预览</b>
-<p>Gemini 3.1 Pro Preview 适合试验复杂材料中的图文互证。预览标识应单独记录验证时间。</p><div class="line"><a href="gemini-3.1-pro-preview.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="gemini-3.1-pro-preview" aria-pressed="false" aria-label="对比 gemini-3.1-pro-preview">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://kit.modbapi.com/prompt-matrix/">提示词批量生成器 · Prompt Matrix</a> · 把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。</p><p><a href="https://kit.modbapi.com/llm-json-checker/">模型 JSON 输出检查器 · JSON Output Checker</a> · 用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-14　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>
+<button hidden type="button" data-pick="deepseek-flash" aria-pressed="false" aria-label="对比 deepseek-flash">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;试用方向&quot;: &quot;多模态文件整理&quot;, &quot;选型说明&quot;: &quot;GLM 5.3 Flash 面向图文、视频和文件理解，适合整理跨格式资料中的共同信息。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="glm-5.3-flash" data-cat="vision" data-series="GLM">
+<small>GLM　/　图文与视频理解</small>
+<h3><a href="glm-5.3-flash.html">glm-5.3-flash</a></h3><b>多模态文件整理</b>
+<p>GLM 5.3 Flash 面向图文、视频和文件理解，适合整理跨格式资料中的共同信息。</p><div class="line"><a href="glm-5.3-flash.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="glm-5.3-flash" aria-pressed="false" aria-label="对比 glm-5.3-flash">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;图文与视频理解&quot;, &quot;输入&quot;: &quot;文本、图片、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;图文研究与代码&quot;, &quot;选型说明&quot;: &quot;Kimi K3.1 Pro 可联合分析长文档与图片或视频，适合从研究材料提炼可验证的实现步骤。&quot;, &quot;接口&quot;: &quot;/v1/chat/completions&quot;}" data-id="kimi-k3.1-pro" data-cat="vision" data-series="Kimi">
+<small>Kimi　/　图文与视频理解</small>
+<h3><a href="kimi-k3.1-pro.html">kimi-k3.1-pro</a></h3><b>图文研究与代码</b>
+<p>Kimi K3.1 Pro 可联合分析长文档与图片或视频，适合从研究材料提炼可验证的实现步骤。</p><div class="line"><a href="kimi-k3.1-pro.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="kimi-k3.1-pro" aria-pressed="false" aria-label="对比 kimi-k3.1-pro">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://kit.modbapi.com/prompt-matrix/">提示词批量生成器 · Prompt Matrix</a> · 把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。</p><p><a href="https://kit.modbapi.com/llm-json-checker/">模型 JSON 输出检查器 · JSON Output Checker</a> · 用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-19　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

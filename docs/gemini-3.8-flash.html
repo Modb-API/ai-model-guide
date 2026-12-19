@@ -16,7 +16,7 @@
 <h2>怎么试用 gemini-3.8-flash？</h2><blockquote>给出产品截图和反馈，按影响排序三个问题，记录准确率、耗时和输出长度。</blockquote></div>
 <aside><h2>API 接入信息</h2><div class="line"><code id="model">gemini-3.8-flash</code><button id="copy" hidden>复制 ID</button></div>
 <dl><dt>任务</dt><dd>对话与推理</dd><dt>输入</dt><dd>文本、图片、音频、视频</dd><dt>输出</dt><dd>文本</dd></dl><h3>目录接口路径</h3><code>/v1beta/models/gemini-3.8-flash:generateContent</code><p>调用前请核对实际路由和参数。</p></aside></section>
-<h2>如何接入 gemini-3.8-flash？</h2><p>2026-12-14 公开目录列出：gemini、openai</p>
+<h2>如何接入 gemini-3.8-flash？</h2><p>2026-12-19 公开目录列出：gemini、openai</p>
 <p>在本机设置 MODB_API_KEY。执行生成请求可能计费。示例使用兼容接口，不要直接替换为上游路径。</p>
 <pre><code>curl -fsS https://api.modbapi.com/v1/chat/completions \
   -H &quot;Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}&quot; \
@@ -34,12 +34,12 @@
 <small>Gemini　/　对话与推理</small>
 <h3><a href="gemini-3.8-flash-tiered.html">gemini-3.8-flash-tiered</a></h3><b>混合难度请求</b>
 <p>Gemini 3.8 Flash Tiered 是分级推理标识，适合在简单问答和复杂问题混合的队列中测试。</p><div class="line"><a href="gemini-3.8-flash-tiered.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="gemini-3.8-flash-tiered" aria-pressed="false" aria-label="对比 gemini-3.8-flash-tiered">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;批量摘要与归档&quot;, &quot;选型说明&quot;: &quot;Gemini 3.6 Flash 适合将不同长度的材料归为统一格式，便于后续检索。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-3.6-flash:generateContent&quot;}" data-id="gemini-3.6-flash" data-cat="chat" data-series="Gemini">
+<button hidden type="button" data-pick="gemini-3.8-flash-tiered" aria-pressed="false" aria-label="对比 gemini-3.8-flash-tiered">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;编辑与写作&quot;, &quot;选型说明&quot;: &quot;Gemini 4 Carbon 适用于文档处理和内容创作，可用来统一多位作者的写作风格。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-4-carbon:generateContent&quot;}" data-id="gemini-4-carbon" data-cat="chat" data-series="Gemini">
 <small>Gemini　/　对话与推理</small>
-<h3><a href="gemini-3.6-flash.html">gemini-3.6-flash</a></h3><b>批量摘要与归档</b>
-<p>Gemini 3.6 Flash 适合将不同长度的材料归为统一格式，便于后续检索。</p><div class="line"><a href="gemini-3.6-flash.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="gemini-3.6-flash" aria-pressed="false" aria-label="对比 gemini-3.6-flash">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;项目文档问答&quot;, &quot;选型说明&quot;: &quot;Gemini 4 Argon 可用于跨文档问答与编程辅助，适合从变更记录追溯功能演进。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-4-argon:generateContent&quot;}" data-id="gemini-4-argon" data-cat="chat" data-series="Gemini">
+<h3><a href="gemini-4-carbon.html">gemini-4-carbon</a></h3><b>编辑与写作</b>
+<p>Gemini 4 Carbon 适用于文档处理和内容创作，可用来统一多位作者的写作风格。</p><div class="line"><a href="gemini-4-carbon.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-4-carbon" aria-pressed="false" aria-label="对比 gemini-4-carbon">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;对话与推理&quot;, &quot;输入&quot;: &quot;文本、图片、音频、视频&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;通用工具编排&quot;, &quot;选型说明&quot;: &quot;Gemini 4 Hydrogen 是系列基础标识，可用来建立对话、编程和任务规划的对照结果。&quot;, &quot;接口&quot;: &quot;/v1beta/models/gemini-4-hydrogen:generateContent&quot;}" data-id="gemini-4-hydrogen" data-cat="chat" data-series="Gemini">
 <small>Gemini　/　对话与推理</small>
-<h3><a href="gemini-4-argon.html">gemini-4-argon</a></h3><b>项目文档问答</b>
-<p>Gemini 4 Argon 可用于跨文档问答与编程辅助，适合从变更记录追溯功能演进。</p><div class="line"><a href="gemini-4-argon.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="gemini-4-argon" aria-pressed="false" aria-label="对比 gemini-4-argon">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://kit.modbapi.com/ai-context-calculator/">上下文余量计算器</a> · 规划多轮对话的 Token 预算，扣除系统提示、历史消息、工具结果和预留输出，计算剩余空间或需要删减的数量。</p><p><a href="https://kit.modbapi.com/llm-blind-test/">AI 模型回答盲测台 · Blind Pair Review</a> · 导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。</p><p><a href="https://kit.modbapi.com/ai-api-cost-calculator/">AI API · 成本计算器</a> · 对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-14　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>
+<h3><a href="gemini-4-hydrogen.html">gemini-4-hydrogen</a></h3><b>通用工具编排</b>
+<p>Gemini 4 Hydrogen 是系列基础标识，可用来建立对话、编程和任务规划的对照结果。</p><div class="line"><a href="gemini-4-hydrogen.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="gemini-4-hydrogen" aria-pressed="false" aria-label="对比 gemini-4-hydrogen">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://kit.modbapi.com/ai-context-calculator/">上下文余量计算器</a> · 规划多轮对话的 Token 预算，扣除系统提示、历史消息、工具结果和预留输出，计算剩余空间或需要删减的数量。</p><p><a href="https://kit.modbapi.com/llm-blind-test/">AI 模型回答盲测台 · Blind Pair Review</a> · 导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。</p><p><a href="https://kit.modbapi.com/ai-api-cost-calculator/">AI API · 成本计算器</a> · 对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-19　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

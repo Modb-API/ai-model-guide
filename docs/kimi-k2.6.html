@@ -16,7 +16,7 @@
 <h2>怎么试用 kimi-k2.6？</h2><blockquote>把一页导出功能需求改写成验收用例，分开已确定规则和待确认项，检查是否擅自补充限制。</blockquote></div>
 <aside><h2>API 接入信息</h2><div class="line"><code id="model">kimi-k2.6</code><button id="copy" hidden>复制 ID</button></div>
 <dl><dt>任务</dt><dd>对话与推理</dd></dl><h3>目录接口路径</h3>快照未注明路径，请先确认接入协议。<p>调用前请核对实际路由和参数。</p></aside></section>
-<h2>如何接入 kimi-k2.6？</h2><p>2026-12-14 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact</p>
+<h2>如何接入 kimi-k2.6？</h2><p>2026-12-19 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact</p>
 <p>在本机设置 MODB_API_KEY。执行生成请求可能计费。示例使用兼容接口，不要直接替换为上游路径。</p>
 <pre><code>curl -fsS https://api.modbapi.com/v1/chat/completions \
   -H &quot;Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}&quot; \
@@ -42,4 +42,4 @@
 <small>Claude　/　对话与推理</small>
 <h3><a href="claude-opus-4-6.html">claude-opus-4-6</a></h3><b>长文档核对</b>
 <p>Claude Opus 4.6 可用于对照跨章节的定义、例外条款和执行细则。</p><div class="line"><a href="claude-opus-4-6.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="claude-opus-4-6" aria-pressed="false" aria-label="对比 claude-opus-4-6">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://kit.modbapi.com/ai-context-calculator/">上下文余量计算器</a> · 规划多轮对话的 Token 预算，扣除系统提示、历史消息、工具结果和预留输出，计算剩余空间或需要删减的数量。</p><p><a href="https://kit.modbapi.com/llm-blind-test/">AI 模型回答盲测台 · Blind Pair Review</a> · 导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。</p><p><a href="https://kit.modbapi.com/ai-api-cost-calculator/">AI API · 成本计算器</a> · 对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-14　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>
+<button hidden type="button" data-pick="claude-opus-4-6" aria-pressed="false" aria-label="对比 claude-opus-4-6">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://kit.modbapi.com/ai-context-calculator/">上下文余量计算器</a> · 规划多轮对话的 Token 预算，扣除系统提示、历史消息、工具结果和预留输出，计算剩余空间或需要删减的数量。</p><p><a href="https://kit.modbapi.com/llm-blind-test/">AI 模型回答盲测台 · Blind Pair Review</a> · 导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。</p><p><a href="https://kit.modbapi.com/ai-api-cost-calculator/">AI API · 成本计算器</a> · 对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-19　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

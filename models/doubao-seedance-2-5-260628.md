@@ -29,7 +29,7 @@
 
 ## 如何接入和核算费用？
 
-2026-12-14 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -55,6 +55,6 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [Grok Imagine · 图片与视频 API](https://kit.modbapi.com/grok-imagine-api/)：比较 Grok Imagine 图片、视频及 Lite 的输出规格，生成请求并用任务 ID 查询进度和下载结果。
 - [SRT 字幕校时器 · Subtitle Timing Editor](https://kit.modbapi.com/srt-timing-editor/)：批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。
 
-[目录数据](../data/models.json) · 2026-12-14
+[目录数据](../data/models.json) · 2026-12-19
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。

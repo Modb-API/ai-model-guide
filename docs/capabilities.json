@@ -1,6 +1,6 @@
 {
-  "snapshot": "2026-12-14",
-  "source": "https://github.com/Modb-API/ai-model-guide/blob/main/data/history/2026-12-14.json",
+  "snapshot": "2026-12-19",
+  "source": "https://github.com/Modb-API/ai-model-guide/blob/main/data/history/2026-12-19.json",
   "editorial": "https://github.com/Modb-API/ai-model-guide/tree/main/data",
   "items": [
     {
@@ -438,11 +438,8 @@
     {
       "id": "gemini-3-flash-preview",
       "category": "vision",
-      "listed": true,
-      "protocols": [
-        "gemini",
-        "openai"
-      ],
+      "listed": false,
+      "protocols": [],
       "resolutions": [],
       "durations_sec": []
     },
@@ -473,11 +470,8 @@
     {
       "id": "gemini-3-pro-preview",
       "category": "vision",
-      "listed": true,
-      "protocols": [
-        "gemini",
-        "openai"
-      ],
+      "listed": false,
+      "protocols": [],
       "resolutions": [],
       "durations_sec": []
     },
@@ -524,22 +518,16 @@
     {
       "id": "gemini-3.1-pro-preview",
       "category": "vision",
-      "listed": true,
-      "protocols": [
-        "gemini",
-        "openai"
-      ],
+      "listed": false,
+      "protocols": [],
       "resolutions": [],
       "durations_sec": []
     },
     {
       "id": "gemini-3.5-flash",
       "category": "vision",
-      "listed": true,
-      "protocols": [
-        "gemini",
-        "openai"
-      ],
+      "listed": false,
+      "protocols": [],
       "resolutions": [],
       "durations_sec": []
     },
@@ -554,22 +542,16 @@
     {
       "id": "gemini-3.6-flash",
       "category": "chat",
-      "listed": true,
-      "protocols": [
-        "gemini",
-        "openai"
-      ],
+      "listed": false,
+      "protocols": [],
       "resolutions": [],
       "durations_sec": []
     },
     {
       "id": "gemini-3.7-flash",
       "category": "vision",
-      "listed": true,
-      "protocols": [
-        "gemini",
-        "openai"
-      ],
+      "listed": false,
+      "protocols": [],
       "resolutions": [],
       "durations_sec": []
     },
@@ -622,11 +604,8 @@
     {
       "id": "gemini-4-argon",
       "category": "chat",
-      "listed": true,
-      "protocols": [
-        "gemini",
-        "openai"
-      ],
+      "listed": false,
+      "protocols": [],
       "resolutions": [],
       "durations_sec": []
     },
