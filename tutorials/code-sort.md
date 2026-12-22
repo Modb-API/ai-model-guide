@@ -22,7 +22,7 @@
 
 两次第一页都应是 b、a，第二页是 c。若得到 b、c，检查是否把整个二元组一起反转了。
 
-[claude-opus-4-8](../models/claude-opus-4-8.md) · [gpt-6.2-astra](../models/gpt-6.2-astra.md)
+[claude-opus-4-8](../models/claude-opus-4-8.md) · [gpt-6.2-astra](../models/gpt-6.2-astra.md) · [claude-opus-5-6](../models/claude-opus-5-6.md)
 
 ## 配套工具
 

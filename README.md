@@ -1,6 +1,6 @@
 # AI 模型选型与 API 指南 · AI Model Guide
 
-按任务对比 GPT、Claude、Gemini、DeepSeek、Kimi、通义千问 Qwen、Grok、智谱 GLM、豆包、MiniMax 和小米 MiMo。收录 **153 个模型与服务标识**，更新于 2026-12-19。
+按任务对比 GPT、Claude、Gemini、DeepSeek、Kimi、通义千问 Qwen、Grok、智谱 GLM、豆包、MiniMax 和小米 MiMo。收录 **155 个模型与服务标识**，更新于 2026-12-23。
 
 用 `Ctrl + F` 或 `⌘ + F` 搜索模型名或任务，例如「代码审查」「图生视频」「语音合成」。点击模型 ID 可查看接口路径、试用题和验收方法。
 
@@ -54,7 +54,7 @@
 - [行业提示词样例库](https://kit.modbapi.com/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
 - [多语言 API 代码生成器](https://kit.modbapi.com/ai-api-code-generator/)：生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。
 
-已编写条目中，公开目录列出 92 项，另有 61 条历史记录。
+已编写条目中，公开目录列出 93 项，另有 62 条历史记录。
 
 [能力与协议表](docs/capabilities.csv) · [价格记录](docs/prices.csv) · [如何记录延迟、质量与费用](BENCHMARK.md)
 
@@ -279,7 +279,7 @@
 
 <a name="code"></a>
 
-## 编程与代码审查（23）
+## 编程与代码审查（25）
 
 补全、审查与跨文件重构需要不同的验证方式。用同一份代码和测试集，比较通过的用例、意外改动和需要人工返工的地方。
 
@@ -287,6 +287,7 @@
 | --- | --- | --- |
 | [`claude-opus-4-8`](models/claude-opus-4-8.md) | **多阶段重构**：Claude Opus 4.8 适合将复杂代码变更拆成可独立验收的小步骤。 | [ModbAPI ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=claude-opus-4-8&utm_term=readme) |
 | [`claude-opus-5-5`](models/claude-opus-5-5.md) | **大型工程重构**：Claude Opus 5.5 可用于长流程编程和系统级修改，适合分析跨包依赖与迁移风险。 | [ModbAPI ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=claude-opus-5-5&utm_term=readme) |
+| [`claude-opus-5-6`](models/claude-opus-5-6.md) | **跨服务分页迁移**：Claude Opus 5.6 适合需要同时阅读接口定义、服务端查询和客户端代码的改造任务。可以让它追踪一个排序字段如何影响分页游标和旧版客户端，再逐项检查迁移方案。 | [ModbAPI ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=claude-opus-5-6&utm_term=readme) |
 | [`claude-sonnet-4-5-20250929`](models/claude-sonnet-4-5-20250929.md) | **文档与代码同步**：Claude Sonnet 4.5 的日期标识适合对照代码修改更新文档示例。 | [ModbAPI ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=claude-sonnet-4-5-20250929&utm_term=readme) |
 | [`claude-sonnet-4-6`](models/claude-sonnet-4-6.md) | **前端组件改造**：Claude Sonnet 4.6 适合日常编程和技术写作，可同时处理组件改动与使用说明。 | [ModbAPI ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=claude-sonnet-4-6&utm_term=readme) |
 | [`claude-sonnet-5`](models/claude-sonnet-5.md) | **业务流程实现**：Claude Sonnet 5 可用于把产品流程转成接口设计与可执行测试。 | [ModbAPI ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=claude-sonnet-5&utm_term=readme) |
@@ -306,6 +307,7 @@
 | [`minimax-m3`](models/minimax-m3.md) | **大型代码库理解**：MiniMax M3 面向软件开发与多步骤工具任务，可结合图片和视频定位项目中的交互逻辑。 | [ModbAPI ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=minimax-m3&utm_term=readme) |
 | [`minimax-m4`](models/minimax-m4.md) | **长流程交互开发**：MiniMax M4 适合将视觉材料、开发步骤和验证结果串成完整工程任务，可用于交互页面实现。 | [ModbAPI ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=minimax-m4&utm_term=readme) |
 | [`claude-sonnet-5-5`](models/claude-sonnet-5-5.md) | **变更说明审校**：在接入 Sonnet 的项目中，可以用同一份变更清单测试不同版本对兼容性影响的归纳，避免把文本流畅度当作正确性。 | [ModbAPI ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=claude-sonnet-5-5&utm_term=readme) |
+| [`claude-sonnet-5-6`](models/claude-sonnet-5-6.md) | **修复异步搜索结果错位**：Claude Sonnet 5.6 适合定位范围明确的界面缺陷。可以把搜索框截图和请求时序一起交给模型，让它区分界面现象与代码原因，给出最小修改和能稳定复现问题的测试。 | [ModbAPI ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=claude-sonnet-5-6&utm_term=readme) |
 | [`gpt-6.1-terra`](models/gpt-6.1-terra.md) | **兼容接口迁移**：该目录项列出 Chat Completions。在从其他客户端迁移时应先验证对话路径，不直接沿用 Responses 请求体。 | [ModbAPI ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=gpt-6.1-terra&utm_term=readme) |
 | [`grok-4.7-build-fast`](models/grok-4.7-build-fast.md) | **小步代码修改**：目录列出对话和 Responses 两种协议。可用一条带边界条件的修复请求检查输出是否便于直接评审。 | [ModbAPI ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=grok-4.7-build-fast&utm_term=readme) |
 

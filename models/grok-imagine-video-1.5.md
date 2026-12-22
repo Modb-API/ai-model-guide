@@ -29,7 +29,7 @@ Grok Imagine Video 1.5 的目录说明标注原生 1080p，可结合参考素材
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：openai、openai-video
+2026-12-23 公开目录列出：openai、openai-video
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -65,6 +65,6 @@ curl -fsS https://api.modbapi.com/v1/videos \
 - [Seedance API · 分镜工作台](https://kit.modbapi.com/seedance-api/)：编排 Seedance 短片镜头，逐段检查时长与分辨率，导出任务清单和提交命令。
 - [SRT 字幕校时器 · Subtitle Timing Editor](https://kit.modbapi.com/srt-timing-editor/)：批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://docs.grok.com/developers/models/grok-imagine-video-1.5)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://docs.grok.com/developers/models/grok-imagine-video-1.5)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。

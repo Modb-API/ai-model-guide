@@ -16,7 +16,7 @@
 <h2>怎么试用 seedance2.0fast？</h2><blockquote>做四秒纸飞机从左向右掠过桌面的镜头，比较两种分辨率下的轨迹连续性。</blockquote><a href="https://www.volcengine.com/docs/82379/1099320">快照附带的参考资料 ↗</a></div>
 <aside><h2>API 接入信息</h2><div class="line"><code id="model">seedance2.0fast</code><button id="copy" hidden>复制 ID</button></div>
 <dl><dt>任务</dt><dd>视频生成</dd><dt>输入</dt><dd>文本、图片、音频、视频</dd><dt>输出</dt><dd>视频、音频</dd><dt>分辨率</dt><dd>480p、720p</dd><dt>画幅</dt><dd>16:9、9:16、1:1、4:3、3:4</dd><dt>时长</dt><dd>4–15 秒</dd></dl><h3>目录接口路径</h3><code>/api/v3/contents/generations/tasks</code><p>调用前请核对实际路由和参数。</p></aside></section>
-<h2>如何接入 seedance2.0fast？</h2><p>2026-12-19 公开目录列出：openai、openai-video、volcengine</p>
+<h2>如何接入 seedance2.0fast？</h2><p>2026-12-23 公开目录列出：openai、openai-video、volcengine</p>
 <p>在本机设置 MODB_API_KEY。执行生成请求可能计费。示例使用兼容接口，不要直接替换为上游路径。</p>
 <pre><code>curl -fsS https://api.modbapi.com/v1/videos \
   -H &quot;Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}&quot; \
@@ -42,4 +42,4 @@
 <small>Seedance　/　视频生成</small>
 <h3><a href="seedance2.5.html">seedance2.5</a></h3><b>长镜头叙事</b>
 <p>Seedance 2.5 的目录时长上限为 30 秒，适合尝试较长的连续运动或多段动作。</p><div class="line"><a href="seedance2.5.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="seedance2.5" aria-pressed="false" aria-label="对比 seedance2.5">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://kit.modbapi.com/seedance-api/">Seedance API · 分镜工作台</a> · 编排 Seedance 短片镜头，逐段检查时长与分辨率，导出任务清单和提交命令。</p><p><a href="https://kit.modbapi.com/grok-imagine-api/">Grok Imagine · 图片与视频 API</a> · 比较 Grok Imagine 图片、视频及 Lite 的输出规格，生成请求并用任务 ID 查询进度和下载结果。</p><p><a href="https://kit.modbapi.com/srt-timing-editor/">SRT 字幕校时器 · Subtitle Timing Editor</a> · 批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-19　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>
+<button hidden type="button" data-pick="seedance2.5" aria-pressed="false" aria-label="对比 seedance2.5">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://kit.modbapi.com/seedance-api/">Seedance API · 分镜工作台</a> · 编排 Seedance 短片镜头，逐段检查时长与分辨率，导出任务清单和提交命令。</p><p><a href="https://kit.modbapi.com/grok-imagine-api/">Grok Imagine · 图片与视频 API</a> · 比较 Grok Imagine 图片、视频及 Lite 的输出规格，生成请求并用任务 ID 查询进度和下载结果。</p><p><a href="https://kit.modbapi.com/srt-timing-editor/">SRT 字幕校时器 · Subtitle Timing Editor</a> · 批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-23　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

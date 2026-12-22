@@ -1,6 +1,6 @@
 {
-  "snapshot": "2026-12-19",
-  "source": "https://github.com/Modb-API/ai-model-guide/blob/main/data/history/2026-12-19.json",
+  "snapshot": "2026-12-23",
+  "source": "https://github.com/Modb-API/ai-model-guide/blob/main/data/history/2026-12-23.json",
   "editorial": "https://github.com/Modb-API/ai-model-guide/tree/main/data",
   "items": [
     {
@@ -123,6 +123,17 @@
     },
     {
       "id": "claude-opus-5-5",
+      "category": "code",
+      "listed": true,
+      "protocols": [
+        "anthropic",
+        "openai"
+      ],
+      "resolutions": [],
+      "durations_sec": []
+    },
+    {
+      "id": "claude-opus-5-6",
       "category": "code",
       "listed": true,
       "protocols": [
@@ -1660,6 +1671,14 @@
     {
       "id": "claude-opus-4-5",
       "category": "chat",
+      "listed": false,
+      "protocols": [],
+      "resolutions": [],
+      "durations_sec": []
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "category": "code",
       "listed": true,
       "protocols": [
         "anthropic",
@@ -1669,7 +1688,7 @@
       "durations_sec": []
     },
     {
-      "id": "claude-sonnet-5-5",
+      "id": "claude-sonnet-5-6",
       "category": "code",
       "listed": true,
       "protocols": [

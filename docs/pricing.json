@@ -1,6 +1,6 @@
 {
-  "snapshot": "2026-12-19",
-  "source": "https://github.com/Modb-API/ai-model-guide/blob/main/data/history/2026-12-19.json",
+  "snapshot": "2026-12-23",
+  "source": "https://github.com/Modb-API/ai-model-guide/blob/main/data/history/2026-12-23.json",
   "editorial": "https://github.com/Modb-API/ai-model-guide/tree/main/data",
   "items": [
     {
@@ -11,6 +11,12 @@
     },
     {
       "id": "claude-opus-5-5",
+      "input_usd_per_million": 4,
+      "output_usd_per_million": 20,
+      "example_usd_10k": 180
+    },
+    {
+      "id": "claude-opus-5-6",
       "input_usd_per_million": 4,
       "output_usd_per_million": 20,
       "example_usd_10k": 180
@@ -70,13 +76,13 @@
       "example_usd_10k": 360
     },
     {
-      "id": "claude-opus-4-5",
-      "input_usd_per_million": 5,
-      "output_usd_per_million": 25,
-      "example_usd_10k": 225
+      "id": "claude-sonnet-5-5",
+      "input_usd_per_million": 2,
+      "output_usd_per_million": 10,
+      "example_usd_10k": 90
     },
     {
-      "id": "claude-sonnet-5-5",
+      "id": "claude-sonnet-5-6",
       "input_usd_per_million": 2,
       "output_usd_per_million": 10,
       "example_usd_10k": 90

@@ -16,7 +16,7 @@
 <h2>怎么试用 gemini-3.1-pro-preview？</h2><blockquote>对照报告正文与图表，找出同比和环比混用的位置，并返回对应图号。</blockquote></div>
 <aside><h2>API 接入信息</h2><div class="line"><code id="model">gemini-3.1-pro-preview</code><button id="copy" hidden>复制 ID</button></div>
 <dl><dt>任务</dt><dd>图文与视频理解</dd><dt>输入</dt><dd>文本、图片、音频、视频</dd><dt>输出</dt><dd>文本</dd></dl><h3>目录接口路径</h3><code>/v1beta/models/gemini-3.1-pro-preview:generateContent</code><p>调用前请核对实际路由和参数。</p></aside></section>
-<h2>如何接入 gemini-3.1-pro-preview？</h2><p>2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。</p>
+<h2>如何接入 gemini-3.1-pro-preview？</h2><p>2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。</p>
 <p>在本机设置 MODB_API_KEY。执行生成请求可能计费。示例使用兼容接口，不要直接替换为上游路径。</p>
 <pre><code>curl -fsS https://api.modbapi.com/v1/models \
   -H &quot;Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}&quot;</code></pre><p>只检查当前令牌能看到的模型列表。查找完整 ID：gemini-3.1-pro-preview。列表查询不能验证具体任务，确认专用接口后再提交。</p><h2>如何估算费用和验收？</h2><p>没有可核算的双向 Token 参考价。先核对分组和计量单位，再估算预算；缺失值不表示免费。</p><p>输入图片或视频，目标是得到文字答案。用一份人工标注的材料，检查细节、时间点与引用位置；需要输出新图片时请查看图像生成。</p>
@@ -32,4 +32,4 @@
 <small>GLM　/　图文与视频理解</small>
 <h3><a href="glm-5.3-flash.html">glm-5.3-flash</a></h3><b>多模态文件整理</b>
 <p>GLM 5.3 Flash 面向图文、视频和文件理解，适合整理跨格式资料中的共同信息。</p><div class="line"><a href="glm-5.3-flash.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="glm-5.3-flash" aria-pressed="false" aria-label="对比 glm-5.3-flash">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://kit.modbapi.com/prompt-matrix/">提示词批量生成器 · Prompt Matrix</a> · 把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。</p><p><a href="https://kit.modbapi.com/llm-json-checker/">模型 JSON 输出检查器 · JSON Output Checker</a> · 用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-19　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>
+<button hidden type="button" data-pick="glm-5.3-flash" aria-pressed="false" aria-label="对比 glm-5.3-flash">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://kit.modbapi.com/prompt-matrix/">提示词批量生成器 · Prompt Matrix</a> · 把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。</p><p><a href="https://kit.modbapi.com/llm-json-checker/">模型 JSON 输出检查器 · JSON Output Checker</a> · 用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-23　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

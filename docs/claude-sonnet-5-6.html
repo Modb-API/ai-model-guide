@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>claude-sonnet-5-6 API：修复异步搜索结果错位 | ModbAPI 模型指南</title><meta name="description" content="Claude Sonnet 5.6 适合定位范围明确的界面缺陷。可以把搜索框截图和请求时序一起交给模型，让它区分界面现象与代码原因，给出最小修改和能稳定复现问题的测试。">
+<link rel="canonical" href="https://guide.modbapi.com/claude-sonnet-5-6.html"><meta property="og:url" content="https://guide.modbapi.com/claude-sonnet-5-6.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="claude-sonnet-5-6 API：修复异步搜索结果错位"><meta name="twitter:description" content="Claude Sonnet 5.6 适合定位范围明确的界面缺陷。可以把搜索框截图和请求时序一起交给模型，让它区分界面现象与代码原因，给出最小修改和能稳定复现问题的测试。">
+<meta property="og:locale" content="zh_CN"><meta property="og:title" content="claude-sonnet-5-6 API：修复异步搜索结果错位"><meta property="og:description" content="Claude Sonnet 5.6 适合定位范围明确的界面缺陷。可以把搜索框截图和请求时序一起交给模型，让它区分界面现象与代码原因，给出最小修改和能稳定复现问题的测试。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "claude-sonnet-5-6 API：修复异步搜索结果错位", "description": "Claude Sonnet 5.6 适合定位范围明确的界面缺陷。可以把搜索框截图和请求时序一起交给模型，让它区分界面现象与代码原因，给出最小修改和能稳定复现问题的测试。", "inLanguage": "zh-CN", "url": "https://guide.modbapi.com/claude-sonnet-5-6.html"}</script></head>
+<body><header><a class="logo" href="index.html"><i aria-hidden="true">M</i> 模型指南</a>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=claude-sonnet-5-6&amp;utm_term=header">访问 ModbAPI ↗</a></header>
+<main>
+<nav><a href="index.html">全部模型</a> / <a href="task-code.html">编程与代码审查</a> / Claude</nav>
+<section class="detail"><div><small>修复异步搜索结果错位</small><h1>claude-sonnet-5-6</h1><p>Claude Sonnet 5.6 适合定位范围明确的界面缺陷。可以把搜索框截图和请求时序一起交给模型，让它区分界面现象与代码原因，给出最小修改和能稳定复现问题的测试。</p>
+<a class="action" href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=claude-sonnet-5-6&amp;utm_term=web">在 ModbAPI 查看可用性与价格 ↗</a><p><a href="https://modbapi.com/zh/pricing/claude-sonnet-5-6?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-model-guide&amp;utm_content=claude-sonnet-5-6&amp;utm_term=web">查看当前模型详情 ↗</a></p>
+<h2>怎么试用 claude-sonnet-5-6？</h2><blockquote>用户先搜索“茶”，随后清空输入框。清空时不发新请求，旧请求稍后返回“茶叶”。请写出最小修复和两条不用计时器的测试，分别模拟迟到的成功与失败。验收时列表应保持为空，不显示旧错误，加载状态也应结束。解释为什么只在发送新请求时递增序号还不够。</blockquote><a href="https://modbapi.com/edge-api/pricing">快照附带的参考资料 ↗</a></div>
+<aside><h2>API 接入信息</h2><div class="line"><code id="model">claude-sonnet-5-6</code><button id="copy" hidden>复制 ID</button></div>
+<dl><dt>任务</dt><dd>编程与代码审查</dd><dt>输入</dt><dd>文本、图片</dd><dt>输出</dt><dd>文本</dd></dl><h3>目录接口路径</h3><code>/v1/messages</code><code>/v1/chat/completions</code><p>调用前请核对实际路由和参数。</p></aside></section>
+<h2>如何接入 claude-sonnet-5-6？</h2><p>2026-12-23 公开目录列出：anthropic、openai</p>
+<p>在本机设置 MODB_API_KEY。执行生成请求可能计费。示例使用兼容接口，不要直接替换为上游路径。</p>
+<pre><code>curl -fsS https://api.modbapi.com/v1/chat/completions \
+  -H &quot;Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  --data-raw &#x27;{
+  &quot;model&quot;: &quot;claude-sonnet-5-6&quot;,
+  &quot;messages&quot;: [
+    {
+      &quot;role&quot;: &quot;user&quot;,
+      &quot;content&quot;: &quot;为下面的任务列出三条可核验的验收标准，不要假设已获得附件：用户先搜索“茶”，随后清空输入框。清空时不发新请求，旧请求稍后返回“茶叶”。请写出最小修复和两条不用计时器的测试，分别模拟迟到的成功与失败。验收时列表应保持为空，不显示旧错误，加载状态也应结束。解释为什么只在发送新请求时递增序号还不够。&quot;
+    }
+  ]
+}&#x27;</code></pre><p>此例只发送文本。检查 choices[0].message.content 是否包含三项可核验标准，再另行提供试用题需要的素材。</p><h2>如何估算费用和验收？</h2><p>参考价：输入 $2、输出 $10 / 百万 Token。按每次 2000 输入、500 输出计算，一万次约 $90。</p><p>补全、审查与跨文件重构需要不同的验证方式。用同一份代码和测试集，比较通过的用例、意外改动和需要人工返工的地方。</p><p><a href="guide-code-async.html">搜索框旧结果覆盖新结果，怎样稳定复现？</a></p>
+<h2>相关条目</h2><div class="grid"><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;跨服务分页迁移&quot;, &quot;选型说明&quot;: &quot;Claude Opus 5.6 适合需要同时阅读接口定义、服务端查询和客户端代码的改造任务。可以让它追踪一个排序字段如何影响分页游标和旧版客户端，再逐项检查迁移方案。&quot;, &quot;接口&quot;: &quot;/v1/messages / /v1/chat/completions&quot;}" data-id="claude-opus-5-6" data-cat="code" data-series="Claude">
+<small>Claude　/　编程与代码审查</small>
+<h3><a href="claude-opus-5-6.html">claude-opus-5-6</a></h3><b>跨服务分页迁移</b>
+<p>Claude Opus 5.6 适合需要同时阅读接口定义、服务端查询和客户端代码的改造任务。可以让它追踪一个排序字段如何影响分页游标和旧版客户端，再逐项检查迁移方案。</p><div class="line"><a href="claude-opus-5-6.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-opus-5-6" aria-pressed="false" aria-label="对比 claude-opus-5-6">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;文档与代码同步&quot;, &quot;选型说明&quot;: &quot;Claude Sonnet 4.5 的日期标识适合对照代码修改更新文档示例。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-sonnet-4-5-20250929" data-cat="code" data-series="Claude">
+<small>Claude　/　编程与代码审查</small>
+<h3><a href="claude-sonnet-4-5-20250929.html">claude-sonnet-4-5-20250929</a></h3><b>文档与代码同步</b>
+<p>Claude Sonnet 4.5 的日期标识适合对照代码修改更新文档示例。</p><div class="line"><a href="claude-sonnet-4-5-20250929.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-sonnet-4-5-20250929" aria-pressed="false" aria-label="对比 claude-sonnet-4-5-20250929">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;前端组件改造&quot;, &quot;选型说明&quot;: &quot;Claude Sonnet 4.6 适合日常编程和技术写作，可同时处理组件改动与使用说明。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-sonnet-4-6" data-cat="code" data-series="Claude">
+<small>Claude　/　编程与代码审查</small>
+<h3><a href="claude-sonnet-4-6.html">claude-sonnet-4-6</a></h3><b>前端组件改造</b>
+<p>Claude Sonnet 4.6 适合日常编程和技术写作，可同时处理组件改动与使用说明。</p><div class="line"><a href="claude-sonnet-4-6.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-sonnet-4-6" aria-pressed="false" aria-label="对比 claude-sonnet-4-6">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://kit.modbapi.com/ai-coding-api-guide/">AI 编程助手 · 配置指南</a> · 为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。</p><p><a href="https://kit.modbapi.com/llm-json-checker/">模型 JSON 输出检查器 · JSON Output Checker</a> · 用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-23　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

@@ -16,7 +16,7 @@
 <h2>怎么试用 claude-sonnet-4-6？</h2><blockquote>把点击展开的菜单改成键盘也能操作，列出焦点顺序，检查 Esc 关闭后焦点是否返回按钮。</blockquote></div>
 <aside><h2>API 接入信息</h2><div class="line"><code id="model">claude-sonnet-4-6</code><button id="copy" hidden>复制 ID</button></div>
 <dl><dt>任务</dt><dd>编程与代码审查</dd></dl><h3>目录接口路径</h3><code>/v1/messages</code><p>调用前请核对实际路由和参数。</p></aside></section>
-<h2>如何接入 claude-sonnet-4-6？</h2><p>2026-12-19 公开目录列出：anthropic、openai</p>
+<h2>如何接入 claude-sonnet-4-6？</h2><p>2026-12-23 公开目录列出：anthropic、openai</p>
 <p>在本机设置 MODB_API_KEY。执行生成请求可能计费。示例使用兼容接口，不要直接替换为上游路径。</p>
 <pre><code>curl -fsS https://api.modbapi.com/v1/chat/completions \
   -H &quot;Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}&quot; \
@@ -34,12 +34,12 @@
 <small>Claude　/　编程与代码审查</small>
 <h3><a href="claude-sonnet-4-5-20250929.html">claude-sonnet-4-5-20250929</a></h3><b>文档与代码同步</b>
 <p>Claude Sonnet 4.5 的日期标识适合对照代码修改更新文档示例。</p><div class="line"><a href="claude-sonnet-4-5-20250929.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="claude-sonnet-4-5-20250929" aria-pressed="false" aria-label="对比 claude-sonnet-4-5-20250929">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;多阶段重构&quot;, &quot;选型说明&quot;: &quot;Claude Opus 4.8 适合将复杂代码变更拆成可独立验收的小步骤。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-opus-4-8" data-cat="code" data-series="Claude">
+<button hidden type="button" data-pick="claude-sonnet-4-5-20250929" aria-pressed="false" aria-label="对比 claude-sonnet-4-5-20250929">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;输入&quot;: &quot;文本、图片&quot;, &quot;输出&quot;: &quot;文本&quot;, &quot;试用方向&quot;: &quot;修复异步搜索结果错位&quot;, &quot;选型说明&quot;: &quot;Claude Sonnet 5.6 适合定位范围明确的界面缺陷。可以把搜索框截图和请求时序一起交给模型，让它区分界面现象与代码原因，给出最小修改和能稳定复现问题的测试。&quot;, &quot;接口&quot;: &quot;/v1/messages / /v1/chat/completions&quot;}" data-id="claude-sonnet-5-6" data-cat="code" data-series="Claude">
+<small>Claude　/　编程与代码审查</small>
+<h3><a href="claude-sonnet-5-6.html">claude-sonnet-5-6</a></h3><b>修复异步搜索结果错位</b>
+<p>Claude Sonnet 5.6 适合定位范围明确的界面缺陷。可以把搜索框截图和请求时序一起交给模型，让它区分界面现象与代码原因，给出最小修改和能稳定复现问题的测试。</p><div class="line"><a href="claude-sonnet-5-6.html">查看试用题与接口 →</a>
+<button hidden type="button" data-pick="claude-sonnet-5-6" aria-pressed="false" aria-label="对比 claude-sonnet-5-6">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;多阶段重构&quot;, &quot;选型说明&quot;: &quot;Claude Opus 4.8 适合将复杂代码变更拆成可独立验收的小步骤。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-opus-4-8" data-cat="code" data-series="Claude">
 <small>Claude　/　编程与代码审查</small>
 <h3><a href="claude-opus-4-8.html">claude-opus-4-8</a></h3><b>多阶段重构</b>
 <p>Claude Opus 4.8 适合将复杂代码变更拆成可独立验收的小步骤。</p><div class="line"><a href="claude-opus-4-8.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="claude-opus-4-8" aria-pressed="false" aria-label="对比 claude-opus-4-8">＋ 对比</button></div></article><article data-facts="{&quot;任务&quot;: &quot;编程与代码审查&quot;, &quot;试用方向&quot;: &quot;业务流程实现&quot;, &quot;选型说明&quot;: &quot;Claude Sonnet 5 可用于把产品流程转成接口设计与可执行测试。&quot;, &quot;接口&quot;: &quot;/v1/messages&quot;}" data-id="claude-sonnet-5" data-cat="code" data-series="Claude">
-<small>Claude　/　编程与代码审查</small>
-<h3><a href="claude-sonnet-5.html">claude-sonnet-5</a></h3><b>业务流程实现</b>
-<p>Claude Sonnet 5 可用于把产品流程转成接口设计与可执行测试。</p><div class="line"><a href="claude-sonnet-5.html">查看试用题与接口 →</a>
-<button hidden type="button" data-pick="claude-sonnet-5" aria-pressed="false" aria-label="对比 claude-sonnet-5">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://kit.modbapi.com/llm-blind-test/">AI 模型回答盲测台 · Blind Pair Review</a> · 导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。</p><p><a href="https://kit.modbapi.com/claude-api-examples/">Claude 工具调用示例</a> · 逐步查看 Messages 请求、工具选择和结果回传，检查工具调用 ID 如何对应。</p><p><a href="https://kit.modbapi.com/ai-prompt-library/">行业提示词样例库</a> · 按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-19　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>
+<button hidden type="button" data-pick="claude-opus-4-8" aria-pressed="false" aria-label="对比 claude-opus-4-8">＋ 对比</button></div></article></div><section class="related-tools"><h2>配套工具</h2><p><a href="https://kit.modbapi.com/llm-blind-test/">AI 模型回答盲测台 · Blind Pair Review</a> · 导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。</p><p><a href="https://kit.modbapi.com/claude-api-examples/">Claude 工具调用示例</a> · 逐步查看 Messages 请求、工具选择和结果回传，检查工具调用 ID 如何对应。</p><p><a href="https://kit.modbapi.com/ai-prompt-library/">行业提示词样例库</a> · 按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。</p></section></main><footer>ModbAPI　/　目录快照 2026-12-23　 · 　<a href="models.json">JSON 数据</a>　 · 　<a href="llms.txt">文本索引</a> · <a href="data-dictionary.txt">字段说明</a> · <a href="changes.json">目录变化</a><p>资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。</p></footer></body></html>

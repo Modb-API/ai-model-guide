@@ -11,6 +11,7 @@ claude-opus-4-7,Claude,chat,Claude Opus 4.7 侧重复杂推理，可把设计讨
 claude-opus-4-8,Claude,code,Claude Opus 4.8 适合将复杂代码变更拆成可独立验收的小步骤。,https://guide.modbapi.com/claude-opus-4-8.html
 claude-opus-5,Claude,chat,Claude Opus 5 面向长任务，可交叉分析设计、实现与交付过程中的依赖。,https://guide.modbapi.com/claude-opus-5.html
 claude-opus-5-5,Claude,code,Claude Opus 5.5 可用于长流程编程和系统级修改，适合分析跨包依赖与迁移风险。,https://guide.modbapi.com/claude-opus-5-5.html
+claude-opus-5-6,Claude,code,Claude Opus 5.6 适合需要同时阅读接口定义、服务端查询和客户端代码的改造任务。可以让它追踪一个排序字段如何影响分页游标和旧版客户端，再逐项检查迁移方案。,https://guide.modbapi.com/claude-opus-5-6.html
 claude-sonnet-4-5-20250929,Claude,code,Claude Sonnet 4.5 的日期标识适合对照代码修改更新文档示例。,https://guide.modbapi.com/claude-sonnet-4-5-20250929.html
 claude-sonnet-4-6,Claude,code,Claude Sonnet 4.6 适合日常编程和技术写作，可同时处理组件改动与使用说明。,https://guide.modbapi.com/claude-sonnet-4-6.html
 claude-sonnet-5,Claude,code,Claude Sonnet 5 可用于把产品流程转成接口设计与可执行测试。,https://guide.modbapi.com/claude-sonnet-5.html
@@ -143,6 +144,7 @@ doubao-seedream-5.0-lite,Seedream,image,豆包 Seedream 5.0 Lite 适合在选定
 claude-fable-5-2,Claude,chat,可用 Messages 或 Chat Completions 接入。迁移 Fable 路由时，可先用同一份带修订记录的文本对照两版结果。,https://guide.modbapi.com/claude-fable-5-2.html
 claude-opus-4-5,Claude,chat,目录同时列出短 ID 和带日期的 Opus 4.5 标识。需要复现历史结果时，分别记录请求名和响应返回的模型名。,https://guide.modbapi.com/claude-opus-4-5.html
 claude-sonnet-5-5,Claude,code,在接入 Sonnet 的项目中，可以用同一份变更清单测试不同版本对兼容性影响的归纳，避免把文本流畅度当作正确性。,https://guide.modbapi.com/claude-sonnet-5-5.html
+claude-sonnet-5-6,Claude,code,Claude Sonnet 5.6 适合定位范围明确的界面缺陷。可以把搜索框截图和请求时序一起交给模型，让它区分界面现象与代码原因，给出最小修改和能稳定复现问题的测试。,https://guide.modbapi.com/claude-sonnet-5-6.html
 gemini-4-carbon-high,Gemini,chat,目录将 High 列为独立调用名。适合与 Medium 对照多步约束的遗漏率，档位名本身不能证明推理质量。,https://guide.modbapi.com/gemini-4-carbon-high.html
 gemini-4-carbon-low,Gemini,chat,用 Carbon Low 做字段提取的基线时，先固定输出格式，再检查短请求的实际耗时，避免与长回复混测。,https://guide.modbapi.com/gemini-4-carbon-low.html
 gemini-4-carbon-medium,Gemini,chat,Carbon Medium 在目录中使用独立标识。可在批量对账任务中与 Low、High 共享同一份输入和评分表。,https://guide.modbapi.com/gemini-4-carbon-medium.html

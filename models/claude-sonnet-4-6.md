@@ -24,7 +24,7 @@ Claude Sonnet 4.6 适合日常编程和技术写作，可同时处理组件改�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、openai
+2026-12-23 公开目录列出：anthropic、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -51,7 +51,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 [Claude Sonnet 和 Opus：发布说明怎么验收？](../tutorials/claude-reviews.md) · [把客服对话整理成可复现的缺陷报告](../tutorials/issue-form.md) · [排班冲突检测：首尾相接算不算重叠？](../tutorials/code-interval.md)
 
-**相关条目**：[claude-sonnet-4-5-20250929](claude-sonnet-4-5-20250929.md) · [claude-opus-4-8](claude-opus-4-8.md) · [claude-sonnet-5](claude-sonnet-5.md)
+**相关条目**：[claude-sonnet-4-5-20250929](claude-sonnet-4-5-20250929.md) · [claude-sonnet-5-6](claude-sonnet-5-6.md) · [claude-opus-4-8](claude-opus-4-8.md)
 
 
 ## 配套工具
@@ -60,6 +60,6 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [Claude 工具调用示例](https://kit.modbapi.com/claude-api-examples/)：逐步查看 Messages 请求、工具选择和结果回传，检查工具调用 ID 如何对应。
 - [行业提示词样例库](https://kit.modbapi.com/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。

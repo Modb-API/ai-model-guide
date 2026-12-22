@@ -27,7 +27,7 @@ GPT 6.2 Sol 可处理文本和图片，目录同时列出 Chat Completions 与 R
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：openai、openai-response
+2026-12-23 公开目录列出：openai、openai-response
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -65,6 +65,6 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [API 请求组装台](https://kit.modbapi.com/ai-api-playground/)：将多轮对话转为 Chat Completions 或 Responses 请求，检查角色、顺序和流式设置。
 - [OpenAI 兼容接口示例](https://kit.modbapi.com/openai-compatible-examples/)：对照 cURL、Python、Node.js 的请求与响应，识别普通文本、流式片段和结束事件。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://developers.openai.com/api/docs/models/gpt-6.2-sol)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://developers.openai.com/api/docs/models/gpt-6.2-sol)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。

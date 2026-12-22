@@ -4,7 +4,7 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/README.md
 
 # AI 模型选型与 API 指南 · AI Model Guide
 
-按任务对比 GPT、Claude、Gemini、DeepSeek、Kimi、通义千问 Qwen、Grok、智谱 GLM、豆包、MiniMax 和小米 MiMo。收录 **153 个模型与服务标识**，更新于 2026-12-19。
+按任务对比 GPT、Claude、Gemini、DeepSeek、Kimi、通义千问 Qwen、Grok、智谱 GLM、豆包、MiniMax 和小米 MiMo。收录 **155 个模型与服务标识**，更新于 2026-12-23。
 
 用 `Ctrl + F` 或 `⌘ + F` 搜索模型名或任务，例如「代码审查」「图生视频」「语音合成」。点击模型 ID 可查看接口路径、试用题和验收方法。
 
@@ -58,7 +58,7 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/README.md
 - [行业提示词样例库](https://kit.modbapi.com/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
 - [多语言 API 代码生成器](https://kit.modbapi.com/ai-api-code-generator/)：生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。
 
-已编写条目中，公开目录列出 92 项，另有 61 条历史记录。
+已编写条目中，公开目录列出 93 项，另有 62 条历史记录。
 
 [能力与协议表](docs/capabilities.csv) · [价格记录](docs/prices.csv) · [如何记录延迟、质量与费用](BENCHMARK.md)
 
@@ -283,7 +283,7 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/README.md
 
 <a name="code"></a>
 
-## 编程与代码审查（23）
+## 编程与代码审查（25）
 
 补全、审查与跨文件重构需要不同的验证方式。用同一份代码和测试集，比较通过的用例、意外改动和需要人工返工的地方。
 
@@ -291,6 +291,7 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/README.md
 | --- | --- | --- |
 | [`claude-opus-4-8`](models/claude-opus-4-8.md) | **多阶段重构**：Claude Opus 4.8 适合将复杂代码变更拆成可独立验收的小步骤。 | [ModbAPI ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=claude-opus-4-8&utm_term=readme) |
 | [`claude-opus-5-5`](models/claude-opus-5-5.md) | **大型工程重构**：Claude Opus 5.5 可用于长流程编程和系统级修改，适合分析跨包依赖与迁移风险。 | [ModbAPI ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=claude-opus-5-5&utm_term=readme) |
+| [`claude-opus-5-6`](models/claude-opus-5-6.md) | **跨服务分页迁移**：Claude Opus 5.6 适合需要同时阅读接口定义、服务端查询和客户端代码的改造任务。可以让它追踪一个排序字段如何影响分页游标和旧版客户端，再逐项检查迁移方案。 | [ModbAPI ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=claude-opus-5-6&utm_term=readme) |
 | [`claude-sonnet-4-5-20250929`](models/claude-sonnet-4-5-20250929.md) | **文档与代码同步**：Claude Sonnet 4.5 的日期标识适合对照代码修改更新文档示例。 | [ModbAPI ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=claude-sonnet-4-5-20250929&utm_term=readme) |
 | [`claude-sonnet-4-6`](models/claude-sonnet-4-6.md) | **前端组件改造**：Claude Sonnet 4.6 适合日常编程和技术写作，可同时处理组件改动与使用说明。 | [ModbAPI ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=claude-sonnet-4-6&utm_term=readme) |
 | [`claude-sonnet-5`](models/claude-sonnet-5.md) | **业务流程实现**：Claude Sonnet 5 可用于把产品流程转成接口设计与可执行测试。 | [ModbAPI ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=claude-sonnet-5&utm_term=readme) |
@@ -310,6 +311,7 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/README.md
 | [`minimax-m3`](models/minimax-m3.md) | **大型代码库理解**：MiniMax M3 面向软件开发与多步骤工具任务，可结合图片和视频定位项目中的交互逻辑。 | [ModbAPI ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=minimax-m3&utm_term=readme) |
 | [`minimax-m4`](models/minimax-m4.md) | **长流程交互开发**：MiniMax M4 适合将视觉材料、开发步骤和验证结果串成完整工程任务，可用于交互页面实现。 | [ModbAPI ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=minimax-m4&utm_term=readme) |
 | [`claude-sonnet-5-5`](models/claude-sonnet-5-5.md) | **变更说明审校**：在接入 Sonnet 的项目中，可以用同一份变更清单测试不同版本对兼容性影响的归纳，避免把文本流畅度当作正确性。 | [ModbAPI ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=claude-sonnet-5-5&utm_term=readme) |
+| [`claude-sonnet-5-6`](models/claude-sonnet-5-6.md) | **修复异步搜索结果错位**：Claude Sonnet 5.6 适合定位范围明确的界面缺陷。可以把搜索框截图和请求时序一起交给模型，让它区分界面现象与代码原因，给出最小修改和能稳定复现问题的测试。 | [ModbAPI ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=claude-sonnet-5-6&utm_term=readme) |
 | [`gpt-6.1-terra`](models/gpt-6.1-terra.md) | **兼容接口迁移**：该目录项列出 Chat Completions。在从其他客户端迁移时应先验证对话路径，不直接沿用 Responses 请求体。 | [ModbAPI ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=gpt-6.1-terra&utm_term=readme) |
 | [`grok-4.7-build-fast`](models/grok-4.7-build-fast.md) | **小步代码修改**：目录列出对话和 Responses 两种协议。可用一条带边界条件的修复请求检查输出是否便于直接评审。 | [ModbAPI ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=grok-4.7-build-fast&utm_term=readme) |
 
@@ -8387,7 +8389,7 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/code-asyn
 
 最后只显示杯子，迟到的失败也不应弹错。若旧请求先结束导致动画提前关闭，检查清理分支是否也验证请求号。
 
-[gpt-6.3-astra](../models/gpt-6.3-astra.md) · [grok-4.7-build-fast](../models/grok-4.7-build-fast.md)
+[gpt-6.3-astra](../models/gpt-6.3-astra.md) · [grok-4.7-build-fast](../models/grok-4.7-build-fast.md) · [claude-sonnet-5-6](../models/claude-sonnet-5-6.md)
 
 ## 配套工具
 
@@ -8686,7 +8688,7 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/tutorials/code-sort
 
 两次第一页都应是 b、a，第二页是 c。若得到 b、c，检查是否把整个二元组一起反转了。
 
-[claude-opus-4-8](../models/claude-opus-4-8.md) · [gpt-6.2-astra](../models/gpt-6.2-astra.md)
+[claude-opus-4-8](../models/claude-opus-4-8.md) · [gpt-6.2-astra](../models/gpt-6.2-astra.md) · [claude-opus-5-6](../models/claude-opus-5-6.md)
 
 ## 配套工具
 
@@ -12138,7 +12140,7 @@ Claude Fable 5.1 面向跨文档任务，可将表格和研究结论组织成演
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、openai
+2026-12-23 公开目录列出：anthropic、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -12174,7 +12176,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://platform.claude.com/docs/en/about-claude/pricing)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://platform.claude.com/docs/en/about-claude/pricing)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -12208,7 +12210,7 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/models/claude-fable
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、openai
+2026-12-23 公开目录列出：anthropic、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -12244,7 +12246,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -12277,7 +12279,7 @@ Claude Fable 5 可将长材料重组为面向不同读者的叙述，适合从�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、openai
+2026-12-23 公开目录列出：anthropic、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -12313,7 +12315,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -12346,7 +12348,7 @@ Claude Haiku 4.5 的日期标识可用于复测客服短回复，把模型版本
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、openai
+2026-12-23 公开目录列出：anthropic、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -12382,7 +12384,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -12417,7 +12419,7 @@ Claude Haiku 4.5 的短横线写法可用作日常对话标识，需与带日期
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、openai
+2026-12-23 公开目录列出：anthropic、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -12453,7 +12455,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -12488,7 +12490,7 @@ Claude Haiku 4.5 的小数点写法是单独的接入标识，调用时应按可
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -12514,7 +12516,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -12549,7 +12551,7 @@ Claude Haiku 5.5 在目录中用于对话与文本处理，可先测试多轮上
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、openai
+2026-12-23 公开目录列出：anthropic、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -12585,7 +12587,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -12618,7 +12620,7 @@ Claude Opus 4.5 的日期版本适合给复杂方案评审建立可复查的对�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、openai
+2026-12-23 公开目录列出：anthropic、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -12645,7 +12647,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 [Claude Opus 4.5：短 ID 和日期版怎样对照？](../tutorials/claude-version.md)
 
-**相关条目**：[claude-opus-4-5](claude-opus-4-5.md) · [claude-haiku-4-5](claude-haiku-4-5.md) · [claude-haiku-4-5-20251001](claude-haiku-4-5-20251001.md)
+**相关条目**：[claude-haiku-4-5](claude-haiku-4-5.md) · [claude-haiku-4-5-20251001](claude-haiku-4-5-20251001.md) · [claude-opus-4-6](claude-opus-4-6.md)
 
 
 ## 配套工具
@@ -12654,7 +12656,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -12667,7 +12669,7 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/models/claude-opus-
 
 目录同时列出短 ID 和带日期的 Opus 4.5 标识。需要复现历史结果时，分别记录请求名和响应返回的模型名。
 
-[在 ModbAPI 核对 claude-opus-4-5 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=claude-opus-4-5&utm_term=markdown) · [查看当前模型详情](https://modbapi.com/zh/pricing/claude-opus-4-5?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=claude-opus-4-5&utm_term=markdown)
+[在 ModbAPI 核对 claude-opus-4-5 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=claude-opus-4-5&utm_term=markdown) · 历史记录
 
 ## 怎么试用？
 
@@ -12688,28 +12690,18 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/models/claude-opus-
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、openai
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
 ```sh
-curl -fsS https://api.modbapi.com/v1/chat/completions \
-  -H "Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}" \
-  -H "Content-Type: application/json" \
-  --data-raw '{
-  "model": "claude-opus-4-5",
-  "messages": [
-    {
-      "role": "user",
-      "content": "为下面的任务列出三条可核验的验收标准，不要假设已获得附件：按时间线整理三条工单：09:01 新建、09:04 撤销、09:03 接单。用两种 ID 各跑一次，检查排序和最终状态。"
-    }
-  ]
-}'
+curl -fsS https://api.modbapi.com/v1/models \
+  -H "Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}"
 ```
 
-此例只发送文本。检查 choices[0].message.content 是否包含三项可核验标准，再另行提供试用题需要的素材。
+只检查当前令牌能看到的模型列表。查找完整 ID：claude-opus-4-5。列表查询不能验证具体任务，确认专用接口后再提交。
 
-参考价：输入 $5、输出 $25 / 百万 Token。按每次 2000 输入、500 输出计算，一万次约 $225。 [预算与实测方法](../BENCHMARK.md)
+没有可核算的双向 Token 参考价。先核对分组和计量单位，再估算预算；缺失值不表示免费。 [预算与实测方法](../BENCHMARK.md)
 
 **验收建议**：先用有标准答案的短问题做基线，再加入冲突信息或跨文档约束。分别记录正确率、响应时间和每次成功任务的费用。
 
@@ -12724,7 +12716,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -12757,7 +12749,7 @@ Claude Opus 4.6 可用于对照跨章节的定义、例外条款和执行细则�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、openai
+2026-12-23 公开目录列出：anthropic、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -12784,7 +12776,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 [Claude Sonnet 和 Opus：发布说明怎么验收？](../tutorials/claude-reviews.md) · [多文档问答：怎样把班次和站台准确关联？](../tutorials/rag-merge.md) · [模型升级前怎样定位被平均分掩盖的退步？](../tutorials/eval-drift.md)
 
-**相关条目**：[claude-opus-4-5-20251101](claude-opus-4-5-20251101.md) · [claude-opus-4-7](claude-opus-4-7.md) · [claude-opus-4-5](claude-opus-4-5.md)
+**相关条目**：[claude-opus-4-5-20251101](claude-opus-4-5-20251101.md) · [claude-opus-4-7](claude-opus-4-7.md) · [claude-haiku-4-5](claude-haiku-4-5.md)
 
 
 ## 配套工具
@@ -12793,7 +12785,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [Claude 工具调用示例](https://kit.modbapi.com/claude-api-examples/)：逐步查看 Messages 请求、工具选择和结果回传，检查工具调用 ID 如何对应。
 - [行业提示词样例库](https://kit.modbapi.com/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -12826,7 +12818,7 @@ Claude Opus 4.7 侧重复杂推理，可把设计讨论整理成有依据的技�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、openai
+2026-12-23 公开目录列出：anthropic、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -12853,7 +12845,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 [逐条比较两版活动规则，找出真正的改动](../tutorials/policy-diff.md) · [模型升级前怎样定位被平均分掩盖的退步？](../tutorials/eval-drift.md)
 
-**相关条目**：[claude-opus-4-5-20251101](claude-opus-4-5-20251101.md) · [claude-opus-4-6](claude-opus-4-6.md) · [claude-opus-4-5](claude-opus-4-5.md)
+**相关条目**：[claude-opus-4-5-20251101](claude-opus-4-5-20251101.md) · [claude-opus-4-6](claude-opus-4-6.md) · [claude-haiku-4-5](claude-haiku-4-5.md)
 
 
 ## 配套工具
@@ -12862,7 +12854,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -12895,7 +12887,7 @@ Claude Opus 4.8 适合将复杂代码变更拆成可独立验收的小步骤。
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、openai
+2026-12-23 公开目录列出：anthropic、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -12922,7 +12914,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 [排行榜同分时怎样保证翻页顺序稳定？](../tutorials/code-sort.md)
 
-**相关条目**：[claude-opus-5-5](claude-opus-5-5.md) · [claude-sonnet-4-5-20250929](claude-sonnet-4-5-20250929.md) · [claude-sonnet-4-6](claude-sonnet-4-6.md)
+**相关条目**：[claude-opus-5-5](claude-opus-5-5.md) · [claude-opus-5-6](claude-opus-5-6.md) · [claude-sonnet-4-5-20250929](claude-sonnet-4-5-20250929.md)
 
 
 ## 配套工具
@@ -12930,7 +12922,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 编程助手 · 配置指南](https://kit.modbapi.com/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -12965,7 +12957,7 @@ Claude Opus 5.5 可用于长流程编程和系统级修改，适合分析跨包�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、openai
+2026-12-23 公开目录列出：anthropic、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -12992,7 +12984,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 [一对多关联把订单数放大，怎样修正聚合？](../tutorials/code-join.md)
 
-**相关条目**：[claude-opus-4-8](claude-opus-4-8.md) · [claude-sonnet-4-5-20250929](claude-sonnet-4-5-20250929.md) · [claude-sonnet-5](claude-sonnet-5.md)
+**相关条目**：[claude-opus-5-6](claude-opus-5-6.md) · [claude-opus-4-8](claude-opus-4-8.md) · [claude-sonnet-4-5-20250929](claude-sonnet-4-5-20250929.md)
 
 
 ## 配套工具
@@ -13000,7 +12992,78 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 编程助手 · 配置指南](https://kit.modbapi.com/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://platform.claude.com/docs/en/about-claude/pricing)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://platform.claude.com/docs/en/about-claude/pricing)
+
+资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/models/claude-opus-5-6.md
+
+[模型指南](../README.md) / [编程与代码审查](../README.md#code)
+
+# claude-opus-5-6：跨服务分页迁移
+
+Claude Opus 5.6 适合需要同时阅读接口定义、服务端查询和客户端代码的改造任务。可以让它追踪一个排序字段如何影响分页游标和旧版客户端，再逐项检查迁移方案。
+
+[在 ModbAPI 核对 claude-opus-5-6 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=claude-opus-5-6&utm_term=markdown) · [查看当前模型详情](https://modbapi.com/zh/pricing/claude-opus-5-6?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=claude-opus-5-6&utm_term=markdown)
+
+## 怎么试用？
+
+订单按创建时间倒序排列，每页 2 条。A、B、C 三笔订单的时间均为 10:00，D 为 09:59。旧游标只保存时间，查询条件为早于该时间。请解释漏单原因，给出服务端排序、下一页条件和旧客户端过渡方案。若同一时间按编号升序，两页应分别为 A、B 和 C、D，重试第一页不能改变顺序。
+
+## API 接入信息
+
+模型 ID：`claude-opus-5-6`
+
+| 目录字段 | 记录值 |
+| --- | --- |
+| 任务 | 编程与代码审查 |
+| 输入 | 文本、图片 |
+| 输出 | 文本 |
+
+接口路径：
+
+- `/v1/messages`
+- `/v1/chat/completions`
+
+## 如何接入和核算费用？
+
+2026-12-23 公开目录列出：anthropic、openai
+
+在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
+
+```sh
+curl -fsS https://api.modbapi.com/v1/chat/completions \
+  -H "Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}" \
+  -H "Content-Type: application/json" \
+  --data-raw '{
+  "model": "claude-opus-5-6",
+  "messages": [
+    {
+      "role": "user",
+      "content": "为下面的任务列出三条可核验的验收标准，不要假设已获得附件：订单按创建时间倒序排列，每页 2 条。A、B、C 三笔订单的时间均为 10:00，D 为 09:59。旧游标只保存时间，查询条件为早于该时间。请解释漏单原因，给出服务端排序、下一页条件和旧客户端过渡方案。若同一时间按编号升序，两页应分别为 A、B 和 C、D，重试第一页不能改变顺序。"
+    }
+  ]
+}'
+```
+
+此例只发送文本。检查 choices[0].message.content 是否包含三项可核验标准，再另行提供试用题需要的素材。
+
+参考价：输入 $4、输出 $20 / 百万 Token。按每次 2000 输入、500 输出计算，一万次约 $180。 [预算与实测方法](../BENCHMARK.md)
+
+**验收建议**：补全、审查与跨文件重构需要不同的验证方式。用同一份代码和测试集，比较通过的用例、意外改动和需要人工返工的地方。
+
+[排行榜同分时怎样保证翻页顺序稳定？](../tutorials/code-sort.md)
+
+**相关条目**：[claude-opus-5-5](claude-opus-5-5.md) · [claude-sonnet-5-6](claude-sonnet-5-6.md) · [claude-opus-4-8](claude-opus-4-8.md)
+
+
+## 配套工具
+
+- [AI 编程助手 · 配置指南](https://kit.modbapi.com/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://modbapi.com/edge-api/pricing)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -13033,7 +13096,7 @@ Claude Opus 5 面向长任务，可交叉分析设计、实现与交付过程中
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、openai
+2026-12-23 公开目录列出：anthropic、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -13060,7 +13123,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 [知识库新旧手册冲突，按哪天的规则回答？](../tutorials/rag-version.md) · [盲评怎样发现评审偏爱第一个答案？](../tutorials/blind-position.md)
 
-**相关条目**：[claude-opus-4-5-20251101](claude-opus-4-5-20251101.md) · [claude-opus-4-5](claude-opus-4-5.md) · [claude-fable-5](claude-fable-5.md)
+**相关条目**：[claude-opus-4-5-20251101](claude-opus-4-5-20251101.md) · [claude-fable-5](claude-fable-5.md) · [claude-fable-5-1](claude-fable-5-1.md)
 
 
 ## 配套工具
@@ -13069,7 +13132,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -13102,7 +13165,7 @@ Claude Sonnet 4.5 的日期标识适合对照代码修改更新文档示例。
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、openai
+2026-12-23 公开目录列出：anthropic、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -13137,7 +13200,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 编程助手 · 配置指南](https://kit.modbapi.com/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -13170,7 +13233,7 @@ Claude Sonnet 4.6 适合日常编程和技术写作，可同时处理组件改�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、openai
+2026-12-23 公开目录列出：anthropic、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -13197,7 +13260,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 [Claude Sonnet 和 Opus：发布说明怎么验收？](../tutorials/claude-reviews.md) · [把客服对话整理成可复现的缺陷报告](../tutorials/issue-form.md) · [排班冲突检测：首尾相接算不算重叠？](../tutorials/code-interval.md)
 
-**相关条目**：[claude-sonnet-4-5-20250929](claude-sonnet-4-5-20250929.md) · [claude-opus-4-8](claude-opus-4-8.md) · [claude-sonnet-5](claude-sonnet-5.md)
+**相关条目**：[claude-sonnet-4-5-20250929](claude-sonnet-4-5-20250929.md) · [claude-sonnet-5-6](claude-sonnet-5-6.md) · [claude-opus-4-8](claude-opus-4-8.md)
 
 
 ## 配套工具
@@ -13206,7 +13269,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [Claude 工具调用示例](https://kit.modbapi.com/claude-api-examples/)：逐步查看 Messages 请求、工具选择和结果回传，检查工具调用 ID 如何对应。
 - [行业提示词样例库](https://kit.modbapi.com/ai-prompt-library/)：按行业任务生成可复用的提示词，配有输入样本、交付格式和验收清单。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -13240,7 +13303,7 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/models/claude-sonne
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、openai
+2026-12-23 公开目录列出：anthropic、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -13267,7 +13330,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 [分页读取为什么漏掉不足一页的结果？](../tutorials/code-page.md)
 
-**相关条目**：[claude-sonnet-4-5-20250929](claude-sonnet-4-5-20250929.md) · [claude-sonnet-5](claude-sonnet-5.md) · [claude-opus-5-5](claude-opus-5-5.md)
+**相关条目**：[claude-sonnet-4-5-20250929](claude-sonnet-4-5-20250929.md) · [claude-sonnet-5](claude-sonnet-5.md) · [claude-sonnet-5-6](claude-sonnet-5-6.md)
 
 
 ## 配套工具
@@ -13275,7 +13338,78 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 编程助手 · 配置指南](https://kit.modbapi.com/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
+
+资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
+
+
+Source: https://github.com/Modb-API/ai-model-guide/blob/main/models/claude-sonnet-5-6.md
+
+[模型指南](../README.md) / [编程与代码审查](../README.md#code)
+
+# claude-sonnet-5-6：修复异步搜索结果错位
+
+Claude Sonnet 5.6 适合定位范围明确的界面缺陷。可以把搜索框截图和请求时序一起交给模型，让它区分界面现象与代码原因，给出最小修改和能稳定复现问题的测试。
+
+[在 ModbAPI 核对 claude-sonnet-5-6 的可用性与价格 ↗](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=claude-sonnet-5-6&utm_term=markdown) · [查看当前模型详情](https://modbapi.com/zh/pricing/claude-sonnet-5-6?utm_source=github&utm_medium=referral&utm_campaign=ai-model-guide&utm_content=claude-sonnet-5-6&utm_term=markdown)
+
+## 怎么试用？
+
+用户先搜索“茶”，随后清空输入框。清空时不发新请求，旧请求稍后返回“茶叶”。请写出最小修复和两条不用计时器的测试，分别模拟迟到的成功与失败。验收时列表应保持为空，不显示旧错误，加载状态也应结束。解释为什么只在发送新请求时递增序号还不够。
+
+## API 接入信息
+
+模型 ID：`claude-sonnet-5-6`
+
+| 目录字段 | 记录值 |
+| --- | --- |
+| 任务 | 编程与代码审查 |
+| 输入 | 文本、图片 |
+| 输出 | 文本 |
+
+接口路径：
+
+- `/v1/messages`
+- `/v1/chat/completions`
+
+## 如何接入和核算费用？
+
+2026-12-23 公开目录列出：anthropic、openai
+
+在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
+
+```sh
+curl -fsS https://api.modbapi.com/v1/chat/completions \
+  -H "Authorization: Bearer ${MODB_API_KEY:?Set MODB_API_KEY}" \
+  -H "Content-Type: application/json" \
+  --data-raw '{
+  "model": "claude-sonnet-5-6",
+  "messages": [
+    {
+      "role": "user",
+      "content": "为下面的任务列出三条可核验的验收标准，不要假设已获得附件：用户先搜索“茶”，随后清空输入框。清空时不发新请求，旧请求稍后返回“茶叶”。请写出最小修复和两条不用计时器的测试，分别模拟迟到的成功与失败。验收时列表应保持为空，不显示旧错误，加载状态也应结束。解释为什么只在发送新请求时递增序号还不够。"
+    }
+  ]
+}'
+```
+
+此例只发送文本。检查 choices[0].message.content 是否包含三项可核验标准，再另行提供试用题需要的素材。
+
+参考价：输入 $2、输出 $10 / 百万 Token。按每次 2000 输入、500 输出计算，一万次约 $90。 [预算与实测方法](../BENCHMARK.md)
+
+**验收建议**：补全、审查与跨文件重构需要不同的验证方式。用同一份代码和测试集，比较通过的用例、意外改动和需要人工返工的地方。
+
+[搜索框旧结果覆盖新结果，怎样稳定复现？](../tutorials/code-async.md)
+
+**相关条目**：[claude-opus-5-6](claude-opus-5-6.md) · [claude-sonnet-4-5-20250929](claude-sonnet-4-5-20250929.md) · [claude-sonnet-4-6](claude-sonnet-4-6.md)
+
+
+## 配套工具
+
+- [AI 编程助手 · 配置指南](https://kit.modbapi.com/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
+- [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
+
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://modbapi.com/edge-api/pricing)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -13308,7 +13442,7 @@ Claude Sonnet 5 可用于把产品流程转成接口设计与可执行测试。
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、openai
+2026-12-23 公开目录列出：anthropic、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -13335,7 +13469,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 [接入两种响应格式：怎样提取多段正文？](../tutorials/response-shapes.md) · [重构默认参数：保留用户显式填写的零](../tutorials/code-zero.md) · [缓存命中折扣怎样避免重复计算输入量？](../tutorials/cost-cache.md)
 
-**相关条目**：[claude-sonnet-4-5-20250929](claude-sonnet-4-5-20250929.md) · [claude-sonnet-5-5](claude-sonnet-5-5.md) · [claude-opus-5-5](claude-opus-5-5.md)
+**相关条目**：[claude-sonnet-4-5-20250929](claude-sonnet-4-5-20250929.md) · [claude-sonnet-5-5](claude-sonnet-5-5.md) · [claude-sonnet-5-6](claude-sonnet-5-6.md)
 
 
 ## 配套工具
@@ -13343,7 +13477,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 编程助手 · 配置指南](https://kit.modbapi.com/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -13376,7 +13510,7 @@ Codex Auto Review 是代码审查用途的标识。适合围绕已有变更检�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：openai
+2026-12-23 公开目录列出：openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -13393,7 +13527,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 
 [Codex Auto Review 和 Kimi Code：如何验收审查意见？](../tutorials/code-review.md)
 
-**相关条目**：[claude-opus-4-8](claude-opus-4-8.md) · [claude-opus-5-5](claude-opus-5-5.md) · [claude-sonnet-4-5-20250929](claude-sonnet-4-5-20250929.md)
+**相关条目**：[claude-opus-4-8](claude-opus-4-8.md) · [claude-opus-5-5](claude-opus-5-5.md) · [claude-opus-5-6](claude-opus-5-6.md)
 
 
 ## 配套工具
@@ -13402,7 +13536,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [多语言 API 代码生成器](https://kit.modbapi.com/ai-api-code-generator/)：生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -13435,7 +13569,7 @@ DeepSeek ASR 用于将录音转成文字。目录提及 PCM WAV 与 Ogg Opus，�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、deepseek-asr、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
+2026-12-23 公开目录列出：anthropic、deepseek-asr、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -13460,7 +13594,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [SRT 字幕校时器 · Subtitle Timing Editor](https://kit.modbapi.com/srt-timing-editor/)：批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://api-docs.deepseek.com/zh-cn/guides/asr)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://api-docs.deepseek.com/zh-cn/guides/asr)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -13493,7 +13627,7 @@ DeepSeek Fetch 接受已知网页地址，返回标题和 Markdown 正文。它�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、deepseek-fetch、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
+2026-12-23 公开目录列出：anthropic、deepseek-fetch、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -13519,7 +13653,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [向量存储与费用计算器](https://kit.modbapi.com/ai-embedding-calculator/)：估算重叠分块、向量原始空间、批次数以及首次和增量嵌入成本。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://api-docs.deepseek.com/zh-cn/guides/search)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://api-docs.deepseek.com/zh-cn/guides/search)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -13556,7 +13690,7 @@ DeepSeek Flash 在本次快照中指向 V4.1 Flash 1017。可用简短标识接�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
+2026-12-23 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -13591,7 +13725,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -13624,7 +13758,7 @@ DeepSeek OCR 可从文档或图片中提取文字与布局信息，适合扫描�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、deepseek-ocr、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
+2026-12-23 公开目录列出：anthropic、deepseek-ocr、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -13650,7 +13784,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://api-docs.deepseek.com/zh-cn/guides/ocr)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://api-docs.deepseek.com/zh-cn/guides/ocr)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -13683,7 +13817,7 @@ DeepSeek Search 根据检索词返回候选网页及摘要，适合先找出处�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、deepseek-search、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
+2026-12-23 公开目录列出：anthropic、deepseek-search、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -13709,7 +13843,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [向量存储与费用计算器](https://kit.modbapi.com/ai-embedding-calculator/)：估算重叠分块、向量原始空间、批次数以及首次和增量嵌入成本。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://api-docs.deepseek.com/zh-cn/guides/search)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://api-docs.deepseek.com/zh-cn/guides/search)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -13744,7 +13878,7 @@ DeepSeek TTS 把文字转换为音频，适合普通话、粤语与英语播报�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、deepseek-tts、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
+2026-12-23 公开目录列出：anthropic、deepseek-tts、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -13769,7 +13903,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [SRT 字幕校时器 · Subtitle Timing Editor](https://kit.modbapi.com/srt-timing-editor/)：批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://api-docs.deepseek.com/zh-cn/guides/tts)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://api-docs.deepseek.com/zh-cn/guides/tts)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -13802,7 +13936,7 @@ DeepSeek V3.2 适合将代码逻辑转成多语言说明，也可用来交叉检
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -13828,7 +13962,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -13861,7 +13995,7 @@ DeepSeek V4 Flash 0731 可用于批量处理检索片段。保留版本后缀便
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -13887,7 +14021,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -13920,7 +14054,7 @@ DeepSeek V4 Flash 面向大量短请求。对于固定标签的工单分类，�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -13946,7 +14080,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -13979,7 +14113,7 @@ DeepSeek V4 Pro 0813 是带版本后缀的推理标识，适合与不带后缀�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -14005,7 +14139,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -14038,7 +14172,7 @@ DeepSeek V4 Pro 偏向复杂推理和长文档分析，可将分散的限制整�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
+2026-12-23 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -14074,7 +14208,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -14111,7 +14245,7 @@ DeepSeek V4.1 Flash 1017 是目录记录的具体版本，可作为图文抽取�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
+2026-12-23 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -14146,7 +14280,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -14183,7 +14317,7 @@ DeepSeek V4.1 Flash 是系列标识，目录还列出 deepseek-flash 和带 1017
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
+2026-12-23 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -14219,7 +14353,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -14252,7 +14386,7 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/models/doubao-seed-
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -14278,7 +14412,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -14311,7 +14445,7 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/models/doubao-seed-
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -14336,7 +14470,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 编程助手 · 配置指南](https://kit.modbapi.com/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -14369,7 +14503,7 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/models/doubao-seed-
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -14395,7 +14529,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -14428,7 +14562,7 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/models/doubao-seed-
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -14454,7 +14588,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -14487,7 +14621,7 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/models/doubao-seed-
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -14513,7 +14647,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -14551,7 +14685,7 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/models/doubao-seeda
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -14577,7 +14711,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [Grok Imagine · 图片与视频 API](https://kit.modbapi.com/grok-imagine-api/)：比较 Grok Imagine 图片、视频及 Lite 的输出规格，生成请求并用任务 ID 查询进度和下载结果。
 - [SRT 字幕校时器 · Subtitle Timing Editor](https://kit.modbapi.com/srt-timing-editor/)：批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -14610,7 +14744,7 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/models/doubao-seedr
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -14636,7 +14770,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [Nano Banana API · 构图实验室](https://kit.modbapi.com/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -14669,7 +14803,7 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/models/doubao-seedr
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -14695,7 +14829,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [Nano Banana API · 构图实验室](https://kit.modbapi.com/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -14728,7 +14862,7 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/models/doubao-seedr
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -14754,7 +14888,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [Nano Banana API · 构图实验室](https://kit.modbapi.com/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -14787,7 +14921,7 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/models/doubao-seedr
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -14813,7 +14947,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [Nano Banana API · 构图实验室](https://kit.modbapi.com/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -14846,7 +14980,7 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/models/doubao_seed_
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -14872,7 +15006,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -14907,7 +15041,7 @@ Gemini 2.5 Flash Image Preview 可用来与同系列无后缀标识比较局部�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -14933,7 +15067,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [Nano Banana API · 构图实验室](https://kit.modbapi.com/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -14968,7 +15102,7 @@ Gemini 2.5 Flash Image 适合围绕一张参考图做局部编辑，如调整材
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -14994,7 +15128,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [Nano Banana API · 构图实验室](https://kit.modbapi.com/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -15029,7 +15163,7 @@ Gemini 2.5 Flash 可用于将图片中的主要信息转换成简洁文本。
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -15054,7 +15188,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -15089,7 +15223,7 @@ Gemini 2.5 Pro 适合联合分析复杂图示与文字约束，并给出可核�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -15114,7 +15248,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -15149,7 +15283,7 @@ Gemini 3 Flash Preview 可用于尝试图像、音频和视频理解任务，适
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -15174,7 +15308,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -15209,7 +15343,7 @@ Gemini 3 Flash 是无预览后缀的接入标识，可用于围绕图片进行�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -15234,7 +15368,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -15269,7 +15403,7 @@ Gemini 3 Pro Image Preview 可用于测试包含文字、产品和背景的复�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：gemini、image-generation、openai
+2026-12-23 公开目录列出：gemini、image-generation、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -15301,7 +15435,7 @@ curl -fsS https://api.modbapi.com/v1/images/generations \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [Nano Banana API · 构图实验室](https://kit.modbapi.com/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -15336,7 +15470,7 @@ Gemini 3 Pro Image 是图像生成与编辑标识，也是本目录 Nano Banana 
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：gemini、image-generation、openai
+2026-12-23 公开目录列出：gemini、image-generation、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -15368,7 +15502,7 @@ curl -fsS https://api.modbapi.com/v1/images/generations \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [Nano Banana API · 构图实验室](https://kit.modbapi.com/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -15403,7 +15537,7 @@ Gemini 3 Pro Preview 适合试验跨材料推理，需与名称中包含 Image �
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -15428,7 +15562,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -15463,7 +15597,7 @@ Gemini 3.1 Flash Image Preview 是预览标识。连续编辑时可重点测试�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：gemini、image-generation、openai
+2026-12-23 公开目录列出：gemini、image-generation、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -15495,7 +15629,7 @@ curl -fsS https://api.modbapi.com/v1/images/generations \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [Nano Banana API · 构图实验室](https://kit.modbapi.com/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -15530,7 +15664,7 @@ Gemini 3.1 Flash Image 支持图像生成与编辑，适合同一主题的多轮
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：gemini、image-generation、openai
+2026-12-23 公开目录列出：gemini、image-generation、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -15562,7 +15696,7 @@ curl -fsS https://api.modbapi.com/v1/images/generations \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [Nano Banana API · 构图实验室](https://kit.modbapi.com/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -15597,7 +15731,7 @@ Gemini 3.1 Flash Lite 适合先从大量简短输入中筛出值得进一步分�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -15623,7 +15757,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -15658,7 +15792,7 @@ Gemini 3.1 Flash TTS Preview 是语音生成预览标识。它与普通 Flash �
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -15683,7 +15817,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [SRT 字幕校时器 · Subtitle Timing Editor](https://kit.modbapi.com/srt-timing-editor/)：批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -15718,7 +15852,7 @@ Gemini 3.1 Pro Preview 适合试验复杂材料中的图文互证。预览标识
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -15743,7 +15877,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -15778,7 +15912,7 @@ Gemini 3.5 Flash Lite 偏向轻量任务，可作为高频 FAQ 路由的候选�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -15804,7 +15938,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -15839,7 +15973,7 @@ Gemini 3.5 Flash 可用于多模态内容理解，适合把长课件拆成便于
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -15865,7 +15999,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -15900,7 +16034,7 @@ Gemini 3.6 Flash 适合将不同长度的材料归为统一格式，便于后续
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -15926,7 +16060,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -15961,7 +16095,7 @@ Gemini 3.7 Flash 可将演示内容整理成操作指南，适合测试画面与
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -15987,7 +16121,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -16022,7 +16156,7 @@ Gemini 3.8 Flash High 面向多约束推理，可和 Medium 档比较额外耗�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -16048,7 +16182,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -16083,7 +16217,7 @@ Gemini 3.8 Flash Low 适合先测短输入的响应速度，尤其是标签范�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -16109,7 +16243,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -16144,7 +16278,7 @@ Gemini 3.8 Flash Medium 可用于需要少量推导的日常分析，作为 Low 
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -16170,7 +16304,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -16205,7 +16339,7 @@ Gemini 3.8 Flash Tiered 是分级推理标识，适合在简单问答和复杂�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：gemini、openai
+2026-12-23 公开目录列出：gemini、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -16241,7 +16375,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -16276,7 +16410,7 @@ Gemini 3.8 Flash 是同系列多个推理档位的对照入口，适合先测日
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：gemini、openai
+2026-12-23 公开目录列出：gemini、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -16312,7 +16446,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -16347,7 +16481,7 @@ Gemini 4 Argon 可用于跨文档问答与编程辅助，适合从变更记录�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -16373,7 +16507,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -16406,7 +16540,7 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/models/gemini-4-car
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：gemini、openai
+2026-12-23 公开目录列出：gemini、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -16442,7 +16576,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -16475,7 +16609,7 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/models/gemini-4-car
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：gemini、openai
+2026-12-23 公开目录列出：gemini、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -16511,7 +16645,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -16544,7 +16678,7 @@ Carbon Medium 在目录中使用独立标识。可在批量对账任务中与 Lo
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：gemini、openai
+2026-12-23 公开目录列出：gemini、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -16580,7 +16714,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -16614,7 +16748,7 @@ Gemini 4 Carbon 适用于文档处理和内容创作，可用来统一多位作�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：gemini、openai
+2026-12-23 公开目录列出：gemini、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -16650,7 +16784,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -16685,7 +16819,7 @@ Gemini 4 Hydrogen High 适合需要多步推理的工程决策，可用于梳理
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：gemini、openai
+2026-12-23 公开目录列出：gemini、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -16721,7 +16855,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -16756,7 +16890,7 @@ Gemini 4 Hydrogen Low 适合短文本的快速处理，例如在固定模板内�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：gemini、openai
+2026-12-23 公开目录列出：gemini、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -16792,7 +16926,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -16827,7 +16961,7 @@ Gemini 4 Hydrogen Medium 可用于在多个候选方案间按明确权重打分�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：gemini、openai
+2026-12-23 公开目录列出：gemini、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -16863,7 +16997,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -16898,7 +17032,7 @@ Gemini 4 Hydrogen Sonar 是目录标注的联网检索版本，适合需要从�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：gemini、openai
+2026-12-23 公开目录列出：gemini、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -16934,7 +17068,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -16969,7 +17103,7 @@ Gemini 4 Hydrogen Tiered High 可用于难度随阶段变化的代理任务，�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：gemini、openai
+2026-12-23 公开目录列出：gemini、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -17005,7 +17139,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -17040,7 +17174,7 @@ Gemini 4 Hydrogen Tiered XHigh 面向高难度推理，可用于测试简单子�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：gemini、openai
+2026-12-23 公开目录列出：gemini、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -17076,7 +17210,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -17111,7 +17245,7 @@ Gemini 4 Hydrogen XHigh 是高推理强度标识，适合需要完整论证或�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：gemini、openai
+2026-12-23 公开目录列出：gemini、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -17147,7 +17281,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -17182,7 +17316,7 @@ Gemini 4 Hydrogen 是系列基础标识，可用来建立对话、编程和任�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：gemini、openai
+2026-12-23 公开目录列出：gemini、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -17218,7 +17352,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -17253,7 +17387,7 @@ Gemini 4 Neon High 面向推理密集的编程问题，可用于分析异步任�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：gemini、openai
+2026-12-23 公开目录列出：gemini、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -17288,7 +17422,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 编程助手 · 配置指南](https://kit.modbapi.com/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -17323,7 +17457,7 @@ Gemini 4 Neon Low 偏向响应速度，可用于把短文本整理成便于检�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：gemini、openai
+2026-12-23 公开目录列出：gemini、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -17359,7 +17493,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -17394,7 +17528,7 @@ Gemini 4 Neon Medium 可用来解释需要简单计算的业务指标，适合�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：gemini、openai
+2026-12-23 公开目录列出：gemini、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -17430,7 +17564,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -17465,7 +17599,7 @@ Gemini 4 Neon XHigh 可用于高复杂度系统设计中的极端情况分析。
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：gemini、openai
+2026-12-23 公开目录列出：gemini、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -17501,7 +17635,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -17536,7 +17670,7 @@ Gemini 4 Neon 可以作为同系列基准，用一份材料同时测试事实提
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：gemini、openai
+2026-12-23 公开目录列出：gemini、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -17572,7 +17706,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -17607,7 +17741,7 @@ Gemini Flash Lite Latest 是可变别名。对输出格式敏感的业务应保�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -17633,7 +17767,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -17668,7 +17802,7 @@ Gemini Nano Banana 2.1 是图像编辑路由，目录中的 nano-banana-2.1 指�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：gemini、image-generation、openai
+2026-12-23 公开目录列出：gemini、image-generation、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -17700,7 +17834,7 @@ curl -fsS https://api.modbapi.com/v1/images/generations \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [Nano Banana API · 构图实验室](https://kit.modbapi.com/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -17733,7 +17867,7 @@ GLM 5.0 侧重多步骤工程任务，可以先梳理模块依赖，再根据依
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -17750,7 +17884,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 
 
 
-**相关条目**：[glm-5.2](glm-5.2.md) · [claude-opus-5-5](claude-opus-5-5.md) · [claude-sonnet-4-5-20250929](claude-sonnet-4-5-20250929.md)
+**相关条目**：[glm-5.2](glm-5.2.md) · [claude-opus-5-5](claude-opus-5-5.md) · [claude-opus-5-6](claude-opus-5-6.md)
 
 
 ## 配套工具
@@ -17758,7 +17892,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 编程助手 · 配置指南](https://kit.modbapi.com/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -17791,7 +17925,7 @@ GLM 5.2 面向长上下文开发，适合对照多份接口规范拆解迁移任
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：openai
+2026-12-23 公开目录列出：openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -17818,7 +17952,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 
 [GLM 5.2 和 5.3：结构化输出如何评分？](../tutorials/glm-json.md) · [Python 浅拷贝为什么会污染下一次请求？](../tutorials/code-copy.md) · [百分比分摊后总和为 99，怎样补齐最后一格？](../tutorials/code-round.md)
 
-**相关条目**：[claude-opus-5-5](claude-opus-5-5.md) · [claude-sonnet-4-5-20250929](claude-sonnet-4-5-20250929.md) · [claude-sonnet-5](claude-sonnet-5.md)
+**相关条目**：[claude-opus-5-5](claude-opus-5-5.md) · [claude-opus-5-6](claude-opus-5-6.md) · [claude-sonnet-4-5-20250929](claude-sonnet-4-5-20250929.md)
 
 
 ## 配套工具
@@ -17826,7 +17960,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 - [AI 编程助手 · 配置指南](https://kit.modbapi.com/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -17859,7 +17993,7 @@ GLM 5.3 Flash 面向图文、视频和文件理解，适合整理跨格式资料
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
+2026-12-23 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -17894,7 +18028,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://docs.bigmodel.cn/cn/guide/start/pricing)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://docs.bigmodel.cn/cn/guide/start/pricing)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -17927,7 +18061,7 @@ GLM 5.3 的目录说明提到思考长度控制。可用约束较多、答案明
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
+2026-12-23 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -17963,7 +18097,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [上下文余量计算器](https://kit.modbapi.com/ai-context-calculator/)：规划多轮对话的 Token 预算，扣除系统提示、历史消息、工具结果和预留输出，计算剩余空间或需要删减的数量。
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -17996,7 +18130,7 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/models/glm-5.4.md
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：openai
+2026-12-23 公开目录列出：openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -18032,7 +18166,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -18067,7 +18201,7 @@ GLM 5V Turbo 面向图文理解，可把界面截图中的异常整理成可沟�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -18092,7 +18226,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -18125,7 +18259,7 @@ GLM4.6V 面向视觉理解，可把截图中的布局和数据放在同一次问
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -18150,7 +18284,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -18183,7 +18317,7 @@ GPT 5.3 Codex Spark 面向频繁的小步编程交互，适合补全短函数或
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -18208,7 +18342,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 编程助手 · 配置指南](https://kit.modbapi.com/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -18241,7 +18375,7 @@ GPT 5.4 Mini 面向日常高频任务，可将非结构化消息转换成紧凑�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -18267,7 +18401,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -18300,7 +18434,7 @@ GPT 5.4 OpenAI Compact 是适合做短输入批处理的目录标识，适用于
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -18326,7 +18460,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -18359,7 +18493,7 @@ GPT 5.4 可将自然语言规则转换成分析代码，适合同时需要解释
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -18385,7 +18519,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -18418,7 +18552,7 @@ GPT 5.5 OpenAI Compact 面向重复调用，可用于在限定字数内压缩通
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -18444,7 +18578,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -18477,7 +18611,7 @@ GPT 5.5 适合把产品约束、代码影响和测试建议放在一次评审中
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -18503,7 +18637,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -18536,7 +18670,7 @@ GPT 5.6 Sol 可用于需要交叉验证的专业分析，尤其适合比较多�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：openai
+2026-12-23 公开目录列出：openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -18572,7 +18706,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -18605,7 +18739,7 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/models/gpt-5.6-terr
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：openai、openai-response
+2026-12-23 公开目录列出：openai、openai-response
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -18641,7 +18775,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -18676,7 +18810,7 @@ GPT 6 Astra 可围绕同一需求展开设计、实现和验证，适合需要�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：openai
+2026-12-23 公开目录列出：openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -18711,7 +18845,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 编程助手 · 配置指南](https://kit.modbapi.com/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://developers.openai.com/api/docs/pricing)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://developers.openai.com/api/docs/pricing)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -18746,7 +18880,7 @@ GPT 6 Sol 可处理对话、代码与文档，适合在一次交互中把会议�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：openai
+2026-12-23 公开目录列出：openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -18782,7 +18916,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -18817,7 +18951,7 @@ GPT 6.1 Sol 可用来拆分文档处理、编程和智能代理任务，适合�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：openai
+2026-12-23 公开目录列出：openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -18853,7 +18987,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -18886,7 +19020,7 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/models/gpt-6.1-terr
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：openai、openai-response
+2026-12-23 公开目录列出：openai、openai-response
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -18921,7 +19055,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 编程助手 · 配置指南](https://kit.modbapi.com/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -18957,7 +19091,7 @@ GPT 6.2 Astra 适合结合设计稿和现有代码完成多阶段修改，可先
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：openai、openai-response
+2026-12-23 公开目录列出：openai、openai-response
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -18992,7 +19126,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 编程助手 · 配置指南](https://kit.modbapi.com/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://developers.openai.com/api/docs/models/gpt-6.2-astra)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://developers.openai.com/api/docs/models/gpt-6.2-astra)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -19028,7 +19162,7 @@ GPT 6.2 Sol 可处理文本和图片，目录同时列出 Chat Completions 与 R
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：openai、openai-response
+2026-12-23 公开目录列出：openai、openai-response
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -19066,7 +19200,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [API 请求组装台](https://kit.modbapi.com/ai-api-playground/)：将多轮对话转为 Chat Completions 或 Responses 请求，检查角色、顺序和流式设置。
 - [OpenAI 兼容接口示例](https://kit.modbapi.com/openai-compatible-examples/)：对照 cURL、Python、Node.js 的请求与响应，识别普通文本、流式片段和结束事件。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://developers.openai.com/api/docs/models/gpt-6.2-sol)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://developers.openai.com/api/docs/models/gpt-6.2-sol)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -19102,7 +19236,7 @@ GPT 6.3 Astra 面向复杂编程和视觉设计，可结合界面截图与代码
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：openai、openai-response
+2026-12-23 公开目录列出：openai、openai-response
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -19140,7 +19274,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [API 请求组装台](https://kit.modbapi.com/ai-api-playground/)：将多轮对话转为 Chat Completions 或 Responses 请求，检查角色、顺序和流式设置。
 - [OpenAI 兼容接口示例](https://kit.modbapi.com/openai-compatible-examples/)：对照 cURL、Python、Node.js 的请求与响应，识别普通文本、流式片段和结束事件。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://developers.openai.com/api/docs/models/gpt-6.3-astra)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://developers.openai.com/api/docs/models/gpt-6.3-astra)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -19176,7 +19310,7 @@ GPT Image 2.5 Flare 是图像生成与编辑标识，可围绕同一产品快速
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -19202,7 +19336,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [Nano Banana API · 构图实验室](https://kit.modbapi.com/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -19238,7 +19372,7 @@ GPT Image 2.5 Sunburst 可用于强调细节的视觉创作，适合先在小范
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -19264,7 +19398,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [Nano Banana API · 构图实验室](https://kit.modbapi.com/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -19302,7 +19436,7 @@ GPT Image 2.5 的配置列出单张参考图及五种画幅，适合从一张主
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -19328,7 +19462,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [Nano Banana API · 构图实验室](https://kit.modbapi.com/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -19361,7 +19495,7 @@ Flare 是独立图片路由。对照 Sunburst 生成海报时，应固定文字�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、gemini、image-edit、image-generation、openai、openai-alpha-search、openai-response、openai-response-compact
+2026-12-23 公开目录列出：anthropic、gemini、image-edit、image-generation、openai、openai-alpha-search、openai-response、openai-response-compact
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -19393,7 +19527,7 @@ curl -fsS https://api.modbapi.com/v1/images/generations \
 - [图片尺寸与比例计算器](https://kit.modbapi.com/ai-image-size-calculator/)：按目标宽高比计算居中裁切范围、损失面积和对齐后的输出尺寸，提前检查是否需要放大。
 - [Nano Banana API · 构图实验室](https://kit.modbapi.com/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -19426,7 +19560,7 @@ Sunburst 可通过图片生成协议试用。把相同需求交给不同路线�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、gemini、image-edit、image-generation、openai、openai-alpha-search、openai-response、openai-response-compact
+2026-12-23 公开目录列出：anthropic、gemini、image-edit、image-generation、openai、openai-alpha-search、openai-response、openai-response-compact
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -19458,7 +19592,7 @@ curl -fsS https://api.modbapi.com/v1/images/generations \
 - [图片尺寸与比例计算器](https://kit.modbapi.com/ai-image-size-calculator/)：按目标宽高比计算居中裁切范围、损失面积和对齐后的输出尺寸，提前检查是否需要放大。
 - [Nano Banana API · 构图实验室](https://kit.modbapi.com/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -19493,7 +19627,7 @@ GPT Image 2.6 是渠道别名，适合文生图和参考图修改。需要复现
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：image-generation、openai
+2026-12-23 公开目录列出：image-generation、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -19525,7 +19659,7 @@ curl -fsS https://api.modbapi.com/v1/images/generations \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [Nano Banana API · 构图实验室](https://kit.modbapi.com/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -19563,7 +19697,7 @@ GPT Image 2 可从文案起稿，也可沿用参考图编辑。目录列出五�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -19589,7 +19723,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [Nano Banana API · 构图实验室](https://kit.modbapi.com/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -19624,7 +19758,7 @@ Grok 4.3 是通用语言模型标识，可用于语义保留要求明确的短�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -19650,7 +19784,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -19685,7 +19819,7 @@ Grok 4.5 可用于对话和分析，适合从讨论中区分事实、观点与�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：openai、openai-response
+2026-12-23 公开目录列出：openai、openai-response
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -19721,7 +19855,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -19756,7 +19890,7 @@ Grok 4.6 可用于多条件推理和编程，适合检查业务规则是否覆�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：openai、openai-response
+2026-12-23 公开目录列出：openai、openai-response
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -19792,7 +19926,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -19826,7 +19960,7 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/models/grok-4.7-bui
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：openai、openai-response
+2026-12-23 公开目录列出：openai、openai-response
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -19861,7 +19995,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 编程助手 · 配置指南](https://kit.modbapi.com/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -19896,7 +20030,7 @@ Grok 4.7 可用于将复杂目标拆成有依赖关系的工具调用计划。
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：openai、openai-response
+2026-12-23 公开目录列出：openai、openai-response
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -19932,7 +20066,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -19967,7 +20101,7 @@ Grok Build 0.1 是带版本的开发辅助标识，可从构建日志中找出�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -19992,7 +20126,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 编程助手 · 配置指南](https://kit.modbapi.com/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -20027,7 +20161,7 @@ Grok Build 是无版本后缀的编程标识，可用于解释既有项目的目
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -20052,7 +20186,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 编程助手 · 配置指南](https://kit.modbapi.com/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -20090,7 +20224,7 @@ Grok Imagine Image 2.0 面向文生图与多参考图编辑，可将主体和场
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：image-generation、openai、openai-response
+2026-12-23 公开目录列出：image-generation、openai、openai-response
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -20122,7 +20256,7 @@ curl -fsS https://api.modbapi.com/v1/images/generations \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [Nano Banana API · 构图实验室](https://kit.modbapi.com/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://docs.grok.com/developers/models/grok-imagine-image-2.0)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://docs.grok.com/developers/models/grok-imagine-image-2.0)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -20160,7 +20294,7 @@ Grok Imagine Image Quality 是历史兼容标识。迁移前可先与常规图�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：image-generation、openai、openai-response
+2026-12-23 公开目录列出：image-generation、openai、openai-response
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -20192,7 +20326,7 @@ curl -fsS https://api.modbapi.com/v1/images/generations \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [Nano Banana API · 构图实验室](https://kit.modbapi.com/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://docs.grok.com/developers/migration/imagine-image-quality-nov-2)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://docs.grok.com/developers/migration/imagine-image-quality-nov-2)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -20230,7 +20364,7 @@ Grok Imagine Image 可用文字生成图片，也可在已有图片上编辑，�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：image-generation、openai、openai-response
+2026-12-23 公开目录列出：image-generation、openai、openai-response
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -20262,7 +20396,7 @@ curl -fsS https://api.modbapi.com/v1/images/generations \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [Nano Banana API · 构图实验室](https://kit.modbapi.com/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://docs.grok.com/developers/models/grok-imagine-image)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://docs.grok.com/developers/models/grok-imagine-image)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -20301,7 +20435,7 @@ Grok Imagine Video 1.5 Lite 支持单图起稿。目录说明其 1080p 来自 72
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：openai、openai-video
+2026-12-23 公开目录列出：openai、openai-video
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -20337,7 +20471,7 @@ curl -fsS https://api.modbapi.com/v1/videos \
 - [Seedance API · 分镜工作台](https://kit.modbapi.com/seedance-api/)：编排 Seedance 短片镜头，逐段检查时长与分辨率，导出任务清单和提交命令。
 - [SRT 字幕校时器 · Subtitle Timing Editor](https://kit.modbapi.com/srt-timing-editor/)：批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://docs.grok.com/developers/models/grok-imagine-video-1.5-lite)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://docs.grok.com/developers/models/grok-imagine-video-1.5-lite)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -20375,7 +20509,7 @@ Grok Imagine Video 1.5 的目录说明标注原生 1080p，可结合参考素材
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：openai、openai-video
+2026-12-23 公开目录列出：openai、openai-video
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -20411,7 +20545,7 @@ curl -fsS https://api.modbapi.com/v1/videos \
 - [Seedance API · 分镜工作台](https://kit.modbapi.com/seedance-api/)：编排 Seedance 短片镜头，逐段检查时长与分辨率，导出任务清单和提交命令。
 - [SRT 字幕校时器 · Subtitle Timing Editor](https://kit.modbapi.com/srt-timing-editor/)：批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://docs.grok.com/developers/models/grok-imagine-video-1.5)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://docs.grok.com/developers/models/grok-imagine-video-1.5)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -20450,7 +20584,7 @@ Grok Imagine Video 的目录配置上限为 720p，并列出参考图、编辑�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：openai、openai-video
+2026-12-23 公开目录列出：openai、openai-video
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -20486,7 +20620,7 @@ curl -fsS https://api.modbapi.com/v1/videos \
 - [Seedance API · 分镜工作台](https://kit.modbapi.com/seedance-api/)：编排 Seedance 短片镜头，逐段检查时长与分辨率，导出任务清单和提交命令。
 - [Grok Imagine · 图片与视频 API](https://kit.modbapi.com/grok-imagine-api/)：比较 Grok Imagine 图片、视频及 Lite 的输出规格，生成请求并用任务 ID 查询进度和下载结果。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://docs.grok.com/developers/models/grok-imagine-video)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://docs.grok.com/developers/models/grok-imagine-video)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -20519,7 +20653,7 @@ Kimi K2 Thinking 侧重多步推理，可用于寻找方案中的隐含假设和
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -20545,7 +20679,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -20578,7 +20712,7 @@ Kimi K2.6 可用于编程和长任务规划，适合将混合了背景与需求�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
+2026-12-23 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -20614,7 +20748,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -20649,7 +20783,7 @@ Kimi K2.7 Code Highspeed 是高速版本标识，适合与普通版对照评估�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
+2026-12-23 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -20684,7 +20818,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 编程助手 · 配置指南](https://kit.modbapi.com/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://platform.kimi.com/docs/pricing/chat)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://platform.kimi.com/docs/pricing/chat)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -20717,7 +20851,7 @@ Kimi K2.7 Code 面向项目级代码理解和修改，可先定位入口，再�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
+2026-12-23 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -20753,7 +20887,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [多语言 API 代码生成器](https://kit.modbapi.com/ai-api-code-generator/)：生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -20788,7 +20922,7 @@ Kimi K3.1 Pro Highspeed 可用于需要多次追问的长材料分析，可与�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
+2026-12-23 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -20824,7 +20958,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://platform.kimi.com/docs/pricing/chat)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://platform.kimi.com/docs/pricing/chat)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -20859,7 +20993,7 @@ Kimi K3.1 Pro 可联合分析长文档与图片或视频，适合从研究材料
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
+2026-12-23 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -20895,7 +21029,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://platform.kimi.com/docs/pricing/chat)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://platform.kimi.com/docs/pricing/chat)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -20928,7 +21062,7 @@ Kimi K3 适合将多份长材料合并成一份带来源的研究提纲。
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
+2026-12-23 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -20964,7 +21098,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -20997,7 +21131,7 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/models/mimo-v2.6-pr
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -21023,7 +21157,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -21059,7 +21193,7 @@ MiniMax M3 面向软件开发与多步骤工具任务，可结合图片和视频
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
+2026-12-23 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -21095,7 +21229,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [模型参考价历史](https://kit.modbapi.com/ai-model-price-tracker/)：按模型查询双向 Token 参考价、历史变化与指定工作量的估算费用。
 - [AI 编程助手 · 配置指南](https://kit.modbapi.com/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://platform.minimax.io/docs/pricing/overview)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://platform.minimax.io/docs/pricing/overview)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -21131,7 +21265,7 @@ MiniMax M4 适合将视觉材料、开发步骤和验证结果串成完整工程
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
+2026-12-23 公开目录列出：anthropic、gemini、openai、openai-alpha-search、openai-response、openai-response-compact
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -21167,7 +21301,7 @@ curl -fsS https://api.modbapi.com/v1/chat/completions \
 - [模型参考价历史](https://kit.modbapi.com/ai-model-price-tracker/)：按模型查询双向 Token 参考价、历史变化与指定工作量的估算费用。
 - [AI 编程助手 · 配置指南](https://kit.modbapi.com/ai-coding-api-guide/)：为 Claude Code、Codex 和 OpenCode 生成模型接入配置，检查协议与路径，附最小验证流程。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://platform.minimax.io/docs/pricing/overview)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://platform.minimax.io/docs/pricing/overview)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -21202,7 +21336,7 @@ Nano Banana 2.1 对应 Gemini Nano Banana 2.1 图像路径，适合围绕参考�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：gemini、image-generation、openai
+2026-12-23 公开目录列出：gemini、image-generation、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -21234,7 +21368,7 @@ curl -fsS https://api.modbapi.com/v1/images/generations \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [Nano Banana API · 构图实验室](https://kit.modbapi.com/nano-banana-api/)：为三种 Nano Banana 路由生成商品图提示词、单图请求和对照实验，导出可在本地执行的 cURL。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://aistudio.google.com/docs/pricing)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://aistudio.google.com/docs/pricing)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -21269,7 +21403,7 @@ Nano Banana 2 在快照中映射到 Gemini 3.1 Flash Image。使用原生路径�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：gemini、image-generation、openai
+2026-12-23 公开目录列出：gemini、image-generation、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -21301,7 +21435,7 @@ curl -fsS https://api.modbapi.com/v1/images/generations \
 - [图片尺寸与比例计算器](https://kit.modbapi.com/ai-image-size-calculator/)：按目标宽高比计算居中裁切范围、损失面积和对齐后的输出尺寸，提前检查是否需要放大。
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://aistudio.google.com/docs/pricing)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://aistudio.google.com/docs/pricing)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -21336,7 +21470,7 @@ Nano Banana Pro 在此目录指向 Gemini 3 Pro Image，可用来设计具有明
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：gemini、image-generation、openai
+2026-12-23 公开目录列出：gemini、image-generation、openai
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -21368,7 +21502,7 @@ curl -fsS https://api.modbapi.com/v1/images/generations \
 - [图片尺寸与比例计算器](https://kit.modbapi.com/ai-image-size-calculator/)：按目标宽高比计算居中裁切范围、损失面积和对齐后的输出尺寸，提前检查是否需要放大。
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://aistudio.google.com/docs/pricing)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://aistudio.google.com/docs/pricing)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -21401,7 +21535,7 @@ Qwen3 TTS Flash 用于文本转语音。短通知中的地名、数字和中英�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -21426,7 +21560,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [SRT 字幕校时器 · Subtitle Timing Editor](https://kit.modbapi.com/srt-timing-editor/)：批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -21459,7 +21593,7 @@ Qwen 3.5 Plus 是视觉语言方向的条目，可将表单图像中的标签与
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -21484,7 +21618,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [提示词批量生成器 · Prompt Matrix](https://kit.modbapi.com/prompt-matrix/)：把一条提示词模板与多组变量组合，批量生成测试样本，导出 JSONL 或纯文本。
 - [模型 JSON 输出检查器 · JSON Output Checker](https://kit.modbapi.com/llm-json-checker/)：用参考样本检查模型返回的 JSON，定位缺失字段、额外字段和类型不匹配，支持嵌套数组。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -21517,7 +21651,7 @@ Qwen3.5 是简写标识。目录说明提及 122B-A10B，复现实验时还需�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -21543,7 +21677,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -21576,7 +21710,7 @@ Qwen 3.7 Max 可用于需要联合多条规则才能回答的知识库问题。
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -21602,7 +21736,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -21635,7 +21769,7 @@ Source: https://github.com/Modb-API/ai-model-guide/blob/main/models/qwen3.8-flas
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -21661,7 +21795,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://help.aliyun.com/zh/model-studio/model-pricing)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://help.aliyun.com/zh/model-studio/model-pricing)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -21694,7 +21828,7 @@ Qwen 3.8 Max 面向编程与办公任务，适合把表格处理规则转成可�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -21720,7 +21854,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19
+[目录数据](../data/models.json) · 2026-12-23
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -21753,7 +21887,7 @@ Qwen 3.8 Flash 的下划线标识适合验证原有配置迁移。能否使用�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -21779,7 +21913,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://help.aliyun.com/zh/model-studio/model-pricing)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://help.aliyun.com/zh/model-studio/model-pricing)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -21812,7 +21946,7 @@ Qwen 3.8 Max 的下划线标识与短横线标识分别收录，适合检查客�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
+2026-12-23 公开目录未列出该 ID。仅作历史参考，请先选择可用替代项。
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -21838,7 +21972,7 @@ curl -fsS https://api.modbapi.com/v1/models \
 - [AI 模型回答盲测台 · Blind Pair Review](https://kit.modbapi.com/llm-blind-test/)：导入成对回答，随机隐藏两组模型的左右顺序，逐题投票并导出胜负、平局和逐题结果。
 - [AI API · 成本计算器](https://kit.modbapi.com/ai-api-cost-calculator/)：对比两组输入输出 Token 单价，估算图片和视频的月度成本，支持自定义单价和预算反推。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://help.aliyun.com/zh/model-studio/model-pricing)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://help.aliyun.com/zh/model-studio/model-pricing)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -21876,7 +22010,7 @@ Seedance 2.0 可结合多种参考素材进行短片创作。目录给出的可�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：openai、openai-video、volcengine
+2026-12-23 公开目录列出：openai、openai-video、volcengine
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -21912,7 +22046,7 @@ curl -fsS https://api.modbapi.com/v1/videos \
 - [视频分镜提示词生成器](https://kit.modbapi.com/ai-video-prompt-generator/)：按镜头权重分配时长，生成含景别、运镜、动作和连续性约束的镜头表。
 - [Grok Imagine · 图片与视频 API](https://kit.modbapi.com/grok-imagine-api/)：比较 Grok Imagine 图片、视频及 Lite 的输出规格，生成请求并用任务 ID 查询进度和下载结果。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://www.volcengine.com/docs/82379/1099320)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://www.volcengine.com/docs/82379/1099320)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -21950,7 +22084,7 @@ Seedance 2.0 Fast 适合快速试拍，目录列出 480p 和 720p，可先用短
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：openai、openai-video、volcengine
+2026-12-23 公开目录列出：openai、openai-video、volcengine
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -21986,7 +22120,7 @@ curl -fsS https://api.modbapi.com/v1/videos \
 - [Grok Imagine · 图片与视频 API](https://kit.modbapi.com/grok-imagine-api/)：比较 Grok Imagine 图片、视频及 Lite 的输出规格，生成请求并用任务 ID 查询进度和下载结果。
 - [SRT 字幕校时器 · Subtitle Timing Editor](https://kit.modbapi.com/srt-timing-editor/)：批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://www.volcengine.com/docs/82379/1099320)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://www.volcengine.com/docs/82379/1099320)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -22023,7 +22157,7 @@ Seedance 2.0 Mini 面向轻量视频创作，适合用一组短片筛选最终�
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：openai、openai-video、volcengine
+2026-12-23 公开目录列出：openai、openai-video、volcengine
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -22059,7 +22193,7 @@ curl -fsS https://api.modbapi.com/v1/videos \
 - [Grok Imagine · 图片与视频 API](https://kit.modbapi.com/grok-imagine-api/)：比较 Grok Imagine 图片、视频及 Lite 的输出规格，生成请求并用任务 ID 查询进度和下载结果。
 - [SRT 字幕校时器 · Subtitle Timing Editor](https://kit.modbapi.com/srt-timing-editor/)：批量提前或延后字幕，按比例校正时间漂移，检查重叠并导出 SRT 或 WebVTT。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://www.volcengine.com/docs/82379/1099320)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://www.volcengine.com/docs/82379/1099320)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
@@ -22097,7 +22231,7 @@ Seedance 2.5 的目录时长上限为 30 秒，适合尝试较长的连续运动
 
 ## 如何接入和核算费用？
 
-2026-12-19 公开目录列出：openai、openai-video、volcengine
+2026-12-23 公开目录列出：openai、openai-video、volcengine
 
 在本机设置 `MODB_API_KEY`。执行生成请求可能计费。以下是兼容接口示例，目录中的原生路径不能直接套用这份请求体。
 
@@ -22133,6 +22267,6 @@ curl -fsS https://api.modbapi.com/v1/videos \
 - [AI API 错误排查手册](https://kit.modbapi.com/ai-api-error-guide/)：根据 HTTP 状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。
 - [视频分镜提示词生成器](https://kit.modbapi.com/ai-video-prompt-generator/)：按镜头权重分配时长，生成含景别、运镜、动作和连续性约束的镜头表。
 
-[目录数据](../data/models.json) · 2026-12-19 · [快照附带的参考资料](https://www.volcengine.com/docs/82379/1099320)
+[目录数据](../data/models.json) · 2026-12-23 · [快照附带的参考资料](https://www.volcengine.com/docs/82379/1099320)
 
 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。

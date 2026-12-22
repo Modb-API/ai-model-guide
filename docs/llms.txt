@@ -1,6 +1,6 @@
 # ModbAPI AI 模型指南
 
-> 2026-12-19 · 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
+> 2026-12-23 · 资料来自 ModbAPI 模型目录快照，包含渠道别名和工具。分类按示例任务划分，试用题未实测。接口为目录记录，可能是上游路径；可用性、参数和费用请在接入前核对。
 
 [ModbAPI 接入入口](https://modbapi.com/zh/?utm_source=github)
 [模型数据](https://guide.modbapi.com/models.json)
@@ -190,6 +190,7 @@
 
 - [claude-opus-4-8](https://guide.modbapi.com/claude-opus-4-8.html): Claude Opus 4.8 适合将复杂代码变更拆成可独立验收的小步骤。
 - [claude-opus-5-5](https://guide.modbapi.com/claude-opus-5-5.html): Claude Opus 5.5 可用于长流程编程和系统级修改，适合分析跨包依赖与迁移风险。
+- [claude-opus-5-6](https://guide.modbapi.com/claude-opus-5-6.html): Claude Opus 5.6 适合需要同时阅读接口定义、服务端查询和客户端代码的改造任务。可以让它追踪一个排序字段如何影响分页游标和旧版客户端，再逐项检查迁移方案。
 - [claude-sonnet-4-5-20250929](https://guide.modbapi.com/claude-sonnet-4-5-20250929.html): Claude Sonnet 4.5 的日期标识适合对照代码修改更新文档示例。
 - [claude-sonnet-4-6](https://guide.modbapi.com/claude-sonnet-4-6.html): Claude Sonnet 4.6 适合日常编程和技术写作，可同时处理组件改动与使用说明。
 - [claude-sonnet-5](https://guide.modbapi.com/claude-sonnet-5.html): Claude Sonnet 5 可用于把产品流程转成接口设计与可执行测试。
@@ -209,6 +210,7 @@
 - [minimax-m3](https://guide.modbapi.com/minimax-m3.html): MiniMax M3 面向软件开发与多步骤工具任务，可结合图片和视频定位项目中的交互逻辑。
 - [minimax-m4](https://guide.modbapi.com/minimax-m4.html): MiniMax M4 适合将视觉材料、开发步骤和验证结果串成完整工程任务，可用于交互页面实现。
 - [claude-sonnet-5-5](https://guide.modbapi.com/claude-sonnet-5-5.html): 在接入 Sonnet 的项目中，可以用同一份变更清单测试不同版本对兼容性影响的归纳，避免把文本流畅度当作正确性。
+- [claude-sonnet-5-6](https://guide.modbapi.com/claude-sonnet-5-6.html): Claude Sonnet 5.6 适合定位范围明确的界面缺陷。可以把搜索框截图和请求时序一起交给模型，让它区分界面现象与代码原因，给出最小修改和能稳定复现问题的测试。
 - [gpt-6.1-terra](https://guide.modbapi.com/gpt-6.1-terra.html): 该目录项列出 Chat Completions。在从其他客户端迁移时应先验证对话路径，不直接沿用 Responses 请求体。
 - [grok-4.7-build-fast](https://guide.modbapi.com/grok-4.7-build-fast.html): 目录列出对话和 Responses 两种协议。可用一条带边界条件的修复请求检查输出是否便于直接评审。
 

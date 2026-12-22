@@ -23,7 +23,7 @@
 
 最后只显示杯子，迟到的失败也不应弹错。若旧请求先结束导致动画提前关闭，检查清理分支是否也验证请求号。
 
-[gpt-6.3-astra](../models/gpt-6.3-astra.md) · [grok-4.7-build-fast](../models/grok-4.7-build-fast.md)
+[gpt-6.3-astra](../models/gpt-6.3-astra.md) · [grok-4.7-build-fast](../models/grok-4.7-build-fast.md) · [claude-sonnet-5-6](../models/claude-sonnet-5-6.md)
 
 ## 配套工具
 

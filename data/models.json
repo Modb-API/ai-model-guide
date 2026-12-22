@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-13",
+  "snapshot": "2026-12-23",
   "models": [
     {
       "id": "claude-fable-5",
@@ -169,6 +169,26 @@
         "text"
       ],
       "reference": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "id": "claude-opus-5-6",
+      "series": "Claude",
+      "category": "code",
+      "topic": "跨服务分页迁移",
+      "summary": "Claude Opus 5.6 适合需要同时阅读接口定义、服务端查询和客户端代码的改造任务。可以让它追踪一个排序字段如何影响分页游标和旧版客户端，再逐项检查迁移方案。",
+      "trial": "订单按创建时间倒序排列，每页 2 条。A、B、C 三笔订单的时间均为 10:00，D 为 09:59。旧游标只保存时间，查询条件为早于该时间。请解释漏单原因，给出服务端排序、下一页条件和旧客户端过渡方案。若同一时间按编号升序，两页应分别为 A、B 和 C、D，重试第一页不能改变顺序。",
+      "paths": [
+        "/v1/messages",
+        "/v1/chat/completions"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ],
+      "reference": "https://modbapi.com/edge-api/pricing"
     },
     {
       "id": "claude-sonnet-4-5-20250929",
@@ -2615,6 +2635,26 @@
         "/v1/messages",
         "/v1/chat/completions"
       ]
+    },
+    {
+      "id": "claude-sonnet-5-6",
+      "series": "Claude",
+      "category": "code",
+      "topic": "修复异步搜索结果错位",
+      "summary": "Claude Sonnet 5.6 适合定位范围明确的界面缺陷。可以把搜索框截图和请求时序一起交给模型，让它区分界面现象与代码原因，给出最小修改和能稳定复现问题的测试。",
+      "trial": "用户先搜索“茶”，随后清空输入框。清空时不发新请求，旧请求稍后返回“茶叶”。请写出最小修复和两条不用计时器的测试，分别模拟迟到的成功与失败。验收时列表应保持为空，不显示旧错误，加载状态也应结束。解释为什么只在发送新请求时递增序号还不够。",
+      "paths": [
+        "/v1/messages",
+        "/v1/chat/completions"
+      ],
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ],
+      "reference": "https://modbapi.com/edge-api/pricing"
     },
     {
       "id": "gemini-4-carbon-high",

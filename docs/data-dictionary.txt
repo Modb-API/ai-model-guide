@@ -1,4 +1,4 @@
-目录最后变化日期：2026-12-19。快照：https://github.com/Modb-API/ai-model-guide/blob/main/data/history/2026-12-19.json
+目录最后变化日期：2026-12-23。快照：https://github.com/Modb-API/ai-model-guide/blob/main/data/history/2026-12-23.json
 数据源：https://api.modbapi.com/api/pricing 或 https://modbapi.com/edge-api/pricing 。只保留公开模型、协议、计量方式及参考单价。
 models.json / models.csv：编辑整理的 ID、系列、主要任务及简介，含历史 ID；原始编辑日期独立保留。
 capabilities：listed 表示当期目录列出；protocols 为目录协议，分辨率和时长（秒）为编辑资料，空值为未知。

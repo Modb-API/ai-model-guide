@@ -1,6 +1,6 @@
 {
-  "snapshot": "2026-12-19",
-  "source": "https://github.com/Modb-API/ai-model-guide/blob/main/data/history/2026-12-19.json",
+  "snapshot": "2026-12-23",
+  "source": "https://github.com/Modb-API/ai-model-guide/blob/main/data/history/2026-12-23.json",
   "editorial": "https://github.com/Modb-API/ai-model-guide/tree/main/data",
   "items": [
     {
@@ -910,7 +910,8 @@
       "title": "排行榜同分时怎样保证翻页顺序稳定？",
       "models": [
         "claude-opus-4-8",
-        "gpt-6.2-astra"
+        "gpt-6.2-astra",
+        "claude-opus-5-6"
       ],
       "topic": "代码重构与回归测试",
       "sample": "记录 (编号,分数)：(c,9)、(a,9)、(b,10)。每页 2 条。",
@@ -995,7 +996,8 @@
       "title": "搜索框旧结果覆盖新结果，怎样稳定复现？",
       "models": [
         "gpt-6.3-astra",
-        "grok-4.7-build-fast"
+        "grok-4.7-build-fast",
+        "claude-sonnet-5-6"
       ],
       "topic": "代码重构与回归测试",
       "sample": "输入“茶”发出 A；输入“茶杯”发出 B。\n先完成 B 返回杯子，再完成 A 返回茶叶。",

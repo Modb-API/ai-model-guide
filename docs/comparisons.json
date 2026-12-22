@@ -1,6 +1,6 @@
 {
-  "snapshot": "2026-12-19",
-  "source": "https://github.com/Modb-API/ai-model-guide/blob/main/data/history/2026-12-19.json",
+  "snapshot": "2026-12-23",
+  "source": "https://github.com/Modb-API/ai-model-guide/blob/main/data/history/2026-12-23.json",
   "editorial": "https://github.com/Modb-API/ai-model-guide/tree/main/data",
   "items": [
     {
@@ -484,7 +484,8 @@
     {
       "models": [
         "claude-opus-4-8",
-        "gpt-6.2-astra"
+        "gpt-6.2-astra",
+        "claude-opus-5-6"
       ],
       "question": "排行榜同分时怎样保证翻页顺序稳定？",
       "criteria": "两次第一页都应是 b、a，第二页是 c。若得到 b、c，检查是否把整个二元组一起反转了。",
@@ -529,7 +530,8 @@
     {
       "models": [
         "gpt-6.3-astra",
-        "grok-4.7-build-fast"
+        "grok-4.7-build-fast",
+        "claude-sonnet-5-6"
       ],
       "question": "搜索框旧结果覆盖新结果，怎样稳定复现？",
       "criteria": "最后只显示杯子，迟到的失败也不应弹错。若旧请求先结束导致动画提前关闭，检查清理分支是否也验证请求号。",

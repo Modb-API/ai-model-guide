@@ -1,6 +1,6 @@
 {
-  "snapshot": "2026-12-19",
-  "source": "https://github.com/Modb-API/ai-model-guide/blob/main/data/history/2026-12-19.json",
+  "snapshot": "2026-12-23",
+  "source": "https://github.com/Modb-API/ai-model-guide/blob/main/data/history/2026-12-23.json",
   "editorial": "https://github.com/Modb-API/ai-model-guide/tree/main/data",
   "items": [
     {
@@ -104,6 +104,20 @@
         "gemini-3.6-flash",
         "gemini-3.7-flash",
         "gemini-4-argon"
+      ],
+      "prices": []
+    },
+    {
+      "date": "2026-12-23",
+      "added": [
+        "claude-haiku-5.5",
+        "claude-opus-5-6",
+        "claude-opus-5.5",
+        "claude-sonnet-5-6",
+        "claude-sonnet-5.5"
+      ],
+      "removed": [
+        "claude-opus-4-5"
       ],
       "prices": []
     }
